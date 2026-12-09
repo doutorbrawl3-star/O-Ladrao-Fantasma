@@ -35,6 +35,10 @@ A placa da fachada "JOALHERIA LUAR" some suavemente quando a câmera está fora 
 
 No menu inicial, o botão **MISSÕES** mostra 6 missões em ordem — do **Primeiro Passo** (complete um roubo) até o **Grande Golpe** (complete um roubo na Galeria Aurora), passando por **Mão Leve**, **Fantasma** (vença sem ser quase visto), **Limpa Tudo** (as 5 joias laterais num só roubo) e **Fuga Relâmpago** (vença em menos de 90 segundos) — e 5 conquistas de longo prazo: **Fantasma de Verdade** (3 vitórias sem ser quase visto), **Colecionador** (25 joias laterais), **Bem Equipado** (3 gadgets), **Lenda da Noite** (10 roubos) e **Carteira Pesada** (R$ 1.000.000 guardado). Cada missão e cada conquista paga uma recompensa em R$ e XP, uma única vez. Só uma missão pode completar por roubo (a atual, em ordem); a missão atual aparece na tela durante o roubo e as recompensas aparecem na tela de fim de roubo.
 
+## Catálogo do Botim
+
+No menu inicial, o botão **CATÁLOGO DO BOTIM** mostra tudo que você já roubou, peça por peça: as 12 peças da **Joalheria Luar** (Colar de Rubi e as 5 joias laterais) e da **Galeria Aurora** (Máscara de Ouro, 3 quadros e 2 esculturas), com o valor de cada uma, quantas vezes foi roubada, quanto já rendeu no total e o melhor estilo com que foi levada (Fantasma, Elegante ou Quase Lá). Peças que você ainda não roubou aparecem como **NÃO ROUBADO**. O selo do botão e o painel de progresso mostram quantas peças únicas você já tem (n/12). Só a vitória grava no catálogo — se for pego, o botim da noite se perde e nada é registrado.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
