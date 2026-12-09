@@ -285,6 +285,7 @@
             <span class="chip" id="chipHid">ESCONDIDO</span>
             <span class="chip" id="chipMultidao">NA MULTIDÃO</span>
             <span class="chip" id="chipMoto">NA MOTO</span>
+            <span class="chip" id="chipDuarte">O DETETIVE ESTÁ TE OBSERVANDO</span>
           </div>
         </div>
       </div>
@@ -338,6 +339,7 @@
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           <b>Moto</b> — Depois do alarme, chegue na moto e pilote de verdade: acelere com o joystick para frente, esterçe com os lados, freie com para trás. Suma no fim da rua — devagar, o segurança te alcança. A Moto Turbinada da loja deixa a fuga mais rápida.<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
+          <b>O Detetive Duarte</b> — com o calor em 2 estrelas ou mais, o detetive ronda a rua no modo livre, em frente à joalheria: se ele te vir, para e te observa (um "?" aparece acima dele e o chip acende). Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto de você.<br />
           <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
           <b>Cliente misterioso</b> — a partir de Promissor, um recado te espera na Casa do Fantasma: o Sr. Corvo quer o Colar de Rubi do jeito dele — aceite o contrato e ganhe um bônus se cumprir.<br />
           <b>Capítulos</b> — cada alvo é um capítulo da campanha: roube a peça principal e cumpra os objetivos de cada um — vencer como Fantasma sem ser quase visto, levar as 5 peças laterais numa só noite e fugir em menos de 90 segundos. Veja o progresso no botão CAPÍTULOS.<br />
@@ -1680,8 +1682,7 @@
        entrar no roubo pela porta. Nasce escondido e só aparece (pulsando,
        como o anel da moto) em state 'livre'; o bloco do modo livre no
        update() cuida dele e ele some em qualquer outro estado. */
-    var portaRing=new THREE.Mesh(new THREE.RingGeometry(1.15,1.4,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
-    portaRing.rotation.x=-Math.PI/2; portaRing.position.set(0,0.03,7.0); portaRing.visible=false; scene.add(portaRing);
+    var portaRing=null; /* ciclo 50: o mesh morto do ciclo 48 foi removido — portaRing passa a ser o anel da joalheria dentro de aneisPorta (abaixo) */
     /* Ciclo 49 — item 46, fatia 2: a cidade cresce — uma porta para cada
        alvo na rua do modo livre. PORTAS_RUA guarda o x de cada porta
        (nível mais baixo perto do centro; o jogador nasce em (0,12,5) —
@@ -1833,6 +1834,11 @@
         var dome=new THREE.Mesh(new THREE.SphereGeometry(0.22,16,10,0,Math.PI*2,0,Math.PI/2),accent); dome.castShadow=true; capG.add(dome);
         box(0.3,0.04,0.22,accent,0,0.02,0.26,capG);
         parts.hat=capG;
+      } else if(opts.hat==='fedora'){
+        var fedG=new THREE.Group(); fedG.position.set(0,1.62,0); g.add(fedG);
+        cyl(0.34,0.34,0.03,std(0x2a2118,0.6,0.05),0,0,0,fedG,20);
+        cyl(0.19,0.21,0.22,std(0x2a2118,0.6,0.05),0,0.12,0,fedG,20);
+        parts.hat=fedG;
       }
       if(opts.badge){ box(0.1,0.12,0.02,accent,0.14,1.08,0.16,g,false); }
       scene.add(g);
@@ -1862,6 +1868,20 @@
     guard2.group.position.set(TEM2?ALVO.guarda2[0]:7,0,TEM2?ALVO.guarda2[1]:3);
     guard2.group.visible=TEM2;
     var cone2=new THREE.Mesh(coneGeo,coneMat); cone2.position.set(0,0.12,0); cone2.renderOrder=5; guard2.group.add(cone2);
+    /* Ciclo 50 — item 48, fatia 1: o Detetive Duarte ronda a rua no modo
+       livre. Terno marrom-acinzentado, chapéu fedora e um cone de visão
+       AZUL (o dele não é o cone de um segurança: fora de um roubo ele não
+       pode prender — só observa). Nasce em (-8, 8.5), na calçada em frente
+       à joalheria, olhando para o leste, com o grupo escondido: quem liga
+       e desliga é atualizarDuarte(), conforme o calor (2+ estrelas) e o
+       modo livre. Nenhuma luz nova — só o leque de cone reutilizado. */
+    var DUARTE_DIST=5.0, DUARTE_HALF=0.5;
+    var duarte=humanoid({suit:0x4a3f35,pants:0x2a241e,accent:0x6b5a44,hat:'fedora'});
+    duarte.group.position.set(-8,0,8.5);
+    duarte.group.rotation.y=Math.PI/2;
+    duarte.group.visible=false;
+    var coneDuarteMat=new THREE.MeshBasicMaterial({color:0x6fb3ff,transparent:true,opacity:0.12,depthWrite:false,side:THREE.DoubleSide});
+    var coneDuarte=new THREE.Mesh(coneFan(DUARTE_DIST,DUARTE_HALF),coneDuarteMat); coneDuarte.position.set(0,0.12,0); coneDuarte.renderOrder=5; duarte.group.add(coneDuarte);
     /* Ciclo 17 — câmera de segurança na parede do fundo (z=-7.9, altura
        3,4): ela varre o salão virando de um lado para o outro, com cone
        amarelo, e vê o ladrão do mesmo jeito que o segurança — alimenta o
@@ -2370,6 +2390,7 @@
     /* Detection marker above guard */
     function criarMarca(grupo){ var cv=document.createElement('canvas'); cv.width=64; cv.height=64; var tx=new THREE.CanvasTexture(cv); var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false})); sp.scale.set(0.6,0.6,1); sp.position.set(0,2.15,0); grupo.add(sp); return function(txt,color){ var g=cv.getContext('2d'); g.clearRect(0,0,64,64); g.font='bold 44px Georgia'; g.textAlign='center'; g.fillStyle=color; g.fillText(txt,32,48); tx.needsUpdate=true; }; }
     var drawMark=criarMarca(guard.group), drawMark2=criarMarca(guard2.group); drawMark('','rgba(0,0,0,0)'); drawMark2('','rgba(0,0,0,0)');
+    var drawMarkDuarte=criarMarca(duarte.group); drawMarkDuarte('','rgba(0,0,0,0)'); /* ciclo 50: o '?' do Detetive Duarte */
 
     /* ================= GAME STATE ================= */
     var state='intro';
@@ -2381,6 +2402,14 @@
        símbolo desenhado acima da cabeça: '', '?' ou '!'). */
     var G={ x:ALVO.guarda[0],z:ALVO.guarda[1], rot:Math.PI/2, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false, susp:'calmo', suspT:0, alX:0, alZ:0, alScan:false, marca:'' };
     var G2={ x:TEM2?ALVO.guarda2[0]:7, z:TEM2?ALVO.guarda2[1]:3, rot:Math.PI, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false, susp:'calmo', suspT:0, alX:0, alZ:0, alScan:false, marca:'' };
+    /* Ciclo 50 — item 48, fatia 1: o estado do Detetive Duarte. Ele ronda
+       a calçada em frente à joalheria (z travado em 8,5) entre os dois
+       cantos da rua, só no modo livre e só com o calor em 2+ estrelas.
+       observando: ele te viu e parou para te marcar; semVer: há quanto
+       tempo ele não te vê (1,5 s sem ver e ele volta à ronda); marca: o
+       último símbolo desenhado acima da cabeça dele ('?' ou ''). */
+    var DUARTE_WPS=[[-8,8.5],[8,8.5]];
+    var D={ x:-8, z:8.5, rot:Math.PI/2, wp:0, pause:0, walkPhase:0, observando:false, semVer:0, marca:'' };
     var WAYPOINTS=ALVO.waypoints;
     var WAYPOINTS2=TEM2?ALVO.waypoints2:[];
     /* Scanner de Rondas (ciclo 46 — OPERAÇÃO LENDA, Etapa C): as linhas que
@@ -2460,7 +2489,8 @@
       visao:'A Visão de Fantasma! Por alguns segundos você enxerga os seguranças e o botim através das paredes — planeje o caminho antes de andar.',
       scanner:'O Scanner de Rondas! As linhas douradas no chão são o caminho da patrulha — cruze entre um guarda e outro, nunca na frente dele.',
       desconfiado:'Ele ficou desconfiado! Depois de investigar sem achar nada, o segurança anda devagar, para mais tempo nos cantos e te vê mais rápido — espere ele relaxar.',
-      porta:'A porta está aberta! No modo livre, chegue perto da porta e entre para roubar esta noite — do seu jeito, na hora que você quiser.'
+      porta:'A porta está aberta! No modo livre, chegue perto da porta e entre para roubar esta noite — do seu jeito, na hora que você quiser.',
+      duarte:'O Detetive Duarte está te observando. Fora de um roubo ele não pode te prender — mas ele está te marcando. Cuidado com o calor.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2491,6 +2521,7 @@
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
     var chipM=document.getElementById('chipMultidao');
     var chipMoto=document.getElementById('chipMoto');
+    var chipDuarte=document.getElementById('chipDuarte');
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise'), btnIsca=document.getElementById('btnIsca'), btnVisao=document.getElementById('btnVisao');
     var btnDescer=document.getElementById('btnDescer');
     var visaoVeil=document.getElementById('visaoVeil');
@@ -2577,8 +2608,8 @@
       if(rep.tier<2) raposaStatus='🔒 Um rival aparece quando a cidade conhece o seu nome — Conhecido ('+rep.pontos+'/6 pts).';
       else raposaStatus='Ele está sempre uma noite na sua frente — e deixou uma raposa de papel no lugar da última máscara.';
       var duarteStatus;
-      if(calor>=3) duarteStatus='Ele está perto — a polícia inteira procura o Fantasma.';
-      else if(calor===2) duarteStatus='Ele ronda a joalheria depois da meia-noite. Cuidado.';
+      if(calor>=3) duarteStatus='Ele está perto — ronda a rua e olha para todo mundo que passa em frente à joalheria.';
+      else if(calor===2) duarteStatus='Ele ronda a rua em frente à joalheria depois da meia-noite — já foi visto por lá. Cuidado.';
       else if(calor===1) duarteStatus='Ele tem um arquivo com o seu codinome: O Fantasma.';
       else duarteStatus='Ele investiga os roubos da cidade — ainda não sabe que você existe.';
       return [
@@ -2903,6 +2934,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:50, data:'09/12', titulo:'O Detetive Duarte ronda a rua (item 48, fatia 1)', texto:'A investigação do Detetive Duarte saiu do quadro e foi para a rua: com o calor da polícia em 2 estrelas ou mais, o detetive ronda a calçada em frente à joalheria no modo livre — sobretudo cinza, chapéu fedora e um cone de visão azul. Se ele te vir, para, vira a cabeça para você e um "?" amarelo aparece acima dele, com o aviso no HUD: ele está te observando. Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto. Com 3 estrelas ele anda mais rápido e para menos nos cantos. O quadro de investigação na Casa do Fantasma agora conta isso: com 2 estrelas ele "ronda a rua", com 3 ele "está perto". Para vê-lo, suba o calor vencendo roubos — e, se quiser esfriar, pague o suborno no menu.'},
       {ciclo:49, data:'09/12', titulo:'A cidade cresce — uma porta para cada alvo (item 46, fatia 2)', texto:'A rua do modo livre cresceu: agora tem uma porta para cada um dos 9 alvos — Joalheria Luar no centro, Galeria Aurora, Museu Noctis, Mansão do Colecionador, Cassino Fortuna, Hotel Majestic, Expresso da Meia-Noite, Gala de Máscaras e Cofre da Organização espalhados pela rua, cada um com sua fachada, sua placa e seu anel no chão. Ande até perto de uma porta e o botão de ação vira ENTRAR EM <LUGAR>: toque e o roubo daquela noite começa. Porta trancada mostra o cadeado e pede o nível de ladrão dela — roube mais para destravar. Se a porta é de outro alvo que não o selecionado, o jogo recarrega rapidinho já com aquele alvo e a noite começa sozinha, sem você tocar em mais nada. E uma correção: o anel da porta do ciclo 48 estava enterrado embaixo da calçada e não aparecia no jogo de verdade — agora todos os anéis ficam por cima da calçada, visíveis: o do alvo selecionado pulsa dourado, os destravados ficam dourados parados e os trancados, cinzentos.'},
       {ciclo:48, data:'09/12', titulo:'Roubar no modo livre — a porta do alvo abre (item 46, fatia 1)', texto:'Agora você escolhe QUANDO roubar, andando pela rua: no modo livre, um anel dourado pulsa no chão em frente à porta do alvo selecionado — chegue perto e o botão de ação vira ENTRAR NO ALVO: toque (ou aperte E/Espaço) e o roubo começa na hora, do seu jeito — o mesmo roubo de sempre, com o mesmo botim, o mesmo alarme e a mesma fuga de moto. A parede da frente continua sólida: só a ação na porta entra. E quando a noite termina — na vitória ou na derrota — o botão VOLTAR À RUA te devolve à rua livre, com a moto no lugar. Quem começa pelo COMEÇAR O ROUBO do menu continua sem esse botão: ele é só de quem veio da rua.'},
       {ciclo:47, data:'09/12', titulo:'Níveis de suspeita — os seguranças agora desconfiam de você (OPERAÇÃO LENDA, Etapa C)', texto:'Os seguranças ganharam memória: depois de investigar um barulho sem achar nada, o guarda fica DESCONFIADO por alguns segundos — anda devagar, para mais tempo nos cantos e te vê mais rápido, com o \'?\' acima dele. E se ele te vir de relance, fica em ALERTA e vem conferir onde você estava, com o \'!\' acima dele — saia do caminho dele até ele relaxar. Espere o \'?\' apagar antes de atravessar o salão.'},
@@ -3764,6 +3796,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(chipE)chipE.classList.remove('near'); if(chipH)chipH.classList.remove('on');
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false; G.susp='calmo'; G.suspT=0; G.alScan=false; G.marca=''; /* ciclo 47: noite nova, suspeita zerada */
       if(TEM2){ G2.x=ALVO.guarda2[0]; G2.z=ALVO.guarda2[1]; G2.wp=0; G2.pause=0; G2.rot=Math.PI; G2.mode='patrol'; G2.invScan=false; G2.susp='calmo'; G2.suspT=0; G2.alScan=false; G2.marca=''; }
+      D.x=-8; D.z=8.5; D.wp=0; D.pause=0; D.rot=Math.PI/2; D.observando=false; D.semVer=0; D.marca=''; drawMarkDuarte('','rgba(0,0,0,0)'); duarte.group.visible=false; duarte.group.position.set(-8,0,8.5); duarte.head.rotation.set(0,0,0); if(chipDuarte)chipDuarte.classList.remove('on'); /* ciclo 50: noite nova, o detetive volta ao canto da rua, escondido e sem observar */
       necklace.visible=!ALVO.cofre; sparks.visible=!ALVO.cofre; neckLight.intensity=1.3; /* ciclo 39: no cofre, o diamante continua trancado — nada no pedestal */
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
@@ -3894,6 +3927,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get cofrePortaX(){ return cofrePorta?cofrePorta.position.x:null; },
       get waypoints(){ return WAYPOINTS; },
       get temGuarda2(){return TEM2;}, get guardas(){return TEM2?2:1;}, get guarda2Visivel(){return guard2.group.visible;}, get waypoints2(){return WAYPOINTS2;},
+      get duarte(){ return {ativo:duarteAtivo(), visivel:duarte.group.visible, x:D.x, z:D.z, rot:D.rot, observando:D.observando, marca:D.marca, vel:duarteVel(), coneDist:DUARTE_DIST, coneMeioAngulo:DUARTE_HALF, chip:chipDuarte?chipDuarte.classList.contains('on'):false, cabeca:duarte.head.rotation.y, terno:duarte.suitMat.color.getHex(), chapeu:duarte.hat?duarte.hat.children[0].material.color.getHex():null}; },
+      get chipDuarte(){ return chipDuarte?chipDuarte.classList.contains('on'):false; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
@@ -3917,6 +3952,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto, convidadoPerto:convidadoPerto, posicaoConvidado:posicaoConvidado,
         entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
+        passoDuarte:passoDuarte, atualizarDuarte:atualizarDuarte, duarteVeJogador:duarteVeJogador, duarteAtivo:duarteAtivo, duarteVel:duarteVel,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -4067,6 +4103,70 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       else if((state==='sneak'||state==='intro')&&(st.invScan||st.alScan)){ alvo=Math.sin(t*1.4)*0.7; } /* ciclo 47: a varredura do alerta vira a cabeça igual à da investigação */
       else if((state==='sneak'||state==='intro')&&st.pause>0){ alvo=Math.sin(t*0.7)*0.45; }
       parts.head.rotation.y+=(alvo-parts.head.rotation.y)*Math.min(1,dt*vel);
+    }
+
+    /* Ciclo 50 — item 48, fatia 1: o Detetive Duarte na rua do modo livre.
+       Ele NÃO é um terceiro segurança: não alimenta a detecção, não
+       persegue e não prende — fora de um roubo ele só observa. Com o
+       calor em 2+ estrelas ele ronda a calçada em frente à joalheria
+       (z travado em 8,5); se te vir dentro do cone azul dele, para, vira
+       o corpo e a cabeça para você, ganha um '?' amarelo e acende o chip
+       O DETETIVE ESTÁ TE OBSERVANDO. Ficou 1,5 s sem te ver, volta à
+       ronda e tudo apaga. Com 3 estrelas ele anda mais rápido (1,6) e
+       para menos nos cantos (1,0 s); com 2, anda a 1,2 e para 1,4 s. */
+    function duarteAtivo(){ return (save.calor||0)>=2; }
+    function duarteVel(){ return (save.calor||0)>=3?1.6:1.2; }
+    function duarteVeJogador(){
+      var dx=P.x-D.x, dz=P.z-D.z, dist=Math.hypot(dx,dz);
+      if(dist>=DUARTE_DIST) return false;
+      if(Math.abs(angDiff(Math.atan2(dx,dz),D.rot))>=DUARTE_HALF) return false;
+      return !losBlocked(D.x,D.z,P.x,P.z);
+    }
+    function passoDuarte(dt,t){
+      var speed=0, targetRot=D.rot;
+      var ve=duarteVeJogador();
+      if(ve){ D.observando=true; D.semVer=0; }
+      if(D.observando){
+        targetRot=Math.atan2(P.x-D.x,P.z-D.z);
+        if(!ve){
+          D.semVer+=dt;
+          if(D.semVer>=1.5){ D.observando=false; D.semVer=0; D.marca=''; drawMarkDuarte('','rgba(0,0,0,0)'); if(chipDuarte)chipDuarte.classList.remove('on'); }
+        }
+      }
+      else if(D.pause>0){ D.pause-=dt; }
+      else{
+        var wp=DUARTE_WPS[D.wp], dx=wp[0]-D.x, d=Math.abs(dx);
+        if(d<0.25){ D.wp=(D.wp+1)%DUARTE_WPS.length; D.pause=(save.calor||0)>=3?1.0:1.4; }
+        else{ targetRot=Math.atan2(dx,0); speed=duarteVel(); D.x+=dx>0?Math.min(d,speed*dt):-Math.min(d,speed*dt); }
+      }
+      D.z=8.5; /* a ronda é uma linha reta na calçada: o z nunca sai de 8,5, senão o rumo que gira empurraria o detetive para o sul a cada volta */
+      return {speed:speed,targetRot:targetRot};
+    }
+    function atualizarDuarte(dt,t){
+      var vis=duarteAtivo()&&modoLivre&&(state==='livre'||state==='moto');
+      duarte.group.visible=vis;
+      if(!vis){
+        if(D.observando||D.marca){ D.observando=false; D.semVer=0; D.marca=''; drawMarkDuarte('','rgba(0,0,0,0)'); }
+        if(chipDuarte)chipDuarte.classList.remove('on');
+        return;
+      }
+      var rp=passoDuarte(dt,t);
+      D.rot+=angDiff(rp.targetRot,D.rot)*Math.min(1,dt*4.5);
+      if(rp.speed>0)D.walkPhase+=dt*rp.speed*2.6;
+      duarte.group.position.set(D.x,0,D.z);
+      duarte.group.rotation.y=D.rot;
+      var dsw=rp.speed>0?Math.sin(D.walkPhase)*0.5:0;
+      duarte.legL.rotation.x=dsw; duarte.legR.rotation.x=-dsw;
+      duarte.armL.rotation.x=-dsw*0.7; duarte.armR.rotation.x=dsw*0.7;
+      if(D.observando){
+        if(D.marca!=='?'){ D.marca='?'; drawMarkDuarte('?','#ffd76b'); }
+        if(chipDuarte)chipDuarte.classList.add('on');
+        mostrarDica('duarte');
+        var alvoCabD=Math.max(-1.2,Math.min(1.2,angDiff(Math.atan2(P.x-D.x,P.z-D.z),D.rot)));
+        duarte.head.rotation.y+=(alvoCabD-duarte.head.rotation.y)*Math.min(1,dt*6);
+      } else {
+        animarCabecaGuarda(duarte,D,dt,t);
+      }
     }
 
     /* Ciclo 49 — item 46, fatia 2: hook de boot da porta da rua. Depois
@@ -4442,6 +4542,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       /* Cabeças dos seguranças com vida própria (ciclo 14). */
       animarCabecaGuarda(guard,G,dt,t);
       animarCabecaGuarda(guard2,G2,dt,t);
+      /* Ciclo 50: o Detetive Duarte ronda (ou some) na rua do modo livre. */
+      atualizarDuarte(dt,t);
 
       /* --- detection (sneak) --- */
       if(state==='sneak'){
