@@ -174,7 +174,7 @@
         border-radius:6px; padding:10px 12px; margin-top:8px; background:rgba(255,255,255,.03); cursor:pointer; }
       .alvo.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       .alvo.locked{ opacity:.6; cursor:default; }
-      #mapaNoite{ position:relative; height:280px; border:1px solid var(--line); border-radius:8px; margin-top:8px; overflow:hidden; background: radial-gradient(circle at 88% 12%, rgba(230,230,240,.28) 0 14px, rgba(230,230,240,.07) 15px 30px, transparent 31px), linear-gradient(90deg, transparent 49%, rgba(216,180,90,.14) 49% 51%, transparent 51%), linear-gradient(0deg, transparent 36%, rgba(216,180,90,.14) 36% 38%, transparent 38%), linear-gradient(180deg,#0b1120,#0d1424 60%,#0a0f1c); }
+      #mapaNoite{ position:relative; height:440px; border:1px solid var(--line); border-radius:8px; margin-top:8px; overflow:hidden; background: radial-gradient(circle at 88% 12%, rgba(230,230,240,.28) 0 14px, rgba(230,230,240,.07) 15px 30px, transparent 31px), linear-gradient(90deg, transparent 49%, rgba(216,180,90,.14) 49% 51%, transparent 51%), linear-gradient(0deg, transparent 36%, rgba(216,180,90,.14) 36% 38%, transparent 38%), linear-gradient(180deg,#0b1120,#0d1424 60%,#0a0f1c); }
       #alvoList{ position:absolute; inset:0; }
       #mapaNoite .alvo{ position:absolute; flex-direction:column; align-items:center; gap:5px; width:124px; padding:7px 8px 9px; margin:0; transform:translate(-50%,0); background:rgba(8,12,24,.92); text-align:center; }
       #mapaNoite .alvo .g-info{ width:100%; }
@@ -209,6 +209,7 @@
       .plano-guarda2{ position:absolute; width:8px; height:8px; border-radius:50%; background:#e07f7f; transform:translate(-50%,-50%); }
       .plano-moto{ position:absolute; width:12px; height:7px; background:var(--gold); border-radius:2px; transform:translate(-50%,-50%); }
       .plano-servico{ position:absolute; width:10px; height:10px; border:2px solid var(--gold); background:transparent; transform:translate(-50%,-50%); }
+      .plano-corredor{ position:absolute; background:#0a0d18; border:1px solid var(--gold-dim); }
       #planoLegenda{ font-size:11px; color:var(--dim); margin-top:4px; line-height:1.5; }
       #missoesCard{ display:none; }
       #capitulosCard{ display:none; }
@@ -296,8 +297,10 @@
           <b>Quadro de Investigação</b> — na Casa do Fantasma: o Sr. Corvo, a aliada Mara, o rival Raposa e o Detetive Duarte — o que cada um sabe de você muda conforme você rouba.<br />
           <b>Mansão do Colecionador</b> — a primeira grande operação: dois seguranças em patrulhas cruzadas e o Ovo Fabergé de R$ 800.000. Destrava no Nível 4 de ladrão.<br />
           <b>Cassino Fortuna</b> — a segunda grande operação: dois seguranças em patrulhas cruzadas (um no retângulo do salão, outro numa volta interna pelo corredor central) e o Diamante da Fortuna de R$ 1.000.000. Destrava no Nível 5 de ladrão — o roubo completo vale R$ 1.600.000.<br />
-          <b>Hotel Majestic</b> — a terceira grande operação: dois seguranças em patrulhas cruzadas, a Tiara da Duquesa de R$ 1.200.000 e uma porta de serviço nos fundos — escolha a entrada no menu quando o hotel estiver selecionado. Destrava no Nível 6 de ladrão — o maior botim do jogo, R$ 1.900.000 no roubo completo.<br />
+          <b>Hotel Majestic</b> — a terceira grande operação: dois seguranças em patrulhas cruzadas, a Tiara da Duquesa de R$ 1.200.000 e uma porta de serviço nos fundos — escolha a entrada no menu quando o hotel estiver selecionado. Destrava no Nível 6 de ladrão — R$ 1.900.000 no roubo completo.<br />
           <b>Porta de serviço</b> — no Hotel Majestic, entre pelos fundos e comece perto da Tiara, mas com a ronda por perto.<br />
+          <b>Expresso da Meia-Noite</b> — a quarta grande operação: dois seguranças em patrulhas cruzadas e o Cetro Real de R$ 1.400.000. Destrava no Nível 7 de ladrão — o maior botim do jogo, R$ 2.250.000 no roubo completo.<br />
+          <b>Corredor do trem</b> — no Expresso da Meia-Noite, a divisória lateral esconde você dos cones de visão: ande pelo corredor e saia pelos fundos, perto do cetro — mas o fim do corredor é vigiado.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
@@ -320,7 +323,7 @@
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
         <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/10</span></button>
         <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/24</span></button>
-        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/36</span></button>
+        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/42</span></button>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
           <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
@@ -336,7 +339,7 @@
               <div><b id="svPegos">0</b><small>PEGOS</small></div>
               <div><b id="svGadgets">0/6</b><small>GADGETS</small></div>
               <div><b id="svMissoes">0/6</b><small>MISSÕES</small></div>
-              <div><b id="svCatalogo">0/36</b><small>CATÁLOGO</small></div>
+              <div><b id="svCatalogo">0/42</b><small>CATÁLOGO</small></div>
               <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
               <div><b id="svCalor">☆☆☆</b><small>CALOR</small></div>
               <div><b id="svReputacao">DESCONHECIDO</b><small>REPUTAÇÃO</small></div>
@@ -409,7 +412,7 @@
       </div>
     </div>
 
-    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/36</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><div class="save-head" style="margin-top:14px">MANSÃO DO COLECIONADOR</div><div id="catalogoMansao"></div><div class="save-head" style="margin-top:14px">CASSINO FORTUNA</div><div id="catalogoCassino"></div><div class="save-head" style="margin-top:14px">HOTEL MAJESTIC</div><div id="catalogoHotel"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/42</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><div class="save-head" style="margin-top:14px">MANSÃO DO COLECIONADOR</div><div id="catalogoMansao"></div><div class="save-head" style="margin-top:14px">CASSINO FORTUNA</div><div id="catalogoCassino"></div><div class="save-head" style="margin-top:14px">HOTEL MAJESTIC</div><div id="catalogoHotel"></div><div class="save-head" style="margin-top:14px">EXPRESSO DA MEIA-NOITE</div><div id="catalogoTrem"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
 
     <div class="card-veil" id="casaCard">
       <div class="card">
@@ -561,19 +564,24 @@
        ciclo 10: terceiro alvo, Museu Noctis; ciclo 34: quarto alvo,
        Mansão do Colecionador — OPERAÇÃO LENDA, Etapa B; ciclo 35: quinto
        alvo, Cassino Fortuna — OPERAÇÃO LENDA, Etapa B, fatia 2; ciclo 36:
-       sexto alvo, Hotel Majestic — OPERAÇÃO LENDA, Etapa B, fatia 3) =================
-       O jogo tem seis alvos jogáveis no mesmo casco (mesma rua, mesma porta,
+       sexto alvo, Hotel Majestic — OPERAÇÃO LENDA, Etapa B, fatia 3;
+       ciclo 37: sétimo alvo, Expresso da Meia-Noite — OPERAÇÃO LENDA,
+       Etapa B, fatia 4) =================
+       O jogo tem sete alvos jogáveis no mesmo casco (mesma rua, mesma porta,
        mesma moto, mesmas regras): a Joalheria Luar, a Galeria Aurora, o
-       Museu Noctis, a Mansão do Colecionador, o Cassino Fortuna e o Hotel
-       Majestic. Cada alvo tem placa, cores, itens laterais, alvo
+       Museu Noctis, a Mansão do Colecionador, o Cassino Fortuna, o Hotel
+       Majestic e o Expresso da Meia-Noite. Cada alvo tem placa, cores, itens laterais, alvo
        principal, patrulha, textos e disfarce próprios. A galeria destrava no Nível 2
        de ladrão e paga mais: o roubo completo dela vale R$ 750.000 contra
        R$ 485.000 da joalheria. O museu destrava no Nível 3 e paga ainda
        mais: o roubo completo dele vale R$ 1.050.000. A mansão destrava no
        Nível 4 e o roubo completo dela vale R$ 1.300.000. O cassino destrava
        no Nível 5 e o roubo completo dele vale R$ 1.600.000. O hotel
-       destrava no Nível 6 e paga o maior botim do jogo: o roubo completo
-       dele vale R$ 1.900.000 — e é o único alvo com porta de serviço.
+       destrava no Nível 6 e o roubo completo dele vale R$ 1.900.000 — e é
+       o único alvo com porta de serviço (o hotel não é mais o maior
+       botim do jogo). O trem destrava no Nível 7 e paga o maior botim do
+       jogo: o roubo completo dele vale R$ 2.250.000 — e é o único alvo
+       com corredor escondido.
        O alvo escolhido fica na chave ladraoFantasmaAlvo e o mundo é montado
        a partir dele no boot — trocar de alvo recarrega a página.
        Ciclo 27: cada alvo tem mapa:{x,y} (posição em % no Mapa da Noite do menu); a Casa do Fantasma aparece no mapa como base — tocar nela abre o catálogo (o botim guardado em casa). */
@@ -581,7 +589,7 @@
     var ALVOS={
       joalheria:{
         id:'joalheria', nome:'Joalheria Luar', placa:'J O A L H E R I A   L U A R', placaFonte:72,
-        parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1, escondZ:-1.5, mapa:{x:20,y:36},
+        parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1, escondZ:-1.5, mapa:{x:20,y:2},
         /* Vendedor — como sempre foi (0.06 longe, 0.38 perto) — a referência não muda. */
         disfarce:{nome:'Vendedor', rotulo:'vendedor', terno:0x5b2333, avental:true, gravata:true, longe:0.06, perto:0.38, pertoLuxo:0.15, parado:1},
         alvo:{id:'colar-rubi',nome:'Colar de Rubi', valor:250000, tipo:'colar', acao:'PEGAR O COLAR', luz:0xff3050},
@@ -602,7 +610,7 @@
       },
       galeria:{
         id:'galeria', nome:'Galeria Aurora', placa:'G A L E R I A   A U R O R A', placaFonte:58,
-        parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2, escondZ:-3.5, mapa:{x:80,y:30},
+        parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2, escondZ:-3.5, mapa:{x:80,y:2},
         /* Visitante — mais forte parado (×0.5) e um pouco mais fraco andando de longe (0.10) que o do vendedor. */
         disfarce:{nome:'Visitante', rotulo:'visitante', terno:0x6b4a2f, avental:false, gravata:false, longe:0.10, perto:0.30, pertoLuxo:0.12, parado:0.5},
         alvo:{id:'mascara-ouro',nome:'Máscara de Ouro', valor:400000, tipo:'mascara', acao:'PEGAR A MÁSCARA', luz:0xffc766},
@@ -623,7 +631,7 @@
       },
       museu:{
         id:'museu', nome:'Museu Noctis', placa:'M U S E U   N O C T I S', placaFonte:58,
-        parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3, escondZ:-1.5, mapa:{x:50,y:10},
+        parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3, escondZ:-1.5, mapa:{x:50,y:2},
         /* Guia — de longe ninguém desconfia (0.04); de perto os seguranças conhecem os guias de verdade (0.50 — o mais arriscado de perto). */
         disfarce:{nome:'Guia do Museu', rotulo:'guia do museu', terno:0x2e4a38, avental:false, gravata:false, longe:0.04, perto:0.50, pertoLuxo:0.20, parado:1},
         alvo:{id:'coroa-imperial',nome:'Coroa Imperial', valor:600000, tipo:'coroa', acao:'PEGAR A COROA', luz:0xb18cff},
@@ -647,7 +655,7 @@
       },
       mansao:{
         id:'mansao', nome:'Mansão do Colecionador', placa:'M A N S Ã O   D O   C O L E C I O N A D O R', placaFonte:40,
-        parede:0x2e1620, parede2:0x381c28, piso:'#191014', nivelMin:4, escondZ:-1.5, mapa:{x:82,y:62}, sigla:'C',
+        parede:0x2e1620, parede2:0x381c28, piso:'#191014', nivelMin:4, escondZ:-1.5, mapa:{x:82,y:35}, sigla:'C',
         /* Mordomo — engana de longe quase como o guia (0.05), mas de perto o mordomo de verdade é conhecido (0.42); parado, quase some (×0.8). */
         disfarce:{nome:'Mordomo', rotulo:'mordomo', terno:0x33302a, avental:false, gravata:true, longe:0.05, perto:0.42, pertoLuxo:0.16, parado:0.8},
         alvo:{id:'ovo-faberge',nome:'Ovo Fabergé', valor:800000, tipo:'ovo', acao:'PEGAR O OVO', luz:0xffb347},
@@ -670,7 +678,7 @@
       },
       cassino:{
         id:'cassino', nome:'Cassino Fortuna', placa:'C A S S I N O   F O R T U N A', placaFonte:58,
-        parede:0x1e1428, parede2:0x2a1c38, piso:'#171022', nivelMin:5, escondZ:-1.5, mapa:{x:18,y:62}, sigla:'F',
+        parede:0x1e1428, parede2:0x2a1c38, piso:'#171022', nivelMin:5, escondZ:-1.5, mapa:{x:18,y:35}, sigla:'F',
         /* Croupier — de longe passa por funcionário da casa (0.06); de perto os seguranças conhecem os croupiers de verdade (0.45); parado, quase some (×0.8). */
         disfarce:{nome:'Croupier', rotulo:'croupier', terno:0x1a1a22, avental:false, gravata:true, longe:0.06, perto:0.45, pertoLuxo:0.18, parado:0.8},
         alvo:{id:'diamante-fortuna',nome:'Diamante da Fortuna', valor:1000000, tipo:'diamante', acao:'PEGAR O DIAMANTE', luz:0xd8ecff},
@@ -693,7 +701,7 @@
       },
       hotel:{
         id:'hotel', nome:'Hotel Majestic', placa:'H O T E L   M A J E S T I C', placaFonte:58,
-        parede:0x2a1e14, parede2:0x38281a, piso:'#181209', nivelMin:6, escondZ:-1.5, mapa:{x:50,y:72}, sigla:'H',
+        parede:0x2a1e14, parede2:0x38281a, piso:'#181209', nivelMin:6, escondZ:-1.5, mapa:{x:50,y:35}, sigla:'H',
         entradaServico:true, portaServico:{x:-9.5,z:-6.5},
         /* Camareiro — de longe passa por funcionário do hotel (0.07); de perto os seguranças conhecem os camareiros de verdade (0.44); parado, quase some (×0.8). */
         disfarce:{nome:'Camareiro', rotulo:'camareiro', terno:0x2a3348, avental:true, gravata:false, longe:0.07, perto:0.44, pertoLuxo:0.17, parado:0.8},
@@ -713,6 +721,30 @@
           {id:'brincos-diamante',tipo:'vitrine',forma:'dodecaedro',cor:0xd8ecff,nome:'Brincos de Diamante',valor:140000,x:-5.5,z:3.2},
           {id:'vaso-porcelana',tipo:'vitrine',forma:'vaso',cor:0x7fb3e0,nome:'Vaso de Porcelana Azul',valor:130000,x:5.5,z:3.2},
           {id:'caixa-joias',tipo:'vitrine',forma:'caixa',cor:0xffd23f,nome:'Caixa de Joias de Ouro',valor:120000,x:0,z:1.2}
+        ]
+      },
+      trem:{
+        id:'trem', nome:'Expresso da Meia-Noite', placa:'E X P R E S S O   D A   M E I A - N O I T E', placaFonte:40,
+        parede:0x1e2a24, parede2:0x26332b, piso:'#151b17', nivelMin:7, escondZ:-1.5, mapa:{x:82,y:68}, sigla:'T',
+        corredor:true,
+        /* Condutor — de longe passa por funcionário do trem (0.06); de perto os seguranças conhecem os condutores de verdade (0.43); parado, quase some (×0.8). */
+        disfarce:{nome:'Condutor', rotulo:'condutor', terno:0x1f2a44, avental:false, gravata:true, longe:0.06, perto:0.43, pertoLuxo:0.16, parado:0.8},
+        alvo:{id:'cetro-real',nome:'Cetro Real', valor:1400000, tipo:'cetro', acao:'PEGAR O CETRO', luz:0x6fb3ff},
+        objetivo:'Entre, pegue o <b>Cetro Real</b> e suma sem ser visto.',
+        intro:'Noite fechada. Um trem de luxo, dois seguranças, e o <b>Cetro Real</b> esperando no vagão-salão. O corredor lateral te esconde da patrulha — entre por ele e saia pelos fundos, perto do cetro.',
+        dicaInicio:'O trem tem dois seguranças em patrulhas cruzadas. O corredor lateral, atrás da divisória, te esconde dos cones de visão — use-o para chegar ao cetro.',
+        textoVitoria:'Você sumiu na noite com o Cetro Real. O trem só vai perceber na próxima estação.',
+        guarda:[-7,-4],
+        guarda2:[3.5,2.5],
+        waypoints:[[-7,-4],[7,-4],[7,3],[-7,3]],
+        waypoints2:[[3.5,2.5],[-3.5,2.5],[-3.5,-2.5],[3.5,-2.5]],
+        quadrosDecor:[[-6.5,-7.95,0],[6.5,-7.95,0]],
+        itens:[
+          {id:'anel-barao',tipo:'vitrine',forma:'anel',cor:0xd8ecff,nome:'Anel do Barão',valor:190000,x:-5.5,z:-1.5},
+          {id:'relogio-condutor',tipo:'vitrine',forma:'relogio',cor:0xffd23f,nome:'Relógio do Condutor',valor:170000,x:5.5,z:-1.5},
+          {id:'colar-passageira',tipo:'vitrine',forma:'gota',cor:0xff7ad9,nome:'Colar da Passageira',valor:180000,x:-5.5,z:3.2},
+          {id:'calice-prata',tipo:'vitrine',forma:'vaso',cor:0x9fd8ff,nome:'Cálice de Prata',valor:160000,x:5.5,z:3.2},
+          {id:'caixa-charutos',tipo:'vitrine',forma:'caixa',cor:0xd8b45a,nome:'Caixa de Charutos de Ouro',valor:150000,x:0,z:1.2}
         ]
       }
     };
@@ -798,6 +830,7 @@
       if(ALVO.guarda2){ plano.guarda2=ponto(ALVO.guarda2[0],ALVO.guarda2[1]); }
       if(ALVO.waypoints2){ plano.patrulha2=pontosDe(ALVO.waypoints2); plano.caminho2=segmentos(ALVO.waypoints2); }
       if(ALVO.entradaServico&&ALVO.portaServico){ plano.portaServico=ponto(ALVO.portaServico.x,ALVO.portaServico.z); }
+      if(ALVO.corredor){ plano.corredor={left:13.33, top:7.69, width:1.67, height:44.23}; }
       return plano;
     }
     /* ================= MODO DESAFIO =================
@@ -1007,6 +1040,18 @@
       box(1.2,2.4,0.06,std(0x1a120a,0.8,0),-9.5,1.2,-7.95,scene,false);
       var placaServ=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.22),new THREE.MeshBasicMaterial({map:placaTexture('SERVIÇO')}));
       placaServ.position.set(-9.5,1.7,-7.9); scene.add(placaServ);
+    }
+    /* Corredor do trem (ciclo 37): só no alvo com corredor (Expresso da Meia-Noite) — uma divisória de madeira escura ao longo do lado esquerdo do salão, com 3 portas de compartimento no lado do salão e placa CORREDOR na abertura da frente. A divisória é um obstáculo de verdade: bloqueia o movimento (collide) e a visão (losBlocked), então o corredor atrás dela (x de -10.7 a -8.8) esconde o ladrão dos cones do segurança e da câmera. Abertura da frente em z 4.5-6 (perto da porta) e abertura dos fundos em z -8--7 (perto do cetro). */
+    if(ALVO.corredor){
+      box(0.4,5,11.5,wallMat2,-8.6,2.5,-1.25,scene,false);
+      box(0.46,0.14,11.5,trimMat,-8.6,3.6,-1.25,scene,false);
+      [-4.5,-1,2.5].forEach(function(zp){
+        box(0.06,2.6,1.1,std(0x1a140e,0.8,0),-8.38,1.3,zp,scene,false);
+        box(0.05,0.05,0.18,trimMat,-8.34,1.3,zp+0.35,scene,false);
+      });
+      var placaCorr=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.26),new THREE.MeshBasicMaterial({map:placaTexture('CORREDOR')}));
+      placaCorr.rotation.y=Math.PI/2; placaCorr.position.set(-8.36,1.7,4.0); scene.add(placaCorr);
+      addObstacle(-8.6,-1.25,0.2,5.75);
     }
     /* Plants */
     [[-10.2,-7.2],[10.2,-7.2],[-10.2,5],[10.2,5]].forEach(function(p){
@@ -1270,6 +1315,18 @@
         var angSf=si2===0?Math.PI/2:-Math.PI/2;
         var safT=new THREE.Mesh(new THREE.OctahedronGeometry(0.05),std(0x3f8cff,0.1,0.2,0x3f8cff,1.2));
         safT.position.set(Math.sin(angSf)*0.32,0,Math.cos(angSf)*0.32); necklace.add(safT);
+      }
+    } else if(ALVO.alvo.tipo==='cetro'){
+      var ouroCe=std(0xd8b45a,0.25,1);
+      var haste=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.055,0.72,12),ouroCe); haste.castShadow=true; necklace.add(haste);
+      var argolaCe=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.02,10,24),ouroCe); argolaCe.rotation.x=Math.PI/2; argolaCe.position.set(0,0.1,0); argolaCe.castShadow=true; necklace.add(argolaCe);
+      var pomo=new THREE.Mesh(new THREE.SphereGeometry(0.07,14,12),ouroCe); pomo.position.set(0,-0.4,0); pomo.castShadow=true; necklace.add(pomo);
+      ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.16),std(0x6fb3ff,0.1,0.2,0x6fb3ff,1.4));
+      ruby.position.set(0,0.44,0); necklace.add(ruby);
+      for(var ci=0;ci<3;ci++){ /* 3 rubizinhos ao redor da haste */
+        var angC=ci/3*Math.PI*2;
+        var rub=new THREE.Mesh(new THREE.OctahedronGeometry(0.045),std(0xff2040,0.1,0.2,0xff2040,1.2));
+        rub.position.set(Math.sin(angC)*0.07,0.24,Math.cos(angC)*0.07); necklace.add(rub);
       }
     } else {
       var chain=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.045,12,40),std(0xd8b45a,0.22,1));
@@ -1703,13 +1760,15 @@
     }
     /* ================= CAPÍTULOS DA CAMPANHA (OPERAÇÃO LENDA, Etapa A4;
        ciclo 34: Capítulo 4, Etapa B; ciclo 35: Capítulo 5, Etapa B,
-       fatia 2; ciclo 36: Capítulo 6, Etapa B, fatia 3) =================
-       Cada um dos 6 alvos vira um capítulo da campanha: Capítulo 1, O
+       fatia 2; ciclo 36: Capítulo 6, Etapa B, fatia 3; ciclo 37:
+       Capítulo 7 no trem, Etapa B, fatia 4) =================
+       Cada um dos 7 alvos vira um capítulo da campanha: Capítulo 1, O
        Recado do Sr. Corvo, na Joalheria Luar; Capítulo 2, A Máscara da
        Aurora, na Galeria Aurora; Capítulo 3, A Coroa Imperial, no Museu
        Noctis; Capítulo 4, A Mansão do Colecionador, na Mansão do
        Colecionador; Capítulo 5, O Cassino Fortuna, no Cassino Fortuna;
-       Capítulo 6, O Hotel Majestic, no Hotel Majestic.
+       Capítulo 6, O Hotel Majestic, no Hotel Majestic; Capítulo 7, O
+       Expresso da Meia-Noite, no Expresso da Meia-Noite.
        Cada capítulo tem 4 objetivos: o principal (roubar a peça
        principal do alvo) e três secundários — vencer como Fantasma sem
        ser quase visto nenhuma vez, levar as 5 peças laterais numa só
@@ -1722,12 +1781,13 @@
       {alvo:'galeria', n:2, titulo:'A Máscara da Aurora', historia:'A fama do Fantasma chegou à Galeria Aurora: a Máscara de Ouro espera no fundo do salão, e a cidade já sussurra o seu nome.', principalTxt:'Roubar a Máscara de Ouro', lateralPlural:'obras'},
       {alvo:'museu', n:3, titulo:'A Coroa Imperial', historia:'A Coroa Imperial, a peça mais vigiada do Museu Noctis — dois seguranças e um dos maiores botins da cidade.', principalTxt:'Roubar a Coroa Imperial', lateralPlural:'peças'},
       {alvo:'mansao', n:4, titulo:'A Mansão do Colecionador', historia:'A primeira grande operação: a mansão do colecionador mais rico da cidade guarda o Ovo Fabergé — dois seguranças, uma volta interna e um dos maiores botins da cidade.', principalTxt:'Roubar o Ovo Fabergé', lateralPlural:'peças da coleção'},
-      {alvo:'cassino', n:5, titulo:'O Cassino Fortuna', historia:'A segunda grande operação: o Cassino Fortuna guarda o Diamante da Fortuna — dois seguranças, uma volta interna no corredor central e o maior botim da cidade.', principalTxt:'Roubar o Diamante da Fortuna', lateralPlural:'peças do cassino'},
-      {alvo:'hotel', n:6, titulo:'O Hotel Majestic', historia:'A terceira grande operação: o Hotel Majestic guarda a Tiara da Duquesa — dois seguranças, uma porta de serviço nos fundos e o maior botim da cidade.', principalTxt:'Roubar a Tiara da Duquesa', lateralPlural:'peças do hotel'}
+      {alvo:'cassino', n:5, titulo:'O Cassino Fortuna', historia:'A segunda grande operação: o Cassino Fortuna guarda o Diamante da Fortuna — dois seguranças, uma volta interna no corredor central e um dos maiores botins da cidade.', principalTxt:'Roubar o Diamante da Fortuna', lateralPlural:'peças do cassino'},
+      {alvo:'hotel', n:6, titulo:'O Hotel Majestic', historia:'A terceira grande operação: o Hotel Majestic guarda a Tiara da Duquesa — dois seguranças, uma porta de serviço nos fundos e um dos maiores botins da cidade.', principalTxt:'Roubar a Tiara da Duquesa', lateralPlural:'peças do hotel'},
+      {alvo:'trem', n:7, titulo:'O Expresso da Meia-Noite', historia:'A quarta grande operação: o Expresso da Meia-Noite transporta o Cetro Real — dois seguranças, um corredor escondido atrás da divisória e o maior botim da cidade.', principalTxt:'Roubar o Cetro Real', lateralPlural:'peças do trem'}
     ];
     function capituloDe(alvoId){ for(var i=0;i<CAPITULOS.length;i++) if(CAPITULOS[i].alvo===alvoId) return CAPITULOS[i]; return null; }
     function capituloVazio(){ return {vitorias:0,principal:false,fantasma:false,limpa:false,relampago:false}; }
-    function capitulosPadrao(){ return {joalheria:capituloVazio(),galeria:capituloVazio(),museu:capituloVazio(),mansao:capituloVazio(),cassino:capituloVazio(),hotel:capituloVazio()}; }
+    function capitulosPadrao(){ return {joalheria:capituloVazio(),galeria:capituloVazio(),museu:capituloVazio(),mansao:capituloVazio(),cassino:capituloVazio(),hotel:capituloVazio(),trem:capituloVazio()}; }
     /* Higieniza um capítulo salvo: vitorias vira inteiro >= 0 e os
        objetivos só valem se forem booleanos de verdade; qualquer outra
        coisa volta ao padrão daquele campo, sem perder o resto do save. */
@@ -1742,7 +1802,7 @@
     function sanitizarCapitulos(d){
       var out=capitulosPadrao();
       if(d&&typeof d==='object'&&!Array.isArray(d)){
-        ['joalheria','galeria','museu','mansao','cassino','hotel'].forEach(function(id){ out[id]=sanitizarCapitulo(d[id]); });
+        ['joalheria','galeria','museu','mansao','cassino','hotel','trem'].forEach(function(id){ out[id]=sanitizarCapitulo(d[id]); });
       }
       return out;
     }
@@ -2007,6 +2067,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:37, data:'09/12', titulo:'Expresso da Meia-Noite — a quarta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Expresso da Meia-Noite, um trem de luxo com 2 seguranças em patrulhas cruzadas e o Cetro Real de R$ 1.400.000, com 5 peças do trem em vitrine (Anel do Barão, Relógio do Condutor, Colar da Passageira, Cálice de Prata e Caixa de Charutos de Ouro). Destrava no Nível 7 de ladrão. O roubo completo vale R$ 2.250.000, o maior botim do jogo. Novidade de verdade: o corredor do trem — uma divisória com portas de compartimento esconde você da patrulha; ande por ele e saia pelos fundos, perto do cetro. O disfarce lá dentro é de Condutor, a 11ª missão é O Cetro Real e o Capítulo 7 acompanha seus objetivos. O catálogo agora tem 42 peças, e o Mapa da Noite foi redesenhado para caber os 7 alvos sem cortar nenhum pino.'},
       {ciclo:36, data:'09/12', titulo:'Hotel Majestic — a terceira grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Hotel Majestic, com 2 seguranças em patrulhas cruzadas e a Tiara da Duquesa de R$ 1.200.000, com 5 peças do hotel em vitrine (Colar de Pérolas, Relógio de Bolso de Platina, Brincos de Diamante, Vaso de Porcelana Azul e Caixa de Joias de Ouro). Destrava no Nível 6 de ladrão. O roubo completo vale R$ 1.900.000, o maior botim do jogo. Novidade de verdade: a porta de serviço — no hotel você escolhe entrar pela frente ou pelos fundos, começando perto da Tiara. O disfarce lá dentro é de Camareiro, a 10ª missão é A Tiara da Duquesa e o Capítulo 6 acompanha seus objetivos. O catálogo agora tem 36 peças.'},
       {ciclo:35, data:'09/12', titulo:'Cassino Fortuna — a segunda grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Cassino Fortuna, com 2 seguranças em patrulhas cruzadas (um no retângulo do salão, outro numa volta interna pelo corredor central) e o Diamante da Fortuna de R$ 1.000.000, com 5 peças do cassino em vitrine (Fichas de Platina, Pulseira de Diamantes, Baralho de Ouro, Taça de Cristal e Dado de Ouro). Destrava no Nível 5 de ladrão. O roubo completo vale R$ 1.600.000, o maior botim do jogo. O disfarce lá dentro é de Croupier, a 9ª missão é O Diamante da Fortuna e o Capítulo 5 acompanha seus objetivos. O catálogo agora tem 30 peças.'},
       {ciclo:34, data:'09/12', titulo:'Mansão do Colecionador — a primeira grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: a Mansão do Colecionador, com 2 seguranças em patrulhas cruzadas (um no retângulo do salão, outro numa volta interna entre as vitrines) e o Ovo Fabergé de R$ 800.000, com 5 peças da coleção em vitrine (Relógio de Bolso de Ouro, Broche de Esmeralda, Anel de Diamante, Estatueta de Jade e Caixa de Música). Destrava no Nível 4 de ladrão. O roubo completo vale R$ 1.300.000. O disfarce lá dentro é de Mordomo, a 8ª missão é O Ovo Fabergé e o Capítulo 4 acompanha seus objetivos. O catálogo agora tem 24 peças.'},
@@ -2097,7 +2158,8 @@
       {id:'coroa-imperial', nome:'Coroa Imperial', desc:'Complete um roubo no Museu Noctis.', recompensa:80000, xp:200},
       {id:'ovo-faberge', nome:'O Ovo Fabergé', desc:'Complete um roubo na Mansão do Colecionador.', recompensa:100000, xp:250},
       {id:'diamante-fortuna', nome:'O Diamante da Fortuna', desc:'Complete um roubo no Cassino Fortuna.', recompensa:120000, xp:300},
-      {id:'tiara-duquesa', nome:'A Tiara da Duquesa', desc:'Complete um roubo no Hotel Majestic.', recompensa:140000, xp:350}
+      {id:'tiara-duquesa', nome:'A Tiara da Duquesa', desc:'Complete um roubo no Hotel Majestic.', recompensa:140000, xp:350},
+      {id:'cetro-real', nome:'O Cetro Real', desc:'Complete um roubo no Expresso da Meia-Noite.', recompensa:160000, xp:400}
     ];
     function condicaoMissao(id,r){
       if(id==='primeiro-passo') return true;
@@ -2110,6 +2172,7 @@
       if(id==='ovo-faberge') return r.alvo==='mansao';
       if(id==='diamante-fortuna') return r.alvo==='cassino';
       if(id==='tiara-duquesa') return r.alvo==='hotel';
+      if(id==='cetro-real') return r.alvo==='trem';
       return false;
     }
     var CONQUISTAS=[
@@ -2216,7 +2279,7 @@
     function catalogoTotalRoubado(){ var t=0; Object.keys(save.catalogo).forEach(function(id){ t+=save.catalogo[id].total||0; }); return t; }
     function registrarNoCatalogo(estilo){ lootItems.forEach(function(it){ if(!it.id)return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; e.n++; e.total+=it.value; if(estilo>e.estilo)e.estilo=estilo; save.catalogo[it.id]=e; }); }
     function atualizarBadgeCatalogo(){ var b=document.getElementById('catalogoBadge'); if(b)b.textContent=catalogoUnicos()+'/'+itensCatalogo().length; }
-    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis'],['catalogoMansao','Mansão do Colecionador'],['catalogoCassino','Cassino Fortuna'],['catalogoHotel','Hotel Majestic']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
+    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis'],['catalogoMansao','Mansão do Colecionador'],['catalogoCassino','Cassino Fortuna'],['catalogoHotel','Hotel Majestic'],['catalogoTrem','Expresso da Meia-Noite']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
     function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
     /* ================= CASA DO FANTASMA (ciclo 28) =================
        A casa vira base de verdade: tocar nela no Mapa da Noite abre este
@@ -2248,9 +2311,10 @@
         if(plano.guarda2) mapa.appendChild(porPct(el('plano-guarda2'),plano.guarda2));
         mapa.appendChild(porPct(el('plano-moto'),plano.moto));
         if(plano.portaServico) mapa.appendChild(porPct(el('plano-servico'),plano.portaServico));
+        if(plano.corredor){ var corr=el('plano-corredor'); corr.style.left=plano.corredor.left+'%'; corr.style.top=plano.corredor.top+'%'; corr.style.width=plano.corredor.width+'%'; corr.style.height=plano.corredor.height+'%'; mapa.appendChild(corr); }
       }
       var legEl=document.getElementById('planoLegenda');
-      if(legEl) legEl.textContent='◆ ouro: o alvo · ● colorido: joia lateral · linha dourada: patrulha do segurança · amarelo: câmera · ○ escuro: esconderijo · retângulo dourado: a moto'+(plano.portaServico?' · ▪ contorno dourado: porta de serviço':'');
+      if(legEl) legEl.textContent='◆ ouro: o alvo · ● colorido: joia lateral · linha dourada: patrulha do segurança · amarelo: câmera · ○ escuro: esconderijo · retângulo dourado: a moto'+(plano.portaServico?' · ▪ contorno dourado: porta de serviço':'')+(plano.corredor?' · ▮ faixa escura: corredor do trem':'');
       var check=document.getElementById('planoChecklist');
       if(check){
         while(check.firstChild) check.removeChild(check.firstChild);
@@ -2263,6 +2327,7 @@
           ['Contrato do Sr. Corvo', (save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído':(textoContrato()||'Nenhum — leia o recado do cliente')]
         ];
         if(ALVO.entradaServico) linhas.push(['Entrada', entradaId==='servico'?'Porta de serviço (fundos)':'Porta da frente']);
+        if(ALVO.corredor) linhas.push(['Corredor do trem','Esconde você da patrulha — entre pela frente, saia pelos fundos']);
         linhas.forEach(function(l){
           var row=document.createElement('div'); row.className='save-row';
           var sp=document.createElement('span'); sp.textContent=l[0];
@@ -2675,7 +2740,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
       get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
-      get entrada(){return entradaId;}, get entradaServico(){return ALVO.entradaServico===true;}, get portaServico(){return ALVO.portaServico?{x:ALVO.portaServico.x,z:ALVO.portaServico.z}:null;}, get chipEntrada(){var e=document.getElementById('chipEntrada'); return e?e.classList.contains('on'):false;},
+      get entrada(){return entradaId;}, get entradaServico(){return ALVO.entradaServico===true;}, get corredor(){return ALVO.corredor===true;}, get portaServico(){return ALVO.portaServico?{x:ALVO.portaServico.x,z:ALVO.portaServico.z}:null;}, get chipEntrada(){var e=document.getElementById('chipEntrada'); return e?e.classList.contains('on'):false;},
       get disfarce(){ return {nome:ALVO.disfarce.nome, rotulo:ALVO.disfarce.rotulo, terno:ALVO.disfarce.terno, longe:ALVO.disfarce.longe, perto:ALVO.disfarce.perto, pertoLuxo:ALVO.disfarce.pertoLuxo, parado:ALVO.disfarce.parado}; },
       get disfarceVisual(){ return {ativo:P.disguise, terno:player.suitMat.color.getHex(), avental:playerApron.visible, gravata:playerTie.visible, cartola:player.hat.visible, mascara:player.mascara?player.mascara.visible:null, cachecol:player.cachecol?player.cachecol.visible:null}; },
       get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor,tipo:ALVO.alvo.tipo}; },
@@ -2696,7 +2761,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         cumprirContrato:cumprirContrato, bonusContrato:bonusContrato, contratoAtivo:contratoAtivo, escolherContrato:escolherContrato, mostrarCapitulo:mostrarCapitulo, fecharCapitulo:fecharCapitulo, quadroPersonagens:quadroPersonagens, mostrarQuadro:mostrarQuadro, fecharQuadro:fecharQuadro, textoContrato:textoContrato,
         capituloDe:capituloDe, capituloFeitos:capituloFeitos, capitulosTotal:capitulosTotal, sanitizarCapitulos:sanitizarCapitulos, mostrarCapitulos:mostrarCapitulos, fecharCapitulos:fecharCapitulos, atualizarBadgeCapitulos:atualizarBadgeCapitulos,
         intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
-        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
+        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
