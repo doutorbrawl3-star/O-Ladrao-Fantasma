@@ -17,7 +17,7 @@ Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapid
 - **Som de tensão**: durante o roubo, o coração do ladrão bate mais rápido conforme o segurança desconfia de você (silêncio com detecção baixa, batidas rápidas perto de ser visto); na fuga, uma sirene distante toca junto com o alarme
 - **Animação com mais vida**: o segurança olha em volta com a cabeça quando para num ponto da patrulha e vira de repente para você ao quase te ver; o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto, baixa a cabeça ao se abaixar e respira quando está parado
 - **Bolsa cheia pesa**: cada joia lateral na bolsa deixa você 4% mais devagar (até 20% com as 5) — no roubo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe — e a Moto Turbinada vale mais ainda de bolsa cheia
-- **Fuga mais tensa**: na fuga, o segurança corta caminho pelo vão da porta em vez de correr atrás de você — ele não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra. Nos 1,6 s de graça do alarme ele fica parado, mas quem encostar nele é agarrado na hora — não dá mais para atravessar o segurança parado
+- **Fuga mais tensa**: na fuga, o segurança corta caminho pelo vão da porta em vez de correr atrás de você — ele não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra. Nos 1,6 s de graça do alarme ele fica parado, mas quem encostar nele é agarrado na hora — não dá mais para atravessar o segurança parado. E se a fuga demorar demais, a polícia chega de **viatura** e bloqueia a moto — corra sem enrolar depois do alarme
 - Fuja do segurança até a moto para vencer
 
 No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes você quase foi visto e a sua classificação de estilo (Fantasma ou Elegante). Se for pego, dá para tentar de novo.
@@ -59,6 +59,10 @@ Tem uma câmera de segurança na parede do fundo de cada alvo, varrendo o salão
 ## Peso da bolsa
 
 Cada joia lateral que você põe na bolsa deixa você **4% mais devagar** — até **20% com as 5** — no roubo furtivo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe: o roubo completo continua vencível correndo na hora, só que a folga na porta encolhe (medido: o guarda chega a 1,20u de você, contra 3,30u de bolsa vazia). A Moto Turbinada (fuga 6,4) compensa o peso — de bolsa cheia e com ela, você ainda corre a 5,1 u/s. A **Bolsa Maior** (R$ 90.000, na loja) corta o peso pela metade: cada joia passa a pesar só 2% (10% com a bolsa cheia) — de bolsa cheia e com ela, você corre a 5,1 u/s mesmo sem a moto, e a 5,8 u/s com a Moto Turbinada. O alvo principal não pesa: ele dispara o alarme na hora, e a fuga já é a tensão dele.
+
+## Viatura na fuga
+
+Se a fuga demorar demais depois do alarme, uma **viatura da polícia** entra na rua com o giroflex vermelho e azul piscando e dirige até a moto — se ela bloquear a moto antes de você chegar, o roubo acaba. A fuga imediata não muda nada (medido: 3,5 s de bolsa vazia e 4,4 s de bolsa cheia, e a viatura só bloqueia aos ~8,2 s depois do alarme); quem enrolar depois do alarme vê o carro chegando, com aviso no objetivo e uma dica na primeira vez. Com 1 s de espera de bolsa cheia a viatura já está na rua, mas a fuga ainda vence.
 
 ## Novidades
 
