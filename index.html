@@ -379,26 +379,96 @@
       fol2.position.set(p[0]+0.3,1.5,p[1]+0.15); fol2.castShadow=true; scene.add(fol2);
     });
 
-    /* Display case builder */
+    /* Display case builder — cada joia com identidade própria (ciclo 4):
+       forma da pedra, suporte dentro da vitrine, brilho colorido e placa
+       com o nome. Antes as 5 eram o mesmo modelo só com a cor trocada. */
     var glassMat=new THREE.MeshPhysicalMaterial({color:0xbfe3ff,roughness:0.06,metalness:0,transparent:true,opacity:0.22,envMapIntensity:1.4,depthWrite:false});
     var woodMat=std(0x2a1d12,0.55,0.1), brassMat=std(0xa8823c,0.3,1);
-    function displayCase(x,z,gemColor,gemScale){
+    /* Textura de brilho radial (branco → transparente), tingida por joia. */
+    var brilhoTex=(function(){
+      var c=document.createElement('canvas'); c.width=c.height=64; var g=c.getContext('2d');
+      var gr=g.createRadialGradient(32,32,2,32,32,30);
+      gr.addColorStop(0,'rgba(255,255,255,0.9)'); gr.addColorStop(0.45,'rgba(255,255,255,0.35)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=gr; g.fillRect(0,0,64,64);
+      return new THREE.CanvasTexture(c);
+    })();
+    /* Placa dourada com o nome da joia, na frente da base de madeira. */
+    function placaTexture(nome){
+      var c=document.createElement('canvas'); c.width=256; c.height=64; var g=c.getContext('2d');
+      g.fillStyle='#14101c'; g.fillRect(0,0,256,64);
+      g.strokeStyle='#d8b45a'; g.lineWidth=4; g.strokeRect(4,4,248,56);
+      g.font='26px Georgia, serif'; g.textAlign='center'; g.fillStyle='#f3d98b';
+      g.fillText(nome,128,42);
+      return new THREE.CanvasTexture(c);
+    }
+    /* Monta a pedra da joia conforme a forma: cada uma é um conjunto de
+       meshes diferente (lapidação, gota, facetas, anel ou drusa). */
+    function montarPedra(forma,cor){
+      var gema=new THREE.Group();
+      var mat=std(cor,0.15,0.3,cor,0.9);
+      function pedra(geo,x,y,z){ var m=new THREE.Mesh(geo,mat); m.position.set(x||0,y||0,z||0); m.castShadow=true; gema.add(m); return m; }
+      if(forma==='esmeralda'){ /* lapidação retangular: mesa + pavilhão */
+        pedra(new THREE.BoxGeometry(0.34,0.1,0.24),0,0.05,0);
+        var pav=pedra(new THREE.CylinderGeometry(0.17,0.1,0.14,4),0,-0.06,0); pav.rotation.y=Math.PI/4;
+      } else if(forma==='gota'){ /* safira em gota: cabochão oval + ponta */
+        var gota=pedra(new THREE.SphereGeometry(0.19,18,14),0,0,0); gota.scale.set(1,1.45,1);
+        pedra(new THREE.CylinderGeometry(0.02,0.09,0.12,12),0,-0.29,0);
+      } else if(forma==='dodecaedro'){ /* topázio facetado */
+        pedra(new THREE.DodecahedronGeometry(0.24),0,0,0);
+      } else if(forma==='anel'){ /* turmalina em anel, com pedra no aro */
+        pedra(new THREE.TorusGeometry(0.23,0.07,12,28),0,0,0);
+        pedra(new THREE.OctahedronGeometry(0.1),0,0.3,0);
+      } else { /* drusa de ametista: 3 cristais de alturas diferentes */
+        var c1=pedra(new THREE.OctahedronGeometry(0.17),-0.12,0.08,0.02); c1.scale.set(1,1.5,1); c1.rotation.z=0.18;
+        var c2=pedra(new THREE.OctahedronGeometry(0.13),0.1,0.05,-0.05); c2.scale.set(1,1.6,1); c2.rotation.z=-0.22;
+        var c3=pedra(new THREE.OctahedronGeometry(0.1),0.02,0.02,0.12); c3.scale.set(1,1.4,1); c3.rotation.x=0.15;
+      }
+      return gema;
+    }
+    /* Suporte dentro da vitrine: cada joia é apresentada de um jeito. */
+    function montarSuporte(forma,g){
+      if(forma==='esmeralda'){ cyl(0.13,0.19,0.4,brassMat,0,1.07,0,g,14); } /* coluna alta de latão */
+      else if(forma==='gota'){ cyl(0.34,0.36,0.12,std(0x1d2f52,0.9,0),0,0.98,0,g,20); } /* almofada de veludo azul */
+      else if(forma==='dodecaedro'){ /* haste + argola dourada */
+        cyl(0.05,0.07,0.28,brassMat,0,1.02,0,g,12);
+        var argola=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.035,10,28),brassMat);
+        argola.rotation.x=Math.PI/2; argola.position.set(0,1.16,0); argola.castShadow=true; g.add(argola);
+      }
+      else if(forma==='anel'){ /* base escura + pino que segura o anel */
+        box(0.34,0.1,0.22,std(0x1a1420,0.7,0),0,0.98,0,g);
+        cyl(0.04,0.05,0.12,brassMat,0,1.08,0,g,10);
+      }
+      else { /* drusa: base de rocha escura */
+        var rocha=new THREE.Mesh(new THREE.DodecahedronGeometry(0.3),std(0x2a2a33,0.9,0));
+        rocha.scale.set(1,0.55,1); rocha.position.set(0,1.08,0); rocha.castShadow=true; g.add(rocha);
+      }
+    }
+    function displayCase(x,z,cfg){
       var g=new THREE.Group(); g.position.set(x,0,z); scene.add(g);
       box(2.0,0.85,1.1,woodMat,0,0.43,0,g);
       box(2.06,0.07,1.16,brassMat,0,0.89,0,g);
       var glass=box(1.9,0.85,1.0,glassMat,0,1.35,0,g,false); glass.castShadow=false;
-      cyl(0.2,0.26,0.35,brassMat,0,1.05,0,g,14);
-      var gem=new THREE.Mesh(new THREE.OctahedronGeometry(gemScale||0.21),std(gemColor,0.15,0.3,gemColor,0.9));
-      gem.position.set(0,1.42,0); gem.castShadow=true; g.add(gem);
+      montarSuporte(cfg.forma,g);
+      var gema=montarPedra(cfg.forma,cfg.cor);
+      gema.position.set(0,1.42,0); g.add(gema);
+      /* Brilho colorido da pedra: sprite aditivo filho do grupo da joia
+         (some junto com ela ao ser roubada), sem luz nova — barato no celular. */
+      var brilho=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:cfg.cor,transparent:true,opacity:0.32,depthWrite:false,blending:THREE.AdditiveBlending}));
+      brilho.scale.set(1.6,1.6,1); brilho.position.set(0,0.03,0); gema.add(brilho);
+      gema.brilho=brilho;
+      /* Placa com o nome da joia na frente da base (fica mesmo depois do roubo). */
+      var placa=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.25),new THREE.MeshBasicMaterial({map:placaTexture(cfg.nome)}));
+      placa.position.set(0,0.45,0.56); g.add(placa);
+      gema.placa=placa;
       addObstacle(x,z,1.05,0.6);
-      return gem;
+      return gema;
     }
     var sideGems=[];
-    sideGems.push({gem:displayCase(-5.5,-1.5,0x2fe08a),x:-5.5,z:-1.5,name:'Esmeralda Imperial',value:40000,taken:false,kind:'gem'});
-    sideGems.push({gem:displayCase(5.5,-1.5,0x3f8cff),x:5.5,z:-1.5,name:'Safira do Mar',value:60000,taken:false,kind:'gem'});
-    sideGems.push({gem:displayCase(-5.5,3.2,0xffd23f),x:-5.5,z:3.2,name:'Topázio Dourado',value:35000,taken:false,kind:'gem'});
-    sideGems.push({gem:displayCase(5.5,3.2,0xff7ad9),x:5.5,z:3.2,name:'Turmalina Rosa',value:45000,taken:false,kind:'gem'});
-    sideGems.push({gem:displayCase(0,1.2,0xb18cff),x:0,z:1.2,name:'Ametista Real',value:55000,taken:false,kind:'gem'});
+    sideGems.push({gem:displayCase(-5.5,-1.5,{cor:0x2fe08a,forma:'esmeralda',nome:'Esmeralda Imperial'}),x:-5.5,z:-1.5,name:'Esmeralda Imperial',value:40000,taken:false,kind:'gem',forma:'esmeralda',cor:0x2fe08a});
+    sideGems.push({gem:displayCase(5.5,-1.5,{cor:0x3f8cff,forma:'gota',nome:'Safira do Mar'}),x:5.5,z:-1.5,name:'Safira do Mar',value:60000,taken:false,kind:'gem',forma:'gota',cor:0x3f8cff});
+    sideGems.push({gem:displayCase(-5.5,3.2,{cor:0xffd23f,forma:'dodecaedro',nome:'Topázio Dourado'}),x:-5.5,z:3.2,name:'Topázio Dourado',value:35000,taken:false,kind:'gem',forma:'dodecaedro',cor:0xffd23f});
+    sideGems.push({gem:displayCase(5.5,3.2,{cor:0xff7ad9,forma:'anel',nome:'Turmalina Rosa'}),x:5.5,z:3.2,name:'Turmalina Rosa',value:45000,taken:false,kind:'gem',forma:'anel',cor:0xff7ad9});
+    sideGems.push({gem:displayCase(0,1.2,{cor:0xb18cff,forma:'drusa',nome:'Ametista Real'}),x:0,z:1.2,name:'Ametista Real',value:55000,taken:false,kind:'gem',forma:'drusa',cor:0xb18cff});
 
     /* Main pedestal + necklace */
     var pedGroup=new THREE.Group(); pedGroup.position.set(0,0,-6.2); scene.add(pedGroup);
@@ -855,7 +925,8 @@ function waypointMaisProximo(){
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga,
-        tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja } };
+        tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
+        gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
       if(x<-10.7)x=-10.7; if(x>10.7)x=10.7;
