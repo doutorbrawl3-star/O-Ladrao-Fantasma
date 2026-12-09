@@ -356,6 +356,7 @@
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Modo livre</b> — ande pela rua à noite, sem alarme e sem guarda. Pilote a moto de verdade e entre na casa pela porta da rua<br />
+          <b>Roubar no modo livre</b> — no modo livre, chegue perto da porta do alvo (o anel dourado no chão) e toque no botão de ação para entrar no roubo na hora que você quiser; no fim da noite, VOLTAR À RUA te devolve à rua livre<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão
         </div>
@@ -429,6 +430,7 @@
         <div id="endMissoes"></div>
         <div id="endDesafio"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
+        <button class="big-btn ghost" id="btnRua" style="display:none">VOLTAR À RUA</button>
       </div>
     </div>
 
@@ -1669,6 +1671,13 @@
     })();
     var motoRing=new THREE.Mesh(new THREE.RingGeometry(1.15,1.4,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
     motoRing.rotation.x=-Math.PI/2; motoRing.position.set(4.5,0.03,12.5); scene.add(motoRing);
+    /* Ciclo 48 — item 46, fatia 1: o anel dourado da porta do alvo no modo
+       livre — marca no chão, em frente à porta (0, 7.0), onde encostar para
+       entrar no roubo pela porta. Nasce escondido e só aparece (pulsando,
+       como o anel da moto) em state 'livre'; o bloco do modo livre no
+       update() cuida dele e ele some em qualquer outro estado. */
+    var portaRing=new THREE.Mesh(new THREE.RingGeometry(1.15,1.4,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+    portaRing.rotation.x=-Math.PI/2; portaRing.position.set(0,0.03,7.0); portaRing.visible=false; scene.add(portaRing);
 
     /* Isca Sonora (ciclo 44 — OPERAÇÃO LENDA, Etapa C): a moeda dourada que
        cai tilintando e o anel que se expande no chão. Nenhuma luz nova —
@@ -2133,10 +2142,17 @@
        a porta da Casa do Fantasma, monta na moto e pilota de verdade
        (state 'moto' com modoLivre ligado: sem vitória no fim da rua,
        sem viatura e sem perseguição) e entra na casa pela porta da rua
-       — de onde sai de volta para a rua, não para o menu. A joalheria
-       fica fechada: a parede da frente é sólida, inclusive a porta. */
+       — de onde sai de volta para a rua, não para o menu. A parede da
+       frente da joalheria continua sólida, mas a porta abre pela ação:
+       chegue perto dela e toque no botão para entrar no roubo (ciclo 48). */
     var modoLivre=false, casaDaRua=false, livrePerto=null;
-    var OBJ_LIVRE='Modo livre — pilote à vontade: a moto está na rua e a porta da casa está aberta. Sair do modo livre quando quiser';
+    /* Ciclo 48 — item 46, fatia 1: veioDaRua marca que a noite começou
+       pela porta, no modo livre (não pelo COMEÇAR O ROUBO do menu). Ela
+       NÃO é limpa por resetGame() — assim o JOGAR DE NOVO mantém a origem
+       da noite — e só o clique em COMEÇAR O ROUBO a zera. No fim do roubo,
+       ela decide se o botão VOLTAR À RUA aparece na tela de fim. */
+    var veioDaRua=false;
+    var OBJ_LIVRE='Modo livre — pilote à vontade: a moto está na rua e a porta da casa está aberta. Sair do modo livre quando quiser. A porta está aberta — chegue perto dela e entre para roubar esta noite.';
     var CASA_PORTA_RUA={x:37.5,z:5.6};
     function pontoCasa(id){ for(var i=0;i<CASA_PONTOS.length;i++){ if(CASA_PONTOS[i].id===id) return CASA_PONTOS[i]; } return null; }
     /* Colisão do modo livre: o retângulo da rua (x de -28 a 40, z de
@@ -2169,6 +2185,7 @@
     }
     function sairModoLivre(){
       modoLivre=false; casaDaRua=false; livrePerto=null; dentroCasa=false; casaPerto=null; state='intro';
+      portaRing.visible=false; /* ciclo 48: fora do modo livre, o anel da porta some */
       P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
       motoVel=0; moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
       hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre');
@@ -2187,6 +2204,7 @@
       if(state!=='livre')return;
       state='moto'; motoVel=0; motoAng=Math.PI/2; motoLean=0; motoZona=true; motoArranque=0;
       motoRing.material.opacity=0;
+      portaRing.visible=false; /* ciclo 48: na moto, o anel da porta some — ele só existe a pé, no modo livre */
       hudEl.classList.add('moto'); ctrlEl.classList.add('moto');
       chipMoto.classList.add('on'); chipMoto.textContent='NA MOTO · 0 km/h';
       sfxMoto();
@@ -2199,13 +2217,30 @@
     function entrarCasaDaRua(){
       if(state!=='livre')return;
       casaDaRua=true;
+      portaRing.visible=false; /* ciclo 48: dentro da casa, o anel da porta some — ele só existe na rua livre */
       entrarCasa();
       var pp=pontoCasa('porta'); if(pp)pp.sub='voltar à rua';
+    }
+    /* Ciclo 48 — item 46, fatia 1: entrar no roubo pela porta do alvo, no
+       modo livre — o jogador escolhe QUANDO roubar, andando pela rua. Só
+       funciona em state 'livre' e perto da porta (livrePerto 'joalheria').
+       O resetGame() monta o roubo de sempre, do alvo selecionado (mesmo
+       spawn, mesma patrulha, mesmo botim, mesmo alarme, mesma fuga de
+       moto); depois veioDaRua=true marca a origem da noite, a dica 'porta'
+       aparece (uma só vez por save, como as outras) e o toast de início é
+       o mesmo do menu. */
+    function entrarRouboLivre(){
+      if(state!=='livre'||livrePerto!=='joalheria')return;
+      resetGame();
+      veioDaRua=true;
+      mostrarDica('porta');
+      toast(dicaInicioAtual(),2600);
     }
     function livreAcao(){
       if(state!=='livre')return;
       if(livrePerto==='moto'){ reachT=0.5; montarMotoLivre(); }
       else if(livrePerto==='casa'){ reachT=0.5; entrarCasaDaRua(); }
+      else if(livrePerto==='joalheria'){ reachT=0.5; entrarRouboLivre(); } /* ciclo 48: a porta do alvo entra no roubo */
     }
 
     /* Detection marker above guard */
@@ -2300,7 +2335,8 @@
       isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.',
       visao:'A Visão de Fantasma! Por alguns segundos você enxerga os seguranças e o botim através das paredes — planeje o caminho antes de andar.',
       scanner:'O Scanner de Rondas! As linhas douradas no chão são o caminho da patrulha — cruze entre um guarda e outro, nunca na frente dele.',
-      desconfiado:'Ele ficou desconfiado! Depois de investigar sem achar nada, o segurança anda devagar, para mais tempo nos cantos e te vê mais rápido — espere ele relaxar.'
+      desconfiado:'Ele ficou desconfiado! Depois de investigar sem achar nada, o segurança anda devagar, para mais tempo nos cantos e te vê mais rápido — espere ele relaxar.',
+      porta:'A porta está aberta! No modo livre, chegue perto da porta e entre para roubar esta noite — do seu jeito, na hora que você quiser.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2743,11 +2779,12 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:48, data:'09/12', titulo:'Roubar no modo livre — a porta do alvo abre (item 46, fatia 1)', texto:'Agora você escolhe QUANDO roubar, andando pela rua: no modo livre, um anel dourado pulsa no chão em frente à porta do alvo selecionado — chegue perto e o botão de ação vira ENTRAR NO ALVO: toque (ou aperte E/Espaço) e o roubo começa na hora, do seu jeito — o mesmo roubo de sempre, com o mesmo botim, o mesmo alarme e a mesma fuga de moto. A parede da frente continua sólida: só a ação na porta entra. E quando a noite termina — na vitória ou na derrota — o botão VOLTAR À RUA te devolve à rua livre, com a moto no lugar. Quem começa pelo COMEÇAR O ROUBO do menu continua sem esse botão: ele é só de quem veio da rua.'},
       {ciclo:47, data:'09/12', titulo:'Níveis de suspeita — os seguranças agora desconfiam de você (OPERAÇÃO LENDA, Etapa C)', texto:'Os seguranças ganharam memória: depois de investigar um barulho sem achar nada, o guarda fica DESCONFIADO por alguns segundos — anda devagar, para mais tempo nos cantos e te vê mais rápido, com o \'?\' acima dele. E se ele te vir de relance, fica em ALERTA e vem conferir onde você estava, com o \'!\' acima dele — saia do caminho dele até ele relaxar. Espere o \'?\' apagar antes de atravessar o salão.'},
       {ciclo:46, data:'09/12', titulo:'Scanner de Rondas — o terceiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende o Scanner de Rondas por R$ 140.000: depois de comprado, as rotas da patrulha aparecem desenhadas no chão do salão — linhas douradas com os pontos por onde cada segurança passa. Dá para planejar o caminho antes de atravessar o salão, sem depender da sorte. O segundo segurança tem a rota em laranja, para não confundir com a do primeiro. As linhas somem na fuga — lá, corra.'},
       {ciclo:45, data:'09/12', titulo:'Visão de Fantasma — o segundo gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Visão de Fantasma por R$ 160.000: durante o roubo, toque no botão OLHO (ou na tecla V) e, por 6 segundos, você enxerga os seguranças e o botim através das paredes — os marcadores dourados mostram onde está cada guarda, cada peça lateral que falta e o alvo principal. Depois, 12 segundos de recarga. Use para planejar o caminho antes de andar: a visão não engana ninguém, só mostra onde está todo mundo.'},
       {ciclo:44, data:'09/12', titulo:'Isca Sonora — o primeiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Isca Sonora por R$ 120.000: durante o roubo, toque no botão ISCA (ou na tecla Q) e uma moeda dourada cai tilintando 3 passos à sua frente — o segurança mais próximo larga a patrulha e vai conferir onde ela caiu, sem desconfiar de você. São 3 iscas por noite, e o botão mostra quantas restam. Se ninguém estiver perto o bastante para ouvir, a moeda tilinta à toa — jogue perto da ronda, não no vazio. A câmera não se distrai com a isca: ela continua varrendo o salão.'},
-      {ciclo:43, data:'09/12', titulo:'Modo livre — a cidade é sua esta noite (nova direção do Isaac)', texto:'O menu ganhou o botão MODO LIVRE: a rua à noite fora de um roubo — sem guarda, sem alarme, sem timer, sem botim e sem XP, e sem tocar no seu progresso. Você nasce na rua olhando para a joalheria (que fica fechada — a parede da frente é sólida), anda pela rua inteira com o joystick ou o WASD e segue pela nova calçada leste até a porta da Casa do Fantasma. Perto da moto, o botão de ação vira MONTAR NA MOTO: pilote de verdade, até o fim da rua e de volta — ninguém te persegue, a viatura não vem e a detecção nunca sobe; o segurança só faz a patrulha dele. Perto da porta da casa, o botão vira ENTRAR NA CASA: você entra na Casa do Fantasma em 3D e sai pela porta de volta para a rua livre, não para o menu. O botão SAIR DO MODO LIVRE no topo volta ao menu quando você quiser. O roubo continua exatamente igual: depois do modo livre, COMEÇAR O ROUBO começa do zero.'},
+      {ciclo:43, data:'09/12', titulo:'Modo livre — a cidade é sua esta noite (nova direção do Isaac)', texto:'O menu ganhou o botão MODO LIVRE: a rua à noite fora de um roubo — sem guarda, sem alarme, sem timer, sem botim e sem XP, e sem tocar no seu progresso. Você nasce na rua olhando para a joalheria (a parede da frente é sólida, mas a porta abre — chegue perto e entre para roubar), anda pela rua inteira com o joystick ou o WASD e segue pela nova calçada leste até a porta da Casa do Fantasma. Perto da moto, o botão de ação vira MONTAR NA MOTO: pilote de verdade, até o fim da rua e de volta — ninguém te persegue, a viatura não vem e a detecção nunca sobe; o segurança só faz a patrulha dele. Perto da porta da casa, o botão vira ENTRAR NA CASA: você entra na Casa do Fantasma em 3D e sai pela porta de volta para a rua livre, não para o menu. O botão SAIR DO MODO LIVRE no topo volta ao menu quando você quiser. O roubo continua exatamente igual: depois do modo livre, COMEÇAR O ROUBO começa do zero.'},
       {ciclo:42, data:'09/12', titulo:'Moto dirigível — pilote a fuga', texto:'Chegar na moto não vence o roubo na hora mais: agora você monta nela e pilota de verdade pela rua — acelere, esterçe, freie e suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto; a viatura só bloqueia a moto antes de você montar. A Moto Turbinada deixa a fuga mais rápida. A rua ganhou mais postes e a chuva cobre o passeio inteiro.'},
       {ciclo:41, data:'09/12', titulo:'A Casa do Fantasma em 3D (nova direção do Isaac)', texto:'A casa virou um lugar de verdade no jogo: toque no pino da Casa do Fantasma no Mapa da Noite e você entra nela em 3D — anda pela sala com o joystick ou o WASD, em volta do tapete vermelho, com a luminária acesa no canto. Encoste nos móveis e toque no botão de ação: a Prateleira de Troféus mostra as gemas das peças principais dos 9 alvos — e cada gema só brilha se você já roubou aquela peça; o Quadro de Investigação tem os pinos de quem já conhece o Fantasma (o Sr. Corvo, a Mara, o Raposa e o Detetive Duarte); o Guarda-Roupa guarda os ternos dos disfarces que o seu nível de ladrão já desbloqueou; e a Mesa de Planejamento, com o mapa da cidade desenhado no tampo, abre o Plano do Roubo. Para sair, vá até a porta e toque em SAÍDA — ou use o botão SAIR DA CASA. Fechar o catálogo, o quadro ou o plano dentro da casa volta para a sala em 3D, não para o menu. O roubo continua exatamente igual.'},
       {ciclo:40, data:'09/12', titulo:'Menu simples — só o essencial (nova direção do Isaac)', texto:'O menu inicial ficou simples: agora ele mostra só o essencial — o Mapa da Noite, o desafio, o botão COMEÇAR O ROUBO e o botão MAIS. A loja de gadgets, as novidades, as missões, os capítulos e o catálogo continuam lá, atrás do MAIS — um toque abre, outro fecha — e o guia COMO JOGAR também fica fechado até você abrir. Nada sumiu, só saiu do caminho: o menu deixou de ser o lugar onde o jogo acontece. É a primeira fatia da nova direção — a Casa do Fantasma em 3D e a moto dirigível são os próximos passos.'},
@@ -3434,6 +3471,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       camera.fov=50; camera.updateProjectionMatrix(); /* ciclo 42: o FOV da pilotagem volta ao normal */
       vig.style.opacity=0; detWrap.classList.remove('show');
       document.getElementById('endCard').style.display='flex';
+      /* Ciclo 48 — item 46, fatia 1: o botão VOLTAR À RUA só aparece para
+         quem entrou no roubo pela porta, no modo livre — na vitória e na
+         derrota. Quem começou pelo menu não vê o botão. */
+      document.getElementById('btnRua').style.display = veioDaRua ? 'block' : 'none';
       hudEl.style.display='none'; ctrlEl.style.display='none';
       var title=document.getElementById('endTitle'), txt=document.getElementById('endText');
       var list=document.getElementById('lootList');
@@ -3602,6 +3643,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
       motoRing.material.opacity=0;
+      portaRing.visible=false; /* ciclo 48: o anel da porta some ao entrar no roubo (veioDaRua NÃO é limpa aqui de propósito — o JOGAR DE NOVO mantém a origem da noite) */
       motoVel=0; motoAng=Math.PI/2; motoLean=0; motoZona=false; roncoTimer=0; roncos=0; motoArranque=0; /* ciclo 42: noite nova, moto parada no lugar de sempre */
       moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
       motoRing.position.set(4.5,0.03,12.5);
@@ -3617,7 +3659,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     }
 
     document.getElementById('btnStart').addEventListener('click',function(){ ac(); tone(660,.12,'triangle',.1,0);
-      document.getElementById('startCard').style.display='none'; resetGame();
+      document.getElementById('startCard').style.display='none'; veioDaRua=false; resetGame(); /* ciclo 48: pelo COMEÇAR O ROUBO do menu, a noite não veio da rua — sem botão VOLTAR À RUA no fim */
       mostrarDica('andar');
       if(temGadget('scanner'))mostrarDica('scanner');
       toast(dicaInicioAtual(),2600);
@@ -3625,6 +3667,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnLivre').addEventListener('click',function(){ ac(); tone(520,.12,'triangle',.1,0); entrarModoLivre(); });
     document.getElementById('btnSairLivre').addEventListener('click',function(){ ac(); sairModoLivre(); });
     document.getElementById('btnAgain').addEventListener('click',function(){ ac(); resetGame(); toast('Outra noite, outra chance. Vai com calma.',2000); });
+    /* Ciclo 48 — item 46, fatia 1: VOLTAR À RUA — depois de um roubo que
+       começou pela porta, o jogador volta à rua livre em (0, 12.5), com a
+       moto no lugar, sem tocar no save (o botim da vitória já foi guardado
+       e a derrota já contou o pego). */
+    document.getElementById('btnRua').addEventListener('click',function(){ ac(); document.getElementById('endCard').style.display='none'; entrarModoLivre(); });
     document.getElementById('btnMais').addEventListener('click',function(){ ac(); alternarMais(); });
     document.getElementById('btnComoJogar').addEventListener('click',function(){ ac(); alternarComoJogar(); });
     document.getElementById('btnShop').addEventListener('click',function(){ ac(); mostrarLoja(); });
@@ -3686,6 +3733,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get maisAberto(){return maisAberto;}, get comoJogarAberto(){return comoJogarAberto;},
       get emCasa(){return dentroCasa;}, get casaPertoId(){return casaPerto?casaPerto.id:null;},
       get modoLivre(){return modoLivre;}, get casaDaRua(){return casaDaRua;}, get livrePerto(){return livrePerto;},
+      get veioDaRua(){return veioDaRua;}, get portaRingVisivel(){return portaRing?portaRing.visible:false;},
       get casaEstado(){ return {trofeus:Object.keys(trofeusGemas).map(function(id){return {id:id,brilha:!!trofeusGemas[id].userData.brilha};}), pinos:Object.keys(pinosCasa).map(function(id){return {id:id,visivel:pinosCasa[id].visible};}), ternos:Object.keys(ternosCasa).map(function(id){return {id:id,visivel:ternosCasa[id].visible};})}; },
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
@@ -3726,7 +3774,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
-        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua,
+        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
@@ -4110,13 +4158,25 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         livrePerto=null;
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
         else if(Math.hypot(P.x-CASA_PORTA_RUA.x,P.z-CASA_PORTA_RUA.z)<1.9) livrePerto='casa';
+        /* Ciclo 48 — item 46, fatia 1: a porta do alvo é o terceiro ponto
+           do modo livre (prioridade moto, casa, joalheria — os três pontos
+           não se sobrepõem). O ponto é (0, 6.5): a parede para o jogador
+           em z=6.42, então ele chega a 0.08u dele. */
+        else if(Math.hypot(P.x-0,P.z-6.5)<2.2) livrePerto='joalheria';
         if(livrePerto==='moto'){ btnAction.classList.add('show'); btnAction.innerHTML='MONTAR NA MOTO<small>pilote à vontade</small>'; }
         else if(livrePerto==='casa'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR NA CASA<small>sua base, em 3D</small>'; }
+        else if(livrePerto==='joalheria'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR EM '+ALVO.nome.toUpperCase()+'<small>roubar esta noite</small>'; }
         else btnAction.classList.remove('show');
         /* o anel dourado pulsa na moto estacionada, como na fuga */
         motoRing.position.set(moto.position.x,0.03,moto.position.z);
         motoRing.material.opacity=0.55+0.4*Math.sin(t*5);
         motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
+        /* Ciclo 48: o anel dourado da porta pulsa no chão em frente à
+           porta — visível SÓ aqui, no modo livre (o resetGame e a saída
+           do modo livre o escondem de novo). */
+        portaRing.visible=true;
+        portaRing.material.opacity=0.55+0.4*Math.sin(t*5);
+        portaRing.scale.setScalar(1+0.06*Math.sin(t*5));
       }
       /* Esconderijo (ciclo 24): dentro do círculo dourado durante o roubo
          furtivo, o ladrão está escondido. Depois do alarme, não protege. */
