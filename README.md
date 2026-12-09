@@ -15,6 +15,7 @@ Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapid
 - **PEGAR**: saquear joias e o Colar de Rubi
 - **Dicas do Fantasma**: nos primeiros roubos, uma dica aparece no momento certo — como andar, quando saquear, o que fazer quando o segurança te vê e como usar o disfarce. Cada dica aparece uma só vez; toque nela para dispensar
 - **Som de tensão**: durante o roubo, o coração do ladrão bate mais rápido conforme o segurança desconfia de você (silêncio com detecção baixa, batidas rápidas perto de ser visto); na fuga, uma sirene distante toca junto com o alarme
+- **Animação com mais vida**: o segurança olha em volta com a cabeça quando para num ponto da patrulha e vira de repente para você ao quase te ver; o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto, baixa a cabeça ao se abaixar e respira quando está parado
 - Fuja do segurança até a moto para vencer
 
 No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes você quase foi visto e a sua classificação de estilo (Fantasma ou Elegante). Se for pego, dá para tentar de novo.
