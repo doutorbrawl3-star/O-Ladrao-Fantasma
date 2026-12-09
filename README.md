@@ -47,6 +47,10 @@ No menu inicial, o botão **MISSÕES** mostra 7 missões em ordem — do **Prime
 
 No menu inicial, o botão **CATÁLOGO DO BOTIM** mostra tudo que você já roubou, peça por peça: as 18 peças da **Joalheria Luar** (Colar de Rubi e as 5 joias laterais), da **Galeria Aurora** (Máscara de Ouro, 3 quadros e 2 esculturas) e do **Museu Noctis** (Coroa Imperial e as 5 peças em vitrine), com o valor de cada uma, quantas vezes foi roubada, quanto já rendeu no total e o melhor estilo com que foi levada (Fantasma, Elegante ou Quase Lá). Peças que você ainda não roubou aparecem como **NÃO ROUBADO**. O selo do botão e o painel de progresso mostram quantas peças únicas você já tem (n/18). Só a vitória grava no catálogo — se for pego, o botim da noite se perde e nada é registrado.
 
+## Modo Desafio
+
+No menu inicial, em **MODO DESAFIO**, você escolhe uma regra extra antes do roubo — uma por noite, valendo bônus de XP se for cumprida na vitória: **Contra o Relógio** (termine o roubo em até 120 segundos — se o relógio zerar, a polícia cerca a rua e o roubo acaba; +120 XP), **Sem Disfarce** (o botão DISFARCE fica travado o roubo inteiro; +80 XP) e **Só o Alvo** (leve só o alvo principal — se pegar qualquer joia lateral, o desafio está perdido, mas o roubo continua; +100 XP). A escolha fica guardada e vale para o próximo roubo. O HUD mostra o desafio ativo (e a contagem regressiva, em vermelho nos últimos 30 segundos, no Contra o Relógio), e a tela de fim de roubo diz se o desafio foi cumprido. Os desafios já cumpridos contam no painel de progresso (n/3). Sem desafio, o roubo é o normal.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
