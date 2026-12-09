@@ -61,7 +61,7 @@ O jogo guarda o progresso no navegador: a carteira (R$ dos roubos concluídos), 
 
 ## Loja de gadgets
 
-A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 7 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Bolsa Maior** (R$ 90.000, cada joia lateral pesa só 2% em vez de 4%), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto), **Isca Sonora** (R$ 120.000, jogue uma moeda que tilinta e atrai o segurança — veja a seção Isca Sonora) e **Moto Turbinada** (R$ 150.000, fuga a pé mais rápida, perseguição mais lenta — e a moto anda mais rápido: teto de 11,5 u/s em vez de 9). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
+A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 8 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Bolsa Maior** (R$ 90.000, cada joia lateral pesa só 2% em vez de 4%), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto), **Isca Sonora** (R$ 120.000, jogue uma moeda que tilinta e atrai o segurança — veja a seção Isca Sonora), **Moto Turbinada** (R$ 150.000, fuga a pé mais rápida, perseguição mais lenta — e a moto anda mais rápido: teto de 11,5 u/s em vez de 9) e **Visão de Fantasma** (R$ 160.000, enxergue os seguranças e o botim através das paredes — veja a seção Visão de Fantasma). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
 
 A placa da fachada "JOALHERIA LUAR" some suavemente quando a câmera está fora da loja, no começo do roubo, para não cruzar a tela do celular — e volta quando a câmera entra no salão. No menu inicial ela aparece normal.
 
@@ -87,7 +87,7 @@ Cada joia lateral que você põe na bolsa deixa você **4% mais devagar** — at
 
 ## Calor da polícia
 
-Cada roubo vencido deixa a polícia mais atenta: o **calor** sobe 1 estrela (até 3) e os seguranças passam a patrulhar **8% mais rápido** e a te ver **10% mais rápido** por estrela — a câmera de segurança também. Ser pego esfria 1 estrela, e no menu inicial dá para pagar um **suborno de R$ 30.000 por estrela** para baixar o calor (o botão mostra o preço da próxima estrela e some quando não há calor). O painel de progresso mostra as estrelas (★★☆), o roubo mostra o chip **CALOR** no HUD, e a tela de fim de roubo avisa quando a polícia ficou mais atenta — ou quando o calor já está no máximo e só o suborno resolve. O calor dá um destino para a carteira depois que os 6 gadgets já foram comprados: roubar muito, e bem, tem um preço.
+Cada roubo vencido deixa a polícia mais atenta: o **calor** sobe 1 estrela (até 3) e os seguranças passam a patrulhar **8% mais rápido** e a te ver **10% mais rápido** por estrela — a câmera de segurança também. Ser pego esfria 1 estrela, e no menu inicial dá para pagar um **suborno de R$ 30.000 por estrela** para baixar o calor (o botão mostra o preço da próxima estrela e some quando não há calor). O painel de progresso mostra as estrelas (★★☆), o roubo mostra o chip **CALOR** no HUD, e a tela de fim de roubo avisa quando a polícia ficou mais atenta — ou quando o calor já está no máximo e só o suborno resolve. O calor dá um destino para a carteira depois que os 8 gadgets já foram comprados: roubar muito, e bem, tem um preço.
 
 ## Viatura na fuga
 
@@ -152,6 +152,10 @@ A quarta e última fatia da nova direção: no menu inicial, o botão **MODO LIV
 ## Isca Sonora (Operação Lenda — Etapa C)
 
 A primeira fatia da Etapa C: a loja vende a **Isca Sonora** por **R$ 120.000** — o 7º gadget do jogo. Durante o roubo furtivo, toque no botão **ISCA** no HUD (ou na tecla **Q** no PC) e uma moeda dourada cai tilintando **3 passos à sua frente**: o segurança mais próximo da moeda (menos de 6u, o mesmo alcance do barulho da vitrine) larga a patrulha e vai conferir onde ela caiu — sem subir a detecção, porque ele ouviu a moeda, não você. São **3 iscas por noite** e o botão mostra quantas restam, apagando quando acabam; a noite nova traz 3 de novo. Se ninguém estiver perto o bastante para ouvir, a moeda tilinta à toa e a isca é gasta mesmo assim — jogue perto da ronda, não no vazio. A câmera de segurança não se distrai com a isca: ela continua varrendo o salão. Depois do alarme a isca não vale — na fuga, corra.
+
+## Visão de Fantasma (Operação Lenda — Etapa C)
+
+A segunda fatia da Etapa C: a loja vende a **Visão de Fantasma** por **R$ 160.000** — o 8º gadget do jogo, o mais caro. Durante o roubo furtivo, toque no botão **OLHO** no HUD (ou na tecla **V** no PC) e, por **6 segundos**, você enxerga os seguranças e o botim através das paredes: **marcadores dourados pulsantes** flutuam sobre cada segurança, sobre cada peça lateral que ainda não foi roubada e sobre o alvo principal, e um véu dourado cobre a tela. Depois, **12 segundos de recarga** — o botão mostra o tempo que falta e fica apagado. Use para planejar o caminho antes de andar: a visão não engana ninguém, só mostra onde está todo mundo. O alarme apaga a visão na hora — na fuga, corra. A dica da visão aparece uma só vez por save.
 
 ## Novidades
 
