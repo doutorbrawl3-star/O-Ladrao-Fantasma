@@ -73,6 +73,10 @@ Se a fuga demorar demais depois do alarme, uma **viatura da polícia** entra na 
 
 Cada alvo tem duas **cortinas escuras** nas laterais do salão, marcadas por um círculo dourado no chão: entrar no círculo durante o roubo furtivo esconde o ladrão — o segurança e a câmera não te veem ali, e a suspeita some **3 vezes mais rápido**. O HUD mostra o chip **ESCONDERIJO** quando você está perto de uma cortina e **ESCONDIDO** (dourado) quando está dentro do círculo; um véu escuro cobre o ladrão abaixado enquanto ele está escondido. Uma dica ensina o esconderijo na primeira vez que você entrar. Depois do alarme, o esconderijo não protege — na fuga, corra. E o barulho continua levando o segurança até a vitrine, não até a cortina: roube uma joia em pé, corra para a cortina e espere ele olhar em volta e ir embora.
 
+## Noite com chuva
+
+Chove na rua a noite toda: **320 gotas** caindo com um pouco de vento, **3 poças** na rua molhada refletindo as luzes, e de vez em quando um **relâmpago** ilumina o céu (clarão duplo, a cada 9–20 segundos) com um **trovão** distante logo depois. O **som da chuva** toca durante o roubo — mais alto na rua e abafado dentro da loja — e cala no fim do roubo. A chuva é só atmosfera: nenhuma regra, valor ou dificuldade muda; a fuga só acontece na chuva. A rua molhada ficou mais lisa e brilha com a lua e as luzes da loja.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
