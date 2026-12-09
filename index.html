@@ -138,6 +138,8 @@
       #endReputacao{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
       #endCapitulo{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
       #endCapitulo:empty{ display:none; }
+      #endCapitulos{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
+      #endCapitulos:empty{ display:none; }
       #endLevelUp{ display:none; margin-top:8px; padding:9px 10px; border-radius:6px;
         background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
         font-family:Georgia,serif; font-size:20px; font-weight:700; letter-spacing:.08em; }
@@ -208,6 +210,7 @@
       .plano-moto{ position:absolute; width:12px; height:7px; background:var(--gold); border-radius:2px; transform:translate(-50%,-50%); }
       #planoLegenda{ font-size:11px; color:var(--dim); margin-top:4px; line-height:1.5; }
       #missoesCard{ display:none; }
+      #capitulosCard{ display:none; }
       #catalogoCard{ display:none; }
       #endMissoes{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
       #endMissoes:empty{ display:none; }
@@ -287,6 +290,7 @@
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
           <b>Cliente misterioso</b> — a partir de Promissor, um recado te espera na Casa do Fantasma: o Sr. Corvo quer o Colar de Rubi do jeito dele — aceite o contrato e ganhe um bônus se cumprir.<br />
+          <b>Capítulos</b> — cada alvo é um capítulo da campanha: roube a peça principal e cumpra os objetivos de cada um — vencer como Fantasma sem ser quase visto, levar as 5 peças laterais numa só noite e fugir em menos de 90 segundos. Veja o progresso no botão CAPÍTULOS.<br />
           <b>Quadro de Investigação</b> — na Casa do Fantasma: o Sr. Corvo, a aliada Mara, o rival Raposa e o Detetive Duarte — o que cada um sabe de você muda conforme você rouba.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
@@ -307,6 +311,7 @@
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
         <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/7</span></button>
+        <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/12</span></button>
         <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/18</span></button>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
@@ -353,6 +358,7 @@
         <div id="endLevelUp"></div>
         <div id="endReputacao"></div>
         <div id="endCapitulo"></div>
+        <div id="endCapitulos"></div>
         <div id="endMissoes"></div>
         <div id="endDesafio"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
@@ -419,6 +425,16 @@
     </div>
 
     <div class="card-veil" id="capituloCard"><div class="card"><div class="sub">OPERAÇÃO LENDA · CAPÍTULO 1</div><h2>O Recado do Sr. Corvo</h2><div class="rule"></div><p id="cartaTexto">Fantasma,<br><br>Ouvi falar de você nas ruas — e nas delegacias. Quero o <b>Colar de Rubi</b> da Joalheria Luar. Mas quero do MEU jeito. Escolha:</p><div id="contratoOpcoes"><button class="big-btn" id="btnContratoDiscreto">DISCRETO — só o Colar · +R$ 75.000 · +150 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve SÓ o Colar de Rubi. Nenhuma outra joia. Um fantasma não deixa rastro — nem no cofre.</div><button class="big-btn" id="btnContratoOusado">OUSADO — Colar + 3 joias · +R$ 50.000 · +100 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve o Colar e pelo menos TRÊS joias laterais. Quero ver a vitrine vazia.</div></div><div id="contratoAtivoTxt" style="display:none"></div><p style="font-size:13px;color:var(--dim)">Escolha com cuidado: depois de aceitar, o contrato só se cumpre do jeito combinado. — Sr. Corvo</p><button class="big-btn ghost" id="btnCapituloBack">VOLTAR</button></div></div>
+
+    <div class="card-veil" id="capitulosCard">
+      <div class="card">
+        <div class="sub">OPERAÇÃO LENDA · A CAMPANHA</div>
+        <h2>Capítulos</h2>
+        <div class="rule"></div>
+        <div id="capituloList"></div>
+        <button class="big-btn ghost" id="btnCapitulosBack">VOLTAR</button>
+      </div>
+    </div>
 
     <div class="card-veil" id="quadroCard"><div class="card"><div class="sub">OPERAÇÃO LENDA · QUEM É QUEM NA CIDADE</div><h2>Quadro de Investigação</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Quem conhece o Fantasma — e o que cada um sabe de você. O quadro muda conforme você rouba.</p><div id="quadroLista"></div><button class="big-btn ghost" id="btnQuadroBack">VOLTAR</button></div></div>
 
@@ -649,7 +665,8 @@
         var row=document.createElement('div'); row.className='alvo'+(id===ALVO.id?' sel':'')+(!desbloq?' locked':'');
         if(a.mapa){ row.style.left=a.mapa.x+'%'; row.style.top=a.mapa.y+'%'; }
         var info=document.createElement('div'); info.className='g-info';
-        info.innerHTML='<div class="g-name">'+a.nome+'</div><div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div><div class="g-preco">'+(desbloq?(id===ALVO.id?'✓ SELECIONADO':'Toque para escolher'):'Nível '+a.nivelMin+' de ladrão')+'</div>';
+        var capFicha=capituloDe(id);
+        info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div><div class="g-preco">'+(desbloq?(id===ALVO.id?'✓ SELECIONADO':'Toque para escolher'):'Nível '+a.nivelMin+' de ladrão')+'</div>';
         row.appendChild(info);
         var mk=document.createElement('div'); mk.className='mapa-marcador'; mk.textContent=a.nome.charAt(0); row.appendChild(mk);
         row.addEventListener('click',function(){ selecionarAlvo(id); });
@@ -1460,13 +1477,90 @@
         {id:'duarte',nome:'Detetive Duarte',papel:'ANTAGONISTA',desc:'O detetive que caça o Fantasma desde o primeiro roubo.',status:duarteStatus,bloqueado:false}
       ];
     }
+    /* ================= CAPÍTULOS DA CAMPANHA (OPERAÇÃO LENDA, Etapa A4) =================
+       Cada um dos 3 alvos vira um capítulo da campanha: Capítulo 1, O
+       Recado do Sr. Corvo, na Joalheria Luar; Capítulo 2, A Máscara da
+       Aurora, na Galeria Aurora; Capítulo 3, A Coroa Imperial, no Museu
+       Noctis. Cada capítulo tem 4 objetivos: o principal (roubar a peça
+       principal do alvo) e três secundários — vencer como Fantasma sem
+       ser quase visto nenhuma vez, levar as 5 peças laterais numa só
+       noite e fugir em menos de 90 segundos. O progresso é por alvo e
+       vive no save (save.capitulos), atualizado na vitória dentro do
+       endGame. Nada aqui muda regra, valor, preço, XP, missão ou
+       conquista: os capítulos só registram o que o jogador já fez. */
+    var CAPITULOS=[
+      {alvo:'joalheria', n:1, titulo:'O Recado do Sr. Corvo', historia:'Um cliente misterioso ouviu falar do Fantasma — e quer o Colar de Rubi da Joalheria Luar para provar que as histórias são verdade.', principalTxt:'Roubar o Colar de Rubi', lateralPlural:'joias laterais'},
+      {alvo:'galeria', n:2, titulo:'A Máscara da Aurora', historia:'A fama do Fantasma chegou à Galeria Aurora: a Máscara de Ouro espera no fundo do salão, e a cidade já sussurra o seu nome.', principalTxt:'Roubar a Máscara de Ouro', lateralPlural:'obras'},
+      {alvo:'museu', n:3, titulo:'A Coroa Imperial', historia:'O golpe final da campanha: a Coroa Imperial, a peça mais vigiada do Museu Noctis — dois seguranças e o botim mais alto da cidade.', principalTxt:'Roubar a Coroa Imperial', lateralPlural:'peças'}
+    ];
+    function capituloDe(alvoId){ for(var i=0;i<CAPITULOS.length;i++) if(CAPITULOS[i].alvo===alvoId) return CAPITULOS[i]; return null; }
+    function capituloVazio(){ return {vitorias:0,principal:false,fantasma:false,limpa:false,relampago:false}; }
+    function capitulosPadrao(){ return {joalheria:capituloVazio(),galeria:capituloVazio(),museu:capituloVazio()}; }
+    /* Higieniza um capítulo salvo: vitorias vira inteiro >= 0 e os
+       objetivos só valem se forem booleanos de verdade; qualquer outra
+       coisa volta ao padrão daquele campo, sem perder o resto do save. */
+    function sanitizarCapitulo(e){
+      var c=capituloVazio();
+      if(e&&typeof e==='object'&&!Array.isArray(e)){
+        if(typeof e.vitorias==='number'&&isFinite(e.vitorias))c.vitorias=Math.max(0,Math.floor(e.vitorias));
+        ['principal','fantasma','limpa','relampago'].forEach(function(k){ if(typeof e[k]==='boolean')c[k]=e[k]; });
+      }
+      return c;
+    }
+    function sanitizarCapitulos(d){
+      var out=capitulosPadrao();
+      if(d&&typeof d==='object'&&!Array.isArray(d)){
+        ['joalheria','galeria','museu'].forEach(function(id){ out[id]=sanitizarCapitulo(d[id]); });
+      }
+      return out;
+    }
+    function capituloFeitos(alvoId){
+      var cp=(save.capitulos&&save.capitulos[alvoId])||capituloVazio();
+      return (cp.principal?1:0)+(cp.fantasma?1:0)+(cp.limpa?1:0)+(cp.relampago?1:0);
+    }
+    function capitulosTotal(){ var t=0; CAPITULOS.forEach(function(c){ t+=capituloFeitos(c.alvo); }); return t; }
+    function atualizarBadgeCapitulos(){
+      var b=document.getElementById('capitulosBadge');
+      if(b)b.textContent=capitulosTotal()+'/12';
+    }
+    /* Card CAPÍTULOS do menu: os 3 capítulos com título, história curta,
+       os 4 objetivos com ✓/○, o progresso x/4 e a trava por nível dos
+       alvos ainda bloqueados (galeria Nível 2, museu Nível 3 — a mesma
+       regra do desbloqueio de alvos). */
+    function mostrarCapitulos(){
+      var lista=document.getElementById('capituloList'); if(!lista)return; lista.innerHTML='';
+      CAPITULOS.forEach(function(c){
+        var a=ALVOS[c.alvo];
+        var desbloq=alvoDesbloqueado(c.alvo);
+        var cp=(save.capitulos&&save.capitulos[c.alvo])||capituloVazio();
+        var feitos=capituloFeitos(c.alvo);
+        var objs=[
+          [c.principalTxt,cp.principal],
+          ['Vencer como Fantasma — sem ser quase visto nenhuma vez',cp.fantasma],
+          ['Levar as 5 '+c.lateralPlural+' numa só noite',cp.limpa],
+          ['Fugir em menos de 90 segundos',cp.relampago]
+        ];
+        var objsHtml='';
+        objs.forEach(function(o){ objsHtml+='<div class="g-efeito">'+(o[1]?'✓ ':'○ ')+o[0]+'</div>'; });
+        var row=document.createElement('div');
+        row.className='missao'+(feitos===4?' feita':(desbloq?' atual':' travada'));
+        row.innerHTML='<div class="g-info"><div class="g-name">Capítulo '+c.n+' — '+c.titulo+'</div><div class="g-efeito">'+a.nome+' · '+objsHtml+'</div><div class="g-efeito">'+c.historia+'</div>'+(cp.vitorias>0?'<div class="g-preco">Vitórias neste capítulo: '+cp.vitorias+'</div>':'')+'</div><div class="missao-tag">'+(desbloq?(feitos+'/4 OBJETIVOS'):('🔒 NÍVEL '+a.nivelMin))+'</div>';
+        lista.appendChild(row);
+      });
+      document.getElementById('startCard').style.display='none';
+      document.getElementById('capitulosCard').style.display='flex';
+    }
+    function fecharCapitulos(){
+      document.getElementById('capitulosCard').style.display='none';
+      document.getElementById('startCard').style.display='flex';
+    }
     function custoSuborno(){ return 30000*(save.calor||0); }
     function pagarSuborno(){
       if(!(save.calor>0)) return false;
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false}}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao()}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -1495,6 +1589,11 @@
           if(d.capitulo1.escolha==='discreto'||d.capitulo1.escolha==='ousado')cap1.escolha=d.capitulo1.escolha;
           if(typeof d.capitulo1.feito==='boolean')cap1.feito=d.capitulo1.feito;
         }
+        /* Campo `capitulos` (progresso dos capítulos da campanha, Etapa
+           A4): save antigo sem o campo carrega com os 3 capítulos
+           zerados; valores corrompidos são higienizados campo a campo
+           por sanitizarCapitulos, sem perder o resto do save. */
+        var caps=sanitizarCapitulos(d.capitulos);
         var campos=['carteira','xp','roubos','pegos','joias','melhorEstilo','melhorTempo','fantasmas'];
         for(var i=0;i<campos.length;i++){
           if(typeof d[campos[i]]!=='number'||!isFinite(d[campos[i]])){ save=savePadrao(); return save; }
@@ -1552,7 +1651,7 @@
             }
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -1590,6 +1689,7 @@
       if(subEl)subEl.textContent=save.calor>0?('PAGAR SUBORNO · '+fmtR$(custoSuborno())+' (−1 ★)'):'SEM CALOR — NADA A PAGAR';
       atualizarBadgeMissoes();
       atualizarBadgeCatalogo();
+      atualizarBadgeCapitulos();
     }
     /* Boot: carrega o progresso salvo e mostra no menu inicial. */
     carregarSave(); mostrarSave(); mostrarAlvos(); mostrarDesafios();
@@ -1675,6 +1775,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:33, data:'09/12', titulo:'Capítulos — cada alvo é um capítulo (OPERAÇÃO LENDA, Etapa A4)', texto:'A campanha ganhou estrutura: cada alvo agora é um capítulo — Capítulo 1, O Recado do Sr. Corvo, na Joalheria Luar (roubar o Colar de Rubi); Capítulo 2, A Máscara da Aurora, na Galeria Aurora (roubar a Máscara de Ouro); e Capítulo 3, A Coroa Imperial, no Museu Noctis (roubar a Coroa Imperial). Cada capítulo tem 4 objetivos: o principal, roubar a peça principal do alvo, e três secundários — vencer como Fantasma sem ser quase visto nenhuma vez, levar as 5 peças laterais numa só noite (joias na joalheria, obras na galeria, peças no museu) e fugir em menos de 90 segundos. O novo botão CAPÍTULOS no menu mostra o progresso de cada capítulo (n/12 no total), as fichas do Mapa da Noite indicam o capítulo de cada alvo e a tela de fim de roubo mostra quantos objetivos do capítulo você já cumpriu. Nenhuma regra, valor ou recompensa mudou — os capítulos só registram o que você já faz.'},
       {ciclo:32, data:'09/12', titulo:'Quadro de Investigação — OPERAÇÃO LENDA, Etapa A3', texto:'A campanha ganhou rostos: na Casa do Fantasma, o Quadro de Investigação mostra quem é quem na cidade — o Sr. Corvo, o cliente misterioso; Mara, a Olheira, sua aliada; O Raposa, o rival que rouba os mesmos alvos; e o Detetive Duarte, que caça o Fantasma. O que cada um sabe de você muda conforme você rouba: o Corvo destrava em Promissor, o Raposa aparece em Conhecido e o detetive fica mais perto conforme o calor da polícia sobe.'},
       {ciclo:31, data:'09/12', titulo:'Capítulo 1 — O Recado do Sr. Corvo', texto:'Começou a história: a partir de Promissor, um cliente misterioso deixa um recado na Casa do Fantasma. O Sr. Corvo quer o Colar de Rubi da Joalheria Luar — do jeito dele. Escolha DISCRETO (só o Colar, +R$ 75.000 e +150 XP) ou OUSADO (Colar + 3 joias laterais, +R$ 50.000 e +100 XP). Cumpra o contrato na joalheria e o bônus é seu; se não cumprir, o recado continua valendo na próxima noite.'},
       {ciclo:30, data:'09/12', titulo:'Reputação — OPERAÇÃO LENDA, Etapa A', texto:'Começou a OPERAÇÃO LENDA: a campanha do Ladrão Fantasma. A primeira fatia é a Reputação — cada roubo vencido soma pontos pelo estilo (Fantasma +3, Elegante +2, Quase Lá +1) e você sobe de Desconhecido a Promissor, Conhecido, Famoso e Lendário. A reputação aparece no painel de progresso, no Mapa da Noite e na tela de fim de roubo — e a partir de Promissor, clientes misteriosos vão te procurar. O Capítulo 1 é o próximo passo da campanha.'},
@@ -2149,6 +2250,21 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(codigoEstilo>save.melhorEstilo)save.melhorEstilo=codigoEstilo;
         if(save.melhorTempo===0||elapsed<save.melhorTempo)save.melhorTempo=elapsed;
         registrarNoCatalogo(codigoEstilo);
+        /* Capítulos da campanha (OPERAÇÃO LENDA, Etapa A4): a vitória
+           marca os objetivos do capítulo do alvo da noite — principal
+           sempre; fantasma se ninguém quase viu o ladrão (spots===0);
+           limpa se as 5 peças laterais foram levadas nesta noite;
+           relâmpago se o tempo ficou abaixo de 90 segundos. */
+        var capDefNoite=capituloDe(ALVO.id);
+        if(capDefNoite&&save.capitulos&&save.capitulos[ALVO.id]){
+          var cpNoite=save.capitulos[ALVO.id];
+          var lateraisNoite=0; sideGems.forEach(function(s){ if(s.taken)lateraisNoite++; });
+          cpNoite.vitorias++;
+          cpNoite.principal=true;
+          if(spots===0)cpNoite.fantasma=true;
+          if(lateraisNoite>=5)cpNoite.limpa=true;
+          if(elapsed<90)cpNoite.relampago=true;
+        }
         salvarSave(); mostrarSave();
         var nivelDepois=nivelDe(save.xp);
         document.getElementById('endSave').textContent='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
@@ -2159,6 +2275,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         else nivelEl.style.display='none';
         var repEl=document.getElementById('endReputacao'); if(repEl){ repEl.textContent='Reputação: '+repDepois.nome+' ('+repDepois.pontos+' pts, +'+pontosReputacaoPorEstilo(codigoEstilo)+' nesta noite)'+(repDepois.tier>repAntes.tier?(' — você agora é '+repDepois.nome.toUpperCase()+'!'):''); }
         var capEl=document.getElementById('endCapitulo'); if(capEl){ capEl.textContent=capituloTentado?(capituloCumprido?('★ Capítulo 1 — O Recado do Sr. Corvo: contrato '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' cumprido! +'+fmtR$(bonusCapitulo)+' do cliente · +'+bonusCapituloXP+' XP'):('Contrato do Sr. Corvo não cumprido ('+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+') — o recado continua valendo na próxima noite.')):''; }
+        var capsEl=document.getElementById('endCapitulos'); if(capsEl&&capDefNoite) capsEl.textContent='Capítulo '+capDefNoite.n+' — '+ALVO.nome+': '+capituloFeitos(ALVO.id)+'/4 objetivos';
         if(spots===0)save.fantasmas++;
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
         var recompensasConquista=verificarConquistas();
@@ -2184,6 +2301,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         salvarSave(); mostrarSave();
         document.getElementById('endSave').textContent='';
         var capElD=document.getElementById('endCapitulo'); if(capElD)capElD.textContent='';
+        var capsElD=document.getElementById('endCapitulos'); if(capsElD)capsElD.textContent='';
         var calFimElD=document.getElementById('endCalor');
         if(calFimElD)calFimElD.textContent=calorAntesD>0?('Ser pego esfriou a polícia: CALOR '+estrelasCalor()+'.'):'';
         document.getElementById('endLevelUp').style.display='none';
@@ -2251,6 +2369,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnNewsBack').addEventListener('click',function(){ ac(); fecharNovidades(); });
     document.getElementById('btnMissoes').addEventListener('click',function(){ ac(); mostrarMissoes(); });
     document.getElementById('btnMissoesBack').addEventListener('click',function(){ ac(); fecharMissoes(); });
+    document.getElementById('btnCapitulos').addEventListener('click',function(){ ac(); mostrarCapitulos(); });
+    document.getElementById('btnCapitulosBack').addEventListener('click',function(){ ac(); fecharCapitulos(); });
     document.getElementById('btnCatalogo').addEventListener('click',function(){ ac(); mostrarCatalogo(); });
     var btnCasa=document.getElementById('casaPin'); if(btnCasa) btnCasa.addEventListener('click',function(){ ac(); mostrarCasa(); });
     document.getElementById('btnCatalogoBack').addEventListener('click',function(){ ac(); fecharCatalogo(); });
@@ -2281,6 +2401,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get calor(){return save.calor;}, get custoSuborno(){return custoSuborno();},
       get reputacao(){return save.reputacao||0;},
       get capitulo1(){return {escolha:save.capitulo1?save.capitulo1.escolha:null, feito:save.capitulo1?!!save.capitulo1.feito:false};},
+      get capitulos(){return save.capitulos;}, get capitulosLista(){return CAPITULOS;}, get capitulosTotal(){return capitulosTotal();},
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
@@ -2322,6 +2443,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
         reputacaoDe:reputacaoDe, reputacaoAtual:reputacaoAtual, pontosReputacaoPorEstilo:pontosReputacaoPorEstilo, clienteDisponivel:clienteDisponivel, textoReputacao:textoReputacao,
         cumprirContrato:cumprirContrato, bonusContrato:bonusContrato, contratoAtivo:contratoAtivo, escolherContrato:escolherContrato, mostrarCapitulo:mostrarCapitulo, fecharCapitulo:fecharCapitulo, quadroPersonagens:quadroPersonagens, mostrarQuadro:mostrarQuadro, fecharQuadro:fecharQuadro, textoContrato:textoContrato,
+        capituloDe:capituloDe, capituloFeitos:capituloFeitos, capitulosTotal:capitulosTotal, sanitizarCapitulos:sanitizarCapitulos, mostrarCapitulos:mostrarCapitulos, fecharCapitulos:fecharCapitulos, atualizarBadgeCapitulos:atualizarBadgeCapitulos,
         intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
