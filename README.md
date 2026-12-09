@@ -85,6 +85,10 @@ O **DISFARCE** não é mais um "funcionário" genérico igual em todo lugar: cad
 
 O menu inicial agora é um **mapa da cidade à noite** — com a lua, as ruas e os locais marcados: a **Joalheria Luar** à esquerda, o **Museu Noctis** no topo e a **Galeria Aurora** à direita, cada um com um marcador dourado com a inicial do local. Toque num local do mapa para escolher onde roubar — as travas de nível continuam as mesmas (galeria no Nível 2, museu no Nível 3) e trocar de alvo grava a escolha e reabre o jogo no alvo escolhido. No mapa também fica a **Casa do Fantasma**, a base do ladrão: o pino da casa mostra quantas peças do botim já estão guardadas lá e quanto elas já renderam, e tocar na casa abre o **Catálogo do Botim**.
 
+## Plano do Roubo na Casa do Fantasma
+
+A casa agora é uma base de verdade: tocar nela no mapa abre o card **A Casa do Fantasma**, com o resumo do botim guardado e o **Plano do Roubo** do alvo selecionado — uma planta do lugar com a sala, a rua, a porta, a patrulha do segurança (e a segunda patrulha no museu), as joias laterais coloridas, o alvo principal, a câmera, os esconderijos e a moto. Abaixo do plano, **O que você leva**: seus gadgets, o calor da polícia, o desafio escolhido e o botim total do alvo. Do card dá para ver o botim guardado ou sair direto para o roubo.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
