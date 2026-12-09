@@ -136,6 +136,8 @@
       #endSave{ margin-top:12px; font-size:14px; font-weight:700; color:var(--gold-bright); line-height:1.5; }
       #endCalor{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
       #endReputacao{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
+      #endCapitulo{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
+      #endCapitulo:empty{ display:none; }
       #endLevelUp{ display:none; margin-top:8px; padding:9px 10px; border-radius:6px;
         background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
         font-family:Georgia,serif; font-size:20px; font-weight:700; letter-spacing:.08em; }
@@ -188,6 +190,7 @@
       .casa-ico::before{ content:''; position:absolute; left:-5px; top:-11px; border-left:17px solid transparent; border-right:17px solid transparent; border-bottom:12px solid var(--gold-bright); }
       /* ---------- Casa do Fantasma: Plano do Roubo (ciclo 28) ---------- */
       #casaCard{ display:none; }
+      #capituloCard{ display:none; }
       #planoMapa{ position:relative; width:100%; aspect-ratio:24/26; max-width:320px; margin:8px auto 4px; background:#0d1020; border:1px solid var(--gold-dim); border-radius:8px; overflow:hidden; }
       .plano-sala{ position:absolute; border:1px solid #6b6f8f; background:#171b31; }
       .plano-rua{ position:absolute; background:#0a0d18; }
@@ -282,6 +285,7 @@
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
+          <b>Cliente misterioso</b> — a partir de Promissor, um recado te espera na Casa do Fantasma: o Sr. Corvo quer o Colar de Rubi do jeito dele — aceite o contrato e ganhe um bônus se cumprir.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
@@ -346,6 +350,7 @@
         <div id="endCalor"></div>
         <div id="endLevelUp"></div>
         <div id="endReputacao"></div>
+        <div id="endCapitulo"></div>
         <div id="endMissoes"></div>
         <div id="endDesafio"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
@@ -401,11 +406,16 @@
         <div id="planoLegenda">◆ ouro: o alvo · ● colorido: joia lateral · linha dourada: patrulha do segurança · amarelo: câmera · ○ escuro: esconderijo · retângulo dourado: a moto</div>
         <div class="save-head" style="margin-top:14px">O QUE VOCÊ LEVA</div>
         <div id="planoChecklist"></div>
+        <div class="save-head" style="margin-top:14px">O RECADO DO CLIENTE</div>
+        <div class="save-row"><span id="recadoTxt">Um cliente misterioso vai te procurar.</span></div>
+        <button class="big-btn ghost" id="btnRecado" style="display:none">LER O RECADO</button>
         <button class="big-btn" id="btnCasaRoubar">SAIR PARA O ROUBO</button>
         <button class="big-btn ghost" id="btnCasaCatalogo">VER O BOTIM GUARDADO</button>
         <button class="big-btn ghost" id="btnCasaBack">VOLTAR</button>
       </div>
     </div>
+
+    <div class="card-veil" id="capituloCard"><div class="card"><div class="sub">OPERAÇÃO LENDA · CAPÍTULO 1</div><h2>O Recado do Sr. Corvo</h2><div class="rule"></div><p id="cartaTexto">Fantasma,<br><br>Ouvi falar de você nas ruas — e nas delegacias. Quero o <b>Colar de Rubi</b> da Joalheria Luar. Mas quero do MEU jeito. Escolha:</p><div id="contratoOpcoes"><button class="big-btn" id="btnContratoDiscreto">DISCRETO — só o Colar · +R$ 75.000 · +150 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve SÓ o Colar de Rubi. Nenhuma outra joia. Um fantasma não deixa rastro — nem no cofre.</div><button class="big-btn" id="btnContratoOusado">OUSADO — Colar + 3 joias · +R$ 50.000 · +100 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve o Colar e pelo menos TRÊS joias laterais. Quero ver a vitrine vazia.</div></div><div id="contratoAtivoTxt" style="display:none"></div><p style="font-size:13px;color:var(--dim)">Escolha com cuidado: depois de aceitar, o contrato só se cumpre do jeito combinado. — Sr. Corvo</p><button class="big-btn ghost" id="btnCapituloBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -1385,13 +1395,36 @@
     function reputacaoAtual(){ return reputacaoDe(save.reputacao||0); }
     function clienteDisponivel(){ return reputacaoAtual().tier>=1; }
     function textoReputacao(){ var r=reputacaoAtual(); return r.nome.toUpperCase()+' · '+r.pontos+' pts'+(r.proxMin!==null?(' · faltam '+r.faltam+' para '+r.proxNome):' · no topo'); }
+    /* ================= CAPÍTULO 1 — O RECADO DO SR. CORVO (OPERAÇÃO LENDA, Etapa A2) =================
+       A partir de Promissor, o Sr. Corvo deixa um recado na Casa do
+       Fantasma: ele quer o Colar de Rubi da Joalheria Luar, do jeito
+       dele. O jogador escolhe o contrato — DISCRETO (levar SÓ o Colar,
+       nenhuma joia lateral: +R$ 75.000 e +150 XP) ou OUSADO (levar o
+       Colar e pelo menos 3 joias laterais: +R$ 50.000 e +100 XP). A
+       escolha é feita na carta da Casa do Fantasma e aparece no objetivo
+       durante o roubo da joalheria. O bônus só é pago uma vez, na
+       vitória na joalheria, se o contrato for cumprido do jeito
+       combinado; se não for cumprido, o contrato continua valendo na
+       próxima noite, sem punição. */
+    var CONTRATOS_CAPITULO1={discreto:{nome:'Discreto',moedas:75000,xp:150,desc:'Leve SÓ o Colar de Rubi — nenhuma joia lateral.'},ousado:{nome:'Ousado',moedas:50000,xp:100,desc:'Leve o Colar de Rubi e pelo menos 3 joias laterais.'}};
+    function cumprirContrato(escolha,joias){ if(escolha==='discreto')return joias===0; if(escolha==='ousado')return joias>=3; return false; }
+    function bonusContrato(escolha){ var c=CONTRATOS_CAPITULO1[escolha]; return c?{moedas:c.moedas,xp:c.xp}:null; }
+    function contratoAtivo(){ return !!(save.capitulo1&&save.capitulo1.escolha&&!save.capitulo1.feito); }
+    function textoContrato(){ if(!contratoAtivo())return null; var c=CONTRATOS_CAPITULO1[save.capitulo1.escolha]; return 'Contrato do Sr. Corvo: '+c.nome+' — '+c.desc+' (+'+fmtR$(c.moedas)+' · +'+c.xp+' XP)'; }
+    function escolherContrato(escolha){
+      if(!clienteDisponivel())return false;
+      if(!CONTRATOS_CAPITULO1[escolha])return false;
+      if(save.capitulo1&&save.capitulo1.escolha)return false;
+      save.capitulo1={escolha:escolha,feito:false};
+      salvarSave(); mostrarSave(); return true;
+    }
     function custoSuborno(){ return 30000*(save.calor||0); }
     function pagarSuborno(){
       if(!(save.calor>0)) return false;
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false}}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -1411,6 +1444,15 @@
         d.calor=Math.max(0,Math.min(CALOR_MAX,Math.floor(d.calor)));
         if(typeof d.reputacao!=='number'||!isFinite(d.reputacao))d.reputacao=0;
         d.reputacao=Math.max(0,Math.floor(d.reputacao));
+        /* Campo `capitulo1` (contrato do Sr. Corvo): save antigo sem o
+           campo carrega com {escolha:null,feito:false}; escolha fora de
+           'discreto'/'ousado' volta a null e feito não-booleano volta a
+           false, sem perder o resto do save. */
+        var cap1={escolha:null,feito:false};
+        if(d.capitulo1&&typeof d.capitulo1==='object'&&!Array.isArray(d.capitulo1)){
+          if(d.capitulo1.escolha==='discreto'||d.capitulo1.escolha==='ousado')cap1.escolha=d.capitulo1.escolha;
+          if(typeof d.capitulo1.feito==='boolean')cap1.feito=d.capitulo1.feito;
+        }
         var campos=['carteira','xp','roubos','pegos','joias','melhorEstilo','melhorTempo','fantasmas'];
         for(var i=0;i<campos.length;i++){
           if(typeof d[campos[i]]!=='number'||!isFinite(d[campos[i]])){ save=savePadrao(); return save; }
@@ -1468,7 +1510,7 @@
             }
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -1591,6 +1633,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:31, data:'09/12', titulo:'Capítulo 1 — O Recado do Sr. Corvo', texto:'Começou a história: a partir de Promissor, um cliente misterioso deixa um recado na Casa do Fantasma. O Sr. Corvo quer o Colar de Rubi da Joalheria Luar — do jeito dele. Escolha DISCRETO (só o Colar, +R$ 75.000 e +150 XP) ou OUSADO (Colar + 3 joias laterais, +R$ 50.000 e +100 XP). Cumpra o contrato na joalheria e o bônus é seu; se não cumprir, o recado continua valendo na próxima noite.'},
       {ciclo:30, data:'09/12', titulo:'Reputação — OPERAÇÃO LENDA, Etapa A', texto:'Começou a OPERAÇÃO LENDA: a campanha do Ladrão Fantasma. A primeira fatia é a Reputação — cada roubo vencido soma pontos pelo estilo (Fantasma +3, Elegante +2, Quase Lá +1) e você sobe de Desconhecido a Promissor, Conhecido, Famoso e Lendário. A reputação aparece no painel de progresso, no Mapa da Noite e na tela de fim de roubo — e a partir de Promissor, clientes misteriosos vão te procurar. O Capítulo 1 é o próximo passo da campanha.'},
       {ciclo:29, data:'09/12', titulo:'Instale o jogo no celular (PWA)', texto:'O Ladrão Fantasma agora é instalável: no Chrome do celular, toque no menu e em "Instalar app" — o jogo ganha o ícone da cartola com o rubi na tela inicial, abre em tela cheia com uma tela de abertura dourada e funciona até sem internet, porque o jogo fica guardado no aparelho. Nada no roubo mudou.'},
       {ciclo:28, data:'09/12', titulo:'Plano do Roubo na Casa do Fantasma', texto:'A Casa do Fantasma agora é a sua base de verdade: toque na casa no mapa e veja o plano do roubo do alvo escolhido — a planta do lugar com a patrulha do segurança, as joias laterais, o alvo, a câmera, os esconderijos e a moto. Abaixo do plano, o que você leva: seus gadgets, o calor da polícia, o desafio e o botim total do alvo. Dá para sair para o roubo direto da casa.'},
@@ -1767,7 +1810,7 @@
         row.innerHTML='<div class="g-info"><div class="g-name">'+c.nome+'</div><div class="g-efeito">'+c.desc+'</div><div class="g-preco">'+(feita?'Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP':'Progresso: '+progressoConquista(c.id)+' · Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP')+'</div></div><div class="missao-tag">'+(feita?'✓ FEITA':'EM ANDAMENTO')+'</div>';
         listaC.appendChild(row);
       });
-      var cliTxt=document.getElementById('clienteTxt'); if(cliTxt)cliTxt.textContent=clienteDisponivel()?'✓ Disponível — um recado te espera na Casa do Fantasma':'🔒 Desbloqueia em Promissor ('+reputacaoAtual().pontos+'/3 pts)';
+      var cliTxt=document.getElementById('clienteTxt'); if(cliTxt)cliTxt.textContent=(save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído — o Sr. Corvo pagou o bônus':(contratoAtivo()?('✓ Contrato ativo: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' — o Colar de Rubi te espera'):(clienteDisponivel()?'✓ Disponível — um recado te espera na Casa do Fantasma':'🔒 Desbloqueia em Promissor ('+reputacaoAtual().pontos+'/3 pts)'));
       document.getElementById('startCard').style.display='none';
       document.getElementById('missoesCard').style.display='flex';
     }
@@ -1828,7 +1871,8 @@
           ['Gadgets', meus.length?meus.join(' · '):'Nenhum ainda — passe na Loja de Gadgets'],
           ['Calor da polícia', estrelasCalor()],
           ['Desafio', desafioPorId(desafioId).nome],
-          ['Botim total do alvo', fmtR$(plano.botimTotal)]
+          ['Botim total do alvo', fmtR$(plano.botimTotal)],
+          ['Contrato do Sr. Corvo', (save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído':(textoContrato()||'Nenhum — leia o recado do cliente')]
         ];
         linhas.forEach(function(l){
           var row=document.createElement('div'); row.className='save-row';
@@ -1837,10 +1881,31 @@
           row.appendChild(sp); row.appendChild(b); check.appendChild(row);
         });
       }
+      var recEl=document.getElementById('recadoTxt');
+      if(recEl) recEl.textContent=(save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído — o Sr. Corvo pagou o bônus.':(contratoAtivo()?textoContrato():(clienteDisponivel()?'Um recado te espera — alguém quer o Colar de Rubi.':'🔒 Um cliente misterioso te procura quando você for Promissor ('+reputacaoAtual().pontos+'/3 pts)'));
+      var btnRec=document.getElementById('btnRecado');
+      if(btnRec) btnRec.style.display=(clienteDisponivel()&&!(save.capitulo1&&save.capitulo1.feito))?'block':'none';
       document.getElementById('startCard').style.display='none';
       document.getElementById('casaCard').style.display='flex';
     }
     function fecharCasa(){ document.getElementById('casaCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
+    /* Carta do Sr. Corvo (Capítulo 1): mostra as duas opções de contrato
+       enquanto nenhum foi aceito; com contrato ativo ou capítulo
+       concluído, mostra o estado em vez das opções. */
+    function mostrarCapitulo(){
+      var feito=!!(save.capitulo1&&save.capitulo1.feito);
+      var ativo=contratoAtivo();
+      var opc=document.getElementById('contratoOpcoes'); if(opc)opc.style.display=(ativo||feito)?'none':'block';
+      var txt=document.getElementById('contratoAtivoTxt');
+      if(txt){
+        if(feito){ txt.style.display='block'; txt.textContent='✓ Capítulo 1 concluído — o Sr. Corvo pagou o bônus. O próximo capítulo chega em breve.'; }
+        else if(ativo){ txt.style.display='block'; txt.textContent=textoContrato(); }
+        else txt.style.display='none';
+      }
+      document.getElementById('casaCard').style.display='none';
+      document.getElementById('capituloCard').style.display='flex';
+    }
+    function fecharCapitulo(){ document.getElementById('capituloCard').style.display='none'; mostrarCasa(); }
 
     /* ================= INPUT ================= */
     var joyVec={x:0,y:0}, keys={};
@@ -1996,8 +2061,25 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
           desafioCumprido=true;
           if(save.desafios.indexOf(desafioId)<0){ save.desafios.push(desafioId); xpGanho+=desafio.xp; desafioPrimeiraVez=true; }
         }
+        /* Capítulo 1 (OPERAÇÃO LENDA, Etapa A2): na vitória na joalheria
+           com contrato do Sr. Corvo ativo, o bônus do cliente só é pago
+           se o roubo saiu do jeito combinado (Discreto: nenhuma joia
+           lateral; Ousado: pelo menos 3). Cumprido, marca feito e soma
+           moedas e XP; não cumprido, o contrato continua valendo na
+           próxima noite, sem punição. */
+        var bonusCapitulo=0, bonusCapituloXP=0, capituloCumprido=false, capituloTentado=false;
+        if(ALVO.id==='joalheria'&&contratoAtivo()){
+          capituloTentado=true;
+          var joiasCap=0; sideGems.forEach(function(s){ if(s.taken)joiasCap++; });
+          capituloCumprido=cumprirContrato(save.capitulo1.escolha,joiasCap);
+          if(capituloCumprido){
+            var bc=bonusContrato(save.capitulo1.escolha);
+            if(bc){ bonusCapitulo=bc.moedas; bonusCapituloXP=bc.xp; xpGanho+=bc.xp; }
+            save.capitulo1.feito=true;
+          }
+        }
         var nivelAntes = nivelDe(save.xp);
-        save.carteira+=lootTotal;
+        save.carteira+=lootTotal+bonusCapitulo;
         save.xp+=xpGanho;
         var repAntes=reputacaoAtual(); save.reputacao=(save.reputacao||0)+pontosReputacaoPorEstilo(codigoEstilo); var repDepois=reputacaoAtual();
         save.roubos++;
@@ -2019,6 +2101,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(nivelDepois>nivelAntes){ nivelEl.textContent='NOVO NÍVEL! Nível '+nivelDepois; nivelEl.style.display='block'; }
         else nivelEl.style.display='none';
         var repEl=document.getElementById('endReputacao'); if(repEl){ repEl.textContent='Reputação: '+repDepois.nome+' ('+repDepois.pontos+' pts, +'+pontosReputacaoPorEstilo(codigoEstilo)+' nesta noite)'+(repDepois.tier>repAntes.tier?(' — você agora é '+repDepois.nome.toUpperCase()+'!'):''); }
+        var capEl=document.getElementById('endCapitulo'); if(capEl){ capEl.textContent=capituloTentado?(capituloCumprido?('★ Capítulo 1 — O Recado do Sr. Corvo: contrato '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' cumprido! +'+fmtR$(bonusCapitulo)+' do cliente · +'+bonusCapituloXP+' XP'):('Contrato do Sr. Corvo não cumprido ('+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+') — o recado continua valendo na próxima noite.')):''; }
         if(spots===0)save.fantasmas++;
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
         var recompensasConquista=verificarConquistas();
@@ -2043,6 +2126,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(save.calor>0)save.calor--;
         salvarSave(); mostrarSave();
         document.getElementById('endSave').textContent='';
+        var capElD=document.getElementById('endCapitulo'); if(capElD)capElD.textContent='';
         var calFimElD=document.getElementById('endCalor');
         if(calFimElD)calFimElD.textContent=calorAntesD>0?('Ser pego esfriou a polícia: CALOR '+estrelasCalor()+'.'):'';
         document.getElementById('endLevelUp').style.display='none';
@@ -2090,7 +2174,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
       motoRing.material.opacity=0;
       var mMissao=missaoAtual();
-      objEl.innerHTML=ALVO.objetivo+(mMissao?' <b style="color:var(--gold-bright)">Missão: '+mMissao.nome+'</b>':'');
+      objEl.innerHTML=ALVO.objetivo+(mMissao?' <b style="color:var(--gold-bright)">Missão: '+mMissao.nome+'</b>':'')+((ALVO.id==='joalheria'&&contratoAtivo())?' <b style="color:var(--gold-bright)">Contrato: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' (+'+fmtR$(CONTRATOS_CAPITULO1[save.capitulo1.escolha].moedas)+')</b>':'');
       objEl.classList.remove('alarm');
       updateLootHUD(); timerEl.textContent='0:00';
       camera.position.set(P.x*0.9,8.6,P.z*0.9+7.0);
@@ -2120,6 +2204,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       mostrarDica('andar');
       toast(ALVO.dicaInicio,2600);
     });
+    document.getElementById('btnRecado').addEventListener('click',function(){ ac(); mostrarCapitulo(); });
+    document.getElementById('btnCapituloBack').addEventListener('click',function(){ ac(); fecharCapitulo(); });
+    document.getElementById('btnContratoDiscreto').addEventListener('click',function(){ ac(); if(escolherContrato('discreto')){ sfxGem(); toast('Contrato aceito: DISCRETO — leve SÓ o Colar de Rubi.'); mostrarCapitulo(); } else { toast('O contrato já foi aceito — ou o cliente ainda não te procurou.'); } });
+    document.getElementById('btnContratoOusado').addEventListener('click',function(){ ac(); if(escolherContrato('ousado')){ sfxGem(); toast('Contrato aceito: OUSADO — leve o Colar e pelo menos 3 joias laterais.'); mostrarCapitulo(); } else { toast('O contrato já foi aceito — ou o cliente ainda não te procurou.'); } });
     document.getElementById('btnSuborno').addEventListener('click',function(){ ac(); if(pagarSuborno()){ toast('Suborno pago: a polícia esfriou uma estrela.'); sfxGem(); } else { toast(save.calor===0?'Sem calor para pagar — a polícia nem lembra de você.':'Falta dinheiro para o suborno.'); } });
 
     /* Debug/testing hook: live positions and state (read-only use). */
@@ -2133,6 +2221,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
       get calor(){return save.calor;}, get custoSuborno(){return custoSuborno();},
       get reputacao(){return save.reputacao||0;},
+      get capitulo1(){return {escolha:save.capitulo1?save.capitulo1.escolha:null, feito:save.capitulo1?!!save.capitulo1.feito:false};},
       get gadgets(){return save.gadgets;},
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
@@ -2172,6 +2261,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
         reputacaoDe:reputacaoDe, reputacaoAtual:reputacaoAtual, pontosReputacaoPorEstilo:pontosReputacaoPorEstilo, clienteDisponivel:clienteDisponivel, textoReputacao:textoReputacao,
+        cumprirContrato:cumprirContrato, bonusContrato:bonusContrato, contratoAtivo:contratoAtivo, escolherContrato:escolherContrato, mostrarCapitulo:mostrarCapitulo, fecharCapitulo:fecharCapitulo, textoContrato:textoContrato,
         intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
