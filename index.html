@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="O Ladrão Fantasma" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>O Ladrão Fantasma — Teste</title>
     <style>
       :root{
@@ -277,6 +283,7 @@
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
+          <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
         <div class="save-head" style="margin-top:14px">MAPA DA NOITE</div>
@@ -1567,6 +1574,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:29, data:'09/12', titulo:'Instale o jogo no celular (PWA)', texto:'O Ladrão Fantasma agora é instalável: no Chrome do celular, toque no menu e em "Instalar app" — o jogo ganha o ícone da cartola com o rubi na tela inicial, abre em tela cheia com uma tela de abertura dourada e funciona até sem internet, porque o jogo fica guardado no aparelho. Nada no roubo mudou.'},
       {ciclo:28, data:'09/12', titulo:'Plano do Roubo na Casa do Fantasma', texto:'A Casa do Fantasma agora é a sua base de verdade: toque na casa no mapa e veja o plano do roubo do alvo escolhido — a planta do lugar com a patrulha do segurança, as joias laterais, o alvo, a câmera, os esconderijos e a moto. Abaixo do plano, o que você leva: seus gadgets, o calor da polícia, o desafio e o botim total do alvo. Dá para sair para o roubo direto da casa.'},
       {ciclo:27, data:'09/12', titulo:'Mapa da Noite e Casa do Fantasma', texto:'O menu agora é um mapa da cidade à noite: os alvos são marcadores no mapa — toque num local para escolher onde roubar. E a Casa do Fantasma aparece no mapa: é onde o seu botim fica guardado. Toque na casa para ver as peças que você já roubou e quanto elas já renderam.'},
       {ciclo:26, data:'09/12', titulo:'Disfarce de cada alvo', texto:'O DISFARCE agora é o do lugar: na joalheria você vira vendedor (avental branco e gravata), na galeria vira visitante (terno marrom) e no museu vira guia (terno verde). A roupa muda na hora — sem cartola, sem máscara — e cada disfarce engana de um jeito: o visitante passa despercebido parado, admirando uma obra, e o guia engana de longe mas é reconhecido de perto. O Disfarce de Luxo continua valendo em todos.'},
@@ -2522,5 +2530,6 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     });
     })();
     </script>
+    <script>if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol==="https:")){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
   </body>
 </html>
