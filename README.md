@@ -77,6 +77,10 @@ Cada alvo tem duas **cortinas escuras** nas laterais do salão, marcadas por um 
 
 Chove na rua a noite toda: **320 gotas** caindo com um pouco de vento, **3 poças** na rua molhada refletindo as luzes, e de vez em quando um **relâmpago** ilumina o céu (clarão duplo, a cada 9–20 segundos) com um **trovão** distante logo depois. O **som da chuva** toca durante o roubo — mais alto na rua e abafado dentro da loja — e cala no fim do roubo. A chuva é só atmosfera: nenhuma regra, valor ou dificuldade muda; a fuga só acontece na chuva. A rua molhada ficou mais lisa e brilha com a lua e as luzes da loja.
 
+## Disfarce de cada alvo
+
+O **DISFARCE** não é mais um "funcionário" genérico igual em todo lugar: cada alvo tem o seu. Na **Joalheria Luar** você vira **vendedor** (terno vinho, avental branco e gravata); na **Galeria Aurora**, **visitante** (terno marrom, sem avental nem gravata); no **Museu Noctis**, **guia** (terno verde-escuro, sem avental nem gravata). Ao ligar o disfarce, a roupa muda na hora — sem cartola, sem máscara, sem cachecol — e o botão e o "Como jogar" mostram o disfarce do alvo escolhido. Cada disfarce engana de um jeito: o **vendedor** é o de sempre (o segurança desconfia pouco de longe e mais de perto); o **visitante** passa quase despercebido **parado**, admirando uma obra, mas andando chama mais atenção; o **guia** engana muito bem **de longe** (guia circula por todo o salão) e é o mais arriscado **de perto** (os seguranças conhecem os guias de verdade). O **Disfarce de Luxo** da loja continua valendo em todos os alvos, e a câmera de segurança é enganada pelo mesmo perfil do disfarce.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
