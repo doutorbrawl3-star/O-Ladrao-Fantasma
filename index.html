@@ -949,6 +949,10 @@
     var WAYPOINTS=ALVO.waypoints;
     var WAYPOINTS2=TEM2?ALVO.waypoints2:[];
     var detection=0, spots=0, spotLatch=false, elapsed=0, lootTotal=0, lootItems=[], hasNecklace=false, alarmGrace=0, chaseTime=0;
+    /* Ciclo 14 — animação com mais vida (só visual, nenhuma regra muda):
+       reachT = gesto de roubo do braço; flinchT = susto/encolher ao quase
+       ser visto; snapT = cabeça do guarda virando de repente para o ladrão. */
+    var reachT=0, flinchT=0, snapT=0;
     var camPos=new THREE.Vector3(0,11,16);
     var toastEl=document.getElementById('toast'), toastT=null;
     function toast(msg,ms){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove('show');},ms||2200); }
@@ -1163,6 +1167,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:14, data:'09/12', titulo:'Animação com mais vida', texto:'O jogo ganhou corpo: o segurança olha em volta com a cabeça quando para e vira de repente para você ao quase te ver, o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto e respira quando está parado. Nenhuma regra mudou — só o que você vê.'},
       {ciclo:13,data:'09/12',titulo:'Dois seguranças no Museu Noctis',texto:'O museu agora tem dois seguranças em patrulhas cruzadas: um barulho distrai só o mais próximo, e na fuga os dois perseguem você. É o alvo mais vigiado do jogo — e o roubo completo continua pagando R$ 1.050.000.'},
       {ciclo:12,data:'09/12',titulo:'Som de tensão e sirene na fuga',texto:'Agora o coração do ladrão bate mais rápido conforme o segurança desconfia de você — e, na fuga, uma sirene distante toca junto com o alarme. O som usa só o que já existe no jogo, sem pesar no celular.'},
       {ciclo:11,data:'09/12',titulo:'Dicas do Fantasma — tutorial no jogo',texto:'Nos primeiros roubos, uma dica aparece no momento certo: como andar, quando saquear, o que fazer quando o segurança te vê e como usar o disfarce. Cada dica aparece uma só vez.'},
@@ -1402,6 +1407,7 @@
     }
     function doAction(){
       var t=nearTarget; if(!t||state!=='sneak')return;
+      reachT=0.5; /* gesto de roubo: o braço estende por 0,5 s (ciclo 14) */
       if(t.kind==='necklace'){
         hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
         lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
@@ -1509,6 +1515,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     function resetGame(){
       esconderDica();
       state='sneak'; detection=0; spots=0; spotLatch=false; elapsed=0; lootTotal=0; lootItems=[]; hasNecklace=false;
+      reachT=0; flinchT=0; snapT=0; /* ciclo 14: zera os temporizadores de animação */
+      player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
+      player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
       batTimer=0; sireneFase=0; batimentos=0; sirenes=0;
       P.x=0; P.z=4.2; P.rot=Math.PI; P.crouch=false; P.disguise=false;
       player.suitMat.color.set(0x14141f); playerApron.visible=false; player.hat.visible=true;
@@ -1547,6 +1556,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G, G2:G2,
       get state(){return state;}, get detection(){return detection;},
+      get jogador(){return player;}, get guarda(){return guard;}, get guardaDois(){return guard2;},
+      get alcance(){return reachT;}, get susto(){return flinchT;}, get olhar(){return snapT;},
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
@@ -1658,10 +1669,28 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       return rate;
     }
 
+    /* Ciclo 14 — cabeça do segurança com vida própria (só a mesh da cabeça;
+       o cone de visão e a detecção não mudam). Parado num waypoint, a
+       cabeça varre devagar; investigando (invScan), varre mais rápido e
+       mais aberto; andando/correndo volta para frente. Com snapT ativo
+       (susto), a cabeça vira de repente para o ladrão. Vale para os dois
+       guardas — o segundo usa esta mesma função. */
+    function animarCabecaGuarda(parts,st,dt,t){
+      var alvo=0, vel=6;
+      if(snapT>0){ alvo=Math.max(-1.2,Math.min(1.2,angDiff(Math.atan2(P.x-st.x,P.z-st.z),st.rot))); vel=16; }
+      else if((state==='sneak'||state==='intro')&&st.invScan){ alvo=Math.sin(t*1.4)*0.7; }
+      else if((state==='sneak'||state==='intro')&&st.pause>0){ alvo=Math.sin(t*0.7)*0.45; }
+      parts.head.rotation.y+=(alvo-parts.head.rotation.y)*Math.min(1,dt*vel);
+    }
+
     /* ================= UPDATE ================= */
     var clock=new THREE.Clock();
     var introAngle=0;
     function update(dt,t){
+      /* Temporizadores de animação do ciclo 14: decaem no início do update. */
+      if(reachT>0)reachT=Math.max(0,reachT-dt);
+      if(flinchT>0)flinchT=Math.max(0,flinchT-dt);
+      if(snapT>0)snapT=Math.max(0,snapT-dt);
       /* --- player movement --- */
       if(state==='sneak'||state==='alarm'){
         elapsed+=dt; timerEl.textContent=fmt(elapsed);
@@ -1691,11 +1720,33 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       /* apply player transform */
       player.group.position.set(P.x,0,P.z);
       player.group.rotation.y=P.rot;
-      var crouchK=P.crouch?0.72:1;
+      var crouchK=(P.crouch?0.72:1)*(flinchT>0?0.88:1); /* susto: encolhe um pouco mais (ciclo 14) */
       player.group.scale.y+= (crouchK-player.group.scale.y)*Math.min(1,dt*10);
       var sw=P.moving?Math.sin(P.walkPhase)*0.55:0;
       player.legL.rotation.x=sw; player.legR.rotation.x=-sw;
-      player.armL.rotation.x=-sw*0.8; player.armR.rotation.x=sw*0.8;
+      player.armL.rotation.x=-sw*0.8;
+      /* Gesto de roubo (ciclo 14): com reachT ativo, o braço direito estende
+         para a frente e o tronco inclina junto; senão, balanço normal. */
+      if(reachT>0){
+        var reachProg=1-reachT/0.5, reachK=Math.sin(Math.PI*reachProg);
+        player.armR.rotation.x=-1.6*reachK;
+        player.torso.rotation.x=0.15*reachK;
+      } else {
+        player.armR.rotation.x=sw*0.8;
+        player.torso.rotation.x=0;
+      }
+      /* Respiração parado (ciclo 14): o tronco sobe e desce devagar. */
+      player.torso.scale.y=P.moving?1:1+0.02*Math.sin(t*2.2);
+      /* Cabeça do ladrão (ciclo 14): abaixado, inclina para baixo; com a
+         detecção acima de 25, olha para o guarda mais próximo. */
+      var alvoCabecaX=P.crouch?0.28:0, alvoCabecaY=0;
+      if(detection>25){
+        var gxC=G.x, gzC=G.z;
+        if(TEM2&&Math.hypot(G2.x-P.x,G2.z-P.z)<Math.hypot(G.x-P.x,G.z-P.z)){ gxC=G2.x; gzC=G2.z; }
+        alvoCabecaY=Math.max(-0.7,Math.min(0.7,angDiff(Math.atan2(gxC-P.x,gzC-P.z),P.rot)));
+      }
+      player.head.rotation.x+=(alvoCabecaX-player.head.rotation.x)*Math.min(1,dt*7);
+      player.head.rotation.y+=(alvoCabecaY-player.head.rotation.y)*Math.min(1,dt*7);
       player.group.position.y=P.moving&&!REDUCED?Math.abs(Math.sin(P.walkPhase))*0.05:0;
 
       /* --- guard --- */
@@ -1724,11 +1775,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         guard2.legL.rotation.x=g2sw; guard2.legR.rotation.x=-g2sw;
         guard2.armL.rotation.x=-g2sw*0.7; guard2.armR.rotation.x=0.35;
       }
+      /* Cabeças dos seguranças com vida própria (ciclo 14). */
+      animarCabecaGuarda(guard,G,dt,t);
+      animarCabecaGuarda(guard2,G2,dt,t);
 
       /* --- detection (sneak) --- */
       if(state==='sneak'){
         var rate=taxaVisao(G); if(TEM2) rate=Math.max(rate,taxaVisao(G2));
-        if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; } } else { detection=Math.max(0,detection-17*dt); if(detection<25)spotLatch=false; }
+        if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; flinchT=0.35; snapT=0.4; } } else { detection=Math.max(0,detection-17*dt); if(detection<25)spotLatch=false; }
         /* Coração do ladrão: bate mais rápido conforme a detecção sobe (ciclo 12). */
         if(detection>8){ batTimer-=dt; if(batTimer<=0){ sfxBatimento(); batTimer=intervaloBatimento(detection); } } else batTimer=0;
         if(detection>=100){ endGame(false,'O segurança te viu com todas as letras. Um fantasma de verdade some antes do grito.'); }
