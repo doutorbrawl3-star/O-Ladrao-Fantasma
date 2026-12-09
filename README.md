@@ -9,6 +9,7 @@ Você é um ladrão de cartola numa joalheria à noite. O segurança patrulha a 
 - **Joystick virtual** (ou WASD no PC) para andar
 - **ABAIXAR**: andar abaixado, mais difícil de ser visto
 - **DISFARCE**: passar por funcionário por um tempo
+- **Barulho**: saquear uma vitrine em pé, perto do segurança, faz barulho — ele abandona a patrulha e vem conferir o local (com `?` acima dele). Abaixado, você é silencioso e ele não ouve
 - **PEGAR**: saquear joias e o Colar de Rubi
 - Fuja do segurança até a moto para vencer
 
