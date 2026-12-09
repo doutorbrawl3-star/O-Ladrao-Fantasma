@@ -356,7 +356,7 @@
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Modo livre</b> — ande pela rua à noite, sem alarme e sem guarda. Pilote a moto de verdade e entre na casa pela porta da rua<br />
-          <b>Roubar no modo livre</b> — no modo livre, chegue perto da porta do alvo (o anel dourado no chão) e toque no botão de ação para entrar no roubo na hora que você quiser; no fim da noite, VOLTAR À RUA te devolve à rua livre<br />
+          <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite, VOLTAR À RUA te devolve à rua livre<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão
         </div>
@@ -1117,6 +1117,10 @@
        chão escuro por baixo onde o piso da cena não alcança (x além de 30). */
     var sidewalkLeste=box(26.8,0.14,1.6,std(0x232838,0.9,0),24.9,0.07,6.9,scene,false); sidewalkLeste.receiveShadow=true;
     var sidewalkCasa=box(1.6,0.14,2.0,std(0x232838,0.9,0),37.5,0.07,6.0,scene,false); sidewalkCasa.receiveShadow=true;
+    /* Ciclo 49 — calçada oeste do modo livre: cobre a rua até a porta da
+       Gala de Máscaras (x=-26), na mesma cor e altura das outras calçadas,
+       para todos os 9 anéis das portas ficarem na mesma altura (y=0.16). */
+    var sidewalkOeste=box(16.5,0.14,1.6,std(0x232838,0.9,0),-19.75,0.07,6.9,scene,false); sidewalkOeste.receiveShadow=true;
     box(10.4,0.02,12.2,std(0x0a0d18,0.4,0.15),35.1,0.005,10.6,scene,false);
 
     var wallMat=std(ALVO.parede,0.85,0), wallMat2=std(ALVO.parede2,0.85,0);
@@ -1678,6 +1682,84 @@
        update() cuida dele e ele some em qualquer outro estado. */
     var portaRing=new THREE.Mesh(new THREE.RingGeometry(1.15,1.4,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
     portaRing.rotation.x=-Math.PI/2; portaRing.position.set(0,0.03,7.0); portaRing.visible=false; scene.add(portaRing);
+    /* Ciclo 49 — item 46, fatia 2: a cidade cresce — uma porta para cada
+       alvo na rua do modo livre. PORTAS_RUA guarda o x de cada porta
+       (nível mais baixo perto do centro; o jogador nasce em (0,12,5) —
+       na prática entra no modo livre em (0,12.5)). A joalheria (x=0)
+       mantém a fachada da loja que já existe; as outras 8 ganham fachada
+       própria no grupoPortas. Cada alvo tem o seu anel no chão em
+       aneisPorta — portaRing passa a ser só o anel da joalheria, que
+       continua existindo para quem já o referenciava. CORREÇÃO do ciclo
+       48: o anel estava em y=0.03, enterrado sob a calçada (que vai de
+       y=0 a 0.14) e invisível no jogo real — agora TODOS os anéis ficam
+       em y=0.16, acima da calçada, em z=7.0. */
+    var PORTAS_RUA={joalheria:0,galeria:-6.5,museu:6.5,mansao:-13,cassino:13,hotel:-19.5,trem:19.5,gala:-26,cofre:26};
+    var aneisPorta={};
+    Object.keys(PORTAS_RUA).forEach(function(idAnel){
+      var anelNovo=new THREE.Mesh(new THREE.RingGeometry(1.15,1.4,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+      anelNovo.rotation.x=-Math.PI/2; anelNovo.position.set(PORTAS_RUA[idAnel],0.16,7.0); anelNovo.visible=false; scene.add(anelNovo);
+      aneisPorta[idAnel]=anelNovo;
+    });
+    portaRing=aneisPorta['joalheria'];
+    /* Esconde todos os anéis das portas de uma vez — usada onde antes só
+       se escondia o portaRing (sair do modo livre, montar na moto, entrar
+       na casa e começar um roubo). */
+    function esconderAneisPorta(){
+      Object.keys(aneisPorta).forEach(function(idEsc){ aneisPorta[idEsc].visible=false; });
+    }
+    /* Os anéis no ramo livre do update(): o do alvo selecionado pulsa
+       dourado; os outros ficam estáticos — dourados se o alvo está
+       desbloqueado, cinzentos se está trancado. A cor troca com
+       material.color.set(...). */
+    function atualizarAneisPorta(t){
+      var selAnel=alvoAtual();
+      Object.keys(aneisPorta).forEach(function(idAt){
+        var anelAt=aneisPorta[idAt]; anelAt.visible=true;
+        if(idAt===selAnel){
+          anelAt.material.color.set(0xd8b45a);
+          anelAt.material.opacity=0.55+0.4*Math.sin(t*5);
+          anelAt.scale.setScalar(1+0.06*Math.sin(t*5));
+        } else if(alvoDesbloqueado(idAt)){
+          anelAt.material.color.set(0xd8b45a);
+          anelAt.material.opacity=0.35;
+          anelAt.scale.setScalar(1);
+        } else {
+          anelAt.material.color.set(0x777777);
+          anelAt.material.opacity=0.25;
+          anelAt.scale.setScalar(1);
+        }
+      });
+    }
+    /* Placa de uma porta da rua: o nome do lugar desenhado num canvas —
+       a fonte encolhe por estimativa de largura (0.55em por caractere),
+       sem measureText. */
+    function placaPortaTexture(nome){
+      var c=document.createElement('canvas'); c.width=512; c.height=108; var g=c.getContext('2d');
+      g.fillStyle='#0d1020'; g.fillRect(0,0,512,108);
+      g.strokeStyle='#d8b45a'; g.lineWidth=4; g.strokeRect(5,5,502,98);
+      var fonte=54;
+      var estimado=fonte*0.55*nome.length;
+      if(estimado>472) fonte=Math.max(18,Math.floor(472/(0.55*nome.length)));
+      g.font=fonte+'px Georgia, serif'; g.textAlign='center'; g.fillStyle='#f3d98b';
+      g.fillText(nome,256,54+fonte*0.36);
+      var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+    }
+    /* Fachadas das 8 novas portas (a joalheria mantém a fachada da loja):
+       para cada alvo, um box na cor parede2 dele, um filete dourado fino
+       no topo, uma porta escura e uma placa com o nome do lugar. O grupo
+       só fica visível no modo livre — quem liga e desliga é o update(),
+       todo frame, e ele some na hora no resetGame e no sairModoLivre. */
+    var grupoPortas=new THREE.Group(); grupoPortas.visible=false; scene.add(grupoPortas);
+    Object.keys(PORTAS_RUA).forEach(function(idFac){
+      if(idFac==='joalheria')return;
+      var aFac=ALVOS[idFac]; if(!aFac)return;
+      var fx=PORTAS_RUA[idFac];
+      box(4.5,4.6,0.4,std(aFac.parede2,0.85,0),fx,2.3,6.1,grupoPortas,false);
+      box(4.5,0.14,0.46,trimMat,fx,3.6,6.1,grupoPortas,false);
+      box(1.3,2.4,0.08,std(0x171008,0.85,0),fx,1.2,6.34,grupoPortas,false);
+      var placaFac=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.55),new THREE.MeshBasicMaterial({map:placaPortaTexture(aFac.nome)}));
+      placaFac.position.set(fx,3.0,6.35); grupoPortas.add(placaFac);
+    });
 
     /* Isca Sonora (ciclo 44 — OPERAÇÃO LENDA, Etapa C): a moeda dourada que
        cai tilintando e o anel que se expande no chão. Nenhuma luz nova —
@@ -2152,7 +2234,7 @@
        da noite — e só o clique em COMEÇAR O ROUBO a zera. No fim do roubo,
        ela decide se o botão VOLTAR À RUA aparece na tela de fim. */
     var veioDaRua=false;
-    var OBJ_LIVRE='Modo livre — pilote à vontade: a moto está na rua e a porta da casa está aberta. Sair do modo livre quando quiser. A porta está aberta — chegue perto dela e entre para roubar esta noite.';
+    var OBJ_LIVRE='Modo livre — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar e entre para roubar aquela noite. A moto está na rua: pilote à vontade. A porta da casa está aberta. Sair do modo livre quando quiser.';
     var CASA_PORTA_RUA={x:37.5,z:5.6};
     function pontoCasa(id){ for(var i=0;i<CASA_PONTOS.length;i++){ if(CASA_PONTOS[i].id===id) return CASA_PONTOS[i]; } return null; }
     /* Colisão do modo livre: o retângulo da rua (x de -28 a 40, z de
@@ -2165,6 +2247,13 @@
       if(z<5.0)z=5.0; if(z>15.6)z=15.6;
       if(x>-11.5&&x<11.5&&z<6+r)z=6+r;
       if(x>28.0&&x<40.0&&z<5.0+r)z=5.0+r;
+      /* Ciclo 49: as fachadas das novas portas são sólidas — cada uma para
+         o ladrão na frente dela (a joalheria usa a parede da loja, acima). */
+      for(var idCol in PORTAS_RUA){
+        if(idCol==='joalheria')continue;
+        var fxCol=PORTAS_RUA[idCol];
+        if(Math.abs(x-fxCol)<2.67&&z<6.3+r)z=6.3+r;
+      }
       return {x:x,z:z};
     }
     function entrarModoLivre(){
@@ -2185,7 +2274,8 @@
     }
     function sairModoLivre(){
       modoLivre=false; casaDaRua=false; livrePerto=null; dentroCasa=false; casaPerto=null; state='intro';
-      portaRing.visible=false; /* ciclo 48: fora do modo livre, o anel da porta some */
+      esconderAneisPorta(); /* ciclo 49: fora do modo livre, todos os anéis das portas somem na hora */
+      if(grupoPortas)grupoPortas.visible=false; /* ciclo 49: as fachadas novas somem na hora, sem esperar o próximo frame */
       P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
       motoVel=0; moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
       hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre');
@@ -2204,7 +2294,7 @@
       if(state!=='livre')return;
       state='moto'; motoVel=0; motoAng=Math.PI/2; motoLean=0; motoZona=true; motoArranque=0;
       motoRing.material.opacity=0;
-      portaRing.visible=false; /* ciclo 48: na moto, o anel da porta some — ele só existe a pé, no modo livre */
+      esconderAneisPorta(); /* ciclo 49: na moto, os anéis das portas somem — eles só existem a pé, no modo livre */
       hudEl.classList.add('moto'); ctrlEl.classList.add('moto');
       chipMoto.classList.add('on'); chipMoto.textContent='NA MOTO · 0 km/h';
       sfxMoto();
@@ -2217,7 +2307,7 @@
     function entrarCasaDaRua(){
       if(state!=='livre')return;
       casaDaRua=true;
-      portaRing.visible=false; /* ciclo 48: dentro da casa, o anel da porta some — ele só existe na rua livre */
+      esconderAneisPorta(); /* ciclo 49: dentro da casa, os anéis das portas somem — eles só existem na rua livre */
       entrarCasa();
       var pp=pontoCasa('porta'); if(pp)pp.sub='voltar à rua';
     }
@@ -2229,18 +2319,52 @@
        moto); depois veioDaRua=true marca a origem da noite, a dica 'porta'
        aparece (uma só vez por save, como as outras) e o toast de início é
        o mesmo do menu. */
-    function entrarRouboLivre(){
-      if(state!=='livre'||livrePerto!=='joalheria')return;
+    /* Ciclo 49 — item 46, fatia 2: começar o roubo vindo da rua. O
+       resetGame() monta o roubo de sempre, do alvo selecionado (mesmo
+       spawn, mesma patrulha, mesmo botim, mesmo alarme, mesma fuga de
+       moto); veioDaRua=true marca a origem da noite. A dica 'andar' é
+       mostrada ANTES da dica 'porta': o elemento de dica só mostra uma
+       por vez, então a da porta fica visível e a de andar fica
+       registrada como vista. Com o Scanner de Rondas, a dica dele vem
+       em seguida, como no COMEÇAR O ROUBO do menu. */
+    function comecarRouboDaRua(){
       resetGame();
       veioDaRua=true;
+      mostrarDica('andar');
       mostrarDica('porta');
+      if(temGadget('scanner'))mostrarDica('scanner');
       toast(dicaInicioAtual(),2600);
+    }
+    /* Ciclo 49 — entrar no roubo pela porta de QUALQUER alvo, no modo
+       livre: o id padrão é a porta mais perto (livrePerto). Alvo
+       trancado avisa o nível que ele pede e não entra. O alvo já
+       selecionado começa na hora, sem recarregar. Outro alvo
+       desbloqueado é gravado como alvo da noite (a mesma chave
+       ladraoFantasmaAlvo do menu) junto da flag
+       ladraoFantasmaEntrarRoubo, e a página recarrega — no boot, o
+       mundo remonta com o alvo novo e a noite começa sozinha (o hook
+       antes da seção UPDATE). */
+    function entrarRouboLivre(id){
+      if(state!=='livre')return false;
+      var alvoId=id||livrePerto;
+      if(!alvoId||!Object.prototype.hasOwnProperty.call(PORTAS_RUA,alvoId)||!ALVOS[alvoId])return false;
+      if(!alvoDesbloqueado(alvoId)){
+        toast('A '+ALVOS[alvoId].nome+' pede Nível '+ALVOS[alvoId].nivelMin+' de ladrão. Roube mais na Joalheria Luar.',2600);
+        return false;
+      }
+      if(alvoId===alvoAtual()){ comecarRouboDaRua(); return true; }
+      try{
+        localStorage.setItem(ALVO_KEY,alvoId);
+        localStorage.setItem('ladraoFantasmaEntrarRoubo',alvoId);
+      }catch(e){ return false; }
+      try{ if(window.location&&window.location.reload)window.location.reload(); }catch(e){}
+      return true;
     }
     function livreAcao(){
       if(state!=='livre')return;
       if(livrePerto==='moto'){ reachT=0.5; montarMotoLivre(); }
       else if(livrePerto==='casa'){ reachT=0.5; entrarCasaDaRua(); }
-      else if(livrePerto==='joalheria'){ reachT=0.5; entrarRouboLivre(); } /* ciclo 48: a porta do alvo entra no roubo */
+      else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){ reachT=0.5; entrarRouboLivre(); } /* ciclo 49: cada porta da rua entra no roubo do seu alvo */
     }
 
     /* Detection marker above guard */
@@ -2779,6 +2903,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:49, data:'09/12', titulo:'A cidade cresce — uma porta para cada alvo (item 46, fatia 2)', texto:'A rua do modo livre cresceu: agora tem uma porta para cada um dos 9 alvos — Joalheria Luar no centro, Galeria Aurora, Museu Noctis, Mansão do Colecionador, Cassino Fortuna, Hotel Majestic, Expresso da Meia-Noite, Gala de Máscaras e Cofre da Organização espalhados pela rua, cada um com sua fachada, sua placa e seu anel no chão. Ande até perto de uma porta e o botão de ação vira ENTRAR EM <LUGAR>: toque e o roubo daquela noite começa. Porta trancada mostra o cadeado e pede o nível de ladrão dela — roube mais para destravar. Se a porta é de outro alvo que não o selecionado, o jogo recarrega rapidinho já com aquele alvo e a noite começa sozinha, sem você tocar em mais nada. E uma correção: o anel da porta do ciclo 48 estava enterrado embaixo da calçada e não aparecia no jogo de verdade — agora todos os anéis ficam por cima da calçada, visíveis: o do alvo selecionado pulsa dourado, os destravados ficam dourados parados e os trancados, cinzentos.'},
       {ciclo:48, data:'09/12', titulo:'Roubar no modo livre — a porta do alvo abre (item 46, fatia 1)', texto:'Agora você escolhe QUANDO roubar, andando pela rua: no modo livre, um anel dourado pulsa no chão em frente à porta do alvo selecionado — chegue perto e o botão de ação vira ENTRAR NO ALVO: toque (ou aperte E/Espaço) e o roubo começa na hora, do seu jeito — o mesmo roubo de sempre, com o mesmo botim, o mesmo alarme e a mesma fuga de moto. A parede da frente continua sólida: só a ação na porta entra. E quando a noite termina — na vitória ou na derrota — o botão VOLTAR À RUA te devolve à rua livre, com a moto no lugar. Quem começa pelo COMEÇAR O ROUBO do menu continua sem esse botão: ele é só de quem veio da rua.'},
       {ciclo:47, data:'09/12', titulo:'Níveis de suspeita — os seguranças agora desconfiam de você (OPERAÇÃO LENDA, Etapa C)', texto:'Os seguranças ganharam memória: depois de investigar um barulho sem achar nada, o guarda fica DESCONFIADO por alguns segundos — anda devagar, para mais tempo nos cantos e te vê mais rápido, com o \'?\' acima dele. E se ele te vir de relance, fica em ALERTA e vem conferir onde você estava, com o \'!\' acima dele — saia do caminho dele até ele relaxar. Espere o \'?\' apagar antes de atravessar o salão.'},
       {ciclo:46, data:'09/12', titulo:'Scanner de Rondas — o terceiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende o Scanner de Rondas por R$ 140.000: depois de comprado, as rotas da patrulha aparecem desenhadas no chão do salão — linhas douradas com os pontos por onde cada segurança passa. Dá para planejar o caminho antes de atravessar o salão, sem depender da sorte. O segundo segurança tem a rota em laranja, para não confundir com a do primeiro. As linhas somem na fuga — lá, corra.'},
@@ -3643,7 +3768,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
       motoRing.material.opacity=0;
-      portaRing.visible=false; /* ciclo 48: o anel da porta some ao entrar no roubo (veioDaRua NÃO é limpa aqui de propósito — o JOGAR DE NOVO mantém a origem da noite) */
+      esconderAneisPorta(); /* ciclo 49: todos os anéis das portas somem ao entrar no roubo (veioDaRua NÃO é limpa aqui de propósito — o JOGAR DE NOVO mantém a origem da noite) */
+      if(grupoPortas)grupoPortas.visible=false; /* ciclo 49: as fachadas novas somem na hora ao entrar no roubo */
       motoVel=0; motoAng=Math.PI/2; motoLean=0; motoZona=false; roncoTimer=0; roncos=0; motoArranque=0; /* ciclo 42: noite nova, moto parada no lugar de sempre */
       moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
       motoRing.position.set(4.5,0.03,12.5);
@@ -3733,7 +3859,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get maisAberto(){return maisAberto;}, get comoJogarAberto(){return comoJogarAberto;},
       get emCasa(){return dentroCasa;}, get casaPertoId(){return casaPerto?casaPerto.id:null;},
       get modoLivre(){return modoLivre;}, get casaDaRua(){return casaDaRua;}, get livrePerto(){return livrePerto;},
-      get veioDaRua(){return veioDaRua;}, get portaRingVisivel(){return portaRing?portaRing.visible:false;},
+      get veioDaRua(){return veioDaRua;}, get portaRingVisivel(){var anelSel=aneisPorta[alvoAtual()]; return anelSel?anelSel.visible:false;},
+      get portasRua(){return PORTAS_RUA;},
+      get aneisPorta(){return Object.keys(aneisPorta).map(function(idAn){ var aAn=aneisPorta[idAn]; return {id:idAn,x:aAn.position.x,y:aAn.position.y,z:aAn.position.z,visivel:aAn.visible,opacidade:aAn.material.opacity,cor:aAn.material.color.getHex()}; });},
+      get fachadasPorta(){ if(!grupoPortas)return []; var listaFac=grupoPortas.children.map(function(filhoFac){ return {x:filhoFac.position.x,y:filhoFac.position.y,z:filhoFac.position.z}; }); listaFac.visivel=grupoPortas.visible; listaFac.total=grupoPortas.children.length; return listaFac; },
       get casaEstado(){ return {trofeus:Object.keys(trofeusGemas).map(function(id){return {id:id,brilha:!!trofeusGemas[id].userData.brilha};}), pinos:Object.keys(pinosCasa).map(function(id){return {id:id,visivel:pinosCasa[id].visible};}), ternos:Object.keys(ternosCasa).map(function(id){return {id:id,visivel:ternosCasa[id].visible};})}; },
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
@@ -3774,7 +3903,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
-        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre,
+        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
@@ -3940,10 +4069,31 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       parts.head.rotation.y+=(alvo-parts.head.rotation.y)*Math.min(1,dt*vel);
     }
 
+    /* Ciclo 49 — item 46, fatia 2: hook de boot da porta da rua. Depois
+       de entrar pela porta de outro alvo, entrarRouboLivre() grava a
+       flag ladraoFantasmaEntrarRoubo e recarrega a página; aqui, a flag
+       é lida e APAGADA antes de qualquer começo, e — se o id gravado é
+       o alvo que o boot acabou de montar (alvoAtual) e ele está
+       desbloqueado — a noite começa sozinha, vinda da rua. */
+    (function(){
+      var entrarId=null;
+      try{
+        entrarId=localStorage.getItem('ladraoFantasmaEntrarRoubo');
+        if(entrarId)localStorage.removeItem('ladraoFantasmaEntrarRoubo');
+      }catch(e){ entrarId=null; }
+      if(entrarId&&entrarId===alvoAtual()&&alvoDesbloqueado(entrarId)){
+        document.getElementById('startCard').style.display='none';
+        comecarRouboDaRua();
+      }
+    })();
+
     /* ================= UPDATE ================= */
     var clock=new THREE.Clock();
     var introAngle=0;
     function update(dt,t){
+      /* Ciclo 49: as fachadas das portas da rua só existem no modo livre
+         — a pé ou de moto; em qualquer outro estado, o grupo some. */
+      if(grupoPortas)grupoPortas.visible=!!(modoLivre&&(state==='livre'||state==='moto'));
       /* Temporizadores de animação do ciclo 14: decaem no início do update. */
       if(reachT>0)reachT=Math.max(0,reachT-dt);
       if(flinchT>0)flinchT=Math.max(0,flinchT-dt);
@@ -4158,25 +4308,35 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         livrePerto=null;
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
         else if(Math.hypot(P.x-CASA_PORTA_RUA.x,P.z-CASA_PORTA_RUA.z)<1.9) livrePerto='casa';
-        /* Ciclo 48 — item 46, fatia 1: a porta do alvo é o terceiro ponto
-           do modo livre (prioridade moto, casa, joalheria — os três pontos
-           não se sobrepõem). O ponto é (0, 6.5): a parede para o jogador
-           em z=6.42, então ele chega a 0.08u dele. */
-        else if(Math.hypot(P.x-0,P.z-6.5)<2.2) livrePerto='joalheria';
+        /* Ciclo 49 — item 46, fatia 2: as portas da rua são os outros
+           pontos do modo livre (prioridade moto, casa, portas — os
+           pontos não se sobrepõem). A porta mais perto, a menos de 2.2u
+           do seu ponto (fx, 6.5), vira livrePerto com o id do alvo. */
+        else {
+          var melhorPorta=null, melhorDistPorta=2.2;
+          Object.keys(PORTAS_RUA).forEach(function(idPorta){
+            var dPorta=Math.hypot(P.x-PORTAS_RUA[idPorta],P.z-6.5);
+            if(dPorta<melhorDistPorta){ melhorDistPorta=dPorta; melhorPorta=idPorta; }
+          });
+          if(melhorPorta)livrePerto=melhorPorta;
+        }
         if(livrePerto==='moto'){ btnAction.classList.add('show'); btnAction.innerHTML='MONTAR NA MOTO<small>pilote à vontade</small>'; }
         else if(livrePerto==='casa'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR NA CASA<small>sua base, em 3D</small>'; }
-        else if(livrePerto==='joalheria'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR EM '+ALVO.nome.toUpperCase()+'<small>roubar esta noite</small>'; }
+        else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){
+          btnAction.classList.add('show');
+          if(alvoDesbloqueado(livrePerto)) btnAction.innerHTML='ENTRAR EM '+ALVOS[livrePerto].nome.toUpperCase()+'<small>roubar esta noite</small>';
+          else btnAction.innerHTML='🔒 '+ALVOS[livrePerto].nome.toUpperCase()+'<small>nível '+ALVOS[livrePerto].nivelMin+' de ladrão</small>';
+        }
         else btnAction.classList.remove('show');
         /* o anel dourado pulsa na moto estacionada, como na fuga */
         motoRing.position.set(moto.position.x,0.03,moto.position.z);
         motoRing.material.opacity=0.55+0.4*Math.sin(t*5);
         motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
-        /* Ciclo 48: o anel dourado da porta pulsa no chão em frente à
-           porta — visível SÓ aqui, no modo livre (o resetGame e a saída
-           do modo livre o escondem de novo). */
-        portaRing.visible=true;
-        portaRing.material.opacity=0.55+0.4*Math.sin(t*5);
-        portaRing.scale.setScalar(1+0.06*Math.sin(t*5));
+        /* Ciclo 49: os anéis de todas as portas aparecem no chão da rua —
+           visíveis SÓ aqui, a pé no modo livre (o resetGame, a saída do
+           modo livre, a moto e a casa os escondem de novo). O do alvo
+           selecionado pulsa; os trancados ficam cinzentos. */
+        atualizarAneisPorta(t);
       }
       /* Esconderijo (ciclo 24): dentro do círculo dourado durante o roubo
          furtivo, o ladrão está escondido. Depois do alarme, não protege. */
