@@ -232,6 +232,7 @@
           <b>DISFARCE</b> — de longe, ele acha que você é funcionário<br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
+          <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
         <div class="save-head" style="margin-top:14px">ESCOLHA O ALVO</div>
@@ -1030,7 +1031,8 @@
       abaixar:'Ele está te vendo! Toque em ABAIXAR para passar quieto, ou saia do cone vermelho.',
       barulho:'Ele ouviu o barulho e vem conferir o local. Uma joia barulhenta pode virar distração.',
       disfarce:'Disfarçado! De longe ele acha que você é funcionário — de perto, ainda desconfia.',
-      camera:'Uma câmera de segurança! O cone amarelo dela também te vê — passe quando ela virar para o outro lado.'
+      camera:'Uma câmera de segurança! O cone amarelo dela também te vê — passe quando ela virar para o outro lado.',
+      peso:'A bolsa está pesada! Cada joia na bolsa deixa você mais devagar — levar tudo paga mais, mas a fuga fica mais lenta.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -1053,7 +1055,9 @@
 
     function fmt(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
     function fmtR$(v){ return 'R$ '+v.toLocaleString('pt-BR'); }
-    function updateLootHUD(){ lootEl.innerHTML='BOTIM<br /><b>'+fmtR$(lootTotal)+'</b>'; }
+    /* Ciclo 18 — peso da bolsa: o HUD mostra quantas joias a bolsa carrega
+       e quanto de velocidade elas tiram (4% por joia lateral, máx. 20%). */
+    function updateLootHUD(){ var n=joiasNaBolsa(); lootEl.innerHTML='BOTIM<br /><b>'+fmtR$(lootTotal)+'</b>'+(n>0?'<br /><small>BOLSA '+n+'/5 · −'+(n*4)+'% vel.</small>':''); }
 
     /* ================= SAVE / PROGRESSO PERSISTENTE =================
        O progresso do ladrão (carteira, XP, nível e recordes) fica guardado
@@ -1201,6 +1205,13 @@
     /* Regras de efeito dos gadgets, usadas no update e no barulho. */
     function velAbaixado(){ return temGadget('sapatos') ? 2.7 : 1.9; }        /* Sapatos de Veludo: abaixado mais rápido */
     function velFuga(){ return temGadget('moto') ? 6.4 : 5.7; }               /* Moto Turbinada: fuga mais rápida */
+    /* Ciclo 18 — peso da bolsa: cada joia lateral na bolsa deixa o ladrão
+       4% mais devagar (máx. −20% com as 5), no roubo furtivo e na fuga.
+       Levar tudo paga mais, mas a moto fica mais longe — e a Moto Turbinada
+       vale mais ainda num roubo de bolsa cheia. O alvo principal não pesa:
+       ele dispara o alarme na hora, e a fuga já é a tensão dele. */
+    function joiasNaBolsa(){ var n=0; sideGems.forEach(function(s){ if(s.taken)n++; }); return n; }
+    function pesoBolsa(){ return 1-0.04*joiasNaBolsa(); }
     function tetoPerseguicao(){ return temGadget('moto') ? 3.9 : 4.3; }       /* Moto Turbinada: segurança persegue no máximo 3.9 */
     function alcanceVisao(){ return VIEW_DIST*(temGadget('manto') ? 0.8 : 1); } /* Manto Sombrio: cone 20% mais curto */
     /* Abre a loja: carteira no topo e a lista dos 5 gadgets com preço e
@@ -1239,6 +1250,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:18, data:'09/12', titulo:'A bolsa cheia pesa', texto:'Cada joia lateral na bolsa deixa você 4% mais devagar (até 20% com as 5) — no roubo e na fuga. O HUD mostra BOLSA n/5 com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe: agora vale pesar se o botim completo compensa o risco.'},
       {ciclo:17, data:'09/12', titulo:'Câmera de segurança no salão', texto:'Tem uma câmera de segurança na parede do fundo, varrendo o salão com um cone amarelo — ela vê como o segurança e alimenta o mesmo medidor de detecção. O colar e as joias do fundo agora pedem timing: atravesse quando ela olhar para o outro lado. Abaixado e disfarce também enganam ela, e as vitrines bloqueiam a visão dela.'},
       {ciclo:16, data:'09/12', titulo:'Modo Desafio', texto:'Novo MODO DESAFIO no menu: escolha uma regra extra antes do roubo — Contra o Relógio (termine em até 120 segundos), Sem Disfarce (o botão DISFARCE fica travado) ou Só o Alvo (leve só o alvo principal). Cumprir o desafio paga bônus de XP na vitória, e os desafios cumpridos contam no painel.'},
       {ciclo:15, data:'09/12', titulo:'Fuga mais tensa: o segurança corta pela porta', texto:'Na fuga o segurança não corre mais atrás de você — ele corta caminho pelo vão da porta, o único jeito de sair. Ele também não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra.'},
@@ -1491,6 +1503,7 @@
       } else {
         t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({id:t.id,name:t.name,value:t.value}); updateLootHUD();
         sfxGem(); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
+        if(joiasNaBolsa()===3)mostrarDica('peso'); /* ciclo 18: na 3ª joia, a bolsa começa a pesar de verdade */
         barulho(t.x,t.z); /* a vitrine estala: abaixado é silencioso; em pé, ele ouve e vem conferir */
         if(desafioId==='so-alvo'&&!desafioFalhou){ desafioFalhou=true; toast('Desafio perdido: você levou uma joia lateral. O roubo continua.',2600); }
       }
@@ -1682,7 +1695,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get temGuarda2(){return TEM2;}, get guardas(){return TEM2?2:1;}, get guarda2Visivel(){return guard2.group.visible;}, get waypoints2(){return WAYPOINTS2;},
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
-        temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga,
+        temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
@@ -1843,7 +1856,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(keys['a']||keys['arrowleft'])mx-=1; if(keys['d']||keys['arrowright'])mx+=1;
         var len=Math.hypot(mx,mz); if(len>1){mx/=len;mz/=len;len=1;}
         P.moving=len>0.12;
-        var speed = state==='alarm' ? velFuga() : (P.crouch?velAbaixado() : (P.disguise?3.0:3.5));
+        var speed = (state==='alarm' ? velFuga() : (P.crouch?velAbaixado() : (P.disguise?3.0:3.5))) * pesoBolsa(); /* ciclo 18: a bolsa cheia pesa */
         if(P.moving){
           var nx=P.x+mx*speed*dt, nz=P.z+mz*speed*dt;
           var res=collide(nx,nz,0.42,P.z); P.x=res.x; P.z=res.z;
