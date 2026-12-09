@@ -31,6 +31,10 @@ A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 
 
 A placa da fachada "JOALHERIA LUAR" some suavemente quando a câmera está fora da loja, no começo do roubo, para não cruzar a tela do celular — e volta quando a câmera entra no salão. No menu inicial ela aparece normal.
 
+## Missões e conquistas
+
+No menu inicial, o botão **MISSÕES** mostra 6 missões em ordem — do **Primeiro Passo** (complete um roubo) até o **Grande Golpe** (complete um roubo na Galeria Aurora), passando por **Mão Leve**, **Fantasma** (vença sem ser quase visto), **Limpa Tudo** (as 5 joias laterais num só roubo) e **Fuga Relâmpago** (vença em menos de 90 segundos) — e 5 conquistas de longo prazo: **Fantasma de Verdade** (3 vitórias sem ser quase visto), **Colecionador** (25 joias laterais), **Bem Equipado** (3 gadgets), **Lenda da Noite** (10 roubos) e **Carteira Pesada** (R$ 1.000.000 guardado). Cada missão e cada conquista paga uma recompensa em R$ e XP, uma única vez. Só uma missão pode completar por roubo (a atual, em ordem); a missão atual aparece na tela durante o roubo e as recompensas aparecem na tela de fim de roubo.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
