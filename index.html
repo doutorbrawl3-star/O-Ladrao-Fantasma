@@ -552,8 +552,10 @@
     }
     /* ================= MODO DESAFIO =================
        Item 13 do backlog [P6/C]: antes de começar o roubo, o jogador pode
-       escolher um desafio — uma regra extra que vale bônus de XP se for
-       cumprida na vitória. Sem desafio, o roubo é o normal. A escolha fica
+       escolher um desafio — uma regra extra que vale bônus de XP na
+       primeira vez que for cumprida na vitória (ciclo 21: repetir um
+       desafio já cumprido não paga o bônus de novo). Sem desafio, o
+       roubo é o normal. A escolha fica
        na chave ladraoFantasmaDesafio e sobrevive ao recarregar (como o
        alvo); valor inválido volta a 'nenhum'. Desafios já cumpridos ficam
        no save (save.desafios) e contam n/3 no painel. */
@@ -583,7 +585,8 @@
         var feito=save.desafios&&save.desafios.indexOf(d.id)>=0;
         var row=document.createElement('div'); row.className='alvo'+(d.id===desafioId?' sel':'');
         var info=document.createElement('div'); info.className='g-info';
-        info.innerHTML='<div class="g-name">'+d.nome+'</div><div class="g-efeito">'+d.desc+'</div><div class="g-preco">'+(d.xp?'+'+d.xp+' XP na vitória':'Sem bônus')+(feito?' · ✓ JÁ CUMPRIDO':'')+'</div>';
+        var precoTxt=!d.xp?'Sem bônus':(feito?'✓ JÁ CUMPRIDO — bônus de XP já pago':'+'+d.xp+' XP na vitória — só na 1ª vez');
+        info.innerHTML='<div class="g-name">'+d.nome+'</div><div class="g-efeito">'+d.desc+'</div><div class="g-preco">'+precoTxt+'</div>';
         row.appendChild(info);
         row.addEventListener('click',function(){ selecionarDesafio(d.id); });
         lista.appendChild(row);
@@ -1254,6 +1257,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:21, data:'09/12', titulo:'Bônus de XP do desafio só na primeira vez', texto:'Cumprir um desafio pagava o bônus de XP em toda vitória — dava para farmar +80 XP por roubo no Sem Disfarce para sempre. Agora o bônus só vale na primeira vez que cada desafio é cumprido, como o das missões: a ficha avisa "só na 1ª vez" e a tela de fim de roubo diz quando o bônus já foi pago.'},
       {ciclo:20, data:'09/12', titulo:'Bolsa Maior na loja de gadgets', texto:'Novo gadget por R$ 90.000 que corta o peso da bolsa pela metade: cada joia passa a pesar só 2% de velocidade (10% com a bolsa cheia, em vez de 20%) — no roubo furtivo e na fuga. O HUD da bolsa mostra o peso real com o gadget.'},
       {ciclo:19, data:'09/12', titulo:'Na graça do alarme, encostar no segurança pega', texto:'Quando o alarme dispara, o segurança fica parado 1,6 segundos — mas agora quem encostar nele nesse tempo é agarrado na hora. Antes dava para atravessar o segurança parado sem ser pego; agora o corpo dele existe na fuga. Fora da graça, continua valendo a captura normal.'},
       {ciclo:18, data:'09/12', titulo:'A bolsa cheia pesa', texto:'Cada joia lateral na bolsa deixa você 4% mais devagar (até 20% com as 5) — no roubo e na fuga. O HUD mostra BOLSA n/5 com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe: agora vale pesar se o botim completo compensa o risco.'},
@@ -1571,12 +1575,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var codigoEstilo = rank==='FANTASMA' ? 3 : (rank==='ELEGANTE' ? 2 : 1);
         var bonusEstilo = codigoEstilo===3 ? 150 : (codigoEstilo===2 ? 80 : 30);
         var xpGanho = Math.round(lootTotal/1000)+bonusEstilo;
-        /* Modo Desafio (ciclo 16): cumprir o desafio da noite paga bônus
-           de XP e registra o desafio no save (uma vez na lista n/3). */
-        var desafio=desafioPorId(desafioId), desafioCumprido=false;
+        /* Modo Desafio (ciclo 16; ciclo 21): cumprir o desafio da noite
+           registra o desafio no save (uma vez na lista n/3), mas o bônus
+           de XP só vale na primeira vez, como as missões — repetir um
+           desafio já cumprido não paga o bônus de novo. */
+        var desafio=desafioPorId(desafioId), desafioCumprido=false, desafioPrimeiraVez=false;
         if(desafioId!=='nenhum'&&!desafioFalhou){
-          desafioCumprido=true; xpGanho+=desafio.xp;
-          if(save.desafios.indexOf(desafioId)<0)save.desafios.push(desafioId);
+          desafioCumprido=true;
+          if(save.desafios.indexOf(desafioId)<0){ save.desafios.push(desafioId); xpGanho+=desafio.xp; desafioPrimeiraVez=true; }
         }
         var nivelAntes = nivelDe(save.xp);
         save.carteira+=lootTotal;
@@ -1600,7 +1606,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var desEl=document.getElementById('endDesafio');
         if(desEl){
           if(desafioId==='nenhum')desEl.innerHTML='';
-          else if(desafioCumprido)desEl.innerHTML='★ Desafio cumprido: '+desafio.nome+' — +'+desafio.xp+' XP';
+          else if(desafioCumprido)desEl.innerHTML=desafioPrimeiraVez?('★ Desafio cumprido: '+desafio.nome+' — +'+desafio.xp+' XP'):('★ Desafio cumprido de novo: '+desafio.nome+' — o bônus de XP só vale na primeira vez.');
           else desEl.innerHTML='Desafio '+desafio.nome+' não cumprido — sem bônus desta vez.';
         }
       } else {
