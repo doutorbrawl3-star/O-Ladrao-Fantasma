@@ -481,11 +481,14 @@
         parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3,
         alvo:{id:'coroa-imperial',nome:'Coroa Imperial', valor:600000, tipo:'coroa', acao:'PEGAR A COROA', luz:0xb18cff},
         objetivo:'Entre, pegue a <b>Coroa Imperial</b> e suma sem ser visto.',
-        intro:'Noite fechada. Um museu, um segurança, e a <b>Coroa Imperial</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
-        dicaInicio:'O museu está quieto. A coroa fica no fundo do salão, atrás das vitrines.',
+        intro:'Noite fechada. Um museu, dois seguranças, e a <b>Coroa Imperial</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
+        dicaInicio:'O museu tem dois seguranças em patrulhas cruzadas. A coroa fica no fundo do salão, atrás das vitrines.',
         textoVitoria:'Você sumiu na noite com a Coroa Imperial. O museu só vai perceber de manhã.',
         guarda:[-7,-4],
+        /* Ciclo 13: segundo segurança só no Museu Noctis, em patrulha cruzada. */
+        guarda2:[7,3],
         waypoints:[[-7,-4],[0,-4],[7,-4],[7,3],[-7,3]],
+        waypoints2:[[7,3],[7,-4],[0,-4],[-7,-4],[-7,3]],
         quadrosDecor:[[-6.5,-7.95,0],[6.5,-7.95,0]],
         itens:[
           {id:'vaso-ming',tipo:'vitrine',forma:'vaso',cor:0x7fb3e0,nome:'Vaso Ming',valor:90000,x:-5.5,z:-1.5},
@@ -530,7 +533,7 @@
         var desbloq=alvoDesbloqueado(id);
         var row=document.createElement('div'); row.className='alvo'+(id===ALVO.id?' sel':'')+(!desbloq?' locked':'');
         var info=document.createElement('div'); info.className='g-info';
-        info.innerHTML='<div class="g-name">'+a.nome+'</div><div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+'</div><div class="g-preco">'+(desbloq?(id===ALVO.id?'✓ SELECIONADO':'Toque para escolher'):'Nível '+a.nivelMin+' de ladrão')+'</div>';
+        info.innerHTML='<div class="g-name">'+a.nome+'</div><div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div><div class="g-preco">'+(desbloq?(id===ALVO.id?'✓ SELECIONADO':'Toque para escolher'):'Nível '+a.nivelMin+' de ladrão')+'</div>';
         row.appendChild(info);
         row.addEventListener('click',function(){ selecionarAlvo(id); });
         lista.appendChild(row);
@@ -929,19 +932,22 @@
     })();
     var coneMat=new THREE.MeshBasicMaterial({color:0xffdf6b,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide});
     var cone=new THREE.Mesh(coneGeo,coneMat); cone.position.set(0,0.12,0); cone.renderOrder=5; guard.group.add(cone);
+    var TEM2=!!(ALVO.guarda2&&ALVO.waypoints2);
+    var guard2=humanoid({suit:0x2e1a24,pants:0x1f1218,accent:0x8a2f3d,hat:'cap',badge:true});
+    guard2.group.position.set(TEM2?ALVO.guarda2[0]:7,0,TEM2?ALVO.guarda2[1]:3);
+    guard2.group.visible=TEM2;
+    var cone2=new THREE.Mesh(coneGeo,coneMat); cone2.position.set(0,0.12,0); cone2.renderOrder=5; guard2.group.add(cone2);
     /* Detection marker above guard */
-    var markCanvas=document.createElement('canvas'); markCanvas.width=64; markCanvas.height=64;
-    var markTex=new THREE.CanvasTexture(markCanvas);
-    var mark=new THREE.Sprite(new THREE.SpriteMaterial({map:markTex,transparent:true,depthWrite:false}));
-    mark.scale.set(0.6,0.6,1); mark.position.set(0,2.15,0); guard.group.add(mark);
-    function drawMark(txt,color){ var g=markCanvas.getContext('2d'); g.clearRect(0,0,64,64); g.font='bold 44px Georgia'; g.textAlign='center'; g.fillStyle=color; g.fillText(txt,32,48); markTex.needsUpdate=true; }
-    drawMark('','rgba(0,0,0,0)');
+    function criarMarca(grupo){ var cv=document.createElement('canvas'); cv.width=64; cv.height=64; var tx=new THREE.CanvasTexture(cv); var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false})); sp.scale.set(0.6,0.6,1); sp.position.set(0,2.15,0); grupo.add(sp); return function(txt,color){ var g=cv.getContext('2d'); g.clearRect(0,0,64,64); g.font='bold 44px Georgia'; g.textAlign='center'; g.fillStyle=color; g.fillText(txt,32,48); tx.needsUpdate=true; }; }
+    var drawMark=criarMarca(guard.group), drawMark2=criarMarca(guard2.group); drawMark('','rgba(0,0,0,0)'); drawMark2('','rgba(0,0,0,0)');
 
     /* ================= GAME STATE ================= */
     var state='intro';
     var P={ x:0,z:4.2, rot:Math.PI, crouch:false, disguise:false, walkPhase:0, moving:false };
     var G={ x:ALVO.guarda[0],z:ALVO.guarda[1], rot:Math.PI/2, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false };
+    var G2={ x:TEM2?ALVO.guarda2[0]:7, z:TEM2?ALVO.guarda2[1]:3, rot:Math.PI, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false };
     var WAYPOINTS=ALVO.waypoints;
+    var WAYPOINTS2=TEM2?ALVO.waypoints2:[];
     var detection=0, spots=0, spotLatch=false, elapsed=0, lootTotal=0, lootItems=[], hasNecklace=false, alarmGrace=0, chaseTime=0;
     var camPos=new THREE.Vector3(0,11,16);
     var toastEl=document.getElementById('toast'), toastT=null;
@@ -1157,6 +1163,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:13,data:'09/12',titulo:'Dois seguranças no Museu Noctis',texto:'O museu agora tem dois seguranças em patrulhas cruzadas: um barulho distrai só o mais próximo, e na fuga os dois perseguem você. É o alvo mais vigiado do jogo — e o roubo completo continua pagando R$ 1.050.000.'},
       {ciclo:12,data:'09/12',titulo:'Som de tensão e sirene na fuga',texto:'Agora o coração do ladrão bate mais rápido conforme o segurança desconfia de você — e, na fuga, uma sirene distante toca junto com o alarme. O som usa só o que já existe no jogo, sem pesar no celular.'},
       {ciclo:11,data:'09/12',titulo:'Dicas do Fantasma — tutorial no jogo',texto:'Nos primeiros roubos, uma dica aparece no momento certo: como andar, quando saquear, o que fazer quando o segurança te vê e como usar o disfarce. Cada dica aparece uma só vez.'},
       {ciclo:10,data:'09/12',titulo:'Museu Noctis — terceiro alvo',texto:'Novo alvo no menu: o Museu Noctis, com 5 peças em vitrine (Vaso Ming, Espada Cerimonial, Relógio de Ouro, Manuscrito Iluminado e Elmo de Bronze) e a Coroa Imperial de R$ 600.000. Destrava no Nível 3 de ladrão. A coleção completa agora tem 18 peças.'},
@@ -1418,25 +1425,23 @@
 function barulho(x,z){
   if(temGadget('luvas'))return; /* Luvas de Seda: a vitrine não faz barulho nenhum */
   if(P.crouch)return; /* abaixado: silencioso */
-  var gd=Math.hypot(x-G.x,z-G.z);
-  if(gd>=6)return; /* longe demais: ele não ouve */
-  detection=Math.min(92,detection+22);
-  G.mode='investigate'; G.invX=x; G.invZ=z; G.invScan=false; G.pause=0;
+  var alvo=G, gd=Math.hypot(x-G.x,z-G.z); if(TEM2){ var gd2=Math.hypot(x-G2.x,z-G2.z); if(gd2<gd){ alvo=G2; gd=gd2; } } if(gd>=6)return; detection=Math.min(92,detection+22); alvo.mode='investigate'; alvo.invX=x; alvo.invZ=z; alvo.invScan=false; alvo.pause=0;
   mostrarDica('barulho');
   toast('A vitrine fez barulho… ele ouviu algo e vem conferir.',2200);
 }
-function waypointMaisProximo(){
+function waypointMaisProximoDe(st,wps){
   var bi=0, bd=1e9;
-  for(var i=0;i<WAYPOINTS.length;i++){
-    var d=Math.hypot(WAYPOINTS[i][0]-G.x,WAYPOINTS[i][1]-G.z);
+  for(var i=0;i<wps.length;i++){
+    var d=Math.hypot(wps[i][0]-st.x,wps[i][1]-st.z);
     if(d<bd){bd=d;bi=i;}
   }
   return bi;
 }
+function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
     function startAlarmPhase(){
       state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0;
-      G.mode='patrol'; G.invScan=false; /* o alarme vence o barulho: ele persegue, não investiga */
+      G.mode='patrol'; G.invScan=false; if(TEM2){ G2.mode='patrol'; G2.invScan=false; } /* o alarme vence o barulho: ele persegue, não investiga */
       objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
       objEl.classList.add('alarm');
       startAlarm(); toast('O ALARME DISPAROU! Corre pra moto!',2400);
@@ -1510,6 +1515,7 @@ function waypointMaisProximo(){
       btnCrouch.classList.remove('active'); btnDisguise.classList.remove('active');
       chipC.classList.remove('on'); chipD.classList.remove('on');
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
+      if(TEM2){ G2.x=ALVO.guarda2[0]; G2.z=ALVO.guarda2[1]; G2.wp=0; G2.pause=0; G2.rot=Math.PI; G2.mode='patrol'; G2.invScan=false; }
       necklace.visible=true; sparks.visible=true; neckLight.intensity=1.3;
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
@@ -1539,7 +1545,7 @@ function waypointMaisProximo(){
     document.getElementById('btnCatalogoBack').addEventListener('click',function(){ ac(); fecharCatalogo(); });
 
     /* Debug/testing hook: live positions and state (read-only use). */
-    window.__LF={ P:P, G:G,
+    window.__LF={ P:P, G:G, G2:G2,
       get state(){return state;}, get detection(){return detection;},
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
       get loot(){return lootTotal;},
@@ -1560,6 +1566,7 @@ function waypointMaisProximo(){
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
       get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor,tipo:ALVO.alvo.tipo}; },
       get waypoints(){ return WAYPOINTS; },
+      get temGuarda2(){return TEM2;}, get guardas(){return TEM2?2:1;}, get guarda2Visivel(){return guard2.group.visible;}, get waypoints2(){return WAYPOINTS2;},
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga,
@@ -1569,6 +1576,7 @@ function waypointMaisProximo(){
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
+        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, taxaVisao:taxaVisao, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -1593,6 +1601,62 @@ function waypointMaisProximo(){
       return false;
     }
     function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
+    function passoPatrulha(st,wps,dt,t){
+      var speed=0, targetRot=st.rot;
+      if(st.mode==='investigate'){
+        var ix=st.invX-st.x, iz=st.invZ-st.z, id=Math.hypot(ix,iz);
+        if(id<1.4){
+          if(!st.invScan){ st.invScan=true; st.pause=1.8; }
+          if(st.pause>0){ st.pause-=dt; targetRot=st.rot+Math.sin(t*1.4)*0.9; }
+          else{ st.mode='patrol'; st.invScan=false; st.wp=waypointMaisProximoDe(st,wps); }
+        } else {
+          targetRot=Math.atan2(ix,iz); speed=2.1;
+          var resI=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=resI.x; st.z=resI.z;
+        }
+      }
+      else if(st.pause>0){ st.pause-=dt; targetRot=st.rot+Math.sin(t*0.7)*0.55; }
+      else{
+        var wp=wps[st.wp], dx=wp[0]-st.x, dz=wp[1]-st.z, d=Math.hypot(dx,dz);
+        if(d<0.25){ st.wp=(st.wp+1)%wps.length; st.pause=1.4; }
+        else{ targetRot=Math.atan2(dx,dz); speed=1.55; var res=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res.x; st.z=res.z; }
+      }
+      return {speed:speed,targetRot:targetRot};
+    }
+    function passoPerseguicao(st,mult,dt,emGraca){
+      var speed=0, targetRot=st.rot;
+      if(emGraca){ speed=0; targetRot=Math.atan2(P.x-st.x,P.z-st.z); }
+      else{
+        var tx=P.x, tz=P.z;
+        if(st.z<5.6&&P.z>6.4){ tx=0; tz=6.6; }
+        if(st.z>6.4&&P.z<5.6){ tx=0; tz=5.2; }
+        var dx2=tx-st.x, dz2=tz-st.z, d2=Math.hypot(dx2,dz2);
+        targetRot=Math.atan2(dx2,dz2); speed=Math.min(tetoPerseguicao()*mult,2.4+chaseTime*0.75);
+        if(d2>0.05){ var res2=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res2.x; st.z=res2.z; }
+        var pd=Math.hypot(P.x-st.x,P.z-st.z);
+        if(pd<0.8) endGame(false,'O segurança te agarrou na fuga, a poucos passos da moto.');
+      }
+      return {speed:speed,targetRot:targetRot};
+    }
+    function taxaVisao(st){
+      var pdx=P.x-st.x, pdz=P.z-st.z, dist=Math.hypot(pdx,pdz);
+      var seen=false;
+      var effDist=alcanceVisao()*(P.crouch?0.84:1);
+      if(dist<effDist){
+        var angTo=Math.atan2(pdx,pdz);
+        if(Math.abs(angDiff(angTo,st.rot))<VIEW_HALF && !losBlocked(st.x,st.z,P.x,P.z)) seen=true;
+        if(dist<1.5) seen=true;
+      }
+      if(!seen) return 0;
+      var rate= 24 + 52*Math.max(0,1-dist/effDist);
+      if(P.crouch)rate*=0.45;
+      if(P.disguise){
+        var luxo=temGadget('disfarceLuxo');
+        rate*= (dist>(luxo?2.2:4.2)? 0.06 : (luxo?0.15:0.38));
+      }
+      if(P.crouch&&P.disguise)rate*=0.6;
+      if(!P.moving)rate*=0.8;
+      return rate;
+    }
 
     /* ================= UPDATE ================= */
     var clock=new THREE.Clock();
@@ -1635,40 +1699,14 @@ function waypointMaisProximo(){
       player.group.position.y=P.moving&&!REDUCED?Math.abs(Math.sin(P.walkPhase))*0.05:0;
 
       /* --- guard --- */
-      var gSpeed=0, gTargetRot=G.rot;
+      var gSpeed=0, gTargetRot=G.rot, g2Speed=0, g2TargetRot=G2.rot;
       if(state==='sneak'||state==='intro'){
-        if(G.mode==='investigate'){
-          /* Investigação: anda até a vitrine que fez barulho, olha em volta
-             e volta à patrulha. Raio de chegada 1.4: a vitrine é um obstáculo
-             e o segurança não consegue encostar no centro dela. */
-          var ix=G.invX-G.x, iz=G.invZ-G.z, id=Math.hypot(ix,iz);
-          if(id<1.4){
-            if(!G.invScan){ G.invScan=true; G.pause=1.8; }
-            if(G.pause>0){ G.pause-=dt; gTargetRot=G.rot+Math.sin(t*1.4)*0.9; }
-            else{ G.mode='patrol'; G.invScan=false; G.wp=waypointMaisProximo(); }
-          } else {
-            gTargetRot=Math.atan2(ix,iz); gSpeed=2.1;
-            var gresI=collide(G.x+Math.sin(G.rot)*gSpeed*dt,G.z+Math.cos(G.rot)*gSpeed*dt,0.42,G.z); G.x=gresI.x; G.z=gresI.z;
-          }
-        }
-        else if(G.pause>0){ G.pause-=dt; gTargetRot=G.rot+Math.sin(t*0.7)*0.55; }
-        else{
-          var wp=WAYPOINTS[G.wp], dx=wp[0]-G.x, dz=wp[1]-G.z, d=Math.hypot(dx,dz);
-          if(d<0.25){ G.wp=(G.wp+1)%WAYPOINTS.length; G.pause=1.4; }
-          else{ gTargetRot=Math.atan2(dx,dz); gSpeed=1.55; var gres=collide(G.x+Math.sin(G.rot)*gSpeed*dt,G.z+Math.cos(G.rot)*gSpeed*dt,0.42,G.z); G.x=gres.x; G.z=gres.z; }
-        }
+        var rp=passoPatrulha(G,WAYPOINTS,dt,t); gSpeed=rp.speed; gTargetRot=rp.targetRot;
+        if(TEM2){ var rp2=passoPatrulha(G2,WAYPOINTS2,dt,t); g2Speed=rp2.speed; g2TargetRot=rp2.targetRot; }
       } else if(state==='alarm'){
-        var tx=P.x, tz=P.z;
-        if(alarmGrace>0){ alarmGrace-=dt; gSpeed=0; gTargetRot=Math.atan2(P.x-G.x,P.z-G.z); }
-        else{
-        if(G.z<5.6&&P.z>6.4){ tx=0; tz=6.6; }
-        if(G.z>6.4&&P.z<5.6){ tx=0; tz=5.2; }
-        var dx2=tx-G.x, dz2=tz-G.z, d2=Math.hypot(dx2,dz2);
-        gTargetRot=Math.atan2(dx2,dz2); chaseTime+=dt; gSpeed=Math.min(tetoPerseguicao(),2.4+chaseTime*0.75);
-        if(d2>0.05){ var gres2=collide(G.x+Math.sin(G.rot)*gSpeed*dt,G.z+Math.cos(G.rot)*gSpeed*dt,0.42,G.z); G.x=gres2.x; G.z=gres2.z; }
-        var pd=Math.hypot(P.x-G.x,P.z-G.z);
-        if(pd<0.8) endGame(false,'O segurança te agarrou na fuga, a poucos passos da moto.');
-        }
+        var emGraca=alarmGrace>0; if(emGraca) alarmGrace-=dt; else chaseTime+=dt;
+        var rc=passoPerseguicao(G,1,dt,emGraca); gSpeed=rc.speed; gTargetRot=rc.targetRot;
+        if(TEM2){ var rc2=passoPerseguicao(G2,0.85,dt,emGraca); g2Speed=rc2.speed; g2TargetRot=rc2.targetRot; }
       }
       G.rot+=angDiff(gTargetRot,G.rot)*Math.min(1,dt*(state==='alarm'?7:4.5));
       if(gSpeed>0)G.walkPhase+=dt*gSpeed*2.6;
@@ -1677,33 +1715,20 @@ function waypointMaisProximo(){
       var gsw=gSpeed>0?Math.sin(G.walkPhase)*0.5:0;
       guard.legL.rotation.x=gsw; guard.legR.rotation.x=-gsw;
       guard.armL.rotation.x=-gsw*0.7; guard.armR.rotation.x=0.35;
+      if(TEM2){
+        G2.rot+=angDiff(g2TargetRot,G2.rot)*Math.min(1,dt*(state==='alarm'?7:4.5));
+        if(g2Speed>0)G2.walkPhase+=dt*g2Speed*2.6;
+        guard2.group.position.set(G2.x,0,G2.z);
+        guard2.group.rotation.y=G2.rot;
+        var g2sw=g2Speed>0?Math.sin(G2.walkPhase)*0.5:0;
+        guard2.legL.rotation.x=g2sw; guard2.legR.rotation.x=-g2sw;
+        guard2.armL.rotation.x=-g2sw*0.7; guard2.armR.rotation.x=0.35;
+      }
 
       /* --- detection (sneak) --- */
       if(state==='sneak'){
-        var pdx=P.x-G.x, pdz=P.z-G.z, dist=Math.hypot(pdx,pdz);
-        var seen=false;
-        var effDist=alcanceVisao()*(P.crouch?0.84:1); /* abaixado encurta o alcance (6.4); Manto Sombrio encurta mais 20% */
-        if(dist<effDist){
-          var angTo=Math.atan2(pdx,pdz);
-          if(Math.abs(angDiff(angTo,G.rot))<VIEW_HALF && !losBlocked(G.x,G.z,P.x,P.z)) seen=true;
-          if(dist<1.5) seen=true; /* bumped into him */
-        }
-        if(seen){
-          var rate= 24 + 52*Math.max(0,1-dist/effDist);
-          if(P.crouch)rate*=0.45;
-          if(P.disguise){ /* Disfarce de Luxo: engana até de perto (limiar 2.2 e taxa 0.15) */
-            var luxo=temGadget('disfarceLuxo');
-            rate*= (dist>(luxo?2.2:4.2)? 0.06 : (luxo?0.15:0.38));
-          }
-          if(P.crouch&&P.disguise)rate*=0.6;
-          if(!P.moving)rate*=0.8;
-          detection=Math.min(100,detection+rate*dt);
-          if(detection>25)mostrarDica('abaixar');
-          if(detection>55&&!spotLatch){ spots++; spotLatch=true; }
-        } else {
-          detection=Math.max(0,detection-17*dt);
-          if(detection<25)spotLatch=false;
-        }
+        var rate=taxaVisao(G); if(TEM2) rate=Math.max(rate,taxaVisao(G2));
+        if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; } } else { detection=Math.max(0,detection-17*dt); if(detection<25)spotLatch=false; }
         /* Coração do ladrão: bate mais rápido conforme a detecção sobe (ciclo 12). */
         if(detection>8){ batTimer-=dt; if(batTimer<=0){ sfxBatimento(); batTimer=intervaloBatimento(detection); } } else batTimer=0;
         if(detection>=100){ endGame(false,'O segurança te viu com todas as letras. Um fantasma de verdade some antes do grito.'); }
@@ -1715,8 +1740,9 @@ function waypointMaisProximo(){
         detBar.style.width=detection+'%';
         vig.style.opacity=k>0.35?(k-0.35)*1.1:0;
         if(detection>70) drawMark('!','#ff4d4d'); else if(detection>25||G.mode==='investigate') drawMark('?','#ffd76b'); else drawMark('','rgba(0,0,0,0)');
+        if(TEM2){ if(detection>70) drawMark2('!','#ff4d4d'); else if(detection>25||G2.mode==='investigate') drawMark2('?','#ffd76b'); else drawMark2('','rgba(0,0,0,0)'); }
       } else if(state==='alarm'){
-        detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d');
+        detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d'); if(TEM2) drawMark2('!','#ff4d4d');
         var pulse=(Math.sin(t*6.2)*0.5+0.5);
         keySpot.color.setHSL(0,0.9,0.5+0.18*pulse); keySpot.intensity=2.3+1.3*pulse;
         goldPt.color.setHSL(0,0.9,0.45+0.2*(1-pulse)); goldPt.intensity=1.5+1.3*(1-pulse);
