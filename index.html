@@ -104,6 +104,11 @@
       #hud.casa #btnSairCasa{ display:block; }
       #hud.casa .hud-right{ display:none; }
       #controls.casa .btn-row{ display:none; }
+      /* ---------- Moto dirigível (ciclo 42) ---------- */
+      #btnDescer{ display:none; }
+      #controls.moto #btnDescer{ display:block; }
+      #controls.moto .btn-row{ display:none; }
+      #controls.moto #btnAction{ visibility:hidden; }
 
       /* ---------- Cards ---------- */
       .card-veil{ position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center;
@@ -269,6 +274,7 @@
             <span class="chip" id="chipEsc">ESCONDERIJO</span>
             <span class="chip" id="chipHid">ESCONDIDO</span>
             <span class="chip" id="chipMultidao">NA MULTIDÃO</span>
+            <span class="chip" id="chipMoto">NA MOTO</span>
           </div>
         </div>
       </div>
@@ -289,6 +295,7 @@
       <div id="joy"><div id="joyKnob"></div></div>
       <div id="btns">
         <button class="gbtn" id="btnAction">PEGAR<small>o colar</small></button>
+        <button class="gbtn" id="btnDescer">DESCER DA MOTO<small>a moto fica parada aqui</small></button>
         <div class="btn-row">
           <button class="gbtn" id="btnCrouch">ABAIXAR<small>anda quieto</small></button>
           <button class="gbtn" id="btnDisguise">DISFARCE<small id="btnDisguiseSub">vira funcionário</small></button>
@@ -312,6 +319,7 @@
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
+          <b>Moto</b> — Depois do alarme, chegue na moto e pilote de verdade: acelere com o joystick para frente, esterçe com os lados, freie com para trás. Suma no fim da rua — devagar, o segurança te alcança. A Moto Turbinada da loja deixa a fuga mais rápida.<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
           <b>Cliente misterioso</b> — a partir de Promissor, um recado te espera na Casa do Fantasma: o Sr. Corvo quer o Colar de Rubi do jeito dele — aceite o contrato e ganhe um bônus se cumprir.<br />
@@ -1519,7 +1527,7 @@
     if(ALVO.cofre){ necklace.visible=false; sparks.visible=false; }
 
     /* Street lamps + buildings silhouettes + moon */
-    [[-8,10.5],[8,10.5],[-8,15],[8,15]].forEach(function(p){
+    [[-8,10.5],[8,10.5],[-8,15],[8,15],[-16,15],[16,15],[-24,15],[24,15]].forEach(function(p){
       cyl(0.06,0.08,3.4,std(0x141824,0.6,0.5),p[0],1.7,p[1],scene,8);
       var b=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10),new THREE.MeshBasicMaterial({color:0xcfe2ff}));
       b.position.set(p[0],3.5,p[1]); scene.add(b);
@@ -1552,7 +1560,7 @@
     })();
     var chuvaPos=new Float32Array(CHUVA_N*3);
     for(var ci=0;ci<CHUVA_N;ci++){
-      chuvaPos[ci*3]=-16+Math.random()*32;   /* x: -16 a 16 */
+      chuvaPos[ci*3]=-30+Math.random()*60;   /* x: -30 a 30 (ciclo 42: cobre a rua pilotável inteira) */
       chuvaPos[ci*3+1]=Math.random()*9;      /* y: 0 a 9 */
       chuvaPos[ci*3+2]=5+Math.random()*13;   /* z: 5 a 18 (sobre a rua) */
     }
@@ -1569,10 +1577,10 @@
         chuvaPos[j]+=CHUVA_VENTO*dt;
         if(chuvaPos[j+1]<0){
           chuvaPos[j+1]=9+Math.random()*2;
-          chuvaPos[j]=-16+Math.random()*32;
+          chuvaPos[j]=-30+Math.random()*60;
           chuvaPos[j+2]=5+Math.random()*13;
         }
-        if(chuvaPos[j]<-16) chuvaPos[j]+=32;
+        if(chuvaPos[j]<-30) chuvaPos[j]+=60;
       }
       chuvaGeo.attributes.position.needsUpdate=true;
     }
@@ -1618,12 +1626,13 @@
 
     /* Motorcycle */
     var moto=new THREE.Group(); moto.position.set(4.5,0,12.5); moto.rotation.y=-0.5; scene.add(moto);
+    var rodaDianteira=null, rodaTraseira=null; /* ciclo 42: as rodas giram com a velocidade da pilotagem */
     (function(){
       var tireM=std(0x0a0a0e,0.9,0), chromeM=std(0xb9c2d4,0.25,1), bodyM=std(0x7a1020,0.3,0.6,0x30060a,0.4);
       function wheel(x){ var w=new THREE.Group(); w.position.set(x,0.42,0); moto.add(w);
         var t=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.13,12,26),tireM); t.castShadow=true; w.add(t);
         var hub=cyl(0.1,0.1,0.12,chromeM,0,0,0,w,12); hub.rotation.x=Math.PI/2; return w; }
-      wheel(0.95); wheel(-0.95);
+      rodaDianteira=wheel(0.95); rodaTraseira=wheel(-0.95);
       var body=box(1.5,0.34,0.4,bodyM,0,0.72,0,moto); body.rotation.z=0.06;
       box(0.55,0.16,0.44,std(0x111116,0.7,0),-0.45,0.98,0,moto);
       var tank=box(0.6,0.3,0.42,bodyM,0.25,0.92,0,moto); tank.rotation.z=-0.15;
@@ -2069,6 +2078,16 @@
        (6 s colado no cofre), arrombando liga/desliga no botão de ação e
        cofreAberto marca a porta já aberta nesta noite. */
     var arrombProgresso=0, arrombando=false, cofreAberto=false;
+    /* Ciclo 42 — moto dirigível: no alarme, encostar na moto não vence
+       mais o roubo — o ladrão MONTA nela (state 'moto') e pilota a fuga
+       pela rua. motoVel é a velocidade com sinal (ré até -2,5), motoAng
+       o rumo (direção = (sin, cos) de motoAng, como o resto do jogo),
+       motoLean a inclinação nas curvas, motoZona a trava de borda do
+       montar (só monta ao ENTRAR no raio da moto — depois de descer, é
+       preciso sair e voltar), roncoTimer/roncos o som do motor. */
+    var motoVel=0, motoAng=Math.PI/2, motoLean=0, motoZona=false, roncoTimer=0, roncos=0, motoArranque=0;
+    function velMotoMaxima(){ return temGadget('moto') ? 11.5 : 9; }  /* Moto Turbinada: a moto anda mais */
+    function acelMoto(){ return temGadget('moto') ? 8.5 : 7; }        /* Moto Turbinada: acelera mais */
     /* Ciclo 14 — animação com mais vida (só visual, nenhuma regra muda):
        reachT = gesto de roubo do braço; flinchT = susto/encolher ao quase
        ser visto; snapT = cabeça do guarda virando de repente para o ladrão. */
@@ -2091,6 +2110,7 @@
       camera:'Uma câmera de segurança! O cone amarelo dela também te vê — passe quando ela virar para o outro lado.',
       peso:'A bolsa está pesada! Cada joia na bolsa deixa você mais devagar — levar tudo paga mais, mas a fuga fica mais lenta.',
       viatura:'A viatura está chegando! Se ela bloquear a moto, a fuga acaba — corra sem parar.',
+      moto:'Você está na moto! Empurre o joystick para frente para acelerar e vire com os lados — suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto.',
       esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
       multidao:'Na multidão! Perto de um convidado dançando, você some no meio da festa — a detecção do segurança e da câmera cai pela metade.',
       cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.'
@@ -2123,7 +2143,9 @@
     var chipC=document.getElementById('chipCrouch'), chipD=document.getElementById('chipDisguise');
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
     var chipM=document.getElementById('chipMultidao');
+    var chipMoto=document.getElementById('chipMoto');
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise');
+    var btnDescer=document.getElementById('btnDescer');
     /* o botão DISFARCE e o "Como jogar" mostram o disfarce deste alvo (vendedor, visitante ou guia), não um funcionário genérico */
     var btnDisguiseSub=document.getElementById('btnDisguiseSub'); if(btnDisguiseSub) btnDisguiseSub.textContent='vira '+ALVO.disfarce.rotulo; var howtoDisfarceNome=document.getElementById('howtoDisfarceNome'); if(howtoDisfarceNome) howtoDisfarceNome.textContent=ALVO.disfarce.rotulo;
 
@@ -2530,6 +2552,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:42, data:'09/12', titulo:'Moto dirigível — pilote a fuga', texto:'Chegar na moto não vence o roubo na hora mais: agora você monta nela e pilota de verdade pela rua — acelere, esterçe, freie e suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto; a viatura só bloqueia a moto antes de você montar. A Moto Turbinada deixa a fuga mais rápida. A rua ganhou mais postes e a chuva cobre o passeio inteiro.'},
       {ciclo:41, data:'09/12', titulo:'A Casa do Fantasma em 3D (nova direção do Isaac)', texto:'A casa virou um lugar de verdade no jogo: toque no pino da Casa do Fantasma no Mapa da Noite e você entra nela em 3D — anda pela sala com o joystick ou o WASD, em volta do tapete vermelho, com a luminária acesa no canto. Encoste nos móveis e toque no botão de ação: a Prateleira de Troféus mostra as gemas das peças principais dos 9 alvos — e cada gema só brilha se você já roubou aquela peça; o Quadro de Investigação tem os pinos de quem já conhece o Fantasma (o Sr. Corvo, a Mara, o Raposa e o Detetive Duarte); o Guarda-Roupa guarda os ternos dos disfarces que o seu nível de ladrão já desbloqueou; e a Mesa de Planejamento, com o mapa da cidade desenhado no tampo, abre o Plano do Roubo. Para sair, vá até a porta e toque em SAÍDA — ou use o botão SAIR DA CASA. Fechar o catálogo, o quadro ou o plano dentro da casa volta para a sala em 3D, não para o menu. O roubo continua exatamente igual.'},
       {ciclo:40, data:'09/12', titulo:'Menu simples — só o essencial (nova direção do Isaac)', texto:'O menu inicial ficou simples: agora ele mostra só o essencial — o Mapa da Noite, o desafio, o botão COMEÇAR O ROUBO e o botão MAIS. A loja de gadgets, as novidades, as missões, os capítulos e o catálogo continuam lá, atrás do MAIS — um toque abre, outro fecha — e o guia COMO JOGAR também fica fechado até você abrir. Nada sumiu, só saiu do caminho: o menu deixou de ser o lugar onde o jogo acontece. É a primeira fatia da nova direção — a Casa do Fantasma em 3D e a moto dirigível são os próximos passos.'},
       {ciclo:39, data:'09/12', titulo:'Cofre da Organização — a sexta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Cofre da Organização, a fortaleza da Organização com 2 seguranças em patrulhas cruzadas e o Diamante Negro de R$ 2.000.000 — a maior peça única do jogo — trancado no cofre-forte, com 5 peças em vitrine (Barras de Ouro, Relógio de Platina, Coroa de Rubis, Anel de Platina e Caixa de Rubis). Destrava no Nível 9 de ladrão. O roubo completo vale R$ 3.200.000, o novo maior botim do jogo. Novidade de verdade: o arrombamento — encoste no cofre, toque em ARROMBAR O COFRE e fique 6 segundos colado nele enquanto o disco da fechadura gira; se afastar, o arrombamento para, mas o progresso fica guardado. O disfarce lá dentro é de Funcionário, a 13ª missão é O Diamante Negro e o Capítulo 9 acompanha seus objetivos. O catálogo agora tem 54 peças.'},
@@ -2919,6 +2942,7 @@
     bindBtn(btnCrouch,function(){ toggleCrouch(); });
     bindBtn(btnDisguise,function(){ toggleDisguise(); });
     bindBtn(btnAction,function(){ if(state==='casa') casaAcao(); else doAction(); });
+    bindBtn(btnDescer,function(){ descerMoto(); });
 
     function toggleCrouch(){
       if(state!=='sneak'&&state!=='alarm')return;
@@ -3021,6 +3045,39 @@ function waypointMaisProximoDe(st,wps){
 }
 function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
+    /* Ciclo 42 — montar na moto: só no alarme, encostar na moto (menos
+       de 1,7u da posição ATUAL dela) não vence mais o roubo — o ladrão
+       monta e a fuga vira pilotagem (state 'moto'). Antes do alarme
+       ('sneak'), andar até a moto não faz nada, como sempre foi. */
+    function montarMoto(){
+      if(state!=='alarm')return;
+      state='moto'; motoVel=0; motoAng=Math.PI/2; motoLean=0; roncoTimer=0; motoZona=true; motoArranque=0.8; /* ciclo 42: arranque protegido de 0,8 s — tempo para a moto ganhar velocidade antes que o segurança possa agarrar o piloto */
+      motoRing.material.opacity=0;
+      hudEl.classList.add('moto'); ctrlEl.classList.add('moto');
+      chipMoto.classList.add('on'); chipMoto.textContent='NA MOTO · 0 km/h';
+      sfxMoto();
+      objEl.innerHTML='PILOTE A MOTO — suma no fim da rua!';
+      toast('Você está na moto! Empurre para frente para acelerar — suma no fim da rua!',2600);
+      mostrarDica('moto');
+    }
+    /* Ciclo 42 — descer da moto: volta a pé ('alarm') na posição onde a
+       moto parou; ela fica estacionada ali, o anel dourado volta a pulsar
+       nela e dá para montar de novo andando até ela. */
+    function descerMoto(){
+      if(state!=='moto')return;
+      state='alarm'; motoVel=0; motoZona=true;
+      hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto');
+      chipMoto.classList.remove('on');
+      camera.fov=50; camera.updateProjectionMatrix();
+      objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
+    }
+    /* Ciclo 42 — obstáculo circular da rua para a moto: empurra o piloto
+       para fora do círculo (postes de (±8, 15) e a viatura). */
+    function empurrarCirculoMoto(cx,cz,r){
+      var dx=P.x-cx, dz=P.z-cz, d=Math.hypot(dx,dz);
+      if(d<r){ if(d<0.001){ P.x=cx+r; } else { P.x=cx+dx/d*r; P.z=cz+dz/d*r; } }
+    }
+
     function startAlarmPhase(){
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0;
@@ -3033,6 +3090,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
     function endGame(win,reason){
       state=win?'win':'caught'; stopAlarm(); pararSomChuva(); esconderDica();
+      hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on'); /* ciclo 42: fim de noite sai do modo moto */
+      camera.fov=50; camera.updateProjectionMatrix(); /* ciclo 42: o FOV da pilotagem volta ao normal */
       vig.style.opacity=0; detWrap.classList.remove('show');
       document.getElementById('endCard').style.display='flex';
       hudEl.style.display='none'; ctrlEl.style.display='none';
@@ -3200,6 +3259,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
       motoRing.material.opacity=0;
+      motoVel=0; motoAng=Math.PI/2; motoLean=0; motoZona=false; roncoTimer=0; roncos=0; motoArranque=0; /* ciclo 42: noite nova, moto parada no lugar de sempre */
+      moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
+      motoRing.position.set(4.5,0.03,12.5);
+      hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on');
+      camera.fov=50; camera.updateProjectionMatrix();
       var mMissao=missaoAtual();
       objEl.innerHTML=ALVO.objetivo+(mMissao?' <b style="color:var(--gold-bright)">Missão: '+mMissao.nome+'</b>':'')+((ALVO.id==='joalheria'&&contratoAtivo())?' <b style="color:var(--gold-bright)">Contrato: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' (+'+fmtR$(CONTRATOS_CAPITULO1[save.capitulo1.escolha].moedas)+')</b>':'');
       objEl.classList.remove('alarm');
@@ -3281,6 +3345,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get somChuva(){ return {tocando:!!chuvaSom, ganho:chuvaGanho?chuvaGanho.gain.value:0}; },
       get ruaMolhada(){ return {rugosidade:street.material.roughness, metal:street.material.metalness}; }, get pocas(){ return pocas.length; },
       get tempoFuga(){return chaseTime;},
+      get moto(){ return {montado:state==='moto', vel:motoVel, ang:motoAng, x:moto.position.x, z:moto.position.z, topo:velMotoMaxima(), arranque:motoArranque}; },
+      get motoKmH(){ return Math.round(motoVel*10); },
+      get motoRodas(){ return rodaDianteira?rodaDianteira.rotation.z:0; },
+      get roncos(){ return roncos; },
       get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
       get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
@@ -3309,6 +3377,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
+        montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
         reputacaoDe:reputacaoDe, reputacaoAtual:reputacaoAtual, pontosReputacaoPorEstilo:pontosReputacaoPorEstilo, clienteDisponivel:clienteDisponivel, textoReputacao:textoReputacao,
         cumprirContrato:cumprirContrato, bonusContrato:bonusContrato, contratoAtivo:contratoAtivo, escolherContrato:escolherContrato, mostrarCapitulo:mostrarCapitulo, fecharCapitulo:fecharCapitulo, quadroPersonagens:quadroPersonagens, mostrarQuadro:mostrarQuadro, fecharQuadro:fecharQuadro, textoContrato:textoContrato,
@@ -3396,7 +3465,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
            mensagem da captura normal da fuga (0,8u). A 0,6u ou mais a
            graça continua protegendo. */
         var pdG=Math.hypot(P.x-st.x,P.z-st.z);
-        if(pdG<0.5) endGame(false,'O segurança te agarrou na fuga, a poucos passos da moto.');
+        if(pdG<0.5&&!(state==='moto'&&(motoVel>=3||motoArranque>0))) endGame(false,'O segurança te agarrou na fuga, a poucos passos da moto.'); /* ciclo 42: na moto acelerando (>=3) ou no arranque (0,8 s), ele não alcança o piloto */
       }
       else{
         var al=alvoPerseguicao(st), tx=al.x, tz=al.z;
@@ -3404,7 +3473,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         targetRot=Math.atan2(dx2,dz2); speed=Math.min(tetoPerseguicao()*mult,2.4+chaseTime*0.75);
         if(d2>0.05){ var res2=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res2.x; st.z=res2.z; }
         var pd=Math.hypot(P.x-st.x,P.z-st.z);
-        if(pd<0.8) endGame(false,'O segurança te agarrou na fuga, a poucos passos da moto.');
+        if(pd<0.8&&!(state==='moto'&&(motoVel>=3||motoArranque>0))) endGame(false,'O segurança te agarrou na fuga, a poucos passos da moto.'); /* ciclo 42: idem — devagar na moto, ele te puxa dela; no arranque, não */
       }
       return {speed:speed,targetRot:targetRot};
     }
@@ -3470,7 +3539,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       hemi.intensity=1.05+intensidadeRelampago(flashT)*1.5;
       if(chuvaGanho){
         var alvoSomChuva=0;
-        if(state==='sneak'||state==='alarm') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
+        if(state==='sneak'||state==='alarm'||state==='moto') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
         chuvaGanho.gain.value+=(alvoSomChuva-chuvaGanho.gain.value)*Math.min(1,dt*3);
       }
       /* Câmera de segurança (ciclo 17): a varredura é calculada no início
@@ -3526,8 +3595,63 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
             toast('Você se afastou do cofre — o arrombamento parou.',2400);
           }
         }
-        /* win check */
-        if(state==='alarm'&&Math.hypot(P.x-4.5,P.z-12.5)<1.7){ sfxMoto(); endGame(true); }
+        /* Ciclo 42 — encostar na moto no alarme não vence mais: MONTA
+           nela e a fuga vira pilotagem. Trava de borda (motoZona): só
+           monta ao ENTRAR no raio de 1,7u da posição atual da moto —
+           depois de descer, é preciso sair do raio e voltar. Em 'sneak'
+           andar até a moto continua sem fazer nada. */
+        var dMoto=Math.hypot(P.x-moto.position.x,P.z-moto.position.z);
+        if(state==='alarm'&&dMoto<1.7&&!motoZona){ motoZona=true; montarMoto(); }
+        if(dMoto>2.3) motoZona=false;
+      }
+      /* --- Moto dirigível (ciclo 42): pilotar a fuga pela rua ---
+         Mesmo joystick e WASD do resto do jogo: para frente acelera,
+         para trás freia e dá ré, os lados esterçam. A bolsa NÃO pesa na
+         moto (virou carga). O tempo do roubo continua contando — o
+         Contra o Relógio e a fuga em menos de 90 s seguem valendo. */
+      if(state==='moto'){
+        if(motoArranque>0)motoArranque-=dt; /* ciclo 42: o arranque protege o piloto só nos 0,8 s da montagem — depois, parado na moto, o segurança agarra */
+        elapsed+=dt; timerEl.textContent=fmt(elapsed);
+        if(desafioId==='relogio'){
+          var restanteM=desafioPorId('relogio').limite-elapsed;
+          timerEl.textContent=fmt(Math.max(0,restanteM));
+          timerEl.classList.toggle('alarm',restanteM<=30);
+          if(restanteM<=0){ endGame(false,'O tempo acabou! A polícia cercou a rua antes de você sumir na moto.'); return; }
+        }
+        var mmx=joyVec.x, mmz=joyVec.y;
+        if(keys['w']||keys['arrowup'])mmz-=1; if(keys['s']||keys['arrowdown'])mmz+=1;
+        if(keys['a']||keys['arrowleft'])mmx-=1; if(keys['d']||keys['arrowright'])mmx+=1;
+        var mlen=Math.hypot(mmx,mmz); if(mlen>1){ mmx/=mlen; mmz/=mlen; }
+        var topoM=velMotoMaxima();
+        var comando=-mmz; /* >0: acelerar (joystick para frente / W); <0: frear e dar ré (para trás / S) */
+        if(comando>0.1){ motoVel+=acelMoto()*Math.min(1,comando)*dt; }
+        else if(comando<-0.1){ motoVel+=comando*12*dt; }
+        else { if(motoVel>0)motoVel=Math.max(0,motoVel-2*dt); else if(motoVel<0)motoVel=Math.min(0,motoVel+2*dt); } /* sem comando, a moto perde 2 u/s² */
+        motoVel=Math.max(-2.5,Math.min(topoM,motoVel));
+        var estM=-mmx; /* esquerda (A) positivo: o rumo gira para a esquerda */
+        var fatorEst=Math.min(1,Math.max(0.3,Math.abs(motoVel)/4)); /* clamp(|vel|/4, 0,3, 1): parada, quase não vira */
+        motoAng+=estM*2.4*fatorEst*dt*(motoVel<0?-1:1);
+        var leanAlvo=-estM*0.35*Math.min(1,Math.abs(motoVel)/topoM)*(motoVel<0?-1:1);
+        motoLean+=(leanAlvo-motoLean)*Math.min(1,dt*8);
+        P.x+=Math.sin(motoAng)*motoVel*dt;
+        P.z+=Math.cos(motoAng)*motoVel*dt;
+        /* Limites da faixa da rua: x de -28 a 28, z de 11 a 16 — bateu, para no limite. */
+        if(P.x<-28)P.x=-28; if(P.x>28)P.x=28;
+        if(P.z<11)P.z=11; if(P.z>16)P.z=16;
+        empurrarCirculoMoto(-8,15,0.3); empurrarCirculoMoto(8,15,0.3);
+        empurrarCirculoMoto(-16,15,0.3); empurrarCirculoMoto(16,15,0.3);
+        empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
+        if(viatura.visible) empurrarCirculoMoto(viatura.position.x,viatura.position.z,2.0);
+        P.rot=motoAng;
+        P.moving=Math.abs(motoVel)>0.3;
+        if(rodaDianteira){ rodaDianteira.rotation.z-=motoVel*dt/0.42; rodaTraseira.rotation.z-=motoVel*dt/0.42; }
+        chipMoto.textContent='NA MOTO · '+Math.round(motoVel*10)+' km/h';
+        /* Ronco do motor: tons curtos de serra, pitch subindo com a
+           velocidade — timer no update, como o batimento e a sirene. */
+        roncoTimer-=dt;
+        if(roncoTimer<=0){ roncos++; tone(48+Math.abs(motoVel)*15,0.1,'sawtooth',0.045,0,42+Math.abs(motoVel)*9); roncoTimer=0.17-0.09*Math.min(1,Math.abs(motoVel)/topoM); }
+        /* Vitória: sumir no fim da rua, de qualquer um dos dois lados. */
+        if(Math.abs(P.x)>=27){ endGame(true); return; }
       }
       /* --- Casa do Fantasma em 3D (ciclo 41): andar livre pela casa ---
          Mesmo joystick/WASD do roubo, a 3.5 u/s, com a colisão própria
@@ -3566,7 +3690,16 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       player.group.position.set(P.x,0,P.z);
       player.group.rotation.y=P.rot;
       var crouchK=((P.crouch||escondido)?0.72:1)*(flinchT>0?0.88:1); /* susto: encolhe um pouco mais (ciclo 14); escondido: fica abaixado atrás da cortina (ciclo 24) */
+      if(state==='moto')crouchK=1; /* ciclo 42: sentado na moto, sem encolher */
       player.group.scale.y+= (crouchK-player.group.scale.y)*Math.min(1,dt*10);
+      if(state==='moto'){
+        /* Ciclo 42 — sentado na moto: pernas dobradas para a frente,
+           tronco inclinado e braços estendidos para o guidão, sem o
+           balanço de caminhada. */
+        player.legL.rotation.x=-1.25; player.legR.rotation.x=-1.25;
+        player.armL.rotation.x=-1.05; player.armR.rotation.x=-1.05;
+        player.torso.rotation.x=0.22;
+      } else {
       var sw=P.moving?Math.sin(P.walkPhase)*0.55:0;
       player.legL.rotation.x=sw; player.legR.rotation.x=-sw;
       player.armL.rotation.x=-sw*0.8;
@@ -3580,6 +3713,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         player.armR.rotation.x=sw*0.8;
         player.torso.rotation.x=0;
       }
+      }
       /* Respiração parado (ciclo 14): o tronco sobe e desce devagar. */
       player.torso.scale.y=P.moving?1:1+0.02*Math.sin(t*2.2);
       /* Cabeça do ladrão (ciclo 14): abaixado, inclina para baixo; com a
@@ -3592,7 +3726,15 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       }
       player.head.rotation.x+=(alvoCabecaX-player.head.rotation.x)*Math.min(1,dt*7);
       player.head.rotation.y+=(alvoCabecaY-player.head.rotation.y)*Math.min(1,dt*7);
-      player.group.position.y=P.moving&&!REDUCED?Math.abs(Math.sin(P.walkPhase))*0.05:0;
+      player.group.position.y= state==='moto' ? 0.5 : (P.moving&&!REDUCED?Math.abs(Math.sin(P.walkPhase))*0.05:0); /* ciclo 42: na moto, sentado no banco */
+      /* Ciclo 42 — a moto segue o piloto: posição do jogador e rumo
+         motoAng (o modelo é construído ao longo do eixo X local, com a
+         roda da frente em +X, daí o -PI/2), inclinando nas curvas. */
+      if(state==='moto'){
+        moto.position.set(P.x,0,P.z);
+        moto.rotation.set(0,motoAng-Math.PI/2,0);
+        if(motoLean)moto.rotateX(motoLean);
+      }
       /* Véu do esconderijo (ciclo 24): cobre o ladrão enquanto escondido,
          some suavemente ao sair do círculo. */
       var veuAlvo=escondido?0.55:0;
@@ -3618,12 +3760,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(state==='sneak'||state==='intro'){
         var rp=passoPatrulha(G,WAYPOINTS,dt,t); gSpeed=rp.speed; gTargetRot=rp.targetRot;
         if(TEM2){ var rp2=passoPatrulha(G2,WAYPOINTS2,dt,t); g2Speed=rp2.speed; g2TargetRot=rp2.targetRot; }
-      } else if(state==='alarm'){
+      } else if(state==='alarm'||state==='moto'){
         var emGraca=alarmGrace>0; if(emGraca) alarmGrace-=dt; else chaseTime+=dt;
         var rc=passoPerseguicao(G,1,dt,emGraca); gSpeed=rc.speed; gTargetRot=rc.targetRot;
         if(TEM2){ var rc2=passoPerseguicao(G2,0.85,dt,emGraca); g2Speed=rc2.speed; g2TargetRot=rc2.targetRot; }
       }
-      G.rot+=angDiff(gTargetRot,G.rot)*Math.min(1,dt*(state==='alarm'?7:4.5));
+      G.rot+=angDiff(gTargetRot,G.rot)*Math.min(1,dt*((state==='alarm'||state==='moto')?7:4.5));
       if(gSpeed>0)G.walkPhase+=dt*gSpeed*2.6;
       guard.group.position.set(G.x,0,G.z);
       guard.group.rotation.y=G.rot;
@@ -3631,7 +3773,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       guard.legL.rotation.x=gsw; guard.legR.rotation.x=-gsw;
       guard.armL.rotation.x=-gsw*0.7; guard.armR.rotation.x=0.35;
       if(TEM2){
-        G2.rot+=angDiff(g2TargetRot,G2.rot)*Math.min(1,dt*(state==='alarm'?7:4.5));
+        G2.rot+=angDiff(g2TargetRot,G2.rot)*Math.min(1,dt*((state==='alarm'||state==='moto')?7:4.5));
         if(g2Speed>0)G2.walkPhase+=dt*g2Speed*2.6;
         guard2.group.position.set(G2.x,0,G2.z);
         guard2.group.rotation.y=G2.rot;
@@ -3672,22 +3814,27 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         vig.style.opacity=k>0.35?(k-0.35)*1.1:0;
         if(detection>70) drawMark('!','#ff4d4d'); else if(detection>25||G.mode==='investigate') drawMark('?','#ffd76b'); else drawMark('','rgba(0,0,0,0)');
         if(TEM2){ if(detection>70) drawMark2('!','#ff4d4d'); else if(detection>25||G2.mode==='investigate') drawMark2('?','#ffd76b'); else drawMark2('','rgba(0,0,0,0)'); }
-      } else if(state==='alarm'){
+      } else if(state==='alarm'||state==='moto'){
         naMultidao=false; if(chipM) chipM.classList.remove('on');
         detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d'); if(TEM2) drawMark2('!','#ff4d4d');
         var pulse=(Math.sin(t*6.2)*0.5+0.5);
         keySpot.color.setHSL(0,0.9,0.5+0.18*pulse); keySpot.intensity=2.3+1.3*pulse;
         goldPt.color.setHSL(0,0.9,0.45+0.2*(1-pulse)); goldPt.intensity=1.5+1.3*(1-pulse);
-        motoRing.material.opacity=0.55+0.4*Math.sin(t*5);
-        motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
+        /* Ciclo 42: o anel dourado acompanha a moto onde ela estiver
+           estacionada e pulsa só a pé — montado, ele some. */
+        motoRing.position.set(moto.position.x,0.03,moto.position.z);
+        if(state==='alarm'){
+          motoRing.material.opacity=0.55+0.4*Math.sin(t*5);
+          motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
+        } else { motoRing.material.opacity=0; }
         /* Sirene distante junto com o alarme durante a fuga (ciclo 12). */
         sireneFase-=dt; if(sireneFase<=0){ sfxSirene(); sireneFase=0.75; }
-        /* Ciclo 22 — viatura na fuga: se a fuga demorar, a polícia chega de carro e bloqueia a moto. A fuga imediata (4–5 s) nunca vê o bloqueio (~8,2 s após o alarme); quem parar lá dentro ou enrolar perde o roubo. */
+        /* Ciclo 22 — viatura na fuga: se a fuga demorar, a polícia chega de carro e bloqueia a moto. A fuga imediata (4–5 s) nunca vê o bloqueio (~8,2 s após o alarme); quem parar lá dentro ou enrolar perde o roubo. Ciclo 42: montado na moto, a viatura continua vindo e estaciona no fim — mas a derrota do bloqueio só vale a pé ('alarm'); montado, você já está escapando. */
         if(!viaChegou && chaseTime>=VIA_CHEGA_EM){
-          if(!viaAtiva){ viaAtiva=true; viatura.visible=true; toast('A VIATURA ESTÁ CHEGANDO! Corre pra moto!',2600); mostrarDica('viatura'); objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua! <b style="color:#ff6b6b">A VIATURA ESTÁ A CAMINHO!</b>'; }
+          if(!viaAtiva){ viaAtiva=true; viatura.visible=true; if(state==='alarm'){ toast('A VIATURA ESTÁ CHEGANDO! Corre pra moto!',2600); mostrarDica('viatura'); objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua! <b style="color:#ff6b6b">A VIATURA ESTÁ A CAMINHO!</b>'; } }
           var dxV=VIA_FIM.x-viatura.position.x, dzV=VIA_FIM.z-viatura.position.z, distV=Math.hypot(dxV,dzV);
           if(distV>0.3){ var passoV=VIA_VEL*dt; viatura.position.x+=dxV/distV*passoV; viatura.position.z+=dzV/distV*passoV; viatura.rotation.y=Math.atan2(-dzV,dxV); }
-          else { viaChegou=true; endGame(false,'A viatura bloqueou a moto e a polícia cercou a rua.'); return; }
+          else { viaChegou=true; if(state==='alarm'){ endGame(false,'A viatura bloqueou a moto e a polícia cercou a rua.'); return; } }
         }
         if(viaAtiva){ var faseV=Math.floor(t*4)%2===0; luzVermelhaMat.emissiveIntensity=faseV?2.2:0.25; luzAzulMat.emissiveIntensity=faseV?0.25:2.2; }
       }
@@ -3724,6 +3871,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         camTarget=new THREE.Vector3(P.x,7.8,Math.min(P.z+6.0,4.2));
         camera.position.lerp(camTarget,Math.min(1,dt*4.5));
         camera.lookAt(P.x,0.6,P.z-0.5);
+      } else if(state==='moto'){
+        /* Ciclo 42 — câmera de perseguição atrás da moto, olhando para
+           a frente dela; o FOV abre de 60 para 72 com a velocidade. */
+        camera.position.set(P.x-Math.sin(motoAng)*6.5,4.2,P.z-Math.cos(motoAng)*6.5);
+        camera.lookAt(P.x+Math.sin(motoAng)*4,1.0,P.z+Math.cos(motoAng)*4);
+        var fovAlvoM=60+12*Math.min(1,Math.abs(motoVel)/velMotoMaxima());
+        if(Math.abs(camera.fov-fovAlvoM)>0.05){ camera.fov+=(fovAlvoM-camera.fov)*Math.min(1,dt*5); camera.updateProjectionMatrix(); }
       } else {
         camTarget=new THREE.Vector3(P.x*0.9,8.6,P.z*0.9+7.0);
         camera.position.lerp(camTarget,Math.min(1,dt*4.5));
