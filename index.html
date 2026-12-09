@@ -210,6 +210,7 @@
       .plano-moto{ position:absolute; width:12px; height:7px; background:var(--gold); border-radius:2px; transform:translate(-50%,-50%); }
       .plano-servico{ position:absolute; width:10px; height:10px; border:2px solid var(--gold); background:transparent; transform:translate(-50%,-50%); }
       .plano-corredor{ position:absolute; background:#0a0d18; border:1px solid var(--gold-dim); }
+      .plano-convidado{ position:absolute; width:10px; height:10px; border-radius:50%; background:#d8b45a; transform:translate(-50%,-50%); }
       #planoLegenda{ font-size:11px; color:var(--dim); margin-top:4px; line-height:1.5; }
       #missoesCard{ display:none; }
       #capitulosCard{ display:none; }
@@ -253,6 +254,7 @@
             <span class="chip" id="chipEntrada">SERVIÇO</span>
             <span class="chip" id="chipEsc">ESCONDERIJO</span>
             <span class="chip" id="chipHid">ESCONDIDO</span>
+            <span class="chip" id="chipMultidao">NA MULTIDÃO</span>
           </div>
         </div>
       </div>
@@ -299,8 +301,10 @@
           <b>Cassino Fortuna</b> — a segunda grande operação: dois seguranças em patrulhas cruzadas (um no retângulo do salão, outro numa volta interna pelo corredor central) e o Diamante da Fortuna de R$ 1.000.000. Destrava no Nível 5 de ladrão — o roubo completo vale R$ 1.600.000.<br />
           <b>Hotel Majestic</b> — a terceira grande operação: dois seguranças em patrulhas cruzadas, a Tiara da Duquesa de R$ 1.200.000 e uma porta de serviço nos fundos — escolha a entrada no menu quando o hotel estiver selecionado. Destrava no Nível 6 de ladrão — R$ 1.900.000 no roubo completo.<br />
           <b>Porta de serviço</b> — no Hotel Majestic, entre pelos fundos e comece perto da Tiara, mas com a ronda por perto.<br />
-          <b>Expresso da Meia-Noite</b> — a quarta grande operação: dois seguranças em patrulhas cruzadas e o Cetro Real de R$ 1.400.000. Destrava no Nível 7 de ladrão — o maior botim do jogo, R$ 2.250.000 no roubo completo.<br />
+          <b>Expresso da Meia-Noite</b> — a quarta grande operação: dois seguranças em patrulhas cruzadas e o Cetro Real de R$ 1.400.000. Destrava no Nível 7 de ladrão — R$ 2.250.000 no roubo completo.<br />
           <b>Corredor do trem</b> — no Expresso da Meia-Noite, a divisória lateral esconde você dos cones de visão: ande pelo corredor e saia pelos fundos, perto do cetro — mas o fim do corredor é vigiado.<br />
+          <b>Gala de Máscaras</b> — a quinta grande operação: dois seguranças em patrulhas cruzadas e a Diadema da Condessa de R$ 1.600.000. Destrava no Nível 8 de ladrão — o maior botim do jogo, R$ 2.600.000 no roubo completo.<br />
+          <b>Multidão</b> — na Gala de Máscaras, os convidados dançam no salão: perto de um deles, você some no meio da festa e a detecção cai pela metade. O chip NA MULTIDÃO acende no HUD quando a cobertura vale.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
@@ -321,9 +325,9 @@
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
-        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/10</span></button>
-        <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/24</span></button>
-        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/42</span></button>
+        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/12</span></button>
+        <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/32</span></button>
+        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/48</span></button>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
           <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
@@ -338,8 +342,8 @@
               <div><b id="svJoias">0</b><small>JOIAS</small></div>
               <div><b id="svPegos">0</b><small>PEGOS</small></div>
               <div><b id="svGadgets">0/6</b><small>GADGETS</small></div>
-              <div><b id="svMissoes">0/6</b><small>MISSÕES</small></div>
-              <div><b id="svCatalogo">0/42</b><small>CATÁLOGO</small></div>
+              <div><b id="svMissoes">0/12</b><small>MISSÕES</small></div>
+              <div><b id="svCatalogo">0/48</b><small>CATÁLOGO</small></div>
               <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
               <div><b id="svCalor">☆☆☆</b><small>CALOR</small></div>
               <div><b id="svReputacao">DESCONHECIDO</b><small>REPUTAÇÃO</small></div>
@@ -412,7 +416,7 @@
       </div>
     </div>
 
-    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/42</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><div class="save-head" style="margin-top:14px">MANSÃO DO COLECIONADOR</div><div id="catalogoMansao"></div><div class="save-head" style="margin-top:14px">CASSINO FORTUNA</div><div id="catalogoCassino"></div><div class="save-head" style="margin-top:14px">HOTEL MAJESTIC</div><div id="catalogoHotel"></div><div class="save-head" style="margin-top:14px">EXPRESSO DA MEIA-NOITE</div><div id="catalogoTrem"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/48</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><div class="save-head" style="margin-top:14px">MANSÃO DO COLECIONADOR</div><div id="catalogoMansao"></div><div class="save-head" style="margin-top:14px">CASSINO FORTUNA</div><div id="catalogoCassino"></div><div class="save-head" style="margin-top:14px">HOTEL MAJESTIC</div><div id="catalogoHotel"></div><div class="save-head" style="margin-top:14px">EXPRESSO DA MEIA-NOITE</div><div id="catalogoTrem"></div><div class="save-head" style="margin-top:14px">GALA DE MÁSCARAS</div><div id="catalogoGala"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
 
     <div class="card-veil" id="casaCard">
       <div class="card">
@@ -591,7 +595,7 @@
         id:'joalheria', nome:'Joalheria Luar', placa:'J O A L H E R I A   L U A R', placaFonte:72,
         parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1, escondZ:-1.5, mapa:{x:20,y:2},
         /* Vendedor — como sempre foi (0.06 longe, 0.38 perto) — a referência não muda. */
-        disfarce:{nome:'Vendedor', rotulo:'vendedor', terno:0x5b2333, avental:true, gravata:true, longe:0.06, perto:0.38, pertoLuxo:0.15, parado:1},
+        disfarce:{nome:'Vendedor', rotulo:'vendedor', terno:0x5b2333, avental:true, gravata:true, longe:0.06, perto:0.38, pertoLuxo:0.15, parado:1, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'colar-rubi',nome:'Colar de Rubi', valor:250000, tipo:'colar', acao:'PEGAR O COLAR', luz:0xff3050},
         objetivo:'Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma joalheria, um segurança, e o <b>Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -612,7 +616,7 @@
         id:'galeria', nome:'Galeria Aurora', placa:'G A L E R I A   A U R O R A', placaFonte:58,
         parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2, escondZ:-3.5, mapa:{x:80,y:2},
         /* Visitante — mais forte parado (×0.5) e um pouco mais fraco andando de longe (0.10) que o do vendedor. */
-        disfarce:{nome:'Visitante', rotulo:'visitante', terno:0x6b4a2f, avental:false, gravata:false, longe:0.10, perto:0.30, pertoLuxo:0.12, parado:0.5},
+        disfarce:{nome:'Visitante', rotulo:'visitante', terno:0x6b4a2f, avental:false, gravata:false, longe:0.10, perto:0.30, pertoLuxo:0.12, parado:0.5, textoParado:' Parado, admirando uma obra, ninguém desconfia de você.'},
         alvo:{id:'mascara-ouro',nome:'Máscara de Ouro', valor:400000, tipo:'mascara', acao:'PEGAR A MÁSCARA', luz:0xffc766},
         objetivo:'Entre, pegue a <b>Máscara de Ouro</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma galeria de arte, um segurança, e a <b>Máscara de Ouro</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -633,7 +637,7 @@
         id:'museu', nome:'Museu Noctis', placa:'M U S E U   N O C T I S', placaFonte:58,
         parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3, escondZ:-1.5, mapa:{x:50,y:2},
         /* Guia — de longe ninguém desconfia (0.04); de perto os seguranças conhecem os guias de verdade (0.50 — o mais arriscado de perto). */
-        disfarce:{nome:'Guia do Museu', rotulo:'guia do museu', terno:0x2e4a38, avental:false, gravata:false, longe:0.04, perto:0.50, pertoLuxo:0.20, parado:1},
+        disfarce:{nome:'Guia do Museu', rotulo:'guia do museu', terno:0x2e4a38, avental:false, gravata:false, longe:0.04, perto:0.50, pertoLuxo:0.20, parado:1, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'coroa-imperial',nome:'Coroa Imperial', valor:600000, tipo:'coroa', acao:'PEGAR A COROA', luz:0xb18cff},
         objetivo:'Entre, pegue a <b>Coroa Imperial</b> e suma sem ser visto.',
         intro:'Noite fechada. Um museu, dois seguranças, e a <b>Coroa Imperial</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -657,7 +661,7 @@
         id:'mansao', nome:'Mansão do Colecionador', placa:'M A N S Ã O   D O   C O L E C I O N A D O R', placaFonte:40,
         parede:0x2e1620, parede2:0x381c28, piso:'#191014', nivelMin:4, escondZ:-1.5, mapa:{x:82,y:35}, sigla:'C',
         /* Mordomo — engana de longe quase como o guia (0.05), mas de perto o mordomo de verdade é conhecido (0.42); parado, quase some (×0.8). */
-        disfarce:{nome:'Mordomo', rotulo:'mordomo', terno:0x33302a, avental:false, gravata:true, longe:0.05, perto:0.42, pertoLuxo:0.16, parado:0.8},
+        disfarce:{nome:'Mordomo', rotulo:'mordomo', terno:0x33302a, avental:false, gravata:true, longe:0.05, perto:0.42, pertoLuxo:0.16, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'ovo-faberge',nome:'Ovo Fabergé', valor:800000, tipo:'ovo', acao:'PEGAR O OVO', luz:0xffb347},
         objetivo:'Entre, pegue o <b>Ovo Fabergé</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma mansão, dois seguranças, e o <b>Ovo Fabergé</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -680,7 +684,7 @@
         id:'cassino', nome:'Cassino Fortuna', placa:'C A S S I N O   F O R T U N A', placaFonte:58,
         parede:0x1e1428, parede2:0x2a1c38, piso:'#171022', nivelMin:5, escondZ:-1.5, mapa:{x:18,y:35}, sigla:'F',
         /* Croupier — de longe passa por funcionário da casa (0.06); de perto os seguranças conhecem os croupiers de verdade (0.45); parado, quase some (×0.8). */
-        disfarce:{nome:'Croupier', rotulo:'croupier', terno:0x1a1a22, avental:false, gravata:true, longe:0.06, perto:0.45, pertoLuxo:0.18, parado:0.8},
+        disfarce:{nome:'Croupier', rotulo:'croupier', terno:0x1a1a22, avental:false, gravata:true, longe:0.06, perto:0.45, pertoLuxo:0.18, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'diamante-fortuna',nome:'Diamante da Fortuna', valor:1000000, tipo:'diamante', acao:'PEGAR O DIAMANTE', luz:0xd8ecff},
         objetivo:'Entre, pegue o <b>Diamante da Fortuna</b> e suma sem ser visto.',
         intro:'Noite fechada. Um cassino, dois seguranças, e o <b>Diamante da Fortuna</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -704,7 +708,7 @@
         parede:0x2a1e14, parede2:0x38281a, piso:'#181209', nivelMin:6, escondZ:-1.5, mapa:{x:50,y:35}, sigla:'H',
         entradaServico:true, portaServico:{x:-9.5,z:-6.5},
         /* Camareiro — de longe passa por funcionário do hotel (0.07); de perto os seguranças conhecem os camareiros de verdade (0.44); parado, quase some (×0.8). */
-        disfarce:{nome:'Camareiro', rotulo:'camareiro', terno:0x2a3348, avental:true, gravata:false, longe:0.07, perto:0.44, pertoLuxo:0.17, parado:0.8},
+        disfarce:{nome:'Camareiro', rotulo:'camareiro', terno:0x2a3348, avental:true, gravata:false, longe:0.07, perto:0.44, pertoLuxo:0.17, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'tiara-duquesa',nome:'Tiara da Duquesa', valor:1200000, tipo:'tiara', acao:'PEGAR A TIARA', luz:0xffd98a},
         objetivo:'Entre, pegue a <b>Tiara da Duquesa</b> e suma sem ser visto.',
         intro:'Noite fechada. Um hotel de luxo, dois seguranças, e a <b>Tiara da Duquesa</b> esperando no fundo do salão. Entre pela frente ou pela porta de serviço — e quando o alarme tocar, corra até a moto.',
@@ -728,7 +732,7 @@
         parede:0x1e2a24, parede2:0x26332b, piso:'#151b17', nivelMin:7, escondZ:-1.5, mapa:{x:82,y:68}, sigla:'T',
         corredor:true,
         /* Condutor — de longe passa por funcionário do trem (0.06); de perto os seguranças conhecem os condutores de verdade (0.43); parado, quase some (×0.8). */
-        disfarce:{nome:'Condutor', rotulo:'condutor', terno:0x1f2a44, avental:false, gravata:true, longe:0.06, perto:0.43, pertoLuxo:0.16, parado:0.8},
+        disfarce:{nome:'Condutor', rotulo:'condutor', terno:0x1f2a44, avental:false, gravata:true, longe:0.06, perto:0.43, pertoLuxo:0.16, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'cetro-real',nome:'Cetro Real', valor:1400000, tipo:'cetro', acao:'PEGAR O CETRO', luz:0x6fb3ff},
         objetivo:'Entre, pegue o <b>Cetro Real</b> e suma sem ser visto.',
         intro:'Noite fechada. Um trem de luxo, dois seguranças, e o <b>Cetro Real</b> esperando no vagão-salão. O corredor lateral te esconde da patrulha — entre por ele e saia pelos fundos, perto do cetro.',
@@ -745,6 +749,35 @@
           {id:'colar-passageira',tipo:'vitrine',forma:'gota',cor:0xff7ad9,nome:'Colar da Passageira',valor:180000,x:-5.5,z:3.2},
           {id:'calice-prata',tipo:'vitrine',forma:'vaso',cor:0x9fd8ff,nome:'Cálice de Prata',valor:160000,x:5.5,z:3.2},
           {id:'caixa-charutos',tipo:'vitrine',forma:'caixa',cor:0xd8b45a,nome:'Caixa de Charutos de Ouro',valor:150000,x:0,z:1.2}
+        ]
+      },
+      gala:{
+        id:'gala', nome:'Gala de Máscaras', placa:'G A L A   D E   M Á S C A R A S', placaFonte:58,
+        parede:0x121a30, parede2:0x182238, piso:'#0f141f', nivelMin:8, escondZ:-1.5, mapa:{x:18,y:68}, sigla:'B',
+        convidados:[
+          {x:-3.5,z:-4,cor:0xd8b45a,raio:1.0,vel:0.25,fase:0},
+          {x:4,z:-4.5,cor:0x8a2f3d,raio:1.0,vel:0.3,fase:1.7},
+          {x:-3.5,z:0.5,cor:0x3f8cff,raio:0.9,vel:0.22,fase:3.1},
+          {x:3.5,z:0.5,cor:0x2fe08a,raio:0.9,vel:0.35,fase:4.5}
+        ],
+        /* Convidado — de longe passa por convidado da festa (0.05); de perto os seguranças desconfiam (0.40); parado, quase some (×0.8). */
+        disfarce:{nome:'Convidado', rotulo:'convidado', terno:0x14141f, avental:false, gravata:true, longe:0.05, perto:0.40, pertoLuxo:0.16, parado:0.8, textoParado:' Parado, no meio da festa, ninguém desconfia de você.'},
+        alvo:{id:'diadema-condessa',nome:'Diadema da Condessa', valor:1600000, tipo:'diadema', acao:'PEGAR A DIADEMA', luz:0x2fe08a},
+        objetivo:'Entre, pegue a <b>Diadema da Condessa</b> e suma sem ser visto.',
+        intro:'Noite fechada. Um baile de gala, dois seguranças, e a <b>Diadema da Condessa</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
+        dicaInicio:'A gala tem dois seguranças em patrulhas cruzadas. A diadema fica no fundo do salão — e os convidados dançando no salão podem te esconder na multidão.',
+        textoVitoria:'Você sumiu na noite com a Diadema da Condessa. A gala só vai perceber de manhã.',
+        guarda:[-7,-4],
+        guarda2:[3.5,2.5],
+        waypoints:[[-7,-4],[7,-4],[7,3],[-7,3]],
+        waypoints2:[[3.5,2.5],[-3.5,2.5],[-3.5,-2.5],[3.5,-2.5]],
+        quadrosDecor:[[-6.5,-7.95,0],[6.5,-7.95,0]],
+        itens:[
+          {id:'mascara-prata',tipo:'vitrine',forma:'mascara',cor:0xd8d8e0,nome:'Máscara de Prata',valor:210000,x:-5.5,z:-1.5},
+          {id:'pulseira-rubis',tipo:'vitrine',forma:'anel',cor:0xff2040,nome:'Pulseira de Rubis',valor:200000,x:5.5,z:-1.5},
+          {id:'brincos-esmeralda',tipo:'vitrine',forma:'dodecaedro',cor:0x2fe08a,nome:'Brincos de Esmeralda',valor:190000,x:-5.5,z:3.2},
+          {id:'colar-safiras',tipo:'vitrine',forma:'gota',cor:0x3f8cff,nome:'Colar de Safiras',valor:220000,x:5.5,z:3.2},
+          {id:'broche-diamante',tipo:'vitrine',forma:'broche',cor:0xd8ecff,nome:'Broche de Diamante',valor:180000,x:0,z:1.2}
         ]
       }
     };
@@ -831,6 +864,7 @@
       if(ALVO.waypoints2){ plano.patrulha2=pontosDe(ALVO.waypoints2); plano.caminho2=segmentos(ALVO.waypoints2); }
       if(ALVO.entradaServico&&ALVO.portaServico){ plano.portaServico=ponto(ALVO.portaServico.x,ALVO.portaServico.z); }
       if(ALVO.corredor){ plano.corredor={left:13.33, top:7.69, width:1.67, height:44.23}; }
+      if(ALVO.convidados){ plano.convidados=ALVO.convidados.map(function(cv){ return ponto(cv.x,cv.z); }); }
       return plano;
     }
     /* ================= MODO DESAFIO =================
@@ -1146,6 +1180,12 @@
         pedra(new THREE.CylinderGeometry(0.15,0.15,0.05,20),0,0.05,0);
         var aroF=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.014,8,28),std(0xd8b45a,0.25,1));
         aroF.rotation.x=Math.PI/2; aroF.position.set(0,0.075,0); aroF.castShadow=true; gema.add(aroF);
+      } else if(forma==='mascara'){ /* máscara de prata: toro achatado + 2 olhos escuros + detalhe na testa */
+        var toroM=pedra(new THREE.TorusGeometry(0.22,0.07,12,28),0,0,0); toroM.scale.set(1.2,1,0.55);
+        var matOlho=std(0x11111a,0.5,0.1);
+        var olhoM1=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8),matOlho); olhoM1.position.set(-0.11,0.03,0.09); olhoM1.scale.set(1.4,0.7,0.5); gema.add(olhoM1);
+        var olhoM2=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8),matOlho); olhoM2.position.set(0.11,0.03,0.09); olhoM2.scale.set(1.4,0.7,0.5); gema.add(olhoM2);
+        pedra(new THREE.OctahedronGeometry(0.055),0,0.16,0.08);
       } else if(forma==='dado'){ /* dado de ouro: cubo + 7 pontos escuros (5 na frente, 2 em cima) */
         pedra(new THREE.BoxGeometry(0.3,0.3,0.3),0,0,0);
         var matPonto=std(0x1a1a22,0.6,0);
@@ -1206,6 +1246,10 @@
       }
       else if(forma==='fichas'){ /* base escura + pino curto de latão (como o anel) */
         box(0.34,0.1,0.22,std(0x1a1420,0.7,0),0,0.98,0,g);
+        cyl(0.04,0.05,0.12,brassMat,0,1.08,0,g,10);
+      }
+      else if(forma==='mascara'){ /* base escura + pino de latão (como o anel) */
+        box(0.4,0.1,0.26,std(0x1a1420,0.7,0),0,0.98,0,g);
         cyl(0.04,0.05,0.12,brassMat,0,1.08,0,g,10);
       }
       else if(forma==='dado'){ /* coluna baixa escura (como o vaso) */
@@ -1315,6 +1359,22 @@
         var angSf=si2===0?Math.PI/2:-Math.PI/2;
         var safT=new THREE.Mesh(new THREE.OctahedronGeometry(0.05),std(0x3f8cff,0.1,0.2,0x3f8cff,1.2));
         safT.position.set(Math.sin(angSf)*0.32,0,Math.cos(angSf)*0.32); necklace.add(safT);
+      }
+    } else if(ALVO.alvo.tipo==='diadema'){
+      var ouroDi=std(0xd8b45a,0.25,1);
+      var bandaDi=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.35,0.16,24,1,true),ouroDi); bandaDi.castShadow=true; necklace.add(bandaDi);
+      var aroDi=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.028,10,32),ouroDi); aroDi.rotation.x=Math.PI/2; aroDi.position.set(0,0.08,0); aroDi.castShadow=true; necklace.add(aroDi);
+      for(var di=0;di<5;di++){ /* 5 pontas cônicas douradas ao redor da banda */
+        var angDi=di/5*Math.PI*2;
+        var pontaDi=new THREE.Mesh(new THREE.ConeGeometry(0.055,0.18,8),ouroDi);
+        pontaDi.position.set(Math.sin(angDi)*0.33,0.17,Math.cos(angDi)*0.33); pontaDi.castShadow=true; necklace.add(pontaDi);
+      }
+      ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.11),std(0x2fe08a,0.1,0.2,0x2fe08a,1.4));
+      ruby.position.set(0,0,0.33); necklace.add(ruby);
+      for(var dsi=0;dsi<2;dsi++){ /* 2 diamantes pequenos nas laterais da banda */
+        var angDsi=dsi===0?Math.PI/2:-Math.PI/2;
+        var diaDi=new THREE.Mesh(new THREE.OctahedronGeometry(0.05),std(0xd8ecff,0.1,0.2,0xd8ecff,1.2));
+        diaDi.position.set(Math.sin(angDsi)*0.34,0,Math.cos(angDsi)*0.34); necklace.add(diaDi);
       }
     } else if(ALVO.alvo.tipo==='cetro'){
       var ouroCe=std(0xd8b45a,0.25,1);
@@ -1559,6 +1619,36 @@
     var camConeMat=new THREE.MeshBasicMaterial({color:0xffc861,transparent:true,opacity:0.10,depthWrite:false,side:THREE.DoubleSide});
     var camCone=new THREE.Mesh(coneFan(CAM_DIST,CAM_HALF),camConeMat); camCone.position.set(0,0.12-3.4,0); camCone.renderOrder=5; camGroup.add(camCone);
     var camRot=0, camVendo=false;
+    /* ================= CONVIDADOS DANÇANDO — MULTIDÃO (ciclo 38, Gala de Máscaras) =================
+       Só na Gala: 4 convidados de terno colorido girando devagar num
+       círculo pequeno no salão. Eles não vigiam, não perseguem, não
+       bloqueiam movimento nem visão (nenhum obstáculo, nenhum cone).
+       Perto de um deles (<1.6u) durante o roubo furtivo, a taxa de
+       detecção (segurança e câmera) cai pela metade — o chip NA
+       MULTIDÃO acende. No alarme e escondido, a multidão não vale. */
+    var CONVIDADOS_CFG=(ALVO.convidados||[]);
+    var convidadosDancando=[];
+    CONVIDADOS_CFG.forEach(function(cv){
+      var h=humanoid({suit:cv.cor,pants:0x101018,accent:cv.cor});
+      h.group.position.set(cv.x,0,cv.z);
+      convidadosDancando.push({cfg:cv,parts:h,x:cv.x,z:cv.z});
+    });
+    var naMultidao=false;
+    function posicaoConvidado(cv,t){
+      var ang=t*cv.vel+cv.fase;
+      return {x:cv.x+Math.cos(ang)*cv.raio, z:cv.z+Math.sin(ang)*cv.raio, ang:ang};
+    }
+    function convidadoPerto(t){
+      var best=null,bd=1e9,bx=0,bz=0;
+      for(var i=0;i<convidadosDancando.length;i++){
+        var cv=convidadosDancando[i];
+        var px=cv.x,pz=cv.z;
+        if(typeof t==='number'){ var pp=posicaoConvidado(cv.cfg,t); px=pp.x; pz=pp.z; }
+        var d=Math.hypot(P.x-px,P.z-pz);
+        if(d<bd){bd=d;best=cv;bx=px;bz=pz;}
+      }
+      return best?{distancia:bd,x:bx,z:bz}:null;
+    }
     /* ================= ESCONDERIJOS (ciclo 24) =================
        Duas cortinas de veludo por alvo, nas laterais do salão (x=±9,5;
        z=-1,5 na joalheria e no museu, z=-3,5 na galeria para a cortina
@@ -1635,7 +1725,8 @@
       camera:'Uma câmera de segurança! O cone amarelo dela também te vê — passe quando ela virar para o outro lado.',
       peso:'A bolsa está pesada! Cada joia na bolsa deixa você mais devagar — levar tudo paga mais, mas a fuga fica mais lenta.',
       viatura:'A viatura está chegando! Se ela bloquear a moto, a fuga acaba — corra sem parar.',
-      esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.'
+      esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
+      multidao:'Na multidão! Perto de um convidado dançando, você some no meio da festa — a detecção do segurança e da câmera cai pela metade.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -1643,7 +1734,7 @@
     function textoDisfarce(){
       var d=ALVO.disfarce;
       var t='Disfarçado de '+d.rotulo+'! De longe ele acha que você é da casa — de perto, ainda desconfia.';
-      if(d.parado<1) t+=' Parado, admirando uma obra, ninguém desconfia de você.';
+      if(d.parado<1) t+=(d.textoParado||' Parado, ninguém desconfia de você.');
       if(d.perto>=0.5) t+=' Mas de perto os seguranças conhecem os guias de verdade.';
       return t;
     }
@@ -1663,6 +1754,7 @@
     var detWrap=document.getElementById('detectWrap'), detBar=document.getElementById('detectBar'), vig=document.getElementById('vig'), detLabel=document.getElementById('detectLabel');
     var chipC=document.getElementById('chipCrouch'), chipD=document.getElementById('chipDisguise');
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
+    var chipM=document.getElementById('chipMultidao');
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise');
     /* o botão DISFARCE e o "Como jogar" mostram o disfarce deste alvo (vendedor, visitante ou guia), não um funcionário genérico */
     var btnDisguiseSub=document.getElementById('btnDisguiseSub'); if(btnDisguiseSub) btnDisguiseSub.textContent='vira '+ALVO.disfarce.rotulo; var howtoDisfarceNome=document.getElementById('howtoDisfarceNome'); if(howtoDisfarceNome) howtoDisfarceNome.textContent=ALVO.disfarce.rotulo;
@@ -1783,11 +1875,12 @@
       {alvo:'mansao', n:4, titulo:'A Mansão do Colecionador', historia:'A primeira grande operação: a mansão do colecionador mais rico da cidade guarda o Ovo Fabergé — dois seguranças, uma volta interna e um dos maiores botins da cidade.', principalTxt:'Roubar o Ovo Fabergé', lateralPlural:'peças da coleção'},
       {alvo:'cassino', n:5, titulo:'O Cassino Fortuna', historia:'A segunda grande operação: o Cassino Fortuna guarda o Diamante da Fortuna — dois seguranças, uma volta interna no corredor central e um dos maiores botins da cidade.', principalTxt:'Roubar o Diamante da Fortuna', lateralPlural:'peças do cassino'},
       {alvo:'hotel', n:6, titulo:'O Hotel Majestic', historia:'A terceira grande operação: o Hotel Majestic guarda a Tiara da Duquesa — dois seguranças, uma porta de serviço nos fundos e um dos maiores botins da cidade.', principalTxt:'Roubar a Tiara da Duquesa', lateralPlural:'peças do hotel'},
-      {alvo:'trem', n:7, titulo:'O Expresso da Meia-Noite', historia:'A quarta grande operação: o Expresso da Meia-Noite transporta o Cetro Real — dois seguranças, um corredor escondido atrás da divisória e o maior botim da cidade.', principalTxt:'Roubar o Cetro Real', lateralPlural:'peças do trem'}
+      {alvo:'trem', n:7, titulo:'O Expresso da Meia-Noite', historia:'A quarta grande operação: o Expresso da Meia-Noite transporta o Cetro Real — dois seguranças, um corredor escondido atrás da divisória e um dos maiores botins da cidade.', principalTxt:'Roubar o Cetro Real', lateralPlural:'peças do trem'},
+      {alvo:'gala', n:8, titulo:'A Gala de Máscaras', historia:'A quinta grande operação: a Gala de Máscaras guarda a Diadema da Condessa — dois seguranças, convidados dançando no salão e o maior botim da cidade.', principalTxt:'Roubar a Diadema da Condessa', lateralPlural:'peças da gala'}
     ];
     function capituloDe(alvoId){ for(var i=0;i<CAPITULOS.length;i++) if(CAPITULOS[i].alvo===alvoId) return CAPITULOS[i]; return null; }
     function capituloVazio(){ return {vitorias:0,principal:false,fantasma:false,limpa:false,relampago:false}; }
-    function capitulosPadrao(){ return {joalheria:capituloVazio(),galeria:capituloVazio(),museu:capituloVazio(),mansao:capituloVazio(),cassino:capituloVazio(),hotel:capituloVazio(),trem:capituloVazio()}; }
+    function capitulosPadrao(){ return {joalheria:capituloVazio(),galeria:capituloVazio(),museu:capituloVazio(),mansao:capituloVazio(),cassino:capituloVazio(),hotel:capituloVazio(),trem:capituloVazio(),gala:capituloVazio()}; }
     /* Higieniza um capítulo salvo: vitorias vira inteiro >= 0 e os
        objetivos só valem se forem booleanos de verdade; qualquer outra
        coisa volta ao padrão daquele campo, sem perder o resto do save. */
@@ -1802,7 +1895,7 @@
     function sanitizarCapitulos(d){
       var out=capitulosPadrao();
       if(d&&typeof d==='object'&&!Array.isArray(d)){
-        ['joalheria','galeria','museu','mansao','cassino','hotel','trem'].forEach(function(id){ out[id]=sanitizarCapitulo(d[id]); });
+        ['joalheria','galeria','museu','mansao','cassino','hotel','trem','gala'].forEach(function(id){ out[id]=sanitizarCapitulo(d[id]); });
       }
       return out;
     }
@@ -2067,6 +2160,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:38, data:'09/12', titulo:'Gala de Máscaras — a quinta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: a Gala de Máscaras, um baile de gala com 2 seguranças em patrulhas cruzadas e a Diadema da Condessa de R$ 1.600.000, com 5 peças da gala em vitrine (Máscara de Prata, Pulseira de Rubis, Brincos de Esmeralda, Colar de Safiras e Broche de Diamante). Destrava no Nível 8 de ladrão. O roubo completo vale R$ 2.600.000, o maior botim do jogo. Novidade de verdade: os convidados dançando no salão — perto deles você some no meio da multidão e a detecção cai pela metade (o chip NA MULTIDÃO acende no HUD). O disfarce lá dentro é de Convidado, a 12ª missão é A Diadema da Condessa e o Capítulo 8 acompanha seus objetivos. O catálogo agora tem 48 peças.'},
       {ciclo:37, data:'09/12', titulo:'Expresso da Meia-Noite — a quarta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Expresso da Meia-Noite, um trem de luxo com 2 seguranças em patrulhas cruzadas e o Cetro Real de R$ 1.400.000, com 5 peças do trem em vitrine (Anel do Barão, Relógio do Condutor, Colar da Passageira, Cálice de Prata e Caixa de Charutos de Ouro). Destrava no Nível 7 de ladrão. O roubo completo vale R$ 2.250.000, o maior botim do jogo. Novidade de verdade: o corredor do trem — uma divisória com portas de compartimento esconde você da patrulha; ande por ele e saia pelos fundos, perto do cetro. O disfarce lá dentro é de Condutor, a 11ª missão é O Cetro Real e o Capítulo 7 acompanha seus objetivos. O catálogo agora tem 42 peças, e o Mapa da Noite foi redesenhado para caber os 7 alvos sem cortar nenhum pino.'},
       {ciclo:36, data:'09/12', titulo:'Hotel Majestic — a terceira grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Hotel Majestic, com 2 seguranças em patrulhas cruzadas e a Tiara da Duquesa de R$ 1.200.000, com 5 peças do hotel em vitrine (Colar de Pérolas, Relógio de Bolso de Platina, Brincos de Diamante, Vaso de Porcelana Azul e Caixa de Joias de Ouro). Destrava no Nível 6 de ladrão. O roubo completo vale R$ 1.900.000, o maior botim do jogo. Novidade de verdade: a porta de serviço — no hotel você escolhe entrar pela frente ou pelos fundos, começando perto da Tiara. O disfarce lá dentro é de Camareiro, a 10ª missão é A Tiara da Duquesa e o Capítulo 6 acompanha seus objetivos. O catálogo agora tem 36 peças.'},
       {ciclo:35, data:'09/12', titulo:'Cassino Fortuna — a segunda grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Cassino Fortuna, com 2 seguranças em patrulhas cruzadas (um no retângulo do salão, outro numa volta interna pelo corredor central) e o Diamante da Fortuna de R$ 1.000.000, com 5 peças do cassino em vitrine (Fichas de Platina, Pulseira de Diamantes, Baralho de Ouro, Taça de Cristal e Dado de Ouro). Destrava no Nível 5 de ladrão. O roubo completo vale R$ 1.600.000, o maior botim do jogo. O disfarce lá dentro é de Croupier, a 9ª missão é O Diamante da Fortuna e o Capítulo 5 acompanha seus objetivos. O catálogo agora tem 30 peças.'},
@@ -2159,7 +2253,8 @@
       {id:'ovo-faberge', nome:'O Ovo Fabergé', desc:'Complete um roubo na Mansão do Colecionador.', recompensa:100000, xp:250},
       {id:'diamante-fortuna', nome:'O Diamante da Fortuna', desc:'Complete um roubo no Cassino Fortuna.', recompensa:120000, xp:300},
       {id:'tiara-duquesa', nome:'A Tiara da Duquesa', desc:'Complete um roubo no Hotel Majestic.', recompensa:140000, xp:350},
-      {id:'cetro-real', nome:'O Cetro Real', desc:'Complete um roubo no Expresso da Meia-Noite.', recompensa:160000, xp:400}
+      {id:'cetro-real', nome:'O Cetro Real', desc:'Complete um roubo no Expresso da Meia-Noite.', recompensa:160000, xp:400},
+      {id:'diadema-condessa', nome:'A Diadema da Condessa', desc:'Complete um roubo na Gala de Máscaras.', recompensa:180000, xp:450}
     ];
     function condicaoMissao(id,r){
       if(id==='primeiro-passo') return true;
@@ -2173,6 +2268,7 @@
       if(id==='diamante-fortuna') return r.alvo==='cassino';
       if(id==='tiara-duquesa') return r.alvo==='hotel';
       if(id==='cetro-real') return r.alvo==='trem';
+      if(id==='diadema-condessa') return r.alvo==='gala';
       return false;
     }
     var CONQUISTAS=[
@@ -2279,7 +2375,7 @@
     function catalogoTotalRoubado(){ var t=0; Object.keys(save.catalogo).forEach(function(id){ t+=save.catalogo[id].total||0; }); return t; }
     function registrarNoCatalogo(estilo){ lootItems.forEach(function(it){ if(!it.id)return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; e.n++; e.total+=it.value; if(estilo>e.estilo)e.estilo=estilo; save.catalogo[it.id]=e; }); }
     function atualizarBadgeCatalogo(){ var b=document.getElementById('catalogoBadge'); if(b)b.textContent=catalogoUnicos()+'/'+itensCatalogo().length; }
-    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis'],['catalogoMansao','Mansão do Colecionador'],['catalogoCassino','Cassino Fortuna'],['catalogoHotel','Hotel Majestic'],['catalogoTrem','Expresso da Meia-Noite']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
+    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis'],['catalogoMansao','Mansão do Colecionador'],['catalogoCassino','Cassino Fortuna'],['catalogoHotel','Hotel Majestic'],['catalogoTrem','Expresso da Meia-Noite'],['catalogoGala','Gala de Máscaras']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
     function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
     /* ================= CASA DO FANTASMA (ciclo 28) =================
        A casa vira base de verdade: tocar nela no Mapa da Noite abre este
@@ -2312,9 +2408,10 @@
         mapa.appendChild(porPct(el('plano-moto'),plano.moto));
         if(plano.portaServico) mapa.appendChild(porPct(el('plano-servico'),plano.portaServico));
         if(plano.corredor){ var corr=el('plano-corredor'); corr.style.left=plano.corredor.left+'%'; corr.style.top=plano.corredor.top+'%'; corr.style.width=plano.corredor.width+'%'; corr.style.height=plano.corredor.height+'%'; mapa.appendChild(corr); }
+        if(plano.convidados) plano.convidados.forEach(function(p){ mapa.appendChild(porPct(el('plano-convidado'),p)); });
       }
       var legEl=document.getElementById('planoLegenda');
-      if(legEl) legEl.textContent='◆ ouro: o alvo · ● colorido: joia lateral · linha dourada: patrulha do segurança · amarelo: câmera · ○ escuro: esconderijo · retângulo dourado: a moto'+(plano.portaServico?' · ▪ contorno dourado: porta de serviço':'')+(plano.corredor?' · ▮ faixa escura: corredor do trem':'');
+      if(legEl) legEl.textContent='◆ ouro: o alvo · ● colorido: joia lateral · linha dourada: patrulha do segurança · amarelo: câmera · ○ escuro: esconderijo · retângulo dourado: a moto'+(plano.portaServico?' · ▪ contorno dourado: porta de serviço':'')+(plano.corredor?' · ▮ faixa escura: corredor do trem':'')+(plano.convidados?' · ✦ dourado: convidado dançando':'');
       var check=document.getElementById('planoChecklist');
       if(check){
         while(check.firstChild) check.removeChild(check.firstChild);
@@ -2328,6 +2425,7 @@
         ];
         if(ALVO.entradaServico) linhas.push(['Entrada', entradaId==='servico'?'Porta de serviço (fundos)':'Porta da frente']);
         if(ALVO.corredor) linhas.push(['Corredor do trem','Esconde você da patrulha — entre pela frente, saia pelos fundos']);
+        if(ALVO.convidados) linhas.push(['Convidados','4 convidados dançando — perto deles, a detecção cai pela metade']);
         linhas.forEach(function(l){
           var row=document.createElement('div'); row.className='save-row';
           var sp=document.createElement('span'); sp.textContent=l[0];
@@ -2654,6 +2752,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       var chipEnt=document.getElementById('chipEntrada');
       if(chipEnt) chipEnt.classList.toggle('on',!!(ALVO.entradaServico&&entradaId==='servico'));
       chipC.classList.remove('on'); chipD.classList.remove('on');
+      naMultidao=false; if(chipM) chipM.classList.remove('on');
       escondido=false; veuMat.opacity=0; veuEscond.visible=false; /* ciclo 24: o roubo novo começa fora do esconderijo */
       if(chipE)chipE.classList.remove('near'); if(chipH)chipH.classList.remove('on');
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
@@ -2741,7 +2840,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
       get entrada(){return entradaId;}, get entradaServico(){return ALVO.entradaServico===true;}, get corredor(){return ALVO.corredor===true;}, get portaServico(){return ALVO.portaServico?{x:ALVO.portaServico.x,z:ALVO.portaServico.z}:null;}, get chipEntrada(){var e=document.getElementById('chipEntrada'); return e?e.classList.contains('on'):false;},
-      get disfarce(){ return {nome:ALVO.disfarce.nome, rotulo:ALVO.disfarce.rotulo, terno:ALVO.disfarce.terno, longe:ALVO.disfarce.longe, perto:ALVO.disfarce.perto, pertoLuxo:ALVO.disfarce.pertoLuxo, parado:ALVO.disfarce.parado}; },
+      get disfarce(){ return {nome:ALVO.disfarce.nome, rotulo:ALVO.disfarce.rotulo, terno:ALVO.disfarce.terno, longe:ALVO.disfarce.longe, perto:ALVO.disfarce.perto, pertoLuxo:ALVO.disfarce.pertoLuxo, parado:ALVO.disfarce.parado, textoParado:ALVO.disfarce.textoParado}; },
+      get convidados(){ return convidadosDancando.map(function(c){ return {x:c.cfg.x,z:c.cfg.z,cor:c.cfg.cor,raio:c.cfg.raio,vel:c.cfg.vel,fase:c.cfg.fase,atualX:c.x,atualZ:c.z}; }); }, get naMultidao(){ return naMultidao; }, get chipMultidao(){ var e=document.getElementById('chipMultidao'); return e?e.classList.contains('on'):false; }, convidadoPerto:convidadoPerto,
       get disfarceVisual(){ return {ativo:P.disguise, terno:player.suitMat.color.getHex(), avental:playerApron.visible, gravata:playerTie.visible, cartola:player.hat.visible, mascara:player.mascara?player.mascara.visible:null, cachecol:player.cachecol?player.cachecol.visible:null}; },
       get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor,tipo:ALVO.alvo.tipo}; },
       get waypoints(){ return WAYPOINTS; },
@@ -2761,7 +2861,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         cumprirContrato:cumprirContrato, bonusContrato:bonusContrato, contratoAtivo:contratoAtivo, escolherContrato:escolherContrato, mostrarCapitulo:mostrarCapitulo, fecharCapitulo:fecharCapitulo, quadroPersonagens:quadroPersonagens, mostrarQuadro:mostrarQuadro, fecharQuadro:fecharQuadro, textoContrato:textoContrato,
         capituloDe:capituloDe, capituloFeitos:capituloFeitos, capitulosTotal:capitulosTotal, sanitizarCapitulos:sanitizarCapitulos, mostrarCapitulos:mostrarCapitulos, fecharCapitulos:fecharCapitulos, atualizarBadgeCapitulos:atualizarBadgeCapitulos,
         intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
-        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
+        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto, convidadoPerto:convidadoPerto, posicaoConvidado:posicaoConvidado,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -3039,6 +3139,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var rateG=taxaVisao(G); if(TEM2) rateG=Math.max(rateG,taxaVisao(G2));
         var rateC=taxaCamera();
         if(escondido){ rateG=0; rateC=0; } /* ciclo 24: atrás da cortina, ninguém vê o ladrão */
+        /* Multidão (ciclo 38): perto de um convidado dançando (<1.6u), sem estar escondido, a detecção cai pela metade. */
+        naMultidao=false;
+        if(!escondido&&convidadosDancando.length){ var cpM=convidadoPerto(t); if(cpM&&cpM.distancia<1.6) naMultidao=true; }
+        if(naMultidao){ rateG*=0.5; rateC*=0.5; mostrarDica('multidao'); }
+        if(chipM) chipM.classList.toggle('on',naMultidao);
         var rate=Math.max(rateG,rateC);
         camVendo=rateC>0;
         if(rateC>0&&rateG===0) mostrarDica('camera');
@@ -3059,6 +3164,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(detection>70) drawMark('!','#ff4d4d'); else if(detection>25||G.mode==='investigate') drawMark('?','#ffd76b'); else drawMark('','rgba(0,0,0,0)');
         if(TEM2){ if(detection>70) drawMark2('!','#ff4d4d'); else if(detection>25||G2.mode==='investigate') drawMark2('?','#ffd76b'); else drawMark2('','rgba(0,0,0,0)'); }
       } else if(state==='alarm'){
+        naMultidao=false; if(chipM) chipM.classList.remove('on');
         detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d'); if(TEM2) drawMark2('!','#ff4d4d');
         var pulse=(Math.sin(t*6.2)*0.5+0.5);
         keySpot.color.setHSL(0,0.9,0.5+0.18*pulse); keySpot.intensity=2.3+1.3*pulse;
@@ -3076,6 +3182,17 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         }
         if(viaAtiva){ var faseV=Math.floor(t*4)%2===0; luzVermelhaMat.emissiveIntensity=faseV?2.2:0.25; luzAzulMat.emissiveIntensity=faseV?0.25:2.2; }
       }
+
+      /* Convidados dançando (ciclo 38): giram devagar num círculo pequeno. */
+      convidadosDancando.forEach(function(cv){
+        var pos=posicaoConvidado(cv.cfg,t);
+        cv.x=pos.x; cv.z=pos.z;
+        cv.parts.group.position.set(pos.x,0,pos.z);
+        cv.parts.group.rotation.y=-pos.ang+Math.PI;
+        var swc=Math.sin(t*3+cv.cfg.fase)*0.25;
+        cv.parts.legL.rotation.x=swc; cv.parts.legR.rotation.x=-swc;
+        cv.parts.armL.rotation.x=-swc*0.7; cv.parts.armR.rotation.x=swc*0.7;
+      });
 
       /* ambient animation */
       necklace.rotation.y+=dt*0.9; ruby.rotation.y+=dt*1.6;
