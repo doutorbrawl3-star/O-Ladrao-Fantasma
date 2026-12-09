@@ -25,6 +25,8 @@ O jogo guarda o progresso no navegador: a carteira (R$ dos roubos concluídos), 
 
 A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 5 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto) e **Moto Turbinada** (R$ 150.000, fuga mais rápida e perseguição mais lenta). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
 
+A placa da fachada "JOALHERIA LUAR" some suavemente quando a câmera está fora da loja, no começo do roubo, para não cruzar a tela do celular — e volta quando a câmera entra no salão. No menu inicial ela aparece normal.
+
 ## Jogar
 
 Abra o `index.html` no navegador, ou jogue pela página publicada no GitHub Pages.
