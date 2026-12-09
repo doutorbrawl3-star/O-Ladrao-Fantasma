@@ -307,6 +307,7 @@
         <div class="btn-row">
           <button class="gbtn" id="btnCrouch">ABAIXAR<small>anda quieto</small></button>
           <button class="gbtn" id="btnDisguise">DISFARCE<small id="btnDisguiseSub">vira funcionário</small></button>
+          <button class="gbtn" id="btnIsca" style="display:none">ISCA<small>3 por noite</small></button>
         </div>
       </div>
     </div>
@@ -322,6 +323,7 @@
           <b>Menu simples</b> — o menu mostra só o essencial: mapa, desafio, COMEÇAR e MAIS. Loja, missões, capítulos, catálogo e novidades moram atrás do MAIS<br />
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é <span id="howtoDisfarceNome">funcionário</span><br />
+          <b>Isca Sonora</b> — gadget da loja (R$ 120.000): jogue uma moeda que tilinta com o botão ISCA ou a tecla Q — o segurança larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite<br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
           <b>Esconderijo</b> — atrás das cortinas escuras nas laterais, ninguém te vê e a suspeita some rápido; espere o segurança passar<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
@@ -348,7 +350,7 @@
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Modo livre</b> — ande pela rua à noite, sem alarme e sem guarda. Pilote a moto de verdade e entre na casa pela porta da rua<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
-          No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
+          No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca
         </div>
         <div class="save-head" style="margin-top:14px">MAPA DA NOITE</div>
         <div id="mapaNoite">
@@ -384,7 +386,7 @@
               <div><b id="svTempo">—</b><small>MELHOR TEMPO</small></div>
               <div><b id="svJoias">0</b><small>JOIAS</small></div>
               <div><b id="svPegos">0</b><small>PEGOS</small></div>
-              <div><b id="svGadgets">0/6</b><small>GADGETS</small></div>
+              <div><b id="svGadgets">0/7</b><small>GADGETS</small></div>
               <div><b id="svMissoes">0/13</b><small>MISSÕES</small></div>
               <div><b id="svCatalogo">0/54</b><small>CATÁLOGO</small></div>
               <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
@@ -1661,6 +1663,15 @@
     var motoRing=new THREE.Mesh(new THREE.RingGeometry(1.15,1.4,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
     motoRing.rotation.x=-Math.PI/2; motoRing.position.set(4.5,0.03,12.5); scene.add(motoRing);
 
+    /* Isca Sonora (ciclo 44 — OPERAÇÃO LENDA, Etapa C): a moeda dourada que
+       cai tilintando e o anel que se expande no chão. Nenhuma luz nova —
+       só os dois meshes, escondidos até o arremesso. */
+    var iscaMoeda=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.04,20),std(0xd8b45a,0.3,0.9,0x8a6d2f,0.4));
+    iscaMoeda.visible=false; scene.add(iscaMoeda);
+    var iscaAnel=new THREE.Mesh(new THREE.RingGeometry(0.2,0.35,32),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+    iscaAnel.rotation.x=-Math.PI/2; iscaAnel.visible=false; scene.add(iscaAnel);
+    var iscasRestantes=3, iscaX=0, iscaZ=0, iscaT=0, iscaBtnUltimo='';
+
     /* Police car (ciclo 22): aparece na fuga se o jogador enrolar depois do
        alarme. Só materiais emissivos, nenhuma luz nova. */
     var VIA_CHEGA_EM=3.0; /* chaseTime em segundos, depois da graça de 1,6 s: a viatura sai ~4,6 s após o alarme */
@@ -2225,7 +2236,8 @@
       moto:'Você está na moto! Empurre o joystick para frente para acelerar e vire com os lados — suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto.',
       esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
       multidao:'Na multidão! Perto de um convidado dançando, você some no meio da festa — a detecção do segurança e da câmera cai pela metade.',
-      cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.'
+      cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.',
+      isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2256,7 +2268,7 @@
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
     var chipM=document.getElementById('chipMultidao');
     var chipMoto=document.getElementById('chipMoto');
-    var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise');
+    var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise'), btnIsca=document.getElementById('btnIsca');
     var btnDescer=document.getElementById('btnDescer');
     /* o botão DISFARCE e o "Como jogar" mostram o disfarce deste alvo (vendedor, visitante ou guia), não um funcionário genérico */
     var btnDisguiseSub=document.getElementById('btnDisguiseSub'); if(btnDisguiseSub) btnDisguiseSub.textContent='vira '+ALVO.disfarce.rotulo; var howtoDisfarceNome=document.getElementById('howtoDisfarceNome'); if(howtoDisfarceNome) howtoDisfarceNome.textContent=ALVO.disfarce.rotulo;
@@ -2566,7 +2578,7 @@
       document.getElementById('svTempo').textContent=save.melhorTempo>0?fmt(save.melhorTempo):'—';
       var jEl=document.getElementById('svJoias'); if(jEl)jEl.textContent=save.joias;
       var pEl=document.getElementById('svPegos'); if(pEl)pEl.textContent=save.pegos;
-      var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/6';
+      var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/7';
       var mEl=document.getElementById('svMissoes'); if(mEl&&typeof MISSOES!=='undefined')mEl.textContent=save.missoes.length+'/'+MISSOES.length;
       var cEl=document.getElementById('svCatalogo'); if(cEl)cEl.textContent=catalogoUnicos()+'/'+itensCatalogo().length;
       var dEl=document.getElementById('svDesafios'); if(dEl)dEl.textContent=(save.desafios||[]).length+'/3';
@@ -2594,6 +2606,7 @@
       {id:'manto',       nome:'Manto Sombrio',    preco:80000,  efeito:'O cone de visão do segurança te alcança 20% menos longe.'},
       {id:'bolsaMaior',  nome:'Bolsa Maior',      preco:90000,  efeito:'Cada joia na bolsa pesa metade: só 2% de velocidade por joia, 10% com a bolsa cheia.'},
       {id:'disfarceLuxo',nome:'Disfarce de Luxo', preco:100000, efeito:'O disfarce engana até de perto: ele só desconfia colado em você.'},
+      {id:'isca',        nome:'Isca Sonora',     preco:120000, efeito:'Jogue uma moeda que tilinta e atrai o segurança: ele larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite.'},
       {id:'moto',        nome:'Moto Turbinada',   preco:150000, efeito:'Na fuga, você corre mais rápido e o segurança persegue mais devagar.'}
     ];
     function temGadget(id){ return save.gadgets.indexOf(id)>=0; }
@@ -2664,6 +2677,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:44, data:'09/12', titulo:'Isca Sonora — o primeiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Isca Sonora por R$ 120.000: durante o roubo, toque no botão ISCA (ou na tecla Q) e uma moeda dourada cai tilintando 3 passos à sua frente — o segurança mais próximo larga a patrulha e vai conferir onde ela caiu, sem desconfiar de você. São 3 iscas por noite, e o botão mostra quantas restam. Se ninguém estiver perto o bastante para ouvir, a moeda tilinta à toa — jogue perto da ronda, não no vazio. A câmera não se distrai com a isca: ela continua varrendo o salão.'},
       {ciclo:43, data:'09/12', titulo:'Modo livre — a cidade é sua esta noite (nova direção do Isaac)', texto:'O menu ganhou o botão MODO LIVRE: a rua à noite fora de um roubo — sem guarda, sem alarme, sem timer, sem botim e sem XP, e sem tocar no seu progresso. Você nasce na rua olhando para a joalheria (que fica fechada — a parede da frente é sólida), anda pela rua inteira com o joystick ou o WASD e segue pela nova calçada leste até a porta da Casa do Fantasma. Perto da moto, o botão de ação vira MONTAR NA MOTO: pilote de verdade, até o fim da rua e de volta — ninguém te persegue, a viatura não vem e a detecção nunca sobe; o segurança só faz a patrulha dele. Perto da porta da casa, o botão vira ENTRAR NA CASA: você entra na Casa do Fantasma em 3D e sai pela porta de volta para a rua livre, não para o menu. O botão SAIR DO MODO LIVRE no topo volta ao menu quando você quiser. O roubo continua exatamente igual: depois do modo livre, COMEÇAR O ROUBO começa do zero.'},
       {ciclo:42, data:'09/12', titulo:'Moto dirigível — pilote a fuga', texto:'Chegar na moto não vence o roubo na hora mais: agora você monta nela e pilota de verdade pela rua — acelere, esterçe, freie e suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto; a viatura só bloqueia a moto antes de você montar. A Moto Turbinada deixa a fuga mais rápida. A rua ganhou mais postes e a chuva cobre o passeio inteiro.'},
       {ciclo:41, data:'09/12', titulo:'A Casa do Fantasma em 3D (nova direção do Isaac)', texto:'A casa virou um lugar de verdade no jogo: toque no pino da Casa do Fantasma no Mapa da Noite e você entra nela em 3D — anda pela sala com o joystick ou o WASD, em volta do tapete vermelho, com a luminária acesa no canto. Encoste nos móveis e toque no botão de ação: a Prateleira de Troféus mostra as gemas das peças principais dos 9 alvos — e cada gema só brilha se você já roubou aquela peça; o Quadro de Investigação tem os pinos de quem já conhece o Fantasma (o Sr. Corvo, a Mara, o Raposa e o Detetive Duarte); o Guarda-Roupa guarda os ternos dos disfarces que o seu nível de ladrão já desbloqueou; e a Mesa de Planejamento, com o mapa da cidade desenhado no tampo, abre o Plano do Roubo. Para sair, vá até a porta e toque em SAÍDA — ou use o botão SAIR DA CASA. Fechar o catálogo, o quadro ou o plano dentro da casa volta para a sala em 3D, não para o menu. O roubo continua exatamente igual.'},
@@ -3044,6 +3058,7 @@
       if(state==='sneak'||state==='alarm'){
         if(e.key.toLowerCase()==='c') toggleCrouch();
         if(e.key.toLowerCase()==='f') toggleDisguise();
+        if(e.key.toLowerCase()==='q') jogarIsca();
         if(e.key.toLowerCase()==='e'||e.key===' ') doAction();
       }
       if(state==='casa'&&(e.key.toLowerCase()==='e'||e.key===' ')) casaAcao();
@@ -3055,6 +3070,7 @@
     function bindBtn(el,fn){ el.addEventListener('pointerdown',function(e){ e.preventDefault(); ac(); fn(); }); }
     bindBtn(btnCrouch,function(){ toggleCrouch(); });
     bindBtn(btnDisguise,function(){ toggleDisguise(); });
+    bindBtn(btnIsca,function(){ jogarIsca(); });
     bindBtn(btnAction,function(){ if(state==='casa') casaAcao(); else if(state==='livre') livreAcao(); else doAction(); });
     bindBtn(btnDescer,function(){ descerMoto(); });
 
@@ -3148,6 +3164,51 @@ function barulho(x,z){
   var alvo=G, gd=Math.hypot(x-G.x,z-G.z); if(TEM2){ var gd2=Math.hypot(x-G2.x,z-G2.z); if(gd2<gd){ alvo=G2; gd=gd2; } } if(gd>=6)return; detection=Math.min(92,detection+22); alvo.mode='investigate'; alvo.invX=x; alvo.invZ=z; alvo.invScan=false; alvo.pause=0;
   mostrarDica('barulho');
   toast('A vitrine fez barulho… ele ouviu algo e vem conferir.',2200);
+}
+
+/* ================= ISCA SONORA (ciclo 44 — OPERAÇÃO LENDA, Etapa C) =================
+   O 7º gadget da loja: uma moeda dourada que cai tilintando 3u à frente do
+   ladrão. O segurança mais próximo (menos de 6u, o mesmo alcance do barulho
+   da vitrine) larga a patrulha e vai conferir onde ela caiu — modo
+   'investigate', igual ao do barulho — mas SEM subir a detecção: ele ouviu
+   a moeda, não você. Sem guarda por perto, a moeda tilinta à toa e a isca
+   é gasta mesmo assim. A câmera de segurança não se distrai com a isca.
+   São 3 iscas por noite; o botão ISCA mostra quantas restam. */
+function jogarIsca(){
+  if(state!=='sneak') return false;
+  if(!temGadget('isca')) return false;
+  if(iscasRestantes<=0){ toast('Sem iscas nesta noite — só 3 por noite.',2200); return false; }
+  iscasRestantes--;
+  var tx=P.x+Math.sin(P.rot)*3, tz=P.z+Math.cos(P.rot)*3;
+  var res=collide(tx,tz,0.2,P.z);
+  iscaX=res.x; iscaZ=res.z; iscaT=2;
+  iscaMoeda.position.set(iscaX,0.12,iscaZ); iscaMoeda.visible=true;
+  iscaAnel.position.set(iscaX,0.04,iscaZ); iscaAnel.scale.set(1,1,1); iscaAnel.material.opacity=0.9; iscaAnel.visible=true;
+  tone(1568,.09,'sine',.12,0); tone(2093,.09,'sine',.12,.07); tone(1568,.14,'sine',.12,.14);
+  var alvo=G, gd=Math.hypot(iscaX-G.x,iscaZ-G.z);
+  if(TEM2){ var gd2=Math.hypot(iscaX-G2.x,iscaZ-G2.z); if(gd2<gd){ alvo=G2; gd=gd2; } }
+  if(gd<6){
+    alvo.mode='investigate'; alvo.invX=iscaX; alvo.invZ=iscaZ; alvo.invScan=false; alvo.pause=0;
+    toast('A isca tilintou — ele vai conferir o barulho.',2200);
+  } else {
+    toast('A isca tilintou, mas ninguém ouviu…',2200);
+  }
+  mostrarDica('isca');
+  atualizarBotaoIsca();
+  return true;
+}
+/* O botão ISCA só aparece no roubo furtivo e com o gadget comprado; o
+   rótulo mostra quantas iscas restam e o botão apaga (locked) quando
+   acabam. A guarda iscaBtnUltimo evita reescrever o rótulo sem mudança. */
+function atualizarBotaoIsca(){
+  var mostrar=(state==='sneak'&&temGadget('isca'));
+  var chave=mostrar?('n'+iscasRestantes):'off';
+  if(chave===iscaBtnUltimo)return;
+  iscaBtnUltimo=chave;
+  if(!mostrar){ btnIsca.style.display='none'; return; }
+  btnIsca.style.display='';
+  btnIsca.innerHTML='ISCA<small>'+(iscasRestantes>0?(iscasRestantes+' por noite'):'sem iscas')+'</small>';
+  btnIsca.classList.toggle('locked',iscasRestantes<=0);
 }
 function waypointMaisProximoDe(st,wps){
   var bi=0, bd=1e9;
@@ -3348,6 +3409,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(cofreDisco)cofreDisco.rotation.z=0;
       if(cofreWrap)cofreWrap.classList.remove('show');
       reachT=0; flinchT=0; snapT=0; /* ciclo 14: zera os temporizadores de animação */
+      iscasRestantes=3; iscaT=0; iscaMoeda.visible=false; iscaAnel.visible=false; atualizarBotaoIsca(); /* ciclo 44: noite nova, 3 iscas de volta e moeda escondida */
       desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
@@ -3448,6 +3510,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get capitulos(){return save.capitulos;}, get capitulosLista(){return CAPITULOS;}, get capitulosTotal(){return capitulosTotal();},
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
+      get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
@@ -3494,6 +3557,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
+        jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
@@ -3656,6 +3720,18 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(reachT>0)reachT=Math.max(0,reachT-dt);
       if(flinchT>0)flinchT=Math.max(0,flinchT-dt);
       if(snapT>0)snapT=Math.max(0,snapT-dt);
+      /* Isca Sonora (ciclo 44): o botão reflete o estado todo frame e o
+         efeito visual da moeda dura 2 s — ela gira, o anel se expande de
+         1x a 4x e some, e os dois escondem no fim. */
+      atualizarBotaoIsca();
+      if(iscaT>0){
+        iscaT=Math.max(0,iscaT-dt);
+        iscaMoeda.rotation.y+=dt*9;
+        var iscaK=1-iscaT/2, iscaEsc=1+3*iscaK;
+        iscaAnel.scale.set(iscaEsc,iscaEsc,1);
+        iscaAnel.material.opacity=0.9*(iscaT/2);
+        if(iscaT<=0){ iscaMoeda.visible=false; iscaAnel.visible=false; }
+      }
       /* Chuva e relâmpago (ciclo 25): caem em todo estado — menu, roubo,
          fuga e fim de roubo. O clarão soma na luz hemisférica existente;
          o som da chuva fica mais alto na rua e abafado dentro da loja. */
