@@ -61,7 +61,7 @@ O jogo guarda o progresso no navegador: a carteira (R$ dos roubos concluídos), 
 
 ## Loja de gadgets
 
-A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 8 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Bolsa Maior** (R$ 90.000, cada joia lateral pesa só 2% em vez de 4%), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto), **Isca Sonora** (R$ 120.000, jogue uma moeda que tilinta e atrai o segurança — veja a seção Isca Sonora), **Moto Turbinada** (R$ 150.000, fuga a pé mais rápida, perseguição mais lenta — e a moto anda mais rápido: teto de 11,5 u/s em vez de 9) e **Visão de Fantasma** (R$ 160.000, enxergue os seguranças e o botim através das paredes — veja a seção Visão de Fantasma). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
+A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 9 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Bolsa Maior** (R$ 90.000, cada joia lateral pesa só 2% em vez de 4%), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto), **Isca Sonora** (R$ 120.000, jogue uma moeda que tilinta e atrai o segurança — veja a seção Isca Sonora), **Scanner de Rondas** (R$ 140.000, as rotas da patrulha aparecem desenhadas no chão do salão — veja a seção Scanner de Rondas), **Moto Turbinada** (R$ 150.000, fuga a pé mais rápida, perseguição mais lenta — e a moto anda mais rápido: teto de 11,5 u/s em vez de 9) e **Visão de Fantasma** (R$ 160.000, enxergue os seguranças e o botim através das paredes — veja a seção Visão de Fantasma). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
 
 A placa da fachada "JOALHERIA LUAR" some suavemente quando a câmera está fora da loja, no começo do roubo, para não cruzar a tela do celular — e volta quando a câmera entra no salão. No menu inicial ela aparece normal.
 
@@ -87,7 +87,7 @@ Cada joia lateral que você põe na bolsa deixa você **4% mais devagar** — at
 
 ## Calor da polícia
 
-Cada roubo vencido deixa a polícia mais atenta: o **calor** sobe 1 estrela (até 3) e os seguranças passam a patrulhar **8% mais rápido** e a te ver **10% mais rápido** por estrela — a câmera de segurança também. Ser pego esfria 1 estrela, e no menu inicial dá para pagar um **suborno de R$ 30.000 por estrela** para baixar o calor (o botão mostra o preço da próxima estrela e some quando não há calor). O painel de progresso mostra as estrelas (★★☆), o roubo mostra o chip **CALOR** no HUD, e a tela de fim de roubo avisa quando a polícia ficou mais atenta — ou quando o calor já está no máximo e só o suborno resolve. O calor dá um destino para a carteira depois que os 8 gadgets já foram comprados: roubar muito, e bem, tem um preço.
+Cada roubo vencido deixa a polícia mais atenta: o **calor** sobe 1 estrela (até 3) e os seguranças passam a patrulhar **8% mais rápido** e a te ver **10% mais rápido** por estrela — a câmera de segurança também. Ser pego esfria 1 estrela, e no menu inicial dá para pagar um **suborno de R$ 30.000 por estrela** para baixar o calor (o botão mostra o preço da próxima estrela e some quando não há calor). O painel de progresso mostra as estrelas (★★☆), o roubo mostra o chip **CALOR** no HUD, e a tela de fim de roubo avisa quando a polícia ficou mais atenta — ou quando o calor já está no máximo e só o suborno resolve. O calor dá um destino para a carteira depois que os 9 gadgets já foram comprados: roubar muito, e bem, tem um preço.
 
 ## Viatura na fuga
 
@@ -156,6 +156,10 @@ A primeira fatia da Etapa C: a loja vende a **Isca Sonora** por **R$ 120.000** �
 ## Visão de Fantasma (Operação Lenda — Etapa C)
 
 A segunda fatia da Etapa C: a loja vende a **Visão de Fantasma** por **R$ 160.000** — o 8º gadget do jogo, o mais caro. Durante o roubo furtivo, toque no botão **OLHO** no HUD (ou na tecla **V** no PC) e, por **6 segundos**, você enxerga os seguranças e o botim através das paredes: **marcadores dourados pulsantes** flutuam sobre cada segurança, sobre cada peça lateral que ainda não foi roubada e sobre o alvo principal, e um véu dourado cobre a tela. Depois, **12 segundos de recarga** — o botão mostra o tempo que falta e fica apagado. Use para planejar o caminho antes de andar: a visão não engana ninguém, só mostra onde está todo mundo. O alarme apaga a visão na hora — na fuga, corra. A dica da visão aparece uma só vez por save.
+
+## Scanner de Rondas (Operação Lenda — Etapa C)
+
+A terceira fatia da Etapa C: a loja vende o **Scanner de Rondas** por **R$ 140.000** — o 9º gadget do jogo. Depois de comprado, as **rotas da patrulha aparecem desenhadas no chão do salão**: uma linha dourada fecha o circuito que cada segurança anda, com um ponto dourado em cada parada da ronda — o segundo segurança tem a rota em laranja, um pouco mais alta, para não confundir com a do primeiro onde as duas se sobrepõem. As linhas aparecem no roubo furtivo, no modo livre e já na abertura, atrás do menu — e somem no alarme, na moto e na casa. É o gadget de planejar: olhe o chão, espere o guarda passar e cruze entre um e outro, nunca na frente dele. A dica do scanner aparece uma só vez por save, no início do primeiro roubo com o gadget.
 
 ## Novidades
 
