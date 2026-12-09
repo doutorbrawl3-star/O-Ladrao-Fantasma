@@ -8,7 +8,7 @@
     <title>O Ladrão Fantasma — Teste</title>
     <style>
       :root{
-        --gold:#d8b45a; --gold-bright:#f3d98b; --ink:#0a0d18; --panel:rgba(10,13,24,.82);
+        --gold:#d8b45a; --gold-bright:#f3d98b; --gold-dim:#8a6d2f; --ink:#0a0d18; --panel:rgba(10,13,24,.82);
         --line:rgba(216,180,90,.45); --txt:#f2ead2; --dim:#b9b29a; --red:#ff4d4d; --green:#7ee2a0;
       }
       *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -179,6 +179,23 @@
       #casaPin .g-efeito{ font-size:11px; color:var(--dim); }
       .casa-ico{ position:relative; width:24px; height:16px; background:var(--gold); border-radius:1px; }
       .casa-ico::before{ content:''; position:absolute; left:-5px; top:-11px; border-left:17px solid transparent; border-right:17px solid transparent; border-bottom:12px solid var(--gold-bright); }
+      /* ---------- Casa do Fantasma: Plano do Roubo (ciclo 28) ---------- */
+      #casaCard{ display:none; }
+      #planoMapa{ position:relative; width:100%; aspect-ratio:24/26; max-width:320px; margin:8px auto 4px; background:#0d1020; border:1px solid var(--gold-dim); border-radius:8px; overflow:hidden; }
+      .plano-sala{ position:absolute; border:1px solid #6b6f8f; background:#171b31; }
+      .plano-rua{ position:absolute; background:#0a0d18; }
+      .plano-porta{ position:absolute; background:var(--gold); }
+      .plano-caminho{ position:absolute; height:2px; background:rgba(212,175,55,.55); transform-origin:left center; }
+      .plano-caminho2{ position:absolute; height:2px; background:rgba(127,179,224,.6); transform-origin:left center; }
+      .plano-ponto{ position:absolute; width:10px; height:10px; border-radius:50%; transform:translate(-50%,-50%); }
+      .plano-alvo{ position:absolute; width:12px; height:12px; background:var(--gold-bright); transform:translate(-50%,-50%) rotate(45deg); }
+      .plano-patrulha{ position:absolute; width:6px; height:6px; border-radius:50%; background:#d4af37; transform:translate(-50%,-50%); }
+      .plano-camera{ position:absolute; width:10px; height:10px; border-radius:50%; background:#ffc861; transform:translate(-50%,-50%); }
+      .plano-esconderijo{ position:absolute; width:12px; height:12px; border-radius:50%; background:#0a0a12; border:1px solid var(--gold); transform:translate(-50%,-50%); }
+      .plano-guarda{ position:absolute; width:8px; height:8px; border-radius:50%; background:#7fb3e0; transform:translate(-50%,-50%); }
+      .plano-guarda2{ position:absolute; width:8px; height:8px; border-radius:50%; background:#e07f7f; transform:translate(-50%,-50%); }
+      .plano-moto{ position:absolute; width:12px; height:7px; background:var(--gold); border-radius:2px; transform:translate(-50%,-50%); }
+      #planoLegenda{ font-size:11px; color:var(--dim); margin-top:4px; line-height:1.5; }
       #missoesCard{ display:none; }
       #catalogoCard{ display:none; }
       #endMissoes{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
@@ -259,6 +276,7 @@
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
+          <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
         <div class="save-head" style="margin-top:14px">MAPA DA NOITE</div>
@@ -266,7 +284,7 @@
           <div id="alvoList"></div>
           <button id="casaPin" type="button"><span class="casa-ico"></span><div class="g-name">Casa do Fantasma</div><div class="g-efeito" id="casaInfo">Seu esconderijo</div></button>
         </div>
-        <div id="mapaLegenda">Toque num local do mapa para escolher onde roubar. A Casa do Fantasma é onde o botim fica guardado — toque nela para ver as peças roubadas.</div>
+        <div id="mapaLegenda">Toque num local do mapa para escolher onde roubar. A Casa do Fantasma é onde o botim fica guardado — toque nela para ver o plano do roubo e as peças roubadas.</div>
         <div class="save-head" style="margin-top:14px">MODO DESAFIO</div>
         <div id="desafioList"></div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
@@ -357,6 +375,23 @@
     </div>
 
     <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/18</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
+
+    <div class="card-veil" id="casaCard">
+      <div class="card">
+        <div class="sub">SUA BASE · O BOTIM FICA AQUI</div>
+        <h2>A Casa do Fantasma</h2>
+        <div class="rule"></div>
+        <div class="save-row save-main"><span>Botim guardado</span><b id="casaResumo">0/18 peças</b></div>
+        <div class="save-head" style="margin-top:14px">PLANO DO ROUBO — <span id="planoAlvoNome"></span></div>
+        <div id="planoMapa"></div>
+        <div id="planoLegenda">◆ ouro: o alvo · ● colorido: joia lateral · linha dourada: patrulha do segurança · amarelo: câmera · ○ escuro: esconderijo · retângulo dourado: a moto</div>
+        <div class="save-head" style="margin-top:14px">O QUE VOCÊ LEVA</div>
+        <div id="planoChecklist"></div>
+        <button class="big-btn" id="btnCasaRoubar">SAIR PARA O ROUBO</button>
+        <button class="big-btn ghost" id="btnCasaCatalogo">VER O BOTIM GUARDADO</button>
+        <button class="big-btn ghost" id="btnCasaBack">VOLTAR</button>
+      </div>
+    </div>
 
     <div id="errBox"></div>
 
@@ -592,6 +627,45 @@
         lista.appendChild(row);
       });
       var casaInfo=document.getElementById('casaInfo'); if(casaInfo) casaInfo.textContent=catalogoUnicos()+'/'+itensCatalogo().length+' peças guardadas · '+fmtR$(catalogoTotalRoubado());
+    }
+    /* ================= PLANO DO ROUBO (ciclo 28) =================
+       Função pura: devolve o plano do alvo selecionado em porcentagens
+       sobre o retângulo do mundo x de -12 a 12 e z de -9 a 17
+       (left = (x+12)/24*100, top = (z+9)/26*100), para desenhar a planta
+       no card da Casa do Fantasma. Não lê nem muda estado nenhum. */
+    function planoDoRoubo(){
+      function r2(n){ return Math.round(n*100)/100; }
+      function ponto(x,z){ return {left:r2((x+12)/24*100), top:r2((z+9)/26*100)}; }
+      function segmentos(wps){
+        var lista=[];
+        for(var i=0;i<wps.length;i++){
+          var a=wps[i], b=wps[(i+1)%wps.length];
+          var dx=b[0]-a[0], dz=b[1]-a[1];
+          lista.push({left:r2((a[0]+12)/24*100), top:r2((a[1]+9)/26*100), width:r2(Math.sqrt(dx*dx+dz*dz)/24*100), rot:r2(Math.atan2(dz,dx)*180/Math.PI)});
+        }
+        return lista;
+      }
+      function pontosDe(wps){ return wps.map(function(w){ return ponto(w[0],w[1]); }); }
+      var botim=ALVO.alvo.valor;
+      var itens=ALVO.itens.map(function(it){ botim+=it.valor; var p=ponto(it.x,it.z); return {left:p.left, top:p.top, cor:'#'+('000000'+it.cor.toString(16)).slice(-6)}; });
+      var plano={
+        alvo:ALVO.id, nome:ALVO.nome,
+        alvoPrincipal:{left:50, top:10.77},
+        camera:{left:50, top:4.23},
+        moto:{left:68.75, top:82.69},
+        guarda:ponto(ALVO.guarda[0],ALVO.guarda[1]),
+        patrulha:pontosDe(ALVO.waypoints),
+        caminho:segmentos(ALVO.waypoints),
+        itens:itens,
+        esconderijos:[ponto(-9.5,ALVO.escondZ), ponto(9.5,ALVO.escondZ)],
+        botimTotal:botim,
+        sala:{left:4.17, top:3.85, width:91.67, height:53.85},
+        porta:{left:43.75, top:57.69, width:12.5},
+        rua:{top:57.69, height:42.31}
+      };
+      if(ALVO.guarda2){ plano.guarda2=ponto(ALVO.guarda2[0],ALVO.guarda2[1]); }
+      if(ALVO.waypoints2){ plano.patrulha2=pontosDe(ALVO.waypoints2); plano.caminho2=segmentos(ALVO.waypoints2); }
+      return plano;
     }
     /* ================= MODO DESAFIO =================
        Item 13 do backlog [P6/C]: antes de começar o roubo, o jogador pode
@@ -1493,6 +1567,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:28, data:'09/12', titulo:'Plano do Roubo na Casa do Fantasma', texto:'A Casa do Fantasma agora é a sua base de verdade: toque na casa no mapa e veja o plano do roubo do alvo escolhido — a planta do lugar com a patrulha do segurança, as joias laterais, o alvo, a câmera, os esconderijos e a moto. Abaixo do plano, o que você leva: seus gadgets, o calor da polícia, o desafio e o botim total do alvo. Dá para sair para o roubo direto da casa.'},
       {ciclo:27, data:'09/12', titulo:'Mapa da Noite e Casa do Fantasma', texto:'O menu agora é um mapa da cidade à noite: os alvos são marcadores no mapa — toque num local para escolher onde roubar. E a Casa do Fantasma aparece no mapa: é onde o seu botim fica guardado. Toque na casa para ver as peças que você já roubou e quanto elas já renderam.'},
       {ciclo:26, data:'09/12', titulo:'Disfarce de cada alvo', texto:'O DISFARCE agora é o do lugar: na joalheria você vira vendedor (avental branco e gravata), na galeria vira visitante (terno marrom) e no museu vira guia (terno verde). A roupa muda na hora — sem cartola, sem máscara — e cada disfarce engana de um jeito: o visitante passa despercebido parado, admirando uma obra, e o guia engana de longe mas é reconhecido de perto. O Disfarce de Luxo continua valendo em todos.'},
       {ciclo:25, data:'09/12', titulo:'Noite com chuva', texto:'Agora chove na rua a noite toda: gotas caindo na rua, poças refletindo as luzes e relâmpagos que iluminam o céu de vez em quando, com trovão distante. A rua molhada brilha mais e a fuga acontece na chuva — nenhuma regra mudou, só a noite ficou com mais cara de noite.'},
@@ -1686,8 +1761,59 @@
     function catalogoTotalRoubado(){ var t=0; Object.keys(save.catalogo).forEach(function(id){ t+=save.catalogo[id].total||0; }); return t; }
     function registrarNoCatalogo(estilo){ lootItems.forEach(function(it){ if(!it.id)return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; e.n++; e.total+=it.value; if(estilo>e.estilo)e.estilo=estilo; save.catalogo[it.id]=e; }); }
     function atualizarBadgeCatalogo(){ var b=document.getElementById('catalogoBadge'); if(b)b.textContent=catalogoUnicos()+'/'+itensCatalogo().length; }
-    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
+    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
     function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
+    /* ================= CASA DO FANTASMA (ciclo 28) =================
+       A casa vira base de verdade: tocar nela no Mapa da Noite abre este
+       card com o resumo do botim guardado, o Plano do Roubo do alvo
+       selecionado (planta desenhada de planoDoRoubo()) e o checklist do
+       que o jogador leva. Daqui dá para ver o catálogo ou sair direto
+       para o roubo. */
+    function mostrarCasa(){
+      var plano=planoDoRoubo();
+      var resumo=document.getElementById('casaResumo'); if(resumo) resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length+' peças guardadas · '+fmtR$(catalogoTotalRoubado());
+      var nomeEl=document.getElementById('planoAlvoNome'); if(nomeEl) nomeEl.textContent=ALVO.nome;
+      var mapa=document.getElementById('planoMapa');
+      if(mapa){
+        while(mapa.firstChild) mapa.removeChild(mapa.firstChild);
+        function el(classe){ var d=document.createElement('div'); d.className=classe; return d; }
+        function porPct(d,p){ d.style.left=p.left+'%'; d.style.top=p.top+'%'; return d; }
+        var rua=el('plano-rua'); rua.style.left='0'; rua.style.width='100%'; rua.style.top=plano.rua.top+'%'; rua.style.height=plano.rua.height+'%'; mapa.appendChild(rua);
+        var sala=porPct(el('plano-sala'),plano.sala); sala.style.width=plano.sala.width+'%'; sala.style.height=plano.sala.height+'%'; mapa.appendChild(sala);
+        var porta=porPct(el('plano-porta'),plano.porta); porta.style.width=plano.porta.width+'%'; porta.style.height='3px'; mapa.appendChild(porta);
+        plano.caminho.forEach(function(s){ var c=porPct(el('plano-caminho'),s); c.style.width=s.width+'%'; c.style.transform='rotate('+s.rot+'deg)'; mapa.appendChild(c); });
+        if(plano.caminho2) plano.caminho2.forEach(function(s){ var c=porPct(el('plano-caminho2'),s); c.style.width=s.width+'%'; c.style.transform='rotate('+s.rot+'deg)'; mapa.appendChild(c); });
+        plano.patrulha.forEach(function(p){ mapa.appendChild(porPct(el('plano-patrulha'),p)); });
+        if(plano.patrulha2) plano.patrulha2.forEach(function(p){ mapa.appendChild(porPct(el('plano-patrulha'),p)); });
+        mapa.appendChild(porPct(el('plano-alvo'),plano.alvoPrincipal));
+        mapa.appendChild(porPct(el('plano-camera'),plano.camera));
+        plano.itens.forEach(function(it){ var d=porPct(el('plano-ponto'),it); d.style.backgroundColor=it.cor; mapa.appendChild(d); });
+        plano.esconderijos.forEach(function(p){ mapa.appendChild(porPct(el('plano-esconderijo'),p)); });
+        mapa.appendChild(porPct(el('plano-guarda'),plano.guarda));
+        if(plano.guarda2) mapa.appendChild(porPct(el('plano-guarda2'),plano.guarda2));
+        mapa.appendChild(porPct(el('plano-moto'),plano.moto));
+      }
+      var check=document.getElementById('planoChecklist');
+      if(check){
+        while(check.firstChild) check.removeChild(check.firstChild);
+        var meus=GADGETS.filter(function(g){ return temGadget(g.id); }).map(function(g){ return g.nome; });
+        var linhas=[
+          ['Gadgets', meus.length?meus.join(' · '):'Nenhum ainda — passe na Loja de Gadgets'],
+          ['Calor da polícia', estrelasCalor()],
+          ['Desafio', desafioPorId(desafioId).nome],
+          ['Botim total do alvo', fmtR$(plano.botimTotal)]
+        ];
+        linhas.forEach(function(l){
+          var row=document.createElement('div'); row.className='save-row';
+          var sp=document.createElement('span'); sp.textContent=l[0];
+          var b=document.createElement('b'); b.textContent=l[1];
+          row.appendChild(sp); row.appendChild(b); check.appendChild(row);
+        });
+      }
+      document.getElementById('startCard').style.display='none';
+      document.getElementById('casaCard').style.display='flex';
+    }
+    function fecharCasa(){ document.getElementById('casaCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
 
     /* ================= INPUT ================= */
     var joyVec={x:0,y:0}, keys={};
@@ -1956,8 +2082,15 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnMissoes').addEventListener('click',function(){ ac(); mostrarMissoes(); });
     document.getElementById('btnMissoesBack').addEventListener('click',function(){ ac(); fecharMissoes(); });
     document.getElementById('btnCatalogo').addEventListener('click',function(){ ac(); mostrarCatalogo(); });
-    var btnCasa=document.getElementById('casaPin'); if(btnCasa) btnCasa.addEventListener('click',function(){ ac(); mostrarCatalogo(); });
+    var btnCasa=document.getElementById('casaPin'); if(btnCasa) btnCasa.addEventListener('click',function(){ ac(); mostrarCasa(); });
     document.getElementById('btnCatalogoBack').addEventListener('click',function(){ ac(); fecharCatalogo(); });
+    document.getElementById('btnCasaBack').addEventListener('click',function(){ ac(); fecharCasa(); });
+    document.getElementById('btnCasaCatalogo').addEventListener('click',function(){ ac(); mostrarCatalogo(); });
+    document.getElementById('btnCasaRoubar').addEventListener('click',function(){ ac(); tone(660,.12,'triangle',.1,0);
+      document.getElementById('casaCard').style.display='none'; resetGame();
+      mostrarDica('andar');
+      toast(ALVO.dicaInicio,2600);
+    });
     document.getElementById('btnSuborno').addEventListener('click',function(){ ac(); if(pagarSuborno()){ toast('Suborno pago: a polícia esfriou uma estrela.'); sfxGem(); } else { toast(save.calor===0?'Sem calor para pagar — a polícia nem lembra de você.':'Falta dinheiro para o suborno.'); } });
 
     /* Debug/testing hook: live positions and state (read-only use). */
@@ -2004,7 +2137,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
-        mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
+        mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
