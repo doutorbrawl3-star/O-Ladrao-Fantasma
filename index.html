@@ -221,7 +221,7 @@
         <button class="gbtn" id="btnAction">PEGAR<small>o colar</small></button>
         <div class="btn-row">
           <button class="gbtn" id="btnCrouch">ABAIXAR<small>anda quieto</small></button>
-          <button class="gbtn" id="btnDisguise">DISFARCE<small>vira funcionário</small></button>
+          <button class="gbtn" id="btnDisguise">DISFARCE<small id="btnDisguiseSub">vira funcionário</small></button>
         </div>
       </div>
     </div>
@@ -234,7 +234,7 @@
         <p id="menuIntro">Noite fechada. Uma joalheria, um segurança, e o <b style="color:var(--gold-bright)">Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.</p>
         <div class="howto">
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
-          <b>DISFARCE</b> — de longe, ele acha que você é funcionário<br />
+          <b>DISFARCE</b> — de longe, ele acha que você é <span id="howtoDisfarceNome">funcionário</span><br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
           <b>Esconderijo</b> — atrás das cortinas escuras nas laterais, ninguém te vê e a suspeita some rápido; espere o segurança passar<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
@@ -453,7 +453,7 @@
        O jogo tem três alvos jogáveis no mesmo casco (mesma rua, mesma porta,
        mesma moto, mesmas regras): a Joalheria Luar, a Galeria Aurora e o
        Museu Noctis. Cada alvo tem placa, cores, itens laterais, alvo
-       principal, patrulha e textos próprios. A galeria destrava no Nível 2
+       principal, patrulha, textos e disfarce próprios. A galeria destrava no Nível 2
        de ladrão e paga mais: o roubo completo dela vale R$ 750.000 contra
        R$ 485.000 da joalheria. O museu destrava no Nível 3 e paga ainda
        mais: o roubo completo dele vale R$ 1.050.000.
@@ -464,6 +464,8 @@
       joalheria:{
         id:'joalheria', nome:'Joalheria Luar', placa:'J O A L H E R I A   L U A R', placaFonte:72,
         parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1, escondZ:-1.5,
+        /* Vendedor — como sempre foi (0.06 longe, 0.38 perto) — a referência não muda. */
+        disfarce:{nome:'Vendedor', rotulo:'vendedor', terno:0x5b2333, avental:true, gravata:true, longe:0.06, perto:0.38, pertoLuxo:0.15, parado:1},
         alvo:{id:'colar-rubi',nome:'Colar de Rubi', valor:250000, tipo:'colar', acao:'PEGAR O COLAR', luz:0xff3050},
         objetivo:'Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma joalheria, um segurança, e o <b>Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -483,6 +485,8 @@
       galeria:{
         id:'galeria', nome:'Galeria Aurora', placa:'G A L E R I A   A U R O R A', placaFonte:58,
         parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2, escondZ:-3.5,
+        /* Visitante — mais forte parado (×0.5) e um pouco mais fraco andando de longe (0.10) que o do vendedor. */
+        disfarce:{nome:'Visitante', rotulo:'visitante', terno:0x6b4a2f, avental:false, gravata:false, longe:0.10, perto:0.30, pertoLuxo:0.12, parado:0.5},
         alvo:{id:'mascara-ouro',nome:'Máscara de Ouro', valor:400000, tipo:'mascara', acao:'PEGAR A MÁSCARA', luz:0xffc766},
         objetivo:'Entre, pegue a <b>Máscara de Ouro</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma galeria de arte, um segurança, e a <b>Máscara de Ouro</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -502,6 +506,8 @@
       museu:{
         id:'museu', nome:'Museu Noctis', placa:'M U S E U   N O C T I S', placaFonte:58,
         parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3, escondZ:-1.5,
+        /* Guia — de longe ninguém desconfia (0.04); de perto os seguranças conhecem os guias de verdade (0.50 — o mais arriscado de perto). */
+        disfarce:{nome:'Guia do Museu', rotulo:'guia do museu', terno:0x2e4a38, avental:false, gravata:false, longe:0.04, perto:0.50, pertoLuxo:0.20, parado:1},
         alvo:{id:'coroa-imperial',nome:'Coroa Imperial', valor:600000, tipo:'coroa', acao:'PEGAR A COROA', luz:0xb18cff},
         objetivo:'Entre, pegue a <b>Coroa Imperial</b> e suma sem ser visto.',
         intro:'Noite fechada. Um museu, dois seguranças, e a <b>Coroa Imperial</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -1074,9 +1080,10 @@
         var hatG=new THREE.Group(); hatG.position.set(0,1.62,0); g.add(hatG);
         cyl(0.3,0.3,0.05,std(0x0c0c12,0.5,0.2),0,0,0,hatG,20);
         cyl(0.19,0.19,0.3,std(0x0c0c12,0.5,0.2),0,0.16,0,hatG,20);
-        box(0.4,0.05,0.06,std(0x11111a,0.4,0),0,1.5,0.19,g); /* mask */
+        var mask=box(0.4,0.05,0.06,std(0x11111a,0.4,0),0,1.5,0.19,g); /* mask */
         var scarf=box(0.3,0.1,0.34,std(0xa31621,0.55,0),0,1.3,0,g);
-        parts.hat=hatG;
+        /* a máscara e o cachecol ficam guardados em parts para o disfarce poder escondê-los */
+        parts.hat=hatG; parts.mascara=mask; parts.cachecol=scarf;
       } else if(opts.hat==='cap'){
         var capG=new THREE.Group(); capG.position.set(0,1.6,0); g.add(capG);
         var dome=new THREE.Mesh(new THREE.SphereGeometry(0.22,16,10,0,Math.PI*2,0,Math.PI/2),accent); dome.castShadow=true; capG.add(dome);
@@ -1206,9 +1213,17 @@
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
+    /* a dica do disfarce é a do alvo */
+    function textoDisfarce(){
+      var d=ALVO.disfarce;
+      var t='Disfarçado de '+d.rotulo+'! De longe ele acha que você é da casa — de perto, ainda desconfia.';
+      if(d.parado<1) t+=' Parado, admirando uma obra, ninguém desconfia de você.';
+      if(d.perto>=0.5) t+=' Mas de perto os seguranças conhecem os guias de verdade.';
+      return t;
+    }
     function mostrarDica(id){
       if(!DICAS[id]||dicaVista(id))return;
-      dicaEl.innerHTML='<b>DICA</b> '+DICAS[id];
+      dicaEl.innerHTML='<b>DICA</b> '+(id==='disfarce'?textoDisfarce():DICAS[id]);
       dicaEl.classList.add('show');
       clearTimeout(dicaTimer);
       dicaTimer=setTimeout(esconderDica,6000);
@@ -1223,6 +1238,8 @@
     var chipC=document.getElementById('chipCrouch'), chipD=document.getElementById('chipDisguise');
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise');
+    /* o botão DISFARCE e o "Como jogar" mostram o disfarce deste alvo (vendedor, visitante ou guia), não um funcionário genérico */
+    var btnDisguiseSub=document.getElementById('btnDisguiseSub'); if(btnDisguiseSub) btnDisguiseSub.textContent='vira '+ALVO.disfarce.rotulo; var howtoDisfarceNome=document.getElementById('howtoDisfarceNome'); if(howtoDisfarceNome) howtoDisfarceNome.textContent=ALVO.disfarce.rotulo;
 
     function fmt(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
     function fmtR$(v){ return 'R$ '+v.toLocaleString('pt-BR'); }
@@ -1451,6 +1468,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:26, data:'09/12', titulo:'Disfarce de cada alvo', texto:'O DISFARCE agora é o do lugar: na joalheria você vira vendedor (avental branco e gravata), na galeria vira visitante (terno marrom) e no museu vira guia (terno verde). A roupa muda na hora — sem cartola, sem máscara — e cada disfarce engana de um jeito: o visitante passa despercebido parado, admirando uma obra, e o guia engana de longe mas é reconhecido de perto. O Disfarce de Luxo continua valendo em todos.'},
       {ciclo:25, data:'09/12', titulo:'Noite com chuva', texto:'Agora chove na rua a noite toda: gotas caindo na rua, poças refletindo as luzes e relâmpagos que iluminam o céu de vez em quando, com trovão distante. A rua molhada brilha mais e a fuga acontece na chuva — nenhuma regra mudou, só a noite ficou com mais cara de noite.'},
       {ciclo:24, data:'09/12', titulo:'Esconderijos atrás das cortinas', texto:'Duas cortinas escuras em cada alvo, nas laterais do salão: entre no círculo dourado e você some — o segurança e a câmera não te veem ali, e a suspeita some 3 vezes mais rápido. Espere o segurança passar e saia quando ele virar. Não funciona depois do alarme: na fuga, corra.'},
       {ciclo:23, data:'09/12', titulo:'Calor da polícia', texto:'Cada roubo vencido agora deixa a polícia mais atenta: o calor sobe 1 estrela (até 3) e os seguranças patrulham 8% mais rápido e te veem 10% mais rápido por estrela — a câmera também. Ser pego esfria 1 estrela, e dá para pagar um suborno no menu (R$ 30.000 por estrela) para baixar o calor. O menu mostra as estrelas e o roubo mostra o chip CALOR.'},
@@ -1686,10 +1704,26 @@
       if(state!=='sneak')return;
       if(desafioId==='sem-disfarce'){ toast('Desafio Sem Disfarce: o DISFARCE está travado neste roubo.',2000); return; }
       P.disguise=!P.disguise; if(P.disguise)mostrarDica('disfarce'); btnDisguise.classList.toggle('active',P.disguise); chipD.classList.toggle('on',P.disguise);
-      player.suitMat.color.set(P.disguise?0x5b2333:0x14141f);
-      playerApron.visible=P.disguise; player.hat.visible=!P.disguise;
+      aplicarVisualDisfarce();
       tone(P.disguise?520:380,.1,'triangle',.09,0); tone(P.disguise?660:470,.12,'triangle',.08,.07);
-      toast(P.disguise?'Disfarce de funcionário. De longe, ele nem desconfia.':'De volta ao terno de gala.',1800);
+      toast(P.disguise?('Disfarce de '+ALVO.disfarce.rotulo+'. De longe, ele nem desconfia.'):'De volta ao terno de gala.',1800);
+    }
+    /* o visual do disfarce é o do alvo — vendedor: terno vinho, avental branco e gravata; visitante: terno marrom, sem avental nem gravata; guia: terno verde-escuro, sem avental nem gravata; sem o disfarce, volta o terno de gala com cartola, máscara, cachecol e gravata */
+    function aplicarVisualDisfarce(){
+      var d=ALVO.disfarce;
+      if(P.disguise){
+        player.suitMat.color.set(d.terno);
+        playerApron.visible=d.avental; playerTie.visible=d.gravata;
+        player.hat.visible=false;
+        if(player.mascara)player.mascara.visible=false;
+        if(player.cachecol)player.cachecol.visible=false;
+      }else{
+        player.suitMat.color.set(0x14141f);
+        playerApron.visible=false; playerTie.visible=true;
+        player.hat.visible=true;
+        if(player.mascara)player.mascara.visible=true;
+        if(player.cachecol)player.cachecol.visible=true;
+      }
     }
 
     /* Interactables */
@@ -1851,7 +1885,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       batTimer=0; sireneFase=0; batimentos=0; sirenes=0;
       proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; hemi.intensity=1.05; iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       P.x=0; P.z=4.2; P.rot=Math.PI; P.crouch=false; P.disguise=false;
-      player.suitMat.color.set(0x14141f); playerApron.visible=false; player.hat.visible=true;
+      aplicarVisualDisfarce();
       btnCrouch.classList.remove('active'); btnDisguise.classList.remove('active');
       btnDisguise.classList.toggle('locked',desafioId==='sem-disfarce');
       timerEl.classList.remove('alarm');
@@ -1932,10 +1966,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
       get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
+      get disfarce(){ return {nome:ALVO.disfarce.nome, rotulo:ALVO.disfarce.rotulo, terno:ALVO.disfarce.terno, longe:ALVO.disfarce.longe, perto:ALVO.disfarce.perto, pertoLuxo:ALVO.disfarce.pertoLuxo, parado:ALVO.disfarce.parado}; },
+      get disfarceVisual(){ return {ativo:P.disguise, terno:player.suitMat.color.getHex(), avental:playerApron.visible, gravata:playerTie.visible, cartola:player.hat.visible, mascara:player.mascara?player.mascara.visible:null, cachecol:player.cachecol?player.cachecol.visible:null}; },
       get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor,tipo:ALVO.alvo.tipo}; },
       get waypoints(){ return WAYPOINTS; },
       get temGuarda2(){return TEM2;}, get guardas(){return TEM2?2:1;}, get guarda2Visivel(){return guard2.group.visible;}, get waypoints2(){return WAYPOINTS2;},
-      teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update,
+      teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
@@ -2042,8 +2078,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     }
     /* Taxa de detecção de um observador em (x,z) olhando para rot, com
        alcance distMax e meio-ângulo half. A fórmula é exatamente a mesma
-       de sempre: segurança (via taxaVisao) e câmera (via taxaCamera)
-       compartilham esta função sem nenhum número mudar. */
+       de sempre: segurança e câmera compartilham esta função — e o
+       multiplicador do disfarce vem do perfil do alvo (ALVO.disfarce). */
     function taxaVisaoEm(x,z,rot,distMax,half,ignorarBaixos){
       var pdx=P.x-x, pdz=P.z-z, dist=Math.hypot(pdx,pdz);
       var seen=false;
@@ -2057,8 +2093,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       var rate= 24 + 52*Math.max(0,1-dist/effDist);
       if(P.crouch)rate*=0.45;
       if(P.disguise){
+        /* multiplicador do disfarce vem do perfil do alvo: a joalheria mantém os números de sempre (longe 0.06, perto 0.38, luxo 0.15); o limiar 4.2/2.2 não muda */
         var luxo=temGadget('disfarceLuxo');
-        rate*= (dist>(luxo?2.2:4.2)? 0.06 : (luxo?0.15:0.38));
+        var perf=ALVO.disfarce;
+        rate*= (dist>(luxo?2.2:4.2)? perf.longe : (luxo?perf.pertoLuxo:perf.perto));
+        if(perf.parado<1&&!P.moving) rate*=perf.parado;
       }
       if(P.crouch&&P.disguise)rate*=0.6;
       if(!P.moving)rate*=0.8;
