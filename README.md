@@ -16,6 +16,7 @@ Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapid
 - **Dicas do Fantasma**: nos primeiros roubos, uma dica aparece no momento certo — como andar, quando saquear, o que fazer quando o segurança te vê e como usar o disfarce. Cada dica aparece uma só vez; toque nela para dispensar
 - **Som de tensão**: durante o roubo, o coração do ladrão bate mais rápido conforme o segurança desconfia de você (silêncio com detecção baixa, batidas rápidas perto de ser visto); na fuga, uma sirene distante toca junto com o alarme
 - **Animação com mais vida**: o segurança olha em volta com a cabeça quando para num ponto da patrulha e vira de repente para você ao quase te ver; o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto, baixa a cabeça ao se abaixar e respira quando está parado
+- **Bolsa cheia pesa**: cada joia lateral na bolsa deixa você 4% mais devagar (até 20% com as 5) — no roubo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe — e a Moto Turbinada vale mais ainda de bolsa cheia
 - **Fuga mais tensa**: na fuga, o segurança corta caminho pelo vão da porta em vez de correr atrás de você — ele não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra
 - Fuja do segurança até a moto para vencer
 
@@ -54,6 +55,10 @@ No menu inicial, em **MODO DESAFIO**, você escolhe uma regra extra antes do rou
 ## Câmera de segurança
 
 Tem uma câmera de segurança na parede do fundo de cada alvo, varrendo o salão com um **cone amarelo** — ela vê como o segurança e alimenta o mesmo medidor de detecção: se o medidor encher, o roubo acaba do mesmo jeito. O colar e as joias do fundo agora pedem **timing**: atravesse quando ela olhar para o outro lado. **Abaixado** e **disfarce** também enganam a câmera, e as vitrines bloqueiam a visão dela — mas ela fica alta na parede e enxerga por cima do pedestal baixo do alvo principal. A entrada da loja fica fora do alcance dela (8,5 u), então o começo do roubo não muda. Quando só a câmera está te vendo, o medidor avisa **"A CÂMERA ESTÁ TE VENDO"**, o cone dela fica vermelho e o LED pisca vermelho; se ela te flagrar por completo, a derrota diz que foi a câmera. Uma dica nova ensina a câmera na primeira vez que ela te vê.
+
+## Peso da bolsa
+
+Cada joia lateral que você põe na bolsa deixa você **4% mais devagar** — até **20% com as 5** — no roubo furtivo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe: o roubo completo continua vencível correndo na hora, só que a folga na porta encolhe (medido: o guarda chega a 1,20u de você, contra 3,30u de bolsa vazia). A Moto Turbinada (fuga 6,4) compensa o peso — de bolsa cheia e com ela, você ainda corre a 5,1 u/s. O alvo principal não pesa: ele dispara o alarme na hora, e a fuga já é a tensão dele.
 
 ## Novidades
 
