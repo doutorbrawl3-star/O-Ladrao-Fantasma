@@ -193,7 +193,7 @@ A metade "testar disfarces" do item 49: o **Guarda-Roupa** da Casa do Fantasma v
 
 ## Novidades
 
-No menu inicial, o botão **NOVIDADES** (atrás do MAIS) mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão MAIS mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
+No menu inicial, o botão **NOVIDADES** (atrás do MAIS) mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão MAIS mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some. O painel fecha pelo botão **FECHAR (✕)** no canto superior direito — sem precisar descer até o fim da lista — ou pelo **VOLTAR** no fim dela, que faz a mesma coisa.
 
 ## Jogar
 
