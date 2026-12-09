@@ -286,6 +286,7 @@
             <span class="chip" id="chipMultidao">NA MULTIDÃO</span>
             <span class="chip" id="chipMoto">NA MOTO</span>
             <span class="chip" id="chipDuarte">O DETETIVE ESTÁ TE OBSERVANDO</span>
+            <span class="chip" id="chipMara">MARA · FRENTE LIVRE</span>
           </div>
         </div>
       </div>
@@ -357,6 +358,7 @@
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
+          <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — ande pela rua à noite, sem alarme e sem guarda. Pilote a moto de verdade e entre na casa pela porta da rua<br />
           <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite, VOLTAR À RUA te devolve à rua livre<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
@@ -485,6 +487,8 @@
         <div id="planoLegenda">◆ ouro: o alvo · ● colorido: joia lateral · linha dourada: patrulha do segurança · amarelo: câmera · ○ escuro: esconderijo · retângulo dourado: a moto</div>
         <div class="save-head" style="margin-top:14px">O QUE VOCÊ LEVA</div>
         <div id="planoChecklist"></div>
+        <div class="save-head" style="margin-top:14px">A MARA DIZ — OS OLHOS NA RUA</div>
+        <div id="maraIntel"></div>
         <div class="save-head" style="margin-top:14px">O RECADO DO CLIENTE</div>
         <div class="save-row"><span id="recadoTxt">Um cliente misterioso vai te procurar.</span></div>
         <button class="big-btn ghost" id="btnRecado" style="display:none">LER O RECADO</button>
@@ -1840,6 +1844,12 @@
         cyl(0.19,0.21,0.22,std(0x2a2118,0.6,0.05),0,0.12,0,fedG,20);
         parts.hat=fedG;
       }
+      if(opts.hair){
+        /* Ciclo 51: cabelo — meia-esfera escura sobre a cabeça (só a Mara usa). */
+        var hair=new THREE.Mesh(new THREE.SphereGeometry(0.22,16,10,0,Math.PI*2,0,Math.PI/2),std(opts.hair,0.85,0));
+        hair.position.set(0,1.52,0); hair.castShadow=true; g.add(hair);
+        parts.hair=hair;
+      }
       if(opts.badge){ box(0.1,0.12,0.02,accent,0.14,1.08,0.16,g,false); }
       scene.add(g);
       return parts;
@@ -2121,13 +2131,22 @@
     cyl(0.035,0.035,1.65,std(0x14141c,0.5,0.4),38.9,0.9,-3.9,scene,8);
     cyl(0.24,0.36,0.34,std(0xd8b45a,0.6,0.1,0xffc98a,0.7),38.9,1.85,-3.9,scene,16);
     var casaLuz=new THREE.PointLight(0xffc98a,1.5,16,0.8); casaLuz.position.set(34,3.1,0); scene.add(casaLuz);
-    /* Os 5 pontos de interação da casa (raio 1.9) e os móveis que
+    /* Ciclo 51 — item 48, fatia 2: a Mara, a Olheira, vira pessoa na
+       Casa do Fantasma. Terno roxo, detalhe lilás e cabelo escuro, ao
+       lado da Mesa de Planejamento (35.3, 1.5), olhando para a mesa.
+       Encostar nela abre o mesmo Plano do Roubo da mesa — agora com a
+       seção A MARA DIZ. Nenhuma luz nova: só o humanoid de sempre. */
+    var mara=humanoid({suit:0x4a2a6e,pants:0x241a30,accent:0xb18cff,hair:0x2a1a2e});
+    mara.group.position.set(35.3,0,1.5);
+    mara.group.rotation.y=-Math.PI/2;
+    /* Os 6 pontos de interação da casa (raio 1.9) e os móveis que
        bloqueiam a passagem (guarda-roupa, mesa e luminária). */
     var CASA_PONTOS=[
       {id:'trofeus', x:31.7, z:-4.2, rotulo:'TROFÉUS', sub:'o que você já roubou'},
       {id:'quadro', x:37.5, z:-4.2, rotulo:'INVESTIGAÇÃO', sub:'quem conhece o Fantasma'},
       {id:'roupa', x:29.2, z:0, rotulo:'GUARDA-ROUPA', sub:'seus disfarces'},
       {id:'mesa', x:33, z:1.5, rotulo:'PLANO DO ROUBO', sub:'o alvo da noite'},
+      {id:'mara', x:35.3, z:1.5, rotulo:'MARA, A OLHEIRA', sub:'planejar o roubo'},
       {id:'porta', x:37.5, z:4.2, rotulo:'SAÍDA', sub:'voltar ao menu'}
     ];
     var CASA_OBS=[
@@ -2233,6 +2252,7 @@
         tone(520,.1,'triangle',.09,0);
       }
       else if(p.id==='mesa'){ mostrarCasa(); }
+      else if(p.id==='mara'){ mostrarCasa(); } /* ciclo 51: a Mara abre o mesmo Plano do Roubo da mesa */
       else if(p.id==='porta'){ sairCasa(); }
     }
 
@@ -2490,7 +2510,8 @@
       scanner:'O Scanner de Rondas! As linhas douradas no chão são o caminho da patrulha — cruze entre um guarda e outro, nunca na frente dele.',
       desconfiado:'Ele ficou desconfiado! Depois de investigar sem achar nada, o segurança anda devagar, para mais tempo nos cantos e te vê mais rápido — espere ele relaxar.',
       porta:'A porta está aberta! No modo livre, chegue perto da porta e entre para roubar esta noite — do seu jeito, na hora que você quiser.',
-      duarte:'O Detetive Duarte está te observando. Fora de um roubo ele não pode te prender — mas ele está te marcando. Cuidado com o calor.'
+      duarte:'O Detetive Duarte está te observando. Fora de um roubo ele não pode te prender — mas ele está te marcando. Cuidado com o calor.',
+      mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2522,6 +2543,8 @@
     var chipM=document.getElementById('chipMultidao');
     var chipMoto=document.getElementById('chipMoto');
     var chipDuarte=document.getElementById('chipDuarte');
+    var chipMara=document.getElementById('chipMara');
+    var maraJanelaOn=false; /* ciclo 51: borda de subida do aviso da Mara na noite */
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise'), btnIsca=document.getElementById('btnIsca'), btnVisao=document.getElementById('btnVisao');
     var btnDescer=document.getElementById('btnDescer');
     var visaoVeil=document.getElementById('visaoVeil');
@@ -2934,6 +2957,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:51, data:'09/12', titulo:'Planejar o roubo com a Mara (item 48, fatia 2)', texto:'A Mara, a Olheira, agora está na Casa do Fantasma em 3D — de casaco roxo, ao lado da Mesa de Planejamento. Encoste nela e toque no botão de ação: o Plano do Roubo ganhou a seção A MARA DIZ, com os horários da ronda, a câmera, o ponto fraco do alvo e a janela certa de entrar. Os horários da ronda ela só passa quando confia em você — depois de 5 roubos. E na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão: a frente fica livre para saquear as vitrines da frente. Para planejar, toque na casa no Mapa da Noite e ande até a Mesa de Planejamento.'},
       {ciclo:50, data:'09/12', titulo:'O Detetive Duarte ronda a rua (item 48, fatia 1)', texto:'A investigação do Detetive Duarte saiu do quadro e foi para a rua: com o calor da polícia em 2 estrelas ou mais, o detetive ronda a calçada em frente à joalheria no modo livre — sobretudo cinza, chapéu fedora e um cone de visão azul. Se ele te vir, para, vira a cabeça para você e um "?" amarelo aparece acima dele, com o aviso no HUD: ele está te observando. Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto. Com 3 estrelas ele anda mais rápido e para menos nos cantos. O quadro de investigação na Casa do Fantasma agora conta isso: com 2 estrelas ele "ronda a rua", com 3 ele "está perto". Para vê-lo, suba o calor vencendo roubos — e, se quiser esfriar, pague o suborno no menu.'},
       {ciclo:49, data:'09/12', titulo:'A cidade cresce — uma porta para cada alvo (item 46, fatia 2)', texto:'A rua do modo livre cresceu: agora tem uma porta para cada um dos 9 alvos — Joalheria Luar no centro, Galeria Aurora, Museu Noctis, Mansão do Colecionador, Cassino Fortuna, Hotel Majestic, Expresso da Meia-Noite, Gala de Máscaras e Cofre da Organização espalhados pela rua, cada um com sua fachada, sua placa e seu anel no chão. Ande até perto de uma porta e o botão de ação vira ENTRAR EM <LUGAR>: toque e o roubo daquela noite começa. Porta trancada mostra o cadeado e pede o nível de ladrão dela — roube mais para destravar. Se a porta é de outro alvo que não o selecionado, o jogo recarrega rapidinho já com aquele alvo e a noite começa sozinha, sem você tocar em mais nada. E uma correção: o anel da porta do ciclo 48 estava enterrado embaixo da calçada e não aparecia no jogo de verdade — agora todos os anéis ficam por cima da calçada, visíveis: o do alvo selecionado pulsa dourado, os destravados ficam dourados parados e os trancados, cinzentos.'},
       {ciclo:48, data:'09/12', titulo:'Roubar no modo livre — a porta do alvo abre (item 46, fatia 1)', texto:'Agora você escolhe QUANDO roubar, andando pela rua: no modo livre, um anel dourado pulsa no chão em frente à porta do alvo selecionado — chegue perto e o botão de ação vira ENTRAR NO ALVO: toque (ou aperte E/Espaço) e o roubo começa na hora, do seu jeito — o mesmo roubo de sempre, com o mesmo botim, o mesmo alarme e a mesma fuga de moto. A parede da frente continua sólida: só a ação na porta entra. E quando a noite termina — na vitória ou na derrota — o botão VOLTAR À RUA te devolve à rua livre, com a moto no lugar. Quem começa pelo COMEÇAR O ROUBO do menu continua sem esse botão: ele é só de quem veio da rua.'},
@@ -3204,6 +3228,53 @@
        selecionado (planta desenhada de planoDoRoubo()) e o checklist do
        que o jogador leva. Daqui dá para ver o catálogo ou sair direto
        para o roubo. */
+    /* ================= A MARA DIZ (ciclo 51 — item 48, fatia 2) =================
+       A inteligência da Olheira sobre o alvo selecionado, lida só do
+       alvo e do save — função pura, sem regra nova. A volta da ronda é
+       o circuito fechado dos waypoints na velocidade real da patrulha
+       (1,55 × o multiplicador do calor) mais 1,4 s de pausa por ponto.
+       A Mara só passa os horários quando confia no ladrão: 5 roubos. */
+    function tempoVoltaPatrulha(wps){
+      var total=0;
+      for(var i=0;i<wps.length;i++){
+        var a=wps[i], b=wps[(i+1)%wps.length];
+        total+=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      }
+      return Math.round(total/(1.55*multPatrulhaCalor())+wps.length*1.4);
+    }
+    var MARA_PONTOS_FRACOS={
+      joalheria:'As cortinas das laterais escondem você — lá dentro a suspeita some 3× mais rápido.',
+      galeria:'A ronda é um retângulo simples — cruze pelo meio quando ele estiver no fundo do salão.',
+      museu:'Dois seguranças em patrulhas cruzadas — espere um passar para cruzar o salão.',
+      mansao:'O segundo guarda faz a volta interna entre as vitrines — não fique no meio do caminho dele.',
+      cassino:'O segundo guarda ronda o corredor central entre as fileiras — cruze pelas beiradas.',
+      hotel:'A porta de serviço te deixa perto da Tiara — mas a ronda passa perto dela. Entre e suma.',
+      trem:'O corredor esconde você dos cones dos guardas e da câmera — entre pela frente, saia pelos fundos.',
+      gala:'Perto de um convidado dançando, a detecção cai pela metade — some no meio da festa.',
+      cofre:'O arrombamento leva 6 s colado no cofre — afaste-se e o progresso fica, mas o disco para.'
+    };
+    function intelMara(){
+      var confia=(save.roubos||0)>=5;
+      var n=TEM2?2:1;
+      var ronda=n+(n===1?' segurança':' seguranças')+' na ronda'+(confia?(' · a volta leva ~'+tempoVoltaPatrulha(ALVO.waypoints)+'s'):' — os horários, só quando ela confiar em você (5 roubos)');
+      return [
+        {rotulo:'Ronda', texto:ronda},
+        {rotulo:'Câmera', texto:'A câmera varre o salão — passe quando ela virar para o outro lado.'},
+        {rotulo:'Ponto fraco', texto:MARA_PONTOS_FRACOS[ALVO.id]||''},
+        {rotulo:'A janela', texto:'Quando a ronda está no fundo do salão, a frente fica livre — é a hora de saquear as vitrines da frente.'+(confia?' Na noite, o chip MARA acende quando a frente está livre.':' Com 5 roubos, ela passa a te avisar na noite, na hora certa.')}
+      ];
+    }
+    /* A janela da Mara na noite: com a confiança dela (5+ roubos), o
+       aviso vale quando o segurança mais perto da porta (0, 6.5) está
+       a mais de 9,5u — a ronda está no fundo do salão e a frente, livre.
+       O segundo guarda conta junto: quem decide é o mais próximo. */
+    function janelaMara(){
+      if(state!=='sneak') return false;
+      if((save.roubos||0)<5) return false;
+      var d=Math.hypot(G.x-0,G.z-6.5);
+      if(TEM2) d=Math.min(d,Math.hypot(G2.x-0,G2.z-6.5));
+      return d>9.5;
+    }
     function mostrarCasa(){
       var plano=planoDoRoubo();
       var resumo=document.getElementById('casaResumo'); if(resumo) resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length+' peças guardadas · '+fmtR$(catalogoTotalRoubado());
@@ -3254,6 +3325,16 @@
           var sp=document.createElement('span'); sp.textContent=l[0];
           var b=document.createElement('b'); b.textContent=l[1];
           row.appendChild(sp); row.appendChild(b); check.appendChild(row);
+        });
+      }
+      var mi=document.getElementById('maraIntel');
+      if(mi){
+        while(mi.firstChild) mi.removeChild(mi.firstChild);
+        intelMara().forEach(function(l){
+          var row=document.createElement('div'); row.className='save-row';
+          var sp=document.createElement('span'); sp.textContent=l.rotulo;
+          var b=document.createElement('b'); b.textContent=l.texto;
+          row.appendChild(sp); row.appendChild(b); mi.appendChild(row);
         });
       }
       var recEl=document.getElementById('recadoTxt');
@@ -3792,6 +3873,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(chipEnt) chipEnt.classList.toggle('on',!!(ALVO.entradaServico&&entradaId==='servico'));
       chipC.classList.remove('on'); chipD.classList.remove('on');
       naMultidao=false; if(chipM) chipM.classList.remove('on');
+      if(chipMara) chipMara.classList.remove('on'); maraJanelaOn=false; /* ciclo 51: noite nova, o aviso da Mara apaga */
       escondido=false; veuMat.opacity=0; veuEscond.visible=false; /* ciclo 24: o roubo novo começa fora do esconderijo */
       if(chipE)chipE.classList.remove('near'); if(chipH)chipH.classList.remove('on');
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false; G.susp='calmo'; G.suspT=0; G.alScan=false; G.marca=''; /* ciclo 47: noite nova, suspeita zerada */
@@ -3929,6 +4011,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get temGuarda2(){return TEM2;}, get guardas(){return TEM2?2:1;}, get guarda2Visivel(){return guard2.group.visible;}, get waypoints2(){return WAYPOINTS2;},
       get duarte(){ return {ativo:duarteAtivo(), visivel:duarte.group.visible, x:D.x, z:D.z, rot:D.rot, observando:D.observando, marca:D.marca, vel:duarteVel(), coneDist:DUARTE_DIST, coneMeioAngulo:DUARTE_HALF, chip:chipDuarte?chipDuarte.classList.contains('on'):false, cabeca:duarte.head.rotation.y, terno:duarte.suitMat.color.getHex(), chapeu:duarte.hat?duarte.hat.children[0].material.color.getHex():null}; },
       get chipDuarte(){ return chipDuarte?chipDuarte.classList.contains('on'):false; },
+      get mara(){ return {confia:(save.roubos||0)>=5, janela:janelaMara(), chip:chipMara?chipMara.classList.contains('on'):false, terno:mara?mara.suitMat.color.getHex():null, x:mara?mara.group.position.x:null, z:mara?mara.group.position.z:null, visivel:mara?mara.group.visible:null, rot:mara?mara.group.rotation.y:null, intel:intelMara()}; },
+      get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
@@ -3953,6 +4037,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto, convidadoPerto:convidadoPerto, posicaoConvidado:posicaoConvidado,
         entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
         passoDuarte:passoDuarte, atualizarDuarte:atualizarDuarte, duarteVeJogador:duarteVeJogador, duarteAtivo:duarteAtivo, duarteVel:duarteVel,
+        intelMara:intelMara, tempoVoltaPatrulha:tempoVoltaPatrulha, janelaMara:janelaMara,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -4559,6 +4644,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(!escondido&&convidadosDancando.length){ var cpM=convidadoPerto(t); if(cpM&&cpM.distancia<1.6) naMultidao=true; }
         if(naMultidao){ rateG*=0.5; rateG1*=0.5; rateG2*=0.5; rateC*=0.5; mostrarDica('multidao'); }
         if(chipM) chipM.classList.toggle('on',naMultidao);
+        /* Ciclo 51: o aviso da Mara — com 5+ roubos, o chip MARA acende
+           quando a ronda está no fundo do salão (a frente livre); na
+           borda de subida, a dica dela aparece uma única vez. */
+        var jMara=janelaMara();
+        if(chipMara) chipMara.classList.toggle('on',jMara);
+        if(jMara&&!maraJanelaOn) mostrarDica('mara');
+        maraJanelaOn=jMara;
         var rate=Math.max(rateG,rateC);
         camVendo=rateC>0;
         if(rateC>0&&rateG===0) mostrarDica('camera');
@@ -4592,6 +4684,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         atualizarMarca(G,drawMark); if(TEM2)atualizarMarca(G2,drawMark2); /* ciclo 47: a marca segue o estado de suspeita de cada guarda */
       } else if(state==='alarm'||(state==='moto'&&!modoLivre)){ /* ciclo 43: na moto do modo livre não há sirene, viatura nem anel de fuga */
         naMultidao=false; if(chipM) chipM.classList.remove('on');
+        if(chipMara) chipMara.classList.remove('on'); maraJanelaOn=false; /* ciclo 51: na fuga, o aviso da Mara apaga */
         detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d'); G.marca='!'; if(TEM2){ drawMark2('!','#ff4d4d'); G2.marca='!'; } /* ciclo 47: na fuga a marca é sempre '!' */
         var pulse=(Math.sin(t*6.2)*0.5+0.5);
         keySpot.color.setHSL(0,0.9,0.5+0.18*pulse); keySpot.intensity=2.3+1.3*pulse;
