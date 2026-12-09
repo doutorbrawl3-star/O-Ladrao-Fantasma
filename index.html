@@ -233,6 +233,7 @@
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
+          <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
         <div class="save-head" style="margin-top:14px">ESCOLHA O ALVO</div>
@@ -936,6 +937,29 @@
     var motoRing=new THREE.Mesh(new THREE.RingGeometry(1.15,1.4,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
     motoRing.rotation.x=-Math.PI/2; motoRing.position.set(4.5,0.03,12.5); scene.add(motoRing);
 
+    /* Police car (ciclo 22): aparece na fuga se o jogador enrolar depois do
+       alarme. Só materiais emissivos, nenhuma luz nova. */
+    var VIA_CHEGA_EM=3.0; /* chaseTime em segundos, depois da graça de 1,6 s: a viatura sai ~4,6 s após o alarme */
+    var VIA_VEL=5.0;
+    var VIA_INICIO={x:-11,z:14}, VIA_FIM={x:7.0,z:13.8};
+    var viaAtiva=false, viaChegou=false;
+    var viatura=new THREE.Group();
+    box(2.6,0.55,1.2, std(0x0d1a2e,0.35,0.6), 0,0.55,0, viatura);
+    box(1.4,0.5,1.1, std(0x10233d,0.3,0.6), -0.1,1.05,0, viatura);
+    box(2.62,0.18,1.22, std(0xe8e8e8,0.5,0.1), 0,0.62,0, viatura);
+    box(0.56,0.12,0.5, std(0x111116,0.5,0.3), -0.1,1.38,0, viatura);
+    var luzVermelhaMat=std(0x881111,0.4,0,0xff2020,0.25);
+    box(0.22,0.14,0.22, luzVermelhaMat, -0.24,1.5,0, viatura);
+    var luzAzulMat=std(0x111188,0.4,0,0x2040ff,0.25);
+    box(0.22,0.14,0.22, luzAzulMat, 0.04,1.5,0, viatura);
+    var pneuM=std(0x0a0a0e,0.9,0);
+    [[0.85,0.62],[0.85,-0.62],[-0.85,0.62],[-0.85,-0.62]].forEach(function(p){
+      var roda=cyl(0.32,0.32,0.18, pneuM, p[0],0.32,p[1], viatura, 12); roda.rotation.x=Math.PI/2;
+    });
+    box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xfff2c0}), 1.32,0.6,0.4, viatura);
+    box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xfff2c0}), 1.32,0.6,-0.4, viatura);
+    viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.visible=false; scene.add(viatura);
+
     /* ================= CHARACTERS ================= */
     function humanoid(opts){
       var g=new THREE.Group();
@@ -1035,7 +1059,8 @@
       barulho:'Ele ouviu o barulho e vem conferir o local. Uma joia barulhenta pode virar distração.',
       disfarce:'Disfarçado! De longe ele acha que você é funcionário — de perto, ainda desconfia.',
       camera:'Uma câmera de segurança! O cone amarelo dela também te vê — passe quando ela virar para o outro lado.',
-      peso:'A bolsa está pesada! Cada joia na bolsa deixa você mais devagar — levar tudo paga mais, mas a fuga fica mais lenta.'
+      peso:'A bolsa está pesada! Cada joia na bolsa deixa você mais devagar — levar tudo paga mais, mas a fuga fica mais lenta.',
+      viatura:'A viatura está chegando! Se ela bloquear a moto, a fuga acaba — corra sem parar.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -1257,6 +1282,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:22, data:'09/12', titulo:'Viatura na fuga', texto:'Se a fuga demorar demais, a polícia chega de viatura: ela entra na rua com o giroflex piscando e dirige até a moto — se ela bloquear a moto antes de você chegar, o roubo acaba. A fuga imediata continua igual; quem enrolar depois do alarme vai ver o carro chegando.'},
       {ciclo:21, data:'09/12', titulo:'Bônus de XP do desafio só na primeira vez', texto:'Cumprir um desafio pagava o bônus de XP em toda vitória — dava para farmar +80 XP por roubo no Sem Disfarce para sempre. Agora o bônus só vale na primeira vez que cada desafio é cumprido, como o das missões: a ficha avisa "só na 1ª vez" e a tela de fim de roubo diz quando o bônus já foi pago.'},
       {ciclo:20, data:'09/12', titulo:'Bolsa Maior na loja de gadgets', texto:'Novo gadget por R$ 90.000 que corta o peso da bolsa pela metade: cada joia passa a pesar só 2% de velocidade (10% com a bolsa cheia, em vez de 20%) — no roubo furtivo e na fuga. O HUD da bolsa mostra o peso real com o gadget.'},
       {ciclo:19, data:'09/12', titulo:'Na graça do alarme, encostar no segurança pega', texto:'Quando o alarme dispara, o segurança fica parado 1,6 segundos — mas agora quem encostar nele nesse tempo é agarrado na hora. Antes dava para atravessar o segurança parado sem ser pego; agora o corpo dele existe na fuga. Fora da graça, continua valendo a captura normal.'},
@@ -1546,6 +1572,7 @@ function waypointMaisProximoDe(st,wps){
 function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
     function startAlarmPhase(){
+      viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0;
       G.mode='patrol'; G.invScan=false; if(TEM2){ G2.mode='patrol'; G2.invScan=false; } /* o alarme vence o barulho: ele persegue, não investiga */
       objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
@@ -1630,6 +1657,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     }
 
     function resetGame(){
+      viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       esconderDica();
       state='sneak'; detection=0; spots=0; spotLatch=false; elapsed=0; lootTotal=0; lootItems=[]; hasNecklace=false;
       reachT=0; flinchT=0; snapT=0; /* ciclo 14: zera os temporizadores de animação */
@@ -1701,6 +1729,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
       get camRot(){ return camRot; }, get camVendo(){ return camVendo; }, get cameraGrupo(){ return camGroup; }, get camAlcance(){ return CAM_DIST; }, get camMeioAngulo(){ return CAM_HALF; },
+      get tempoFuga(){return chaseTime;},
+      get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
+      get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
       get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor,tipo:ALVO.alvo.tipo}; },
       get waypoints(){ return WAYPOINTS; },
@@ -1987,6 +2018,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
         /* Sirene distante junto com o alarme durante a fuga (ciclo 12). */
         sireneFase-=dt; if(sireneFase<=0){ sfxSirene(); sireneFase=0.75; }
+        /* Ciclo 22 — viatura na fuga: se a fuga demorar, a polícia chega de carro e bloqueia a moto. A fuga imediata (4–5 s) nunca vê o bloqueio (~8,2 s após o alarme); quem parar lá dentro ou enrolar perde o roubo. */
+        if(!viaChegou && chaseTime>=VIA_CHEGA_EM){
+          if(!viaAtiva){ viaAtiva=true; viatura.visible=true; toast('A VIATURA ESTÁ CHEGANDO! Corre pra moto!',2600); mostrarDica('viatura'); objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua! <b style="color:#ff6b6b">A VIATURA ESTÁ A CAMINHO!</b>'; }
+          var dxV=VIA_FIM.x-viatura.position.x, dzV=VIA_FIM.z-viatura.position.z, distV=Math.hypot(dxV,dzV);
+          if(distV>0.3){ var passoV=VIA_VEL*dt; viatura.position.x+=dxV/distV*passoV; viatura.position.z+=dzV/distV*passoV; viatura.rotation.y=Math.atan2(-dzV,dxV); }
+          else { viaChegou=true; endGame(false,'A viatura bloqueou a moto e a polícia cercou a rua.'); return; }
+        }
+        if(viaAtiva){ var faseV=Math.floor(t*4)%2===0; luzVermelhaMat.emissiveIntensity=faseV?2.2:0.25; luzAzulMat.emissiveIntensity=faseV?0.25:2.2; }
       }
 
       /* ambient animation */
