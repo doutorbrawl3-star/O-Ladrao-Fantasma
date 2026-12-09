@@ -230,6 +230,7 @@
         <div class="howto">
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é funcionário<br />
+          <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
@@ -643,7 +644,7 @@
 
     /* ================= WORLD ================= */
     var obstacles=[]; // {minX,maxX,minZ,maxZ}
-    function addObstacle(cx,cz,hw,hd){ obstacles.push({minX:cx-hw,maxX:cx+hw,minZ:cz-hd,maxZ:cz+hd}); }
+    function addObstacle(cx,cz,hw,hd,baixo){ obstacles.push({minX:cx-hw,maxX:cx+hw,minZ:cz-hd,maxZ:cz+hd,baixo:!!baixo}); }
 
     var floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:floorTexture(ALVO.piso),roughness:0.55,metalness:0.05}));
     floor.rotation.x=-Math.PI/2; floor.position.z=3; floor.receiveShadow=true; scene.add(floor);
@@ -879,7 +880,9 @@
       ruby.position.set(0,-0.36,0); necklace.add(ruby);
     }
     var neckLight=new THREE.PointLight(ALVO.alvo.luz,1.3,6,0.8); neckLight.position.set(0,2.2,-6.2); scene.add(neckLight);
-    addObstacle(0,-6.2,0.95,0.95);
+    /* Pedestal baixo: a câmera, alta na parede, enxerga por cima dele;
+       o segurança, na altura dos olhos, continua bloqueado por ele. */
+    addObstacle(0,-6.2,0.95,0.95,true);
     /* Sparkles around necklace */
     function sparkTexture(){
       var c=document.createElement('canvas'); c.width=c.height=64; var g=c.getContext('2d');
@@ -972,12 +975,8 @@
     flash.target.position.set(0.34,0.4,7); guard.group.add(flash.target);
     var torch=cyl(0.045,0.055,0.22,std(0x222630,0.4,0.7),0.34,1.15,0.25,guard.group,10); torch.rotation.x=Math.PI/2.3;
     var VIEW_DIST=7.6, VIEW_HALF=0.56;
-    var coneGeo=(function(){
-      var seg=26, pos=[0,0,0], idx=[];
-      for(var i=0;i<=seg;i++){ var a=-VIEW_HALF+ (2*VIEW_HALF)*i/seg; pos.push(Math.sin(a)*VIEW_DIST,0,Math.cos(a)*VIEW_DIST); }
-      for(var j=1;j<=seg;j++) idx.push(0,j,j+1);
-      var geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); return geo;
-    })();
+    function coneFan(dist,half){ var seg=26, pos=[0,0,0], idx=[]; for(var i=0;i<=seg;i++){ var a=-half+(2*half)*i/seg; pos.push(Math.sin(a)*dist,0,Math.cos(a)*dist); } for(var j=1;j<=seg;j++) idx.push(0,j,j+1); var geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); return geo; }
+    var coneGeo=coneFan(VIEW_DIST,VIEW_HALF);
     var coneMat=new THREE.MeshBasicMaterial({color:0xffdf6b,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide});
     var cone=new THREE.Mesh(coneGeo,coneMat); cone.position.set(0,0.12,0); cone.renderOrder=5; guard.group.add(cone);
     var TEM2=!!(ALVO.guarda2&&ALVO.waypoints2);
@@ -985,6 +984,21 @@
     guard2.group.position.set(TEM2?ALVO.guarda2[0]:7,0,TEM2?ALVO.guarda2[1]:3);
     guard2.group.visible=TEM2;
     var cone2=new THREE.Mesh(coneGeo,coneMat); cone2.position.set(0,0.12,0); cone2.renderOrder=5; guard2.group.add(cone2);
+    /* Ciclo 17 — câmera de segurança na parede do fundo (z=-7.9, altura
+       3,4): ela varre o salão virando de um lado para o outro, com cone
+       amarelo, e vê o ladrão do mesmo jeito que o segurança — alimenta o
+       mesmo medidor de detecção. A entrada fica fora do alcance dela
+       (8,5u), então a entrada é sempre segura. Nenhuma luz nova: só
+       meshes simples e o leque de cone reutilizado. */
+    var CAM={x:0,z:-7.9};
+    var CAM_DIST=8.5, CAM_HALF=0.5;
+    var camGroup=new THREE.Group(); camGroup.position.set(CAM.x,3.4,CAM.z); scene.add(camGroup);
+    var camCorpo=box(0.34,0.2,0.26,std(0x222630,0.4,0.7),0,0,0,camGroup,false);
+    var camLente=cyl(0.07,0.09,0.16,std(0x11131a,0.3,0.8),0,-0.02,0.16,camGroup,10); camLente.rotation.x=Math.PI/2;
+    var camLed=new THREE.Mesh(new THREE.SphereGeometry(0.035,8,8),new THREE.MeshBasicMaterial({color:0xffc861})); camLed.position.set(0.12,0.08,0.12); camGroup.add(camLed);
+    var camConeMat=new THREE.MeshBasicMaterial({color:0xffc861,transparent:true,opacity:0.10,depthWrite:false,side:THREE.DoubleSide});
+    var camCone=new THREE.Mesh(coneFan(CAM_DIST,CAM_HALF),camConeMat); camCone.position.set(0,0.12-3.4,0); camCone.renderOrder=5; camGroup.add(camCone);
+    var camRot=0, camVendo=false;
     /* Detection marker above guard */
     function criarMarca(grupo){ var cv=document.createElement('canvas'); cv.width=64; cv.height=64; var tx=new THREE.CanvasTexture(cv); var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false})); sp.scale.set(0.6,0.6,1); sp.position.set(0,2.15,0); grupo.add(sp); return function(txt,color){ var g=cv.getContext('2d'); g.clearRect(0,0,64,64); g.font='bold 44px Georgia'; g.textAlign='center'; g.fillStyle=color; g.fillText(txt,32,48); tx.needsUpdate=true; }; }
     var drawMark=criarMarca(guard.group), drawMark2=criarMarca(guard2.group); drawMark('','rgba(0,0,0,0)'); drawMark2('','rgba(0,0,0,0)');
@@ -1015,7 +1029,8 @@
       pegar:'Perto de uma joia! Toque em PEGAR para saquear — em pé, a vitrine faz barulho.',
       abaixar:'Ele está te vendo! Toque em ABAIXAR para passar quieto, ou saia do cone vermelho.',
       barulho:'Ele ouviu o barulho e vem conferir o local. Uma joia barulhenta pode virar distração.',
-      disfarce:'Disfarçado! De longe ele acha que você é funcionário — de perto, ainda desconfia.'
+      disfarce:'Disfarçado! De longe ele acha que você é funcionário — de perto, ainda desconfia.',
+      camera:'Uma câmera de segurança! O cone amarelo dela também te vê — passe quando ela virar para o outro lado.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -1032,7 +1047,7 @@
 
     var hudEl=document.getElementById('hud'), ctrlEl=document.getElementById('controls');
     var objEl=document.getElementById('objective'), timerEl=document.getElementById('timer'), lootEl=document.getElementById('loot');
-    var detWrap=document.getElementById('detectWrap'), detBar=document.getElementById('detectBar'), vig=document.getElementById('vig');
+    var detWrap=document.getElementById('detectWrap'), detBar=document.getElementById('detectBar'), vig=document.getElementById('vig'), detLabel=document.getElementById('detectLabel');
     var chipC=document.getElementById('chipCrouch'), chipD=document.getElementById('chipDisguise');
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise');
 
@@ -1224,6 +1239,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:17, data:'09/12', titulo:'Câmera de segurança no salão', texto:'Tem uma câmera de segurança na parede do fundo, varrendo o salão com um cone amarelo — ela vê como o segurança e alimenta o mesmo medidor de detecção. O colar e as joias do fundo agora pedem timing: atravesse quando ela olhar para o outro lado. Abaixado e disfarce também enganam ela, e as vitrines bloqueiam a visão dela.'},
       {ciclo:16, data:'09/12', titulo:'Modo Desafio', texto:'Novo MODO DESAFIO no menu: escolha uma regra extra antes do roubo — Contra o Relógio (termine em até 120 segundos), Sem Disfarce (o botão DISFARCE fica travado) ou Só o Alvo (leve só o alvo principal). Cumprir o desafio paga bônus de XP na vitória, e os desafios cumpridos contam no painel.'},
       {ciclo:15, data:'09/12', titulo:'Fuga mais tensa: o segurança corta pela porta', texto:'Na fuga o segurança não corre mais atrás de você — ele corta caminho pelo vão da porta, o único jeito de sair. Ele também não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra.'},
       {ciclo:14, data:'09/12', titulo:'Animação com mais vida', texto:'O jogo ganhou corpo: o segurança olha em volta com a cabeça quando para e vira de repente para você ao quase te ver, o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto e respira quando está parado. Nenhuma regra mudou — só o que você vê.'},
@@ -1659,6 +1675,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
+      get camRot(){ return camRot; }, get camVendo(){ return camVendo; }, get cameraGrupo(){ return camGroup; }, get camAlcance(){ return CAM_DIST; }, get camMeioAngulo(){ return CAM_HALF; },
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
       get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor,tipo:ALVO.alvo.tipo}; },
       get waypoints(){ return WAYPOINTS; },
@@ -1672,7 +1689,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
-        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
+        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -1688,10 +1705,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       }
       return {x:x,z:z};
     }
-    function losBlocked(x1,z1,x2,z2){
+    function losBlocked(x1,z1,x2,z2,ignorarBaixos){
       for(var t=0.12;t<0.92;t+=0.1){
         var x=x1+(x2-x1)*t, z=z1+(z2-z1)*t;
         for(var i=0;i<obstacles.length;i++){ var o=obstacles[i];
+          if(ignorarBaixos&&o.baixo)continue;
           if(x>o.minX-0.05&&x<o.maxX+0.05&&z>o.minZ-0.05&&z<o.maxZ+0.05) return true; }
       }
       return false;
@@ -1758,13 +1776,17 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       }
       return {speed:speed,targetRot:targetRot};
     }
-    function taxaVisao(st){
-      var pdx=P.x-st.x, pdz=P.z-st.z, dist=Math.hypot(pdx,pdz);
+    /* Taxa de detecção de um observador em (x,z) olhando para rot, com
+       alcance distMax e meio-ângulo half. A fórmula é exatamente a mesma
+       de sempre: segurança (via taxaVisao) e câmera (via taxaCamera)
+       compartilham esta função sem nenhum número mudar. */
+    function taxaVisaoEm(x,z,rot,distMax,half,ignorarBaixos){
+      var pdx=P.x-x, pdz=P.z-z, dist=Math.hypot(pdx,pdz);
       var seen=false;
-      var effDist=alcanceVisao()*(P.crouch?0.84:1);
+      var effDist=distMax*(P.crouch?0.84:1);
       if(dist<effDist){
         var angTo=Math.atan2(pdx,pdz);
-        if(Math.abs(angDiff(angTo,st.rot))<VIEW_HALF && !losBlocked(st.x,st.z,P.x,P.z)) seen=true;
+        if(Math.abs(angDiff(angTo,rot))<half && !losBlocked(x,z,P.x,P.z,ignorarBaixos)) seen=true;
         if(dist<1.5) seen=true;
       }
       if(!seen) return 0;
@@ -1778,6 +1800,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(!P.moving)rate*=0.8;
       return rate;
     }
+    function taxaVisao(st){ return taxaVisaoEm(st.x,st.z,st.rot,alcanceVisao(),VIEW_HALF); }
+    function taxaCamera(){ return taxaVisaoEm(CAM.x,CAM.z,camRot,CAM_DIST,CAM_HALF,true); }
 
     /* Ciclo 14 — cabeça do segurança com vida própria (só a mesh da cabeça;
        o cone de visão e a detecção não mudam). Parado num waypoint, a
@@ -1801,6 +1825,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(reachT>0)reachT=Math.max(0,reachT-dt);
       if(flinchT>0)flinchT=Math.max(0,flinchT-dt);
       if(snapT>0)snapT=Math.max(0,snapT-dt);
+      /* Câmera de segurança (ciclo 17): a varredura é calculada no início
+         do update para a detecção deste mesmo frame já usar o ângulo
+         atual da câmera. */
+      camRot=Math.sin(t*0.45)*0.6; camGroup.rotation.y=camRot;
       /* --- player movement --- */
       if(state==='sneak'||state==='alarm'){
         elapsed+=dt; timerEl.textContent=fmt(elapsed);
@@ -1897,15 +1925,22 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
       /* --- detection (sneak) --- */
       if(state==='sneak'){
-        var rate=taxaVisao(G); if(TEM2) rate=Math.max(rate,taxaVisao(G2));
+        var rateG=taxaVisao(G); if(TEM2) rateG=Math.max(rateG,taxaVisao(G2));
+        var rateC=taxaCamera();
+        var rate=Math.max(rateG,rateC);
+        camVendo=rateC>0;
+        if(rateC>0&&rateG===0) mostrarDica('camera');
         if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; flinchT=0.35; snapT=0.4; } } else { detection=Math.max(0,detection-17*dt); if(detection<25)spotLatch=false; }
         /* Coração do ladrão: bate mais rápido conforme a detecção sobe (ciclo 12). */
         if(detection>8){ batTimer-=dt; if(batTimer<=0){ sfxBatimento(); batTimer=intervaloBatimento(detection); } } else batTimer=0;
-        if(detection>=100){ endGame(false,'O segurança te viu com todas as letras. Um fantasma de verdade some antes do grito.'); }
+        if(detection>=100){ endGame(false,(rateC>0&&rateG===0)?'A câmera de segurança te flagrou. Um fantasma de verdade some antes do grito.':'O segurança te viu com todas as letras. Um fantasma de verdade some antes do grito.'); }
         /* cone + HUD feedback */
         var k=detection/100;
         coneMat.color.setRGB(1, 0.87-0.55*k, 0.42-0.34*k);
         coneMat.opacity=0.14+0.14*k;
+        if(camVendo){ camConeMat.color.setRGB(1,0.35,0.3); camConeMat.opacity=0.14+0.14*k; } else { camConeMat.color.setRGB(1,0.78,0.38); camConeMat.opacity=0.10; }
+        camLed.material.color.setRGB(camVendo?1:1, camVendo?0.3:0.78, camVendo?0.3:0.38);
+        detLabel.textContent=(rateC>0&&rateG===0)?'A CÂMERA ESTÁ TE VENDO':'O SEGURANÇA ESTÁ TE VENDO';
         detWrap.classList.toggle('show',detection>3);
         detBar.style.width=detection+'%';
         vig.style.opacity=k>0.35?(k-0.35)*1.1:0;
