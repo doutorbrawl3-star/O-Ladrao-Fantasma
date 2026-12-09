@@ -153,6 +153,7 @@
       .alvo.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       .alvo.locked{ opacity:.6; cursor:default; }
       #missoesCard{ display:none; }
+      #catalogoCard{ display:none; }
       #endMissoes{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
       #endMissoes:empty{ display:none; }
       .missao{ display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:8px; }
@@ -225,6 +226,7 @@
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
         <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/6</span></button>
+        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/12</span></button>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
           <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
@@ -240,6 +242,7 @@
               <div><b id="svPegos">0</b><small>PEGOS</small></div>
               <div><b id="svGadgets">0/5</b><small>GADGETS</small></div>
               <div><b id="svMissoes">0/6</b><small>MISSÕES</small></div>
+              <div><b id="svCatalogo">0/12</b><small>CATÁLOGO</small></div>
             </div>
           </div>
         </div>
@@ -300,6 +303,8 @@
         <button class="big-btn ghost" id="btnMissoesBack">VOLTAR</button>
       </div>
     </div>
+
+    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/12</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -391,7 +396,7 @@
       joalheria:{
         id:'joalheria', nome:'Joalheria Luar', placa:'J O A L H E R I A   L U A R', placaFonte:72,
         parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1,
-        alvo:{nome:'Colar de Rubi', valor:250000, tipo:'colar', acao:'PEGAR O COLAR', luz:0xff3050},
+        alvo:{id:'colar-rubi',nome:'Colar de Rubi', valor:250000, tipo:'colar', acao:'PEGAR O COLAR', luz:0xff3050},
         objetivo:'Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma joalheria, um segurança, e o <b>Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.',
         dicaInicio:'A joalheria está quieta. O colar fica no fundo da loja, atrás das vitrines.',
@@ -400,17 +405,17 @@
         waypoints:[[-7,-4],[7,-4],[7,2.5],[2.6,2.5],[2.6,-3.9],[-2.6,-3.9],[-2.6,2.5],[-7,2.5]],
         quadrosDecor:[[-6.5,-7.95,0],[6.5,-7.95,0]],
         itens:[
-          {tipo:'vitrine',forma:'esmeralda',cor:0x2fe08a,nome:'Esmeralda Imperial',valor:40000,x:-5.5,z:-1.5},
-          {tipo:'vitrine',forma:'gota',cor:0x3f8cff,nome:'Safira do Mar',valor:60000,x:5.5,z:-1.5},
-          {tipo:'vitrine',forma:'dodecaedro',cor:0xffd23f,nome:'Topázio Dourado',valor:35000,x:-5.5,z:3.2},
-          {tipo:'vitrine',forma:'anel',cor:0xff7ad9,nome:'Turmalina Rosa',valor:45000,x:5.5,z:3.2},
-          {tipo:'vitrine',forma:'drusa',cor:0xb18cff,nome:'Ametista Real',valor:55000,x:0,z:1.2}
+          {id:'esmeralda',tipo:'vitrine',forma:'esmeralda',cor:0x2fe08a,nome:'Esmeralda Imperial',valor:40000,x:-5.5,z:-1.5},
+          {id:'safira',tipo:'vitrine',forma:'gota',cor:0x3f8cff,nome:'Safira do Mar',valor:60000,x:5.5,z:-1.5},
+          {id:'topazio',tipo:'vitrine',forma:'dodecaedro',cor:0xffd23f,nome:'Topázio Dourado',valor:35000,x:-5.5,z:3.2},
+          {id:'turmalina',tipo:'vitrine',forma:'anel',cor:0xff7ad9,nome:'Turmalina Rosa',valor:45000,x:5.5,z:3.2},
+          {id:'ametista',tipo:'vitrine',forma:'drusa',cor:0xb18cff,nome:'Ametista Real',valor:55000,x:0,z:1.2}
         ]
       },
       galeria:{
         id:'galeria', nome:'Galeria Aurora', placa:'G A L E R I A   A U R O R A', placaFonte:58,
         parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2,
-        alvo:{nome:'Máscara de Ouro', valor:400000, tipo:'mascara', acao:'PEGAR A MÁSCARA', luz:0xffc766},
+        alvo:{id:'mascara-ouro',nome:'Máscara de Ouro', valor:400000, tipo:'mascara', acao:'PEGAR A MÁSCARA', luz:0xffc766},
         objetivo:'Entre, pegue a <b>Máscara de Ouro</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma galeria de arte, um segurança, e a <b>Máscara de Ouro</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
         dicaInicio:'A galeria está quieta. A máscara fica no fundo do salão, atrás das obras.',
@@ -419,11 +424,11 @@
         waypoints:[[-7,-4],[7,-4],[7,3],[-7,3]],
         quadrosDecor:[[0,-7.95,0],[10.9,0,-Math.PI/2]],
         itens:[
-          {tipo:'quadro',pintura:'retrato',cor:0xc9a86a,nome:'Retrato da Dama de Prata',valor:70000,x:-6.5,z:-7.6,rot:0},
-          {tipo:'quadro',pintura:'mar',cor:0x3f8cff,nome:'Maré de Safira',valor:65000,x:6.5,z:-7.6,rot:0},
-          {tipo:'quadro',pintura:'floresta',cor:0x2fe08a,nome:'Floresta de Esmeralda',valor:60000,x:-10.9,z:0,rot:Math.PI/2},
-          {tipo:'escultura',forma:'busto',cor:0xe8e2d2,nome:'Busto de Mármore',valor:80000,x:-5.5,z:3.2},
-          {tipo:'escultura',forma:'dodecaedro',cor:0xb08d3f,nome:'Abstrato de Bronze',valor:75000,x:5.5,z:3.2}
+          {id:'retrato-dama',tipo:'quadro',pintura:'retrato',cor:0xc9a86a,nome:'Retrato da Dama de Prata',valor:70000,x:-6.5,z:-7.6,rot:0},
+          {id:'mare-safira',tipo:'quadro',pintura:'mar',cor:0x3f8cff,nome:'Maré de Safira',valor:65000,x:6.5,z:-7.6,rot:0},
+          {id:'floresta-esmeralda',tipo:'quadro',pintura:'floresta',cor:0x2fe08a,nome:'Floresta de Esmeralda',valor:60000,x:-10.9,z:0,rot:Math.PI/2},
+          {id:'busto-marmore',tipo:'escultura',forma:'busto',cor:0xe8e2d2,nome:'Busto de Mármore',valor:80000,x:-5.5,z:3.2},
+          {id:'abstrato-bronze',tipo:'escultura',forma:'dodecaedro',cor:0xb08d3f,nome:'Abstrato de Bronze',valor:75000,x:5.5,z:3.2}
         ]
       }
     };
@@ -672,7 +677,7 @@
       if(it.tipo==='quadro') gema=montarQuadro(it);
       else if(it.tipo==='escultura') gema=montarEscultura(it);
       else gema=displayCase(it.x,it.z,{cor:it.cor,forma:it.forma,nome:it.nome});
-      sideGems.push({gem:gema,x:it.x,z:it.z,name:it.nome,value:it.valor,taken:false,kind:'gem',tipo:it.tipo,forma:it.forma,cor:it.cor,gira:it.tipo!=='quadro'});
+      sideGems.push({id:it.id,gem:gema,x:it.x,z:it.z,name:it.nome,value:it.valor,taken:false,kind:'gem',tipo:it.tipo,forma:it.forma,cor:it.cor,gira:it.tipo!=='quadro'});
     });
 
     /* Main pedestal + necklace */
@@ -834,7 +839,7 @@
        mantém tudo. Qualquer problema de leitura volta aos padrões zerados
        sem nunca quebrar o jogo. */
     var ESTILOS=['—','QUASE LÁ','ELEGANTE','FANTASMA']; /* índice = código de estilo 0..3 */
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{}}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -873,7 +878,22 @@
             if(typeof d.conquistas[l]==='string'&&cs.indexOf(d.conquistas[l])<0)cs.push(d.conquistas[l]);
           }
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs};
+        /* Campo `catalogo` (registro do botim por peça): save antigo sem
+           o campo carrega com o catálogo vazio, sem perder carteira nem
+           XP. Se não for objeto simples (ou for array) vira {}; cada
+           entrada só é aceita se for objeto com n inteiro >= 0, total
+           número finito >= 0 e estilo inteiro de 0 a 3; entradas
+           inválidas são descartadas sem perder o resto do save. */
+        var cat={};
+        if(d.catalogo&&typeof d.catalogo==='object'&&!Array.isArray(d.catalogo)){
+          Object.keys(d.catalogo).forEach(function(chave){
+            var e=d.catalogo[chave];
+            if(e&&typeof e==='object'&&!Array.isArray(e)&&Number.isInteger(e.n)&&e.n>=0&&typeof e.total==='number'&&isFinite(e.total)&&e.total>=0&&Number.isInteger(e.estilo)&&e.estilo>=0&&e.estilo<=3){
+              cat[chave]={n:e.n,total:e.total,estilo:e.estilo};
+            }
+          });
+        }
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -902,7 +922,9 @@
       var pEl=document.getElementById('svPegos'); if(pEl)pEl.textContent=save.pegos;
       var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/5';
       var mEl=document.getElementById('svMissoes'); if(mEl&&typeof MISSOES!=='undefined')mEl.textContent=save.missoes.length+'/'+MISSOES.length;
+      var cEl=document.getElementById('svCatalogo'); if(cEl)cEl.textContent=catalogoUnicos()+'/'+itensCatalogo().length;
       atualizarBadgeMissoes();
+      atualizarBadgeCatalogo();
     }
     /* Boot: carrega o progresso salvo e mostra no menu inicial. */
     carregarSave(); mostrarSave(); mostrarAlvos();
@@ -978,6 +1000,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:9,data:'09/12',titulo:'Catálogo do Botim',texto:'Novo botão CATÁLOGO DO BOTIM no menu: tudo que você já roubou, peça por peça — quantas vezes, quanto vale e o melhor estilo de cada roubo. A coleção completa tem 12 peças.'},
       {ciclo:8,data:'09/12',titulo:'Missões e conquistas',texto:'Novo botão MISSÕES no menu: 6 missões em ordem, do Primeiro Passo ao Grande Golpe na Galeria Aurora, e 5 conquistas — todas com recompensa em R$ e XP. A missão atual aparece durante o roubo.'},
       {ciclo:7,data:'09/12',titulo:'Galeria Aurora — segundo alvo',texto:'Novo alvo no menu: a Galeria Aurora, com 3 quadros e 2 esculturas e a Máscara de Ouro de R$ 400.000. Destrava no Nível 2 de ladrão.'},
       {ciclo:6,data:'09/12',titulo:'Painel de Novidades',texto:'Agora cada mudança do jogo aparece aqui, no menu. Você está lendo a primeira lista.'},
@@ -1139,6 +1162,20 @@
     }
     mostrarSave(); atualizarBadgeMissoes();
 
+    /* ================= CATÁLOGO DO BOTIM =================
+       Registro de tudo que o Fantasma já roubou, peça por peça: quantas
+       vezes levou, quanto rendeu no total e o melhor estilo daquele
+       roubo. É só registro — não muda valor, preço, XP, missão,
+       conquista nem nenhuma regra do jogo. O registro acontece na
+       vitória, junto com o resto do botim; na derrota nada é registrado. */
+    function itensCatalogo(){ var lista=[]; Object.keys(ALVOS).forEach(function(id){ var a=ALVOS[id]; lista.push({id:a.alvo.id,alvo:a.nome,nome:a.alvo.nome,valor:a.alvo.valor,principal:true}); a.itens.forEach(function(it){ lista.push({id:it.id,alvo:a.nome,nome:it.nome,valor:it.valor,principal:false}); }); }); return lista; }
+    function catalogoUnicos(){ var n=0; itensCatalogo().forEach(function(it){ var e=save.catalogo[it.id]; if(e&&e.n>0)n++; }); return n; }
+    function catalogoTotalRoubado(){ var t=0; Object.keys(save.catalogo).forEach(function(id){ t+=save.catalogo[id].total||0; }); return t; }
+    function registrarNoCatalogo(estilo){ lootItems.forEach(function(it){ if(!it.id)return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; e.n++; e.total+=it.value; if(estilo>e.estilo)e.estilo=estilo; save.catalogo[it.id]=e; }); }
+    function atualizarBadgeCatalogo(){ var b=document.getElementById('catalogoBadge'); if(b)b.textContent=catalogoUnicos()+'/'+itensCatalogo().length; }
+    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
+    function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
+
     /* ================= INPUT ================= */
     var joyVec={x:0,y:0}, keys={};
     var joy=document.getElementById('joy'), knob=document.getElementById('joyKnob');
@@ -1198,10 +1235,10 @@
       var t=nearTarget; if(!t||state!=='sneak')return;
       if(t.kind==='necklace'){
         hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
-        lootTotal+=ALVO.alvo.valor; lootItems.push({name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
+        lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
         sfxSteal(); startAlarmPhase();
       } else {
-        t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({name:t.name,value:t.value}); updateLootHUD();
+        t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({id:t.id,name:t.name,value:t.value}); updateLootHUD();
         sfxGem(); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
         barulho(t.x,t.z); /* a vitrine estala: abaixado é silencioso; em pé, ele ouve e vem conferir */
       }
@@ -1272,6 +1309,7 @@ function waypointMaisProximo(){
         save.joias+=joiasDaNoite;
         if(codigoEstilo>save.melhorEstilo)save.melhorEstilo=codigoEstilo;
         if(save.melhorTempo===0||elapsed<save.melhorTempo)save.melhorTempo=elapsed;
+        registrarNoCatalogo(codigoEstilo);
         salvarSave(); mostrarSave();
         var nivelDepois=nivelDe(save.xp);
         document.getElementById('endSave').textContent='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
@@ -1331,6 +1369,8 @@ function waypointMaisProximo(){
     document.getElementById('btnNewsBack').addEventListener('click',function(){ ac(); fecharNovidades(); });
     document.getElementById('btnMissoes').addEventListener('click',function(){ ac(); mostrarMissoes(); });
     document.getElementById('btnMissoesBack').addEventListener('click',function(){ ac(); fecharMissoes(); });
+    document.getElementById('btnCatalogo').addEventListener('click',function(){ ac(); mostrarCatalogo(); });
+    document.getElementById('btnCatalogoBack').addEventListener('click',function(){ ac(); fecharCatalogo(); });
 
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G,
@@ -1340,6 +1380,7 @@ function waypointMaisProximo(){
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
       get gadgets(){return save.gadgets;},
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
+      get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;}, get missoesLista(){return MISSOES;}, get conquistasLista(){return CONQUISTAS;},
       get missaoAtual(){var m=missaoAtual(); return m?m.id:null;},
       get novidades(){return NOVIDADES;}, get novidadesVistas(){return novidadesVistas();}, get temNovidadeNova(){return temNovidadeNova();},
@@ -1355,6 +1396,7 @@ function waypointMaisProximo(){
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
+        mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
