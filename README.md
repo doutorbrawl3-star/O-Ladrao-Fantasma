@@ -2,7 +2,7 @@
 
 Jogo 3D de roubo furtivo em terceira pessoa, feito para celular e computador.
 
-Você é um ladrão de cartola numa joalheria à noite. O segurança patrulha a loja com um cone de visão visível no chão: desvie dele, use **ABAIXAR** para passar quieto e **DISFARCE** para ele te confundir com um funcionário. Saqueie as joias laterais opcionais e roube o **Colar de Rubi** — aí o alarme dispara e começa a fuga até a moto na rua.
+Você é um ladrão de cartola numa joalheria à noite. O segurança patrulha a loja com um cone de visão visível no chão: desvie dele, use **ABAIXAR** para passar quieto e **DISFARCE** para ele te confundir com um funcionário. Saqueie as joias laterais opcionais e roube o **Colar de Rubi** — aí o alarme dispara e começa a fuga: monte na moto na rua e pilote até sumir no fim da rua.
 
 Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapidação retangular sobre coluna de latão, a **Safira do Mar** em gota sobre almofada de veludo azul, o **Topázio Dourado** facetado em haste com argola dourada, a **Turmalina Rosa** em anel sobre base escura e a **Ametista Real** em drusa de três cristais sobre rocha — cada uma com seu brilho colorido e uma placa dourada com o nome na frente da vitrine.
 
@@ -19,7 +19,7 @@ Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapid
 - **Bolsa cheia pesa**: cada joia lateral na bolsa deixa você 4% mais devagar (até 20% com as 5) — no roubo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe — e a Moto Turbinada vale mais ainda de bolsa cheia
 - **Fuga mais tensa**: na fuga, o segurança corta caminho pelo vão da porta em vez de correr atrás de você — ele não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra. Nos 1,6 s de graça do alarme ele fica parado, mas quem encostar nele é agarrado na hora — não dá mais para atravessar o segurança parado. E se a fuga demorar demais, a polícia chega de **viatura** e bloqueia a moto — corra sem enrolar depois do alarme
 - **Esconderijo**: atrás das cortinas escuras nas laterais do salão, ninguém te vê e a suspeita some 3 vezes mais rápido; espere o segurança passar
-- Fuja do segurança até a moto para vencer
+- **Moto dirigível**: ao tocar na moto durante a fuga você monta nela — acelere com o joystick para frente (ou W), esterçe com os lados (ou A/D), freie e dê ré com para trás (ou S). Suma no fim da rua, de qualquer um dos dois lados, para vencer. Devagar, o segurança te puxa da moto; nos 0,8 s do arranque ele não alcança. O botão **DESCER** deixa você descer e montar de novo. A **Moto Turbinada** (loja) deixa a fuga mais rápida
 
 No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes você quase foi visto e a sua classificação de estilo (Fantasma ou Elegante). Se for pego, dá para tentar de novo.
 
