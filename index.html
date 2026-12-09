@@ -295,7 +295,9 @@
         <h1>O Ladrão Fantasma</h1>
         <div class="rule"></div>
         <p id="menuIntro">Noite fechada. Uma joalheria, um segurança, e o <b style="color:var(--gold-bright)">Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.</p>
-        <div class="howto">
+        <button class="big-btn ghost" id="btnComoJogar">COMO JOGAR ▾</button>
+        <div class="howto" id="howtoBox" style="display:none">
+          <b>Menu simples</b> — o menu mostra só o essencial: mapa, desafio, COMEÇAR e MAIS. Loja, missões, capítulos, catálogo e novidades moram atrás do MAIS<br />
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é <span id="howtoDisfarceNome">funcionário</span><br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
@@ -336,11 +338,14 @@
         <div class="save-head" id="entradaHead" style="margin-top:14px">ENTRADA NO HOTEL</div>
         <div id="entradaList"></div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
-        <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
-        <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
-        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/13</span></button>
-        <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/36</span></button>
-        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/54</span></button>
+        <button class="big-btn ghost" id="btnMais">☰ MAIS <span id="maisBadge" class="news-badge" style="display:none">NOVO</span></button>
+        <div id="maisSecao" style="display:none">
+          <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
+          <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
+          <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/13</span></button>
+          <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/36</span></button>
+          <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/54</span></button>
+        </div>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
           <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
@@ -2263,6 +2268,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:40, data:'09/12', titulo:'Menu simples — só o essencial (nova direção do Isaac)', texto:'O menu inicial ficou simples: agora ele mostra só o essencial — o Mapa da Noite, o desafio, o botão COMEÇAR O ROUBO e o botão MAIS. A loja de gadgets, as novidades, as missões, os capítulos e o catálogo continuam lá, atrás do MAIS — um toque abre, outro fecha — e o guia COMO JOGAR também fica fechado até você abrir. Nada sumiu, só saiu do caminho: o menu deixou de ser o lugar onde o jogo acontece. É a primeira fatia da nova direção — a Casa do Fantasma em 3D e a moto dirigível são os próximos passos.'},
       {ciclo:39, data:'09/12', titulo:'Cofre da Organização — a sexta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Cofre da Organização, a fortaleza da Organização com 2 seguranças em patrulhas cruzadas e o Diamante Negro de R$ 2.000.000 — a maior peça única do jogo — trancado no cofre-forte, com 5 peças em vitrine (Barras de Ouro, Relógio de Platina, Coroa de Rubis, Anel de Platina e Caixa de Rubis). Destrava no Nível 9 de ladrão. O roubo completo vale R$ 3.200.000, o novo maior botim do jogo. Novidade de verdade: o arrombamento — encoste no cofre, toque em ARROMBAR O COFRE e fique 6 segundos colado nele enquanto o disco da fechadura gira; se afastar, o arrombamento para, mas o progresso fica guardado. O disfarce lá dentro é de Funcionário, a 13ª missão é O Diamante Negro e o Capítulo 9 acompanha seus objetivos. O catálogo agora tem 54 peças.'},
       {ciclo:38, data:'09/12', titulo:'Gala de Máscaras — a quinta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: a Gala de Máscaras, um baile de gala com 2 seguranças em patrulhas cruzadas e a Diadema da Condessa de R$ 1.600.000, com 5 peças da gala em vitrine (Máscara de Prata, Pulseira de Rubis, Brincos de Esmeralda, Colar de Safiras e Broche de Diamante). Destrava no Nível 8 de ladrão. O roubo completo vale R$ 2.600.000, um dos maiores botins do jogo. Novidade de verdade: os convidados dançando no salão — perto deles você some no meio da multidão e a detecção cai pela metade (o chip NA MULTIDÃO acende no HUD). O disfarce lá dentro é de Convidado, a 12ª missão é A Diadema da Condessa e o Capítulo 8 acompanha seus objetivos. O catálogo agora tem 48 peças.'},
       {ciclo:37, data:'09/12', titulo:'Expresso da Meia-Noite — a quarta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Expresso da Meia-Noite, um trem de luxo com 2 seguranças em patrulhas cruzadas e o Cetro Real de R$ 1.400.000, com 5 peças do trem em vitrine (Anel do Barão, Relógio do Condutor, Colar da Passageira, Cálice de Prata e Caixa de Charutos de Ouro). Destrava no Nível 7 de ladrão. O roubo completo vale R$ 2.250.000, um dos maiores botins do jogo. Novidade de verdade: o corredor do trem — uma divisória com portas de compartimento esconde você da patrulha; ande por ele e saia pelos fundos, perto do cetro. O disfarce lá dentro é de Condutor, a 11ª missão é O Cetro Real e o Capítulo 7 acompanha seus objetivos. O catálogo agora tem 42 peças, e o Mapa da Noite foi redesenhado para caber os 7 alvos sem cortar nenhum pino.'},
@@ -2317,6 +2323,10 @@
     function atualizarBadgeNovidades(){
       var b=document.getElementById('newsBadge');
       if(b)b.style.display=temNovidadeNova()?'':'none';
+      /* Ciclo 40: o selo NOVO do botão MAIS segue a mesma regra do selo
+         da NOVIDADES — aparece com novidade não vista e some junto. */
+      var m=document.getElementById('maisBadge');
+      if(m)m.style.display=temNovidadeNova()?'':'none';
     }
     /* Abre o painel: renderiza a lista, marca o ciclo mais recente como
        visto (o selo some) e troca o menu inicial pelo card de novidades. */
@@ -2339,6 +2349,33 @@
     /* Boot das novidades: o selo reflete o que já foi visto (o painel de
        save acima já foi mostrado por mostrarSave() no boot do save). */
     atualizarBadgeNovidades();
+
+    /* ================= MENU SIMPLES (ciclo 40) =================
+       Nova direção do Isaac: o menu inicial mostra só o essencial —
+       Mapa da Noite, desafio, COMEÇAR O ROUBO e o botão MAIS. O guia
+       COMO JOGAR começa FECHADO e os botões de loja, novidades, missões,
+       capítulos e catálogo moram dentro da seção MAIS, também FECHADA.
+       O estado inicial fechado é explícito aqui no JS (além do
+       display:none no HTML): as duas seções começam com display 'none'
+       e os flags em false. Um toque no botão abre, outro fecha. */
+    var maisAberto=false, comoJogarAberto=false;
+    var maisSecaoEl=document.getElementById('maisSecao');
+    var howtoBoxEl=document.getElementById('howtoBox');
+    var btnComoJogarEl=document.getElementById('btnComoJogar');
+    if(maisSecaoEl)maisSecaoEl.style.display='none';
+    if(howtoBoxEl)howtoBoxEl.style.display='none';
+    if(btnComoJogarEl)btnComoJogarEl.textContent='COMO JOGAR ▾';
+    function alternarMais(){
+      maisAberto=!maisAberto;
+      if(maisSecaoEl)maisSecaoEl.style.display=maisAberto?'block':'none';
+      return maisAberto;
+    }
+    function alternarComoJogar(){
+      comoJogarAberto=!comoJogarAberto;
+      if(howtoBoxEl)howtoBoxEl.style.display=comoJogarAberto?'block':'none';
+      if(btnComoJogarEl)btnComoJogarEl.textContent=comoJogarAberto?'COMO JOGAR ▴':'COMO JOGAR ▾';
+      return comoJogarAberto;
+    }
 
     /* ================= MISSÕES E CONQUISTAS =================
        Trabalho fixo do Fantasma: 13 missões em ordem (só a atual pode
@@ -2907,6 +2944,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       toast(dicaInicioAtual(),2600);
     });
     document.getElementById('btnAgain').addEventListener('click',function(){ ac(); resetGame(); toast('Outra noite, outra chance. Vai com calma.',2000); });
+    document.getElementById('btnMais').addEventListener('click',function(){ ac(); alternarMais(); });
+    document.getElementById('btnComoJogar').addEventListener('click',function(){ ac(); alternarComoJogar(); });
     document.getElementById('btnShop').addEventListener('click',function(){ ac(); mostrarLoja(); });
     document.getElementById('btnShopBack').addEventListener('click',function(){ ac(); fecharLoja(); });
     document.getElementById('btnNews').addEventListener('click',function(){ ac(); mostrarNovidades(); });
@@ -2957,6 +2996,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get dicaTexto(){return dicaEl.textContent;}, get missoesLista(){return MISSOES;}, get conquistasLista(){return CONQUISTAS;},
       get missaoAtual(){var m=missaoAtual(); return m?m.id:null;},
       get novidades(){return NOVIDADES;}, get novidadesVistas(){return novidadesVistas();}, get temNovidadeNova(){return temNovidadeNova();},
+      get maisAberto(){return maisAberto;}, get comoJogarAberto(){return comoJogarAberto;},
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
@@ -2988,6 +3028,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
+        alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
