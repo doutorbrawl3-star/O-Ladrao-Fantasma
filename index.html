@@ -346,6 +346,40 @@
     function startAlarm(){ stopAlarm(); var hi=false; alarmTimer=setInterval(function(){ hi=!hi; tone(hi?660:494,.22,'square',.045,0); },260); }
     function stopAlarm(){ if(alarmTimer){ clearInterval(alarmTimer); alarmTimer=null; } }
 
+    /* ================= ÁUDIO DE TENSÃO (ciclo 12) =================
+       Camada de tensão por cima do áudio que já existe, sem regra nova:
+       - No roubo furtivo (state sneak), o coração do ladrão bate mais
+         rápido conforme a detecção sobe — sem batimento com detecção <= 8.
+       - Na fuga (state alarm), uma sirene distante alterna dois tons,
+         baixa, junto com o alarme que já toca.
+       Os dois só são disparados pelo update() dentro desses estados, então
+       param sozinhos na vitória, na captura e no reinício. Sem setInterval
+       novo e sem alocação por frame: só números e tone() reutilizado. */
+    var batTimer=0, batimentos=0, sireneFase=0, sirenes=0;
+    /* Intervalo entre batimentos (s) para uma detecção: 0 = sem batimento;
+       ~1.15 s com detecção baixa e ~0.38 s com detecção perto de 100. */
+    function intervaloBatimento(det){
+      if(det<=8) return 0;
+      var k=Math.min(1,(det-8)/87);
+      return 1.15 - 0.77*k;
+    }
+    /* Tom da sirene distante pelo tempo de fuga: alterna 740/980 a cada 0.75 s. */
+    function tomSirene(tempoFuga){
+      return Math.floor(tempoFuga/0.75)%2===0 ? 740 : 980;
+    }
+    /* Um batimento: grave e curto. Com detecção acima de 65, vem um segundo
+       batimento mais fraco logo depois (tum-tum de coração acelerado). */
+    function sfxBatimento(){
+      batimentos++;
+      tone(90,.16,'sine',.22,0,55);
+      if(detection>65) tone(80,.14,'sine',.15,.13,50);
+    }
+    /* Sirene distante e baixa, dois tons alternados pelo tempo de fuga. */
+    function sfxSirene(){
+      sirenes++;
+      tone(tomSirene(chaseTime),.7,'sine',.035,0);
+    }
+
     /* ================= THREE SETUP ================= */
     var container=document.getElementById('game');
     var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -1123,6 +1157,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:12,data:'09/12',titulo:'Som de tensão e sirene na fuga',texto:'Agora o coração do ladrão bate mais rápido conforme o segurança desconfia de você — e, na fuga, uma sirene distante toca junto com o alarme. O som usa só o que já existe no jogo, sem pesar no celular.'},
       {ciclo:11,data:'09/12',titulo:'Dicas do Fantasma — tutorial no jogo',texto:'Nos primeiros roubos, uma dica aparece no momento certo: como andar, quando saquear, o que fazer quando o segurança te vê e como usar o disfarce. Cada dica aparece uma só vez.'},
       {ciclo:10,data:'09/12',titulo:'Museu Noctis — terceiro alvo',texto:'Novo alvo no menu: o Museu Noctis, com 5 peças em vitrine (Vaso Ming, Espada Cerimonial, Relógio de Ouro, Manuscrito Iluminado e Elmo de Bronze) e a Coroa Imperial de R$ 600.000. Destrava no Nível 3 de ladrão. A coleção completa agora tem 18 peças.'},
       {ciclo:9,data:'09/12',titulo:'Catálogo do Botim',texto:'Novo botão CATÁLOGO DO BOTIM no menu: tudo que você já roubou, peça por peça — quantas vezes, quanto vale e o melhor estilo de cada roubo. A coleção completa tem 12 peças.'},
@@ -1469,6 +1504,7 @@ function waypointMaisProximo(){
     function resetGame(){
       esconderDica();
       state='sneak'; detection=0; spots=0; spotLatch=false; elapsed=0; lootTotal=0; lootItems=[]; hasNecklace=false;
+      batTimer=0; sireneFase=0; batimentos=0; sirenes=0;
       P.x=0; P.z=4.2; P.rot=Math.PI; P.crouch=false; P.disguise=false;
       player.suitMat.color.set(0x14141f); playerApron.visible=false; player.hat.visible=true;
       btnCrouch.classList.remove('active'); btnDisguise.classList.remove('active');
@@ -1505,6 +1541,7 @@ function waypointMaisProximo(){
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G,
       get state(){return state;}, get detection(){return detection;},
+      get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
@@ -1531,6 +1568,7 @@ function waypointMaisProximo(){
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
+        intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -1666,6 +1704,8 @@ function waypointMaisProximo(){
           detection=Math.max(0,detection-17*dt);
           if(detection<25)spotLatch=false;
         }
+        /* Coração do ladrão: bate mais rápido conforme a detecção sobe (ciclo 12). */
+        if(detection>8){ batTimer-=dt; if(batTimer<=0){ sfxBatimento(); batTimer=intervaloBatimento(detection); } } else batTimer=0;
         if(detection>=100){ endGame(false,'O segurança te viu com todas as letras. Um fantasma de verdade some antes do grito.'); }
         /* cone + HUD feedback */
         var k=detection/100;
@@ -1682,6 +1722,8 @@ function waypointMaisProximo(){
         goldPt.color.setHSL(0,0.9,0.45+0.2*(1-pulse)); goldPt.intensity=1.5+1.3*(1-pulse);
         motoRing.material.opacity=0.55+0.4*Math.sin(t*5);
         motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
+        /* Sirene distante junto com o alarme durante a fuga (ciclo 12). */
+        sireneFase-=dt; if(sireneFase<=0){ sfxSirene(); sireneFase=0.75; }
       }
 
       /* ambient animation */
