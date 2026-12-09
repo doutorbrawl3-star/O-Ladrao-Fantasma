@@ -174,6 +174,11 @@
       #shopCard{ display:none; }
       /* ---------- Painel de Novidades ---------- */
       #newsCard{ display:none; }
+      #newsCard .card{ position:relative; }
+      .news-fechar{ position:absolute; top:10px; right:10px; width:44px; height:44px;
+        border:1px solid var(--line); border-radius:8px; background:transparent;
+        color:var(--gold-bright); font-size:20px; font-weight:700; cursor:pointer; }
+      .news-fechar:active{ transform:scale(.94); }
       .news-item{ text-align:left; border:1px solid var(--line); border-radius:6px;
         padding:10px 12px; margin-top:8px; background:rgba(255,255,255,.03); }
       .news-data{ font-size:12px; color:var(--gold-bright); font-weight:700; }
@@ -455,6 +460,7 @@
 
     <div class="card-veil" id="newsCard">
       <div class="card">
+        <button class="news-fechar" id="btnNewsFechar" aria-label="Fechar novidades">✕</button>
         <div class="sub">O QUE MUDOU NO JOGO</div>
         <h2>Novidades</h2>
         <div class="rule"></div>
@@ -2966,6 +2972,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:53, data:'09/12', titulo:'Botão FECHAR no topo das Novidades (item 50)', texto:'O painel de Novidades ganhou um botão FECHAR (✕) no canto superior direito: agora dá para fechar a lista sem descer até o fim dela — um toque no ✕ volta ao menu na hora. O botão VOLTAR continua lá embaixo, fazendo a mesma coisa. Abrir o painel continua marcando tudo como visto e apagando o selo NOVO.'},
       {ciclo:52, data:'09/12', titulo:'Provador de Disfarces — teste os disfarces na Casa (item 49)', texto:'O Guarda-Roupa da Casa do Fantasma virou um provador: encoste nele e toque no botão de ação para ver os 9 disfarces do jogo — Vendedor, Visitante, Guia, Mordomo, Croupier, Camareiro, Condutor, Convidado e Funcionário — e vestir qualquer um dos lugares que o seu nível já desbloqueou. O ladrão na sala muda de roupa na hora (sem cartola, sem máscara, com o avental ou a gravata do lugar) e o card mostra como aquele disfarce engana: quanto o segurança te nota de longe, de perto e parado — com o efeito do Disfarce de Luxo, se você já comprou. Feche o card e olhe para o ladrão na sala: ele está vestido. O teste não muda o roubo — lá dentro, o disfarce continua sendo o do lugar. Para provar, toque na casa no Mapa da Noite e ande até o Guarda-Roupa.'},
       {ciclo:51, data:'09/12', titulo:'Planejar o roubo com a Mara (item 48, fatia 2)', texto:'A Mara, a Olheira, agora está na Casa do Fantasma em 3D — de casaco roxo, ao lado da Mesa de Planejamento. Encoste nela e toque no botão de ação: o Plano do Roubo ganhou a seção A MARA DIZ, com os horários da ronda, a câmera, o ponto fraco do alvo e a janela certa de entrar. Os horários da ronda ela só passa quando confia em você — depois de 5 roubos. E na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão: a frente fica livre para saquear as vitrines da frente. Para planejar, toque na casa no Mapa da Noite e ande até a Mesa de Planejamento.'},
       {ciclo:50, data:'09/12', titulo:'O Detetive Duarte ronda a rua (item 48, fatia 1)', texto:'A investigação do Detetive Duarte saiu do quadro e foi para a rua: com o calor da polícia em 2 estrelas ou mais, o detetive ronda a calçada em frente à joalheria no modo livre — sobretudo cinza, chapéu fedora e um cone de visão azul. Se ele te vir, para, vira a cabeça para você e um "?" amarelo aparece acima dele, com o aviso no HUD: ele está te observando. Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto. Com 3 estrelas ele anda mais rápido e para menos nos cantos. O quadro de investigação na Casa do Fantasma agora conta isso: com 2 estrelas ele "ronda a rua", com 3 ele "está perto". Para vê-lo, suba o calor vencendo roubos — e, se quiser esfriar, pague o suborno no menu.'},
@@ -4010,6 +4017,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnShopBack').addEventListener('click',function(){ ac(); fecharLoja(); });
     document.getElementById('btnNews').addEventListener('click',function(){ ac(); mostrarNovidades(); });
     document.getElementById('btnNewsBack').addEventListener('click',function(){ ac(); fecharNovidades(); });
+    document.getElementById('btnNewsFechar').addEventListener('click',function(){ ac(); fecharNovidades(); });
     document.getElementById('btnMissoes').addEventListener('click',function(){ ac(); mostrarMissoes(); });
     document.getElementById('btnMissoesBack').addEventListener('click',function(){ ac(); fecharMissoes(); });
     document.getElementById('btnCapitulos').addEventListener('click',function(){ ac(); mostrarCapitulos(); });
