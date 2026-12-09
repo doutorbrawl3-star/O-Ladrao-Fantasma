@@ -51,6 +51,10 @@ No menu inicial, o botão **CATÁLOGO DO BOTIM** mostra tudo que você já roubo
 
 No menu inicial, em **MODO DESAFIO**, você escolhe uma regra extra antes do roubo — uma por noite, valendo bônus de XP se for cumprida na vitória: **Contra o Relógio** (termine o roubo em até 120 segundos — se o relógio zerar, a polícia cerca a rua e o roubo acaba; +120 XP), **Sem Disfarce** (o botão DISFARCE fica travado o roubo inteiro; +80 XP) e **Só o Alvo** (leve só o alvo principal — se pegar qualquer joia lateral, o desafio está perdido, mas o roubo continua; +100 XP). A escolha fica guardada e vale para o próximo roubo. O HUD mostra o desafio ativo (e a contagem regressiva, em vermelho nos últimos 30 segundos, no Contra o Relógio), e a tela de fim de roubo diz se o desafio foi cumprido. Os desafios já cumpridos contam no painel de progresso (n/3). Sem desafio, o roubo é o normal.
 
+## Câmera de segurança
+
+Tem uma câmera de segurança na parede do fundo de cada alvo, varrendo o salão com um **cone amarelo** — ela vê como o segurança e alimenta o mesmo medidor de detecção: se o medidor encher, o roubo acaba do mesmo jeito. O colar e as joias do fundo agora pedem **timing**: atravesse quando ela olhar para o outro lado. **Abaixado** e **disfarce** também enganam a câmera, e as vitrines bloqueiam a visão dela — mas ela fica alta na parede e enxerga por cima do pedestal baixo do alvo principal. A entrada da loja fica fora do alcance dela (8,5 u), então o começo do roubo não muda. Quando só a câmera está te vendo, o medidor avisa **"A CÂMERA ESTÁ TE VENDO"**, o cone dela fica vermelho e o LED pisca vermelho; se ela te flagrar por completo, a derrota diz que foi a câmera. Uma dica nova ensina a câmera na primeira vez que ela te vê.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
