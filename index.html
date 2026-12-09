@@ -225,8 +225,8 @@
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
-        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/6</span></button>
-        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/12</span></button>
+        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/7</span></button>
+        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/18</span></button>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
           <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
@@ -304,7 +304,7 @@
       </div>
     </div>
 
-    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/12</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/18</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -383,12 +383,15 @@
       var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(6,5); t.encoding=THREE.sRGBEncoding; return t;
     }
 
-    /* ================= ALVOS (ciclo 7: segundo alvo, Galeria Aurora) ======
-       O jogo tem dois alvos jogáveis no mesmo casco (mesma rua, mesma porta,
-       mesma moto, mesmas regras): a Joalheria Luar e a Galeria Aurora. Cada
-       alvo tem placa, cores, itens laterais, alvo principal, patrulha e
-       textos próprios. A galeria destrava no Nível 2 de ladrão e paga mais:
-       o roubo completo dela vale R$ 750.000 contra R$ 485.000 da joalheria.
+    /* ================= ALVOS (ciclo 7: segundo alvo, Galeria Aurora;
+       ciclo 10: terceiro alvo, Museu Noctis) ==========================
+       O jogo tem três alvos jogáveis no mesmo casco (mesma rua, mesma porta,
+       mesma moto, mesmas regras): a Joalheria Luar, a Galeria Aurora e o
+       Museu Noctis. Cada alvo tem placa, cores, itens laterais, alvo
+       principal, patrulha e textos próprios. A galeria destrava no Nível 2
+       de ladrão e paga mais: o roubo completo dela vale R$ 750.000 contra
+       R$ 485.000 da joalheria. O museu destrava no Nível 3 e paga ainda
+       mais: o roubo completo dele vale R$ 1.050.000.
        O alvo escolhido fica na chave ladraoFantasmaAlvo e o mundo é montado
        a partir dele no boot — trocar de alvo recarrega a página. */
     var SAVE_KEY='ladraoFantasmaSaveV1';
@@ -429,6 +432,25 @@
           {id:'floresta-esmeralda',tipo:'quadro',pintura:'floresta',cor:0x2fe08a,nome:'Floresta de Esmeralda',valor:60000,x:-10.9,z:0,rot:Math.PI/2},
           {id:'busto-marmore',tipo:'escultura',forma:'busto',cor:0xe8e2d2,nome:'Busto de Mármore',valor:80000,x:-5.5,z:3.2},
           {id:'abstrato-bronze',tipo:'escultura',forma:'dodecaedro',cor:0xb08d3f,nome:'Abstrato de Bronze',valor:75000,x:5.5,z:3.2}
+        ]
+      },
+      museu:{
+        id:'museu', nome:'Museu Noctis', placa:'M U S E U   N O C T I S', placaFonte:58,
+        parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3,
+        alvo:{id:'coroa-imperial',nome:'Coroa Imperial', valor:600000, tipo:'coroa', acao:'PEGAR A COROA', luz:0xb18cff},
+        objetivo:'Entre, pegue a <b>Coroa Imperial</b> e suma sem ser visto.',
+        intro:'Noite fechada. Um museu, um segurança, e a <b>Coroa Imperial</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
+        dicaInicio:'O museu está quieto. A coroa fica no fundo do salão, atrás das vitrines.',
+        textoVitoria:'Você sumiu na noite com a Coroa Imperial. O museu só vai perceber de manhã.',
+        guarda:[-7,-4],
+        waypoints:[[-7,-4],[0,-4],[7,-4],[7,3],[-7,3]],
+        quadrosDecor:[[-6.5,-7.95,0],[6.5,-7.95,0]],
+        itens:[
+          {id:'vaso-ming',tipo:'vitrine',forma:'vaso',cor:0x7fb3e0,nome:'Vaso Ming',valor:90000,x:-5.5,z:-1.5},
+          {id:'espada-cerimonial',tipo:'vitrine',forma:'espada',cor:0xd8d8e0,nome:'Espada Cerimonial',valor:100000,x:5.5,z:-1.5},
+          {id:'relogio-ouro',tipo:'vitrine',forma:'relogio',cor:0xffd23f,nome:'Relógio de Ouro',valor:85000,x:-5.5,z:3.2},
+          {id:'manuscrito',tipo:'vitrine',forma:'livro',cor:0xc9a86a,nome:'Manuscrito Iluminado',valor:80000,x:5.5,z:3.2},
+          {id:'elmo-bronze',tipo:'vitrine',forma:'elmo',cor:0xb08d3f,nome:'Elmo de Bronze',valor:95000,x:0,z:1.2}
         ]
       }
     };
@@ -626,6 +648,31 @@
         pedra(new THREE.SphereGeometry(0.17,18,14),0,0.14,0);
         pedra(new THREE.CylinderGeometry(0.08,0.11,0.2,12),0,-0.06,0);
         pedra(new THREE.CylinderGeometry(0.2,0.26,0.14,14),0,-0.2,0);
+      } else if(forma==='vaso'){ /* vaso Ming: corpo redondo + gargalo + borda + base */
+        var corpo=pedra(new THREE.SphereGeometry(0.2,18,14),0,-0.02,0); corpo.scale.set(1,1.15,1);
+        pedra(new THREE.CylinderGeometry(0.09,0.13,0.14,14),0,0.24,0);
+        var borda=pedra(new THREE.TorusGeometry(0.1,0.025,10,24),0,0.31,0); borda.rotation.x=Math.PI/2;
+        pedra(new THREE.CylinderGeometry(0.12,0.14,0.05,14),0,-0.26,0);
+      } else if(forma==='espada'){ /* espada cerimonial: lâmina + ponta + guarda + cabo + pomo */
+        pedra(new THREE.BoxGeometry(0.06,0.38,0.018),0,0.06,0);
+        var ponta=pedra(new THREE.ConeGeometry(0.042,0.1,4),0,0.3,0); ponta.rotation.y=Math.PI/4; ponta.scale.z=0.3;
+        var guardaE=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.035,0.045),std(0xd8b45a,0.25,1)); guardaE.position.set(0,-0.15,0); guardaE.castShadow=true; gema.add(guardaE);
+        pedra(new THREE.CylinderGeometry(0.026,0.026,0.13,10),0,-0.235,0);
+        var pomo=new THREE.Mesh(new THREE.SphereGeometry(0.04,12,10),std(0xd8b45a,0.25,1)); pomo.position.set(0,-0.33,0); pomo.castShadow=true; gema.add(pomo);
+      } else if(forma==='relogio'){ /* relógio de ouro: aro + mostrador + coroa + argola */
+        var aroR=pedra(new THREE.TorusGeometry(0.16,0.042,12,30),0,0,0);
+        var mostrador=pedra(new THREE.CylinderGeometry(0.15,0.15,0.03,24),0,0,0); mostrador.rotation.x=Math.PI/2;
+        pedra(new THREE.CylinderGeometry(0.032,0.032,0.055,10),0,0.2,0);
+        var argola=pedra(new THREE.TorusGeometry(0.05,0.016,8,20),0,0.27,0);
+      } else if(forma==='livro'){ /* manuscrito: capa + páginas + fecho dourado */
+        pedra(new THREE.BoxGeometry(0.34,0.09,0.26),0,0,0);
+        var paginas=new THREE.Mesh(new THREE.BoxGeometry(0.31,0.07,0.23),std(0xf0e6cc,0.85,0)); paginas.position.set(0.012,0.005,0); paginas.castShadow=true; gema.add(paginas);
+        var fecho=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.1,0.1),std(0xd8b45a,0.25,1)); fecho.position.set(0.17,0,0); fecho.castShadow=true; gema.add(fecho);
+      } else if(forma==='elmo'){ /* elmo de bronze: cúpula + aba + guarda-nasal + crista */
+        var cupula=pedra(new THREE.SphereGeometry(0.19,18,12,0,Math.PI*2,0,Math.PI/2),0,0.02,0);
+        pedra(new THREE.CylinderGeometry(0.21,0.23,0.05,18),0,0,0);
+        pedra(new THREE.BoxGeometry(0.05,0.16,0.03),0,-0.06,0.19);
+        pedra(new THREE.BoxGeometry(0.05,0.1,0.3),0,0.24,0);
       } else { /* drusa de ametista: 3 cristais de alturas diferentes */
         var c1=pedra(new THREE.OctahedronGeometry(0.17),-0.12,0.08,0.02); c1.scale.set(1,1.5,1); c1.rotation.z=0.18;
         var c2=pedra(new THREE.OctahedronGeometry(0.13),0.1,0.05,-0.05); c2.scale.set(1,1.6,1); c2.rotation.z=-0.22;
@@ -645,6 +692,25 @@
       else if(forma==='anel'){ /* base escura + pino que segura o anel */
         box(0.34,0.1,0.22,std(0x1a1420,0.7,0),0,0.98,0,g);
         cyl(0.04,0.05,0.12,brassMat,0,1.08,0,g,10);
+      }
+      else if(forma==='vaso'){ /* coluna baixa escura sob o vaso */
+        cyl(0.16,0.22,0.24,std(0x1a1420,0.7,0),0,1.01,0,g,16);
+      }
+      else if(forma==='espada'){ /* base escura + soquete de latão que segura a espada */
+        box(0.36,0.1,0.26,std(0x1a1420,0.7,0),0,0.98,0,g);
+        cyl(0.055,0.07,0.08,brassMat,0,1.06,0,g,12);
+      }
+      else if(forma==='relogio'){ /* coluna + almofada de veludo vinho */
+        cyl(0.07,0.1,0.24,brassMat,0,1.04,0,g,12);
+        box(0.4,0.07,0.4,std(0x5b1f2e,0.95,0),0,1.19,0,g);
+      }
+      else if(forma==='livro'){ /* coluna + almofada de veludo vinho */
+        cyl(0.07,0.1,0.42,brassMat,0,1.14,0,g,12);
+        box(0.44,0.07,0.36,std(0x5b1f2e,0.95,0),0,1.37,0,g);
+      }
+      else if(forma==='elmo'){ /* coluna de latão + disco sob o elmo */
+        cyl(0.08,0.12,0.3,brassMat,0,1.07,0,g,14);
+        cyl(0.24,0.24,0.05,brassMat,0,1.25,0,g,20);
       }
       else { /* drusa: base de rocha escura */
         var rocha=new THREE.Mesh(new THREE.DodecahedronGeometry(0.3),std(0x2a2a33,0.9,0));
@@ -697,6 +763,22 @@
       olhoD.position.set(0.13,0.06,0); necklace.add(olhoD);
       ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.11),std(0xff2040,0.1,0.2,0xff2040,1.4));
       ruby.position.set(0,0.26,0); necklace.add(ruby);
+    } else if(ALVO.alvo.tipo==='coroa'){
+      var ouroC=std(0xd8b45a,0.25,1);
+      var banda=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.37,0.18,24,1,true),ouroC); banda.castShadow=true; necklace.add(banda);
+      var aroTopo=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.03,10,32),ouroC); aroTopo.rotation.x=Math.PI/2; aroTopo.position.set(0,0.09,0); aroTopo.castShadow=true; necklace.add(aroTopo);
+      for(var pi=0;pi<6;pi++){ /* 6 pontas cônicas douradas ao redor da banda */
+        var ang=pi/6*Math.PI*2;
+        var pontaC=new THREE.Mesh(new THREE.ConeGeometry(0.055,0.17,8),ouroC);
+        pontaC.position.set(Math.sin(ang)*0.35,0.17,Math.cos(ang)*0.35); pontaC.castShadow=true; necklace.add(pontaC);
+      }
+      ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.1),std(0xff2040,0.1,0.2,0xff2040,1.4));
+      ruby.position.set(0,0,0.35); necklace.add(ruby);
+      for(var si=0;si<3;si++){ /* 3 safiras pequenas ao redor da banda */
+        var angS=(si+1)/4*Math.PI*2;
+        var saf=new THREE.Mesh(new THREE.OctahedronGeometry(0.05),std(0x3f8cff,0.1,0.2,0x3f8cff,1.2));
+        saf.position.set(Math.sin(angS)*0.36,0,Math.cos(angS)*0.36); necklace.add(saf);
+      }
     } else {
       var chain=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.045,12,40),std(0xd8b45a,0.22,1));
       necklace.add(chain);
@@ -1000,6 +1082,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:10,data:'09/12',titulo:'Museu Noctis — terceiro alvo',texto:'Novo alvo no menu: o Museu Noctis, com 5 peças em vitrine (Vaso Ming, Espada Cerimonial, Relógio de Ouro, Manuscrito Iluminado e Elmo de Bronze) e a Coroa Imperial de R$ 600.000. Destrava no Nível 3 de ladrão. A coleção completa agora tem 18 peças.'},
       {ciclo:9,data:'09/12',titulo:'Catálogo do Botim',texto:'Novo botão CATÁLOGO DO BOTIM no menu: tudo que você já roubou, peça por peça — quantas vezes, quanto vale e o melhor estilo de cada roubo. A coleção completa tem 12 peças.'},
       {ciclo:8,data:'09/12',titulo:'Missões e conquistas',texto:'Novo botão MISSÕES no menu: 6 missões em ordem, do Primeiro Passo ao Grande Golpe na Galeria Aurora, e 5 conquistas — todas com recompensa em R$ e XP. A missão atual aparece durante o roubo.'},
       {ciclo:7,data:'09/12',titulo:'Galeria Aurora — segundo alvo',texto:'Novo alvo no menu: a Galeria Aurora, com 3 quadros e 2 esculturas e a Máscara de Ouro de R$ 400.000. Destrava no Nível 2 de ladrão.'},
@@ -1048,7 +1131,7 @@
     atualizarBadgeNovidades();
 
     /* ================= MISSÕES E CONQUISTAS =================
-       Trabalho fixo do Fantasma: 6 missões em ordem (só a atual pode
+       Trabalho fixo do Fantasma: 7 missões em ordem (só a atual pode
        completar, uma por roubo) e 5 conquistas de longo prazo (várias
        podem completar de uma vez). Cada uma paga R$ e XP uma única vez:
        o id feito fica no save e nunca é pago de novo. Nada aqui muda o
@@ -1059,7 +1142,8 @@
       {id:'fantasma', nome:'Fantasma', desc:'Vença um roubo sem ser quase visto nenhuma vez.', recompensa:30000, xp:100},
       {id:'limpa-tudo', nome:'Limpa Tudo', desc:'Leve as 5 joias laterais num só roubo.', recompensa:40000, xp:100},
       {id:'fuga-relampago', nome:'Fuga Relâmpago', desc:'Vença um roubo em menos de 90 segundos.', recompensa:40000, xp:100},
-      {id:'grande-golpe', nome:'Grande Golpe', desc:'Complete um roubo na Galeria Aurora.', recompensa:60000, xp:150}
+      {id:'grande-golpe', nome:'Grande Golpe', desc:'Complete um roubo na Galeria Aurora.', recompensa:60000, xp:150},
+      {id:'coroa-imperial', nome:'Coroa Imperial', desc:'Complete um roubo no Museu Noctis.', recompensa:80000, xp:200}
     ];
     function condicaoMissao(id,r){
       if(id==='primeiro-passo') return true;
@@ -1068,6 +1152,7 @@
       if(id==='limpa-tudo') return r.joias>=5;
       if(id==='fuga-relampago') return r.tempo<90;
       if(id==='grande-golpe') return r.alvo==='galeria';
+      if(id==='coroa-imperial') return r.alvo==='museu';
       return false;
     }
     var CONQUISTAS=[
@@ -1173,7 +1258,7 @@
     function catalogoTotalRoubado(){ var t=0; Object.keys(save.catalogo).forEach(function(id){ t+=save.catalogo[id].total||0; }); return t; }
     function registrarNoCatalogo(estilo){ lootItems.forEach(function(it){ if(!it.id)return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; e.n++; e.total+=it.value; if(estilo>e.estilo)e.estilo=estilo; save.catalogo[it.id]=e; }); }
     function atualizarBadgeCatalogo(){ var b=document.getElementById('catalogoBadge'); if(b)b.textContent=catalogoUnicos()+'/'+itensCatalogo().length; }
-    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
+    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
     function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
 
     /* ================= INPUT ================= */
@@ -1388,7 +1473,7 @@ function waypointMaisProximo(){
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
-      get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor}; },
+      get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor,tipo:ALVO.alvo.tipo}; },
       get waypoints(){ return WAYPOINTS; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
