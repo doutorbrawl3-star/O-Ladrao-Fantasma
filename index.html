@@ -41,6 +41,7 @@
       .chip{ font-size:11px; letter-spacing:.08em; padding:5px 8px; border-radius:4px; border:1px solid var(--line);
         background:var(--panel); color:var(--dim); display:none; }
       .chip.on{ display:block; color:var(--gold-bright); border-color:var(--gold); }
+      .chip.near{ display:block; }
 
       #detectWrap{ margin:8px auto 0; width:min(420px,72vw); display:none; }
       #detectWrap.show{ display:block; }
@@ -200,6 +201,8 @@
             <span class="chip" id="chipDisguise">DISFARÇADO</span>
             <span class="chip" id="chipDesafio">DESAFIO</span>
             <span class="chip" id="chipCalor">CALOR</span>
+            <span class="chip" id="chipEsc">ESCONDERIJO</span>
+            <span class="chip" id="chipHid">ESCONDIDO</span>
           </div>
         </div>
       </div>
@@ -233,6 +236,7 @@
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é funcionário<br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
+          <b>Esconderijo</b> — atrás das cortinas escuras nas laterais, ninguém te vê e a suspeita some rápido; espere o segurança passar<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
@@ -458,7 +462,7 @@
     var ALVOS={
       joalheria:{
         id:'joalheria', nome:'Joalheria Luar', placa:'J O A L H E R I A   L U A R', placaFonte:72,
-        parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1,
+        parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1, escondZ:-1.5,
         alvo:{id:'colar-rubi',nome:'Colar de Rubi', valor:250000, tipo:'colar', acao:'PEGAR O COLAR', luz:0xff3050},
         objetivo:'Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma joalheria, um segurança, e o <b>Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -477,7 +481,7 @@
       },
       galeria:{
         id:'galeria', nome:'Galeria Aurora', placa:'G A L E R I A   A U R O R A', placaFonte:58,
-        parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2,
+        parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2, escondZ:-3.5,
         alvo:{id:'mascara-ouro',nome:'Máscara de Ouro', valor:400000, tipo:'mascara', acao:'PEGAR A MÁSCARA', luz:0xffc766},
         objetivo:'Entre, pegue a <b>Máscara de Ouro</b> e suma sem ser visto.',
         intro:'Noite fechada. Uma galeria de arte, um segurança, e a <b>Máscara de Ouro</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -496,7 +500,7 @@
       },
       museu:{
         id:'museu', nome:'Museu Noctis', placa:'M U S E U   N O C T I S', placaFonte:58,
-        parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3,
+        parede:0x14261e, parede2:0x1a3026, piso:'#121a16', nivelMin:3, escondZ:-1.5,
         alvo:{id:'coroa-imperial',nome:'Coroa Imperial', valor:600000, tipo:'coroa', acao:'PEGAR A COROA', luz:0xb18cff},
         objetivo:'Entre, pegue a <b>Coroa Imperial</b> e suma sem ser visto.',
         intro:'Noite fechada. Um museu, dois seguranças, e a <b>Coroa Imperial</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
@@ -1033,6 +1037,48 @@
     var camConeMat=new THREE.MeshBasicMaterial({color:0xffc861,transparent:true,opacity:0.10,depthWrite:false,side:THREE.DoubleSide});
     var camCone=new THREE.Mesh(coneFan(CAM_DIST,CAM_HALF),camConeMat); camCone.position.set(0,0.12-3.4,0); camCone.renderOrder=5; camGroup.add(camCone);
     var camRot=0, camVendo=false;
+    /* ================= ESCONDERIJOS (ciclo 24) =================
+       Duas cortinas de veludo por alvo, nas laterais do salão (x=±9,5;
+       z=-1,5 na joalheria e no museu, z=-3,5 na galeria para a cortina
+       da direita não encostar no quadro decorativo da parede em
+       (10.9, 0)). A cortina fica colada na parede em x=±10,9 — fora da
+       área andável — com haste de latão acima; no chão, um anel dourado
+       fino e uma sombra escura marcam o círculo (raio 0,95u). Entrar no
+       círculo durante o roubo furtivo esconde o ladrão: segurança e
+       câmera não o veem ali (taxa de detecção 0) e a suspeita some 3×
+       mais rápido (51/s em vez de 17/s). Depois do alarme não protege:
+       na fuga o esconderijo não vale nada. Só meshes simples, nenhuma
+       luz nova — barato no celular. */
+    var ESCONDERIJOS=[
+      {nome:'Cortina de veludo', x:-9.5, z:ALVO.escondZ},
+      {nome:'Cortina de veludo', x:9.5, z:ALVO.escondZ}
+    ];
+    var ESC_RAIO=0.95;
+    ESCONDERIJOS.forEach(function(e){
+      var lado=e.x<0?-1:1;
+      box(0.35,3.4,2.4,std(0x241028,0.95,0),lado*10.9,1.7,e.z,scene,false); /* cortina de veludo escuro */
+      box(0.06,3.4,0.18,std(0x2e1533,0.95,0),lado*10.7,1.7,e.z-0.6,scene,false); /* pregas do veludo */
+      box(0.06,3.4,0.18,std(0x2e1533,0.95,0),lado*10.7,1.7,e.z+0.6,scene,false);
+      var haste=cyl(0.045,0.045,2.7,brassMat,lado*10.8,3.55,e.z,scene,10); haste.rotation.x=Math.PI/2; /* haste de latão */
+      var sombra=new THREE.Mesh(new THREE.CircleGeometry(1.05,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.35,depthWrite:false}));
+      sombra.rotation.x=-Math.PI/2; sombra.position.set(e.x,0.015,e.z); scene.add(sombra); /* sombra escura no piso */
+      var anel=new THREE.Mesh(new THREE.RingGeometry(0.86,0.95,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
+      anel.rotation.x=-Math.PI/2; anel.position.set(e.x,0.02,e.z); scene.add(anel); /* anel dourado fino */
+    });
+    /* Véu escuro semitransparente que cobre o ladrão enquanto escondido. */
+    var veuMat=new THREE.MeshBasicMaterial({color:0x0a0614,transparent:true,opacity:0,depthWrite:false});
+    var veuEscond=new THREE.Mesh(new THREE.BoxGeometry(1.0,1.95,1.0),veuMat);
+    veuEscond.position.set(0,0.95,0); veuEscond.visible=false; player.group.add(veuEscond);
+    var escondido=false;
+    /* Esconderijo mais próximo do ladrão, com nome e distância. */
+    function esconderijoPerto(){
+      var best=null,bd=1e9;
+      for(var i=0;i<ESCONDERIJOS.length;i++){
+        var e=ESCONDERIJOS[i], d=Math.hypot(P.x-e.x,P.z-e.z);
+        if(d<bd){bd=d;best=e;}
+      }
+      return best?{nome:best.nome,x:best.x,z:best.z,distancia:bd}:null;
+    }
     /* Detection marker above guard */
     function criarMarca(grupo){ var cv=document.createElement('canvas'); cv.width=64; cv.height=64; var tx=new THREE.CanvasTexture(cv); var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false})); sp.scale.set(0.6,0.6,1); sp.position.set(0,2.15,0); grupo.add(sp); return function(txt,color){ var g=cv.getContext('2d'); g.clearRect(0,0,64,64); g.font='bold 44px Georgia'; g.textAlign='center'; g.fillStyle=color; g.fillText(txt,32,48); tx.needsUpdate=true; }; }
     var drawMark=criarMarca(guard.group), drawMark2=criarMarca(guard2.group); drawMark('','rgba(0,0,0,0)'); drawMark2('','rgba(0,0,0,0)');
@@ -1066,7 +1112,8 @@
       disfarce:'Disfarçado! De longe ele acha que você é funcionário — de perto, ainda desconfia.',
       camera:'Uma câmera de segurança! O cone amarelo dela também te vê — passe quando ela virar para o outro lado.',
       peso:'A bolsa está pesada! Cada joia na bolsa deixa você mais devagar — levar tudo paga mais, mas a fuga fica mais lenta.',
-      viatura:'A viatura está chegando! Se ela bloquear a moto, a fuga acaba — corra sem parar.'
+      viatura:'A viatura está chegando! Se ela bloquear a moto, a fuga acaba — corra sem parar.',
+      esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -1085,6 +1132,7 @@
     var objEl=document.getElementById('objective'), timerEl=document.getElementById('timer'), lootEl=document.getElementById('loot');
     var detWrap=document.getElementById('detectWrap'), detBar=document.getElementById('detectBar'), vig=document.getElementById('vig'), detLabel=document.getElementById('detectLabel');
     var chipC=document.getElementById('chipCrouch'), chipD=document.getElementById('chipDisguise');
+    var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise');
 
     function fmt(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
@@ -1314,6 +1362,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:24, data:'09/12', titulo:'Esconderijos atrás das cortinas', texto:'Duas cortinas escuras em cada alvo, nas laterais do salão: entre no círculo dourado e você some — o segurança e a câmera não te veem ali, e a suspeita some 3 vezes mais rápido. Espere o segurança passar e saia quando ele virar. Não funciona depois do alarme: na fuga, corra.'},
       {ciclo:23, data:'09/12', titulo:'Calor da polícia', texto:'Cada roubo vencido agora deixa a polícia mais atenta: o calor sobe 1 estrela (até 3) e os seguranças patrulham 8% mais rápido e te veem 10% mais rápido por estrela — a câmera também. Ser pego esfria 1 estrela, e dá para pagar um suborno no menu (R$ 30.000 por estrela) para baixar o calor. O menu mostra as estrelas e o roubo mostra o chip CALOR.'},
       {ciclo:22, data:'09/12', titulo:'Viatura na fuga', texto:'Se a fuga demorar demais, a polícia chega de viatura: ela entra na rua com o giroflex piscando e dirige até a moto — se ela bloquear a moto antes de você chegar, o roubo acaba. A fuga imediata continua igual; quem enrolar depois do alarme vai ver o carro chegando.'},
       {ciclo:21, data:'09/12', titulo:'Bônus de XP do desafio só na primeira vez', texto:'Cumprir um desafio pagava o bônus de XP em toda vitória — dava para farmar +80 XP por roubo no Sem Disfarce para sempre. Agora o bônus só vale na primeira vez que cada desafio é cumprido, como o das missões: a ficha avisa "só na 1ª vez" e a tela de fim de roubo diz quando o bônus já foi pago.'},
@@ -1726,6 +1775,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         else chipCal.classList.remove('on');
       }
       chipC.classList.remove('on'); chipD.classList.remove('on');
+      escondido=false; veuMat.opacity=0; veuEscond.visible=false; /* ciclo 24: o roubo novo começa fora do esconderijo */
+      if(chipE)chipE.classList.remove('near'); if(chipH)chipH.classList.remove('on');
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
       if(TEM2){ G2.x=ALVO.guarda2[0]; G2.z=ALVO.guarda2[1]; G2.wp=0; G2.pause=0; G2.rot=Math.PI; G2.mode='patrol'; G2.invScan=false; }
       necklace.visible=true; sparks.visible=true; neckLight.intensity=1.3;
@@ -1781,6 +1832,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
       get camRot(){ return camRot; }, get camVendo(){ return camVendo; }, get cameraGrupo(){ return camGroup; }, get camAlcance(){ return CAM_DIST; }, get camMeioAngulo(){ return CAM_HALF; },
+      get escondido(){ return escondido; }, get esconderijos(){ return ESCONDERIJOS; }, esconderijoPerto:esconderijoPerto, get veuEsconderijo(){ return veuMat.opacity; },
       get tempoFuga(){return chaseTime;},
       get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
       get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
@@ -1798,7 +1850,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
-        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
+        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -1977,10 +2029,16 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         /* win check */
         if(state==='alarm'&&Math.hypot(P.x-4.5,P.z-12.5)<1.7){ sfxMoto(); endGame(true); }
       }
+      /* Esconderijo (ciclo 24): dentro do círculo dourado durante o roubo
+         furtivo, o ladrão está escondido. Depois do alarme, não protege. */
+      var escAntes=escondido;
+      escondido=false;
+      if(state==='sneak'){ var ep0=esconderijoPerto(); if(ep0&&ep0.distancia<ESC_RAIO) escondido=true; }
+      if(escondido&&!escAntes) mostrarDica('esconderijo');
       /* apply player transform */
       player.group.position.set(P.x,0,P.z);
       player.group.rotation.y=P.rot;
-      var crouchK=(P.crouch?0.72:1)*(flinchT>0?0.88:1); /* susto: encolhe um pouco mais (ciclo 14) */
+      var crouchK=((P.crouch||escondido)?0.72:1)*(flinchT>0?0.88:1); /* susto: encolhe um pouco mais (ciclo 14); escondido: fica abaixado atrás da cortina (ciclo 24) */
       player.group.scale.y+= (crouchK-player.group.scale.y)*Math.min(1,dt*10);
       var sw=P.moving?Math.sin(P.walkPhase)*0.55:0;
       player.legL.rotation.x=sw; player.legR.rotation.x=-sw;
@@ -2008,6 +2066,16 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       player.head.rotation.x+=(alvoCabecaX-player.head.rotation.x)*Math.min(1,dt*7);
       player.head.rotation.y+=(alvoCabecaY-player.head.rotation.y)*Math.min(1,dt*7);
       player.group.position.y=P.moving&&!REDUCED?Math.abs(Math.sin(P.walkPhase))*0.05:0;
+      /* Véu do esconderijo (ciclo 24): cobre o ladrão enquanto escondido,
+         some suavemente ao sair do círculo. */
+      var veuAlvo=escondido?0.55:0;
+      veuMat.opacity+=(veuAlvo-veuMat.opacity)*Math.min(1,dt*8);
+      veuEscond.visible=veuMat.opacity>0.02;
+      /* Chips do esconderijo (ciclo 24): ESCONDERIJO apagado perto de uma
+         cortina (<2,2u); ESCONDIDO dourado dentro do círculo. */
+      var pertoEsc=esconderijoPerto();
+      if(chipE)chipE.classList.toggle('near',!escondido&&(state==='sneak'||state==='alarm')&&!!pertoEsc&&pertoEsc.distancia<2.2);
+      if(chipH)chipH.classList.toggle('on',escondido);
 
       /* --- guard --- */
       var gSpeed=0, gTargetRot=G.rot, g2Speed=0, g2TargetRot=G2.rot;
@@ -2043,10 +2111,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(state==='sneak'){
         var rateG=taxaVisao(G); if(TEM2) rateG=Math.max(rateG,taxaVisao(G2));
         var rateC=taxaCamera();
+        if(escondido){ rateG=0; rateC=0; } /* ciclo 24: atrás da cortina, ninguém vê o ladrão */
         var rate=Math.max(rateG,rateC);
         camVendo=rateC>0;
         if(rateC>0&&rateG===0) mostrarDica('camera');
-        if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; flinchT=0.35; snapT=0.4; } } else { detection=Math.max(0,detection-17*dt); if(detection<25)spotLatch=false; }
+        if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; flinchT=0.35; snapT=0.4; } } else { detection=Math.max(0,detection-(escondido?51:17)*dt); if(detection<25)spotLatch=false; } /* ciclo 24: escondido, a suspeita some 3× mais rápido (51/s) */
         /* Coração do ladrão: bate mais rápido conforme a detecção sobe (ciclo 12). */
         if(detection>8){ batTimer-=dt; if(batTimer<=0){ sfxBatimento(); batTimer=intervaloBatimento(detection); } } else batTimer=0;
         if(detection>=100){ endGame(false,(rateC>0&&rateG===0)?'A câmera de segurança te flagrou. Um fantasma de verdade some antes do grito.':'O segurança te viu com todas as letras. Um fantasma de verdade some antes do grito.'); }
