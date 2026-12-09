@@ -51,6 +51,13 @@
         font-family:Georgia,"Times New Roman",serif; font-size:clamp(17px,4.6vw,24px); color:var(--gold-bright);
         text-shadow:0 2px 14px rgba(0,0,0,.9); opacity:0; transition:opacity .25s; text-align:center; width:92vw; }
       #toast.show{ opacity:1; }
+      /* Dica contextual do tutorial (item 10): banner discreto abaixo do HUD. */
+      #dica{ position:fixed; top:118px; left:50%; transform:translateX(-50%); z-index:11; cursor:pointer;
+        width:min(420px,86vw); padding:10px 14px; border:1px solid var(--gold); border-radius:8px;
+        background:rgba(18,16,8,.92); color:var(--txt); font-size:13.5px; line-height:1.45; text-align:left;
+        box-shadow:0 6px 24px rgba(0,0,0,.6); opacity:0; pointer-events:none; transition:opacity .25s; }
+      #dica.show{ opacity:1; pointer-events:auto; }
+      #dica b{ color:var(--gold-bright); letter-spacing:.12em; margin-right:6px; }
       #vig{ position:fixed; inset:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .15s;
         box-shadow:inset 0 0 90px 30px rgba(255,30,30,.55); }
 
@@ -196,6 +203,7 @@
     </div>
 
     <div id="toast"></div>
+    <div id="dica"></div>
 
     <div id="controls" style="display:none">
       <div id="joy"><div id="joyKnob"></div></div>
@@ -904,6 +912,31 @@
     var camPos=new THREE.Vector3(0,11,16);
     var toastEl=document.getElementById('toast'), toastT=null;
     function toast(msg,ms){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove('show');},ms||2200); }
+    /* ================= DICAS DO FANTASMA (tutorial contextual) =================
+       Item 10 do backlog [P4/E] — PLANO-V1 §8: ensinar nos primeiros 60 s por
+       dicas que aparecem no momento certo do roubo, sem lista gigante. Cada
+       dica aparece uma só vez por save (save.dicas guarda os ids já vistos) e
+       some sozinha depois de 6 s — ou com um toque no banner. Não muda nenhuma
+       regra, valor, preço, XP, missão ou conquista. */
+    var DICAS={
+      andar:'Ande com o joystick. O cone vermelho é o campo de visão do segurança — não fique dentro dele.',
+      pegar:'Perto de uma joia! Toque em PEGAR para saquear — em pé, a vitrine faz barulho.',
+      abaixar:'Ele está te vendo! Toque em ABAIXAR para passar quieto, ou saia do cone vermelho.',
+      barulho:'Ele ouviu o barulho e vem conferir o local. Uma joia barulhenta pode virar distração.',
+      disfarce:'Disfarçado! De longe ele acha que você é funcionário — de perto, ainda desconfia.'
+    };
+    var dicaEl=document.getElementById('dica'), dicaTimer=null;
+    function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
+    function mostrarDica(id){
+      if(!DICAS[id]||dicaVista(id))return;
+      dicaEl.innerHTML='<b>DICA</b> '+DICAS[id];
+      dicaEl.classList.add('show');
+      clearTimeout(dicaTimer);
+      dicaTimer=setTimeout(esconderDica,6000);
+      save.dicas.push(id); salvarSave();
+    }
+    function esconderDica(){ dicaEl.classList.remove('show'); clearTimeout(dicaTimer); }
+    dicaEl.addEventListener('click',esconderDica);
 
     var hudEl=document.getElementById('hud'), ctrlEl=document.getElementById('controls');
     var objEl=document.getElementById('objective'), timerEl=document.getElementById('timer'), lootEl=document.getElementById('loot');
@@ -921,7 +954,7 @@
        mantém tudo. Qualquer problema de leitura volta aos padrões zerados
        sem nunca quebrar o jogo. */
     var ESTILOS=['—','QUASE LÁ','ELEGANTE','FANTASMA']; /* índice = código de estilo 0..3 */
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{}}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[]}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -960,6 +993,14 @@
             if(typeof d.conquistas[l]==='string'&&cs.indexOf(d.conquistas[l])<0)cs.push(d.conquistas[l]);
           }
         }
+        /* Campo `dicas` (ids das dicas do tutorial já vistas): save antigo sem
+           o campo carrega com a lista vazia — todas as dicas aparecem uma vez. */
+        var ds=[];
+        if(Array.isArray(d.dicas)){
+          for(var m=0;m<d.dicas.length;m++){
+            if(typeof d.dicas[m]==='string'&&ds.indexOf(d.dicas[m])<0)ds.push(d.dicas[m]);
+          }
+        }
         /* Campo `catalogo` (registro do botim por peça): save antigo sem
            o campo carrega com o catálogo vazio, sem perder carteira nem
            XP. Se não for objeto simples (ou for array) vira {}; cada
@@ -975,7 +1016,7 @@
             }
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -1082,6 +1123,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:11,data:'09/12',titulo:'Dicas do Fantasma — tutorial no jogo',texto:'Nos primeiros roubos, uma dica aparece no momento certo: como andar, quando saquear, o que fazer quando o segurança te vê e como usar o disfarce. Cada dica aparece uma só vez.'},
       {ciclo:10,data:'09/12',titulo:'Museu Noctis — terceiro alvo',texto:'Novo alvo no menu: o Museu Noctis, com 5 peças em vitrine (Vaso Ming, Espada Cerimonial, Relógio de Ouro, Manuscrito Iluminado e Elmo de Bronze) e a Coroa Imperial de R$ 600.000. Destrava no Nível 3 de ladrão. A coleção completa agora tem 18 peças.'},
       {ciclo:9,data:'09/12',titulo:'Catálogo do Botim',texto:'Novo botão CATÁLOGO DO BOTIM no menu: tudo que você já roubou, peça por peça — quantas vezes, quanto vale e o melhor estilo de cada roubo. A coleção completa tem 12 peças.'},
       {ciclo:8,data:'09/12',titulo:'Missões e conquistas',texto:'Novo botão MISSÕES no menu: 6 missões em ordem, do Primeiro Passo ao Grande Golpe na Galeria Aurora, e 5 conquistas — todas com recompensa em R$ e XP. A missão atual aparece durante o roubo.'},
@@ -1300,7 +1342,7 @@
     }
     function toggleDisguise(){
       if(state!=='sneak')return;
-      P.disguise=!P.disguise; btnDisguise.classList.toggle('active',P.disguise); chipD.classList.toggle('on',P.disguise);
+      P.disguise=!P.disguise; if(P.disguise)mostrarDica('disfarce'); btnDisguise.classList.toggle('active',P.disguise); chipD.classList.toggle('on',P.disguise);
       player.suitMat.color.set(P.disguise?0x5b2333:0x14141f);
       playerApron.visible=P.disguise; player.hat.visible=!P.disguise;
       tone(P.disguise?520:380,.1,'triangle',.09,0); tone(P.disguise?660:470,.12,'triangle',.08,.07);
@@ -1345,6 +1387,7 @@ function barulho(x,z){
   if(gd>=6)return; /* longe demais: ele não ouve */
   detection=Math.min(92,detection+22);
   G.mode='investigate'; G.invX=x; G.invZ=z; G.invScan=false; G.pause=0;
+  mostrarDica('barulho');
   toast('A vitrine fez barulho… ele ouviu algo e vem conferir.',2200);
 }
 function waypointMaisProximo(){
@@ -1366,7 +1409,7 @@ function waypointMaisProximo(){
     }
 
     function endGame(win,reason){
-      state=win?'win':'caught'; stopAlarm();
+      state=win?'win':'caught'; stopAlarm(); esconderDica();
       vig.style.opacity=0; detWrap.classList.remove('show');
       document.getElementById('endCard').style.display='flex';
       hudEl.style.display='none'; ctrlEl.style.display='none';
@@ -1424,6 +1467,7 @@ function waypointMaisProximo(){
     }
 
     function resetGame(){
+      esconderDica();
       state='sneak'; detection=0; spots=0; spotLatch=false; elapsed=0; lootTotal=0; lootItems=[]; hasNecklace=false;
       P.x=0; P.z=4.2; P.rot=Math.PI; P.crouch=false; P.disguise=false;
       player.suitMat.color.set(0x14141f); playerApron.visible=false; player.hat.visible=true;
@@ -1445,6 +1489,7 @@ function waypointMaisProximo(){
 
     document.getElementById('btnStart').addEventListener('click',function(){ ac(); tone(660,.12,'triangle',.1,0);
       document.getElementById('startCard').style.display='none'; resetGame();
+      mostrarDica('andar');
       toast(ALVO.dicaInicio,2600);
     });
     document.getElementById('btnAgain').addEventListener('click',function(){ ac(); resetGame(); toast('Outra noite, outra chance. Vai com calma.',2000); });
@@ -1466,7 +1511,10 @@ function waypointMaisProximo(){
       get gadgets(){return save.gadgets;},
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
-      get fantasmas(){return save.fantasmas;}, get missoesLista(){return MISSOES;}, get conquistasLista(){return CONQUISTAS;},
+      get fantasmas(){return save.fantasmas;},
+      get dicas(){return save.dicas.slice();},
+      get dicaVisivel(){return dicaEl.classList.contains('show');},
+      get dicaTexto(){return dicaEl.textContent;}, get missoesLista(){return MISSOES;}, get conquistasLista(){return CONQUISTAS;},
       get missaoAtual(){var m=missaoAtual(); return m?m.id:null;},
       get novidades(){return NOVIDADES;}, get novidadesVistas(){return novidadesVistas();}, get temNovidadeNova(){return temNovidadeNova();},
       get placa(){ return storeSign?storeSign.material.opacity:null; },
@@ -1481,7 +1529,7 @@ function waypointMaisProximo(){
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
-        mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado,
+        mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -1533,6 +1581,7 @@ function waypointMaisProximo(){
         if(nearTarget){
           btnAction.classList.add('show');
           btnAction.innerHTML=(nearTarget.kind==='necklace'?ALVO.alvo.acao+'<small>o alarme vai tocar</small>':'PEGAR JOIA<small>'+nearTarget.name+'</small>');
+          mostrarDica('pegar');
         } else btnAction.classList.remove('show');
         /* win check */
         if(state==='alarm'&&Math.hypot(P.x-4.5,P.z-12.5)<1.7){ sfxMoto(); endGame(true); }
@@ -1611,6 +1660,7 @@ function waypointMaisProximo(){
           if(P.crouch&&P.disguise)rate*=0.6;
           if(!P.moving)rate*=0.8;
           detection=Math.min(100,detection+rate*dt);
+          if(detection>25)mostrarDica('abaixar');
           if(detection>55&&!spotLatch){ spots++; spotLatch=true; }
         } else {
           detection=Math.max(0,detection-17*dt);
