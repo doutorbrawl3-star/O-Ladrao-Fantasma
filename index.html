@@ -109,6 +109,13 @@
       #controls.moto #btnDescer{ display:block; }
       #controls.moto .btn-row{ display:none; }
       #controls.moto #btnAction{ visibility:hidden; }
+      /* ---------- Modo livre (ciclo 43) ---------- */
+      #btnSairLivre{ display:none; pointer-events:auto; cursor:pointer; font-family:inherit;
+        font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--gold-bright); }
+      #hud.livre #btnSairLivre{ display:block; }
+      #hud.casa #btnSairLivre{ display:none; }
+      #hud.livre .hud-right{ display:none; }
+      #controls.livre .btn-row{ display:none; }
 
       /* ---------- Cards ---------- */
       .card-veil{ position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center;
@@ -262,6 +269,7 @@
       <div class="hud-row">
         <div class="plate" id="objective">Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.</div>
         <button class="plate" id="btnSairCasa" type="button">SAIR DA CASA</button>
+        <button class="plate" id="btnSairLivre" type="button">SAIR DO MODO LIVRE</button>
         <div class="hud-right">
           <div class="plate" id="timer">0:00</div>
           <div class="plate" id="loot">BOTIM<br /><b>R$ 0</b></div>
@@ -338,6 +346,7 @@
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
+          <b>Modo livre</b> — ande pela rua à noite, sem alarme e sem guarda. Pilote a moto de verdade e entre na casa pela porta da rua<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
@@ -353,6 +362,7 @@
         <div class="save-head" id="entradaHead" style="margin-top:14px">ENTRADA NO HOTEL</div>
         <div id="entradaList"></div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
+        <button class="big-btn ghost" id="btnLivre">MODO LIVRE</button>
         <button class="big-btn ghost" id="btnMais">☰ MAIS <span id="maisBadge" class="news-badge" style="display:none">NOVO</span></button>
         <div id="maisSecao" style="display:none">
           <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
@@ -1091,6 +1101,12 @@
       poca.rotation.x=-Math.PI/2; poca.position.set(p[0],0.02,p[1]); poca.receiveShadow=true; scene.add(poca); pocas.push(poca);
     });
     var sidewalk=box(23,0.14,1.6,std(0x232838,0.9,0),0,0.07,6.9,scene,false); sidewalk.receiveShadow=true;
+    /* Ciclo 43 — calçada leste do modo livre: liga a rua à porta da Casa
+       do Fantasma (37.5, 5.6), na mesma cor da calçada da loja, com um
+       chão escuro por baixo onde o piso da cena não alcança (x além de 30). */
+    var sidewalkLeste=box(26.8,0.14,1.6,std(0x232838,0.9,0),24.9,0.07,6.9,scene,false); sidewalkLeste.receiveShadow=true;
+    var sidewalkCasa=box(1.6,0.14,2.0,std(0x232838,0.9,0),37.5,0.07,6.0,scene,false); sidewalkCasa.receiveShadow=true;
+    box(10.4,0.02,12.2,std(0x0a0d18,0.4,0.15),35.1,0.005,10.6,scene,false);
 
     var wallMat=std(ALVO.parede,0.85,0), wallMat2=std(ALVO.parede2,0.85,0);
     var trimMat=std(0x9a7b34,0.35,0.9);
@@ -2021,6 +2037,7 @@
        só o objetivo e o botão SAIR DA CASA. */
     function entrarCasa(){
       dentroCasa=true; state='casa';
+      var ppMenu=pontoCasa('porta'); if(ppMenu)ppMenu.sub='voltar ao menu'; /* ciclo 43: quem entra pela rua troca o texto depois, em entrarCasaDaRua */
       document.getElementById('startCard').style.display='none';
       document.getElementById('casaCard').style.display='none';
       P.x=37.5; P.z=4.2; P.rot=Math.PI; P.moving=false; P.crouch=false; P.disguise=false;
@@ -2036,6 +2053,18 @@
     /* Sair da casa: volta ao menu, com o ladrão de volta à posição
        inicial do roubo (0,4.2). */
     function sairCasa(){
+      if(casaDaRua){
+        /* Ciclo 43: a casa aberta pela porta da rua devolve o ladrão à
+           rua livre, em (37.5, 5.6) olhando para a rua — não ao menu. */
+        casaDaRua=false; dentroCasa=false; state='livre';
+        P.x=37.5; P.z=5.6; P.rot=0; P.moving=false; casaPerto=null; livrePerto=null;
+        hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa');
+        objEl.innerHTML=OBJ_LIVRE;
+        btnAction.classList.remove('show');
+        camera.position.set(37.5,8.6,12.6);
+        toast('De volta à rua.',1500);
+        return;
+      }
       dentroCasa=false; state='intro';
       P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
       casaPerto=null;
@@ -2060,6 +2089,89 @@
       }
       else if(p.id==='mesa'){ mostrarCasa(); }
       else if(p.id==='porta'){ sairCasa(); }
+    }
+
+    /* ================= MODO LIVRE (ciclo 43) =================
+       Nova direção do Isaac (item 43): a rua à noite fora de um roubo.
+       Sem perseguição, sem alarme, sem timer, sem botim e sem XP — e
+       sem tocar no save. O ladrão nasce na rua em (0, 12.5) olhando
+       para a joalheria, anda pela rua inteira e pela calçada leste até
+       a porta da Casa do Fantasma, monta na moto e pilota de verdade
+       (state 'moto' com modoLivre ligado: sem vitória no fim da rua,
+       sem viatura e sem perseguição) e entra na casa pela porta da rua
+       — de onde sai de volta para a rua, não para o menu. A joalheria
+       fica fechada: a parede da frente é sólida, inclusive a porta. */
+    var modoLivre=false, casaDaRua=false, livrePerto=null;
+    var OBJ_LIVRE='Modo livre — pilote à vontade: a moto está na rua e a porta da casa está aberta. Sair do modo livre quando quiser';
+    var CASA_PORTA_RUA={x:37.5,z:5.6};
+    function pontoCasa(id){ for(var i=0;i<CASA_PONTOS.length;i++){ if(CASA_PONTOS[i].id===id) return CASA_PONTOS[i]; } return null; }
+    /* Colisão do modo livre: o retângulo da rua (x de -28 a 40, z de
+       5.0 a 15.6), a parede da frente da joalheria sólida (o ladrão
+       para em z=6) e a parede da frente da casa (só a ação na porta
+       leva para dentro). Separada do collide() da loja de propósito —
+       o roubo não muda em nada. */
+    function collideLivre(x,z,r){
+      if(x<-28)x=-28; if(x>40)x=40;
+      if(z<5.0)z=5.0; if(z>15.6)z=15.6;
+      if(x>-11.5&&x<11.5&&z<6+r)z=6+r;
+      if(x>28.0&&x<40.0&&z<5.0+r)z=5.0+r;
+      return {x:x,z:z};
+    }
+    function entrarModoLivre(){
+      modoLivre=true; casaDaRua=false; livrePerto=null; state='livre';
+      document.getElementById('startCard').style.display='none';
+      P.x=0; P.z=12.5; P.rot=Math.PI; P.moving=false; P.crouch=false; P.disguise=false;
+      aplicarVisualDisfarce();
+      motoVel=0; motoZona=false;
+      moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
+      motoRing.position.set(4.5,0.03,12.5); motoRing.material.opacity=0;
+      hudEl.classList.add('livre'); ctrlEl.classList.add('livre');
+      hudEl.style.display='block'; ctrlEl.style.display='flex';
+      objEl.classList.remove('alarm');
+      objEl.innerHTML=OBJ_LIVRE;
+      camera.position.set(0,8.6,19.5);
+      iniciarSomChuva();
+      toast('Modo livre — a rua é sua esta noite.',2200);
+    }
+    function sairModoLivre(){
+      modoLivre=false; casaDaRua=false; livrePerto=null; dentroCasa=false; casaPerto=null; state='intro';
+      P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
+      motoVel=0; moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
+      hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre');
+      hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa');
+      hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on');
+      camera.fov=50; camera.updateProjectionMatrix();
+      pararSomChuva();
+      hudEl.style.display='none'; ctrlEl.style.display='none';
+      btnAction.classList.remove('show');
+      document.getElementById('startCard').style.display='flex';
+    }
+    /* Montar na moto no modo livre: a mesma pilotagem do ciclo 42
+       (state 'moto'), mas com modoLivre ligado — o update usa os
+       limites da rua livre, sem vitória, sem timer e sem perseguição. */
+    function montarMotoLivre(){
+      if(state!=='livre')return;
+      state='moto'; motoVel=0; motoAng=Math.PI/2; motoLean=0; motoZona=true; motoArranque=0;
+      motoRing.material.opacity=0;
+      hudEl.classList.add('moto'); ctrlEl.classList.add('moto');
+      chipMoto.classList.add('on'); chipMoto.textContent='NA MOTO · 0 km/h';
+      sfxMoto();
+      toast('Você está na moto! Pilote à vontade — esta noite a rua não tem fim.',2200);
+    }
+    /* Entrar na casa pela porta da rua: a mesma casa 3D do ciclo 41,
+       mas a saída (pela porta ou pelo botão SAIR DA CASA) volta para a
+       rua livre em (37.5, 5.6), não para o menu — quem marca é
+       casaDaRua, e o ponto da porta mostra "voltar à rua". */
+    function entrarCasaDaRua(){
+      if(state!=='livre')return;
+      casaDaRua=true;
+      entrarCasa();
+      var pp=pontoCasa('porta'); if(pp)pp.sub='voltar à rua';
+    }
+    function livreAcao(){
+      if(state!=='livre')return;
+      if(livrePerto==='moto'){ reachT=0.5; montarMotoLivre(); }
+      else if(livrePerto==='casa'){ reachT=0.5; entrarCasaDaRua(); }
     }
 
     /* Detection marker above guard */
@@ -2552,6 +2664,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:43, data:'09/12', titulo:'Modo livre — a cidade é sua esta noite (nova direção do Isaac)', texto:'O menu ganhou o botão MODO LIVRE: a rua à noite fora de um roubo — sem guarda, sem alarme, sem timer, sem botim e sem XP, e sem tocar no seu progresso. Você nasce na rua olhando para a joalheria (que fica fechada — a parede da frente é sólida), anda pela rua inteira com o joystick ou o WASD e segue pela nova calçada leste até a porta da Casa do Fantasma. Perto da moto, o botão de ação vira MONTAR NA MOTO: pilote de verdade, até o fim da rua e de volta — ninguém te persegue, a viatura não vem e a detecção nunca sobe; o segurança só faz a patrulha dele. Perto da porta da casa, o botão vira ENTRAR NA CASA: você entra na Casa do Fantasma em 3D e sai pela porta de volta para a rua livre, não para o menu. O botão SAIR DO MODO LIVRE no topo volta ao menu quando você quiser. O roubo continua exatamente igual: depois do modo livre, COMEÇAR O ROUBO começa do zero.'},
       {ciclo:42, data:'09/12', titulo:'Moto dirigível — pilote a fuga', texto:'Chegar na moto não vence o roubo na hora mais: agora você monta nela e pilota de verdade pela rua — acelere, esterçe, freie e suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto; a viatura só bloqueia a moto antes de você montar. A Moto Turbinada deixa a fuga mais rápida. A rua ganhou mais postes e a chuva cobre o passeio inteiro.'},
       {ciclo:41, data:'09/12', titulo:'A Casa do Fantasma em 3D (nova direção do Isaac)', texto:'A casa virou um lugar de verdade no jogo: toque no pino da Casa do Fantasma no Mapa da Noite e você entra nela em 3D — anda pela sala com o joystick ou o WASD, em volta do tapete vermelho, com a luminária acesa no canto. Encoste nos móveis e toque no botão de ação: a Prateleira de Troféus mostra as gemas das peças principais dos 9 alvos — e cada gema só brilha se você já roubou aquela peça; o Quadro de Investigação tem os pinos de quem já conhece o Fantasma (o Sr. Corvo, a Mara, o Raposa e o Detetive Duarte); o Guarda-Roupa guarda os ternos dos disfarces que o seu nível de ladrão já desbloqueou; e a Mesa de Planejamento, com o mapa da cidade desenhado no tampo, abre o Plano do Roubo. Para sair, vá até a porta e toque em SAÍDA — ou use o botão SAIR DA CASA. Fechar o catálogo, o quadro ou o plano dentro da casa volta para a sala em 3D, não para o menu. O roubo continua exatamente igual.'},
       {ciclo:40, data:'09/12', titulo:'Menu simples — só o essencial (nova direção do Isaac)', texto:'O menu inicial ficou simples: agora ele mostra só o essencial — o Mapa da Noite, o desafio, o botão COMEÇAR O ROUBO e o botão MAIS. A loja de gadgets, as novidades, as missões, os capítulos e o catálogo continuam lá, atrás do MAIS — um toque abre, outro fecha — e o guia COMO JOGAR também fica fechado até você abrir. Nada sumiu, só saiu do caminho: o menu deixou de ser o lugar onde o jogo acontece. É a primeira fatia da nova direção — a Casa do Fantasma em 3D e a moto dirigível são os próximos passos.'},
@@ -2934,6 +3047,7 @@
         if(e.key.toLowerCase()==='e'||e.key===' ') doAction();
       }
       if(state==='casa'&&(e.key.toLowerCase()==='e'||e.key===' ')) casaAcao();
+      if(state==='livre'&&(e.key.toLowerCase()==='e'||e.key===' ')) livreAcao();
       if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(e.key)>=0) e.preventDefault();
     });
     window.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
@@ -2941,7 +3055,7 @@
     function bindBtn(el,fn){ el.addEventListener('pointerdown',function(e){ e.preventDefault(); ac(); fn(); }); }
     bindBtn(btnCrouch,function(){ toggleCrouch(); });
     bindBtn(btnDisguise,function(){ toggleDisguise(); });
-    bindBtn(btnAction,function(){ if(state==='casa') casaAcao(); else doAction(); });
+    bindBtn(btnAction,function(){ if(state==='casa') casaAcao(); else if(state==='livre') livreAcao(); else doAction(); });
     bindBtn(btnDescer,function(){ descerMoto(); });
 
     function toggleCrouch(){
@@ -3065,6 +3179,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
        nela e dá para montar de novo andando até ela. */
     function descerMoto(){
       if(state!=='moto')return;
+      if(modoLivre){ /* ciclo 43: no modo livre, descer da moto volta a andar pela rua — sem alarme */
+        state='livre'; motoVel=0; motoZona=true;
+        hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto');
+        chipMoto.classList.remove('on');
+        camera.fov=50; camera.updateProjectionMatrix();
+        objEl.innerHTML=OBJ_LIVRE;
+        return;
+      }
       state='alarm'; motoVel=0; motoZona=true;
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto');
       chipMoto.classList.remove('on');
@@ -3218,6 +3340,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     function resetGame(){
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       dentroCasa=false; casaPerto=null; hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa'); /* ciclo 41: sair para o roubo tira o HUD/controls do modo casa */
+      modoLivre=false; casaDaRua=false; livrePerto=null; hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre'); /* ciclo 43: o roubo novo começa do zero, sem modo livre */
       esconderDica();
       state='sneak'; detection=0; spots=0; spotLatch=false; elapsed=0; lootTotal=0; lootItems=[]; hasNecklace=false;
       arrombProgresso=0; arrombando=false; cofreAberto=false; /* ciclo 39: noite nova, cofre fechado de novo */
@@ -3278,6 +3401,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       mostrarDica('andar');
       toast(dicaInicioAtual(),2600);
     });
+    document.getElementById('btnLivre').addEventListener('click',function(){ ac(); tone(520,.12,'triangle',.1,0); entrarModoLivre(); });
+    document.getElementById('btnSairLivre').addEventListener('click',function(){ ac(); sairModoLivre(); });
     document.getElementById('btnAgain').addEventListener('click',function(){ ac(); resetGame(); toast('Outra noite, outra chance. Vai com calma.',2000); });
     document.getElementById('btnMais').addEventListener('click',function(){ ac(); alternarMais(); });
     document.getElementById('btnComoJogar').addEventListener('click',function(){ ac(); alternarComoJogar(); });
@@ -3334,6 +3459,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get novidades(){return NOVIDADES;}, get novidadesVistas(){return novidadesVistas();}, get temNovidadeNova(){return temNovidadeNova();},
       get maisAberto(){return maisAberto;}, get comoJogarAberto(){return comoJogarAberto;},
       get emCasa(){return dentroCasa;}, get casaPertoId(){return casaPerto?casaPerto.id:null;},
+      get modoLivre(){return modoLivre;}, get casaDaRua(){return casaDaRua;}, get livrePerto(){return livrePerto;},
       get casaEstado(){ return {trofeus:Object.keys(trofeusGemas).map(function(id){return {id:id,brilha:!!trofeusGemas[id].userData.brilha};}), pinos:Object.keys(pinosCasa).map(function(id){return {id:id,visivel:pinosCasa[id].visible};}), ternos:Object.keys(ternosCasa).map(function(id){return {id:id,visivel:ternosCasa[id].visible};})}; },
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
@@ -3372,6 +3498,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
+        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
@@ -3539,7 +3666,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       hemi.intensity=1.05+intensidadeRelampago(flashT)*1.5;
       if(chuvaGanho){
         var alvoSomChuva=0;
-        if(state==='sneak'||state==='alarm'||state==='moto') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
+        if(state==='sneak'||state==='alarm'||state==='moto'||state==='livre') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
         chuvaGanho.gain.value+=(alvoSomChuva-chuvaGanho.gain.value)*Math.min(1,dt*3);
       }
       /* Câmera de segurança (ciclo 17): a varredura é calculada no início
@@ -3611,12 +3738,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          Contra o Relógio e a fuga em menos de 90 s seguem valendo. */
       if(state==='moto'){
         if(motoArranque>0)motoArranque-=dt; /* ciclo 42: o arranque protege o piloto só nos 0,8 s da montagem — depois, parado na moto, o segurança agarra */
-        elapsed+=dt; timerEl.textContent=fmt(elapsed);
-        if(desafioId==='relogio'){
-          var restanteM=desafioPorId('relogio').limite-elapsed;
-          timerEl.textContent=fmt(Math.max(0,restanteM));
-          timerEl.classList.toggle('alarm',restanteM<=30);
-          if(restanteM<=0){ endGame(false,'O tempo acabou! A polícia cercou a rua antes de você sumir na moto.'); return; }
+        if(!modoLivre){ /* ciclo 43: no modo livre não há relógio — nem o do roubo, nem o do desafio */
+          elapsed+=dt; timerEl.textContent=fmt(elapsed);
+          if(desafioId==='relogio'){
+            var restanteM=desafioPorId('relogio').limite-elapsed;
+            timerEl.textContent=fmt(Math.max(0,restanteM));
+            timerEl.classList.toggle('alarm',restanteM<=30);
+            if(restanteM<=0){ endGame(false,'O tempo acabou! A polícia cercou a rua antes de você sumir na moto.'); return; }
+          }
         }
         var mmx=joyVec.x, mmz=joyVec.y;
         if(keys['w']||keys['arrowup'])mmz-=1; if(keys['s']||keys['arrowdown'])mmz+=1;
@@ -3636,8 +3765,18 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         P.x+=Math.sin(motoAng)*motoVel*dt;
         P.z+=Math.cos(motoAng)*motoVel*dt;
         /* Limites da faixa da rua: x de -28 a 28, z de 11 a 16 — bateu, para no limite. */
-        if(P.x<-28)P.x=-28; if(P.x>28)P.x=28;
-        if(P.z<11)P.z=11; if(P.z>16)P.z=16;
+        if(modoLivre){
+          /* Ciclo 43: no modo livre a moto roda pela área livre inteira
+             (x de -28 a 40, z de 5.0 a 15.6) e as paredes da frente da
+             joalheria e da casa continuam sólidas para ela também. */
+          if(P.x<-28)P.x=-28; if(P.x>40)P.x=40;
+          if(P.z<5.0)P.z=5.0; if(P.z>15.6)P.z=15.6;
+          if(Math.abs(P.x)<11.5&&P.z<7.0)P.z=7.0;
+          if(P.x>28.0&&P.x<40.0&&P.z<6.2)P.z=6.2;
+        } else {
+          if(P.x<-28)P.x=-28; if(P.x>28)P.x=28;
+          if(P.z<11)P.z=11; if(P.z>16)P.z=16;
+        }
         empurrarCirculoMoto(-8,15,0.3); empurrarCirculoMoto(8,15,0.3);
         empurrarCirculoMoto(-16,15,0.3); empurrarCirculoMoto(16,15,0.3);
         empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
@@ -3650,8 +3789,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
            velocidade — timer no update, como o batimento e a sirene. */
         roncoTimer-=dt;
         if(roncoTimer<=0){ roncos++; tone(48+Math.abs(motoVel)*15,0.1,'sawtooth',0.045,0,42+Math.abs(motoVel)*9); roncoTimer=0.17-0.09*Math.min(1,Math.abs(motoVel)/topoM); }
-        /* Vitória: sumir no fim da rua, de qualquer um dos dois lados. */
-        if(Math.abs(P.x)>=27){ endGame(true); return; }
+        /* Vitória: sumir no fim da rua, de qualquer um dos dois lados.
+           Ciclo 43: no modo livre não há vitória — a rua só termina e
+           o piloto volta quando quiser. */
+        if(!modoLivre&&Math.abs(P.x)>=27){ endGame(true); return; }
       }
       /* --- Casa do Fantasma em 3D (ciclo 41): andar livre pela casa ---
          Mesmo joystick/WASD do roubo, a 3.5 u/s, com a colisão própria
@@ -3679,6 +3820,35 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         casaPerto=cardAbertoCasa?null:casaPontoPerto();
         if(casaPerto){ btnAction.classList.add('show'); btnAction.innerHTML=casaPerto.rotulo+'<small>'+casaPerto.sub+'</small>'; }
         else btnAction.classList.remove('show');
+      }
+      /* --- Modo livre (ciclo 43): andar pela rua à noite, fora de um
+         roubo — mesmo joystick/WASD do resto do jogo, a 3.5 u/s, com a
+         colisão própria da rua livre (collideLivre). Sem timer, sem
+         botim e sem detecção: só andar, montar na moto (<1,7u dela) e
+         entrar na casa pela porta da rua (<1,9u de (37.5, 5.6)). */
+      if(state==='livre'){
+        var lmx=joyVec.x, lmz=joyVec.y;
+        if(keys['w']||keys['arrowup'])lmz-=1; if(keys['s']||keys['arrowdown'])lmz+=1;
+        if(keys['a']||keys['arrowleft'])lmx-=1; if(keys['d']||keys['arrowright'])lmx+=1;
+        var llen=Math.hypot(lmx,lmz); if(llen>1){lmx/=llen;lmz/=llen;llen=1;}
+        P.moving=llen>0.12;
+        if(P.moving){
+          var resL=collideLivre(P.x+lmx*3.5*dt,P.z+lmz*3.5*dt,0.42);
+          P.x=resL.x; P.z=resL.z;
+          var alvoRotL=Math.atan2(lmx,lmz);
+          P.rot+=angDiff(alvoRotL,P.rot)*Math.min(1,dt*12);
+          P.walkPhase+=dt*3.5*2.4;
+        }
+        livrePerto=null;
+        if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
+        else if(Math.hypot(P.x-CASA_PORTA_RUA.x,P.z-CASA_PORTA_RUA.z)<1.9) livrePerto='casa';
+        if(livrePerto==='moto'){ btnAction.classList.add('show'); btnAction.innerHTML='MONTAR NA MOTO<small>pilote à vontade</small>'; }
+        else if(livrePerto==='casa'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR NA CASA<small>sua base, em 3D</small>'; }
+        else btnAction.classList.remove('show');
+        /* o anel dourado pulsa na moto estacionada, como na fuga */
+        motoRing.position.set(moto.position.x,0.03,moto.position.z);
+        motoRing.material.opacity=0.55+0.4*Math.sin(t*5);
+        motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
       }
       /* Esconderijo (ciclo 24): dentro do círculo dourado durante o roubo
          furtivo, o ladrão está escondido. Depois do alarme, não protege. */
@@ -3757,7 +3927,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
       /* --- guard --- */
       var gSpeed=0, gTargetRot=G.rot, g2Speed=0, g2TargetRot=G2.rot;
-      if(state==='sneak'||state==='intro'){
+      if(state==='sneak'||state==='intro'||state==='livre'||(state==='moto'&&modoLivre)){ /* ciclo 43: no modo livre o segurança só patrulha — nunca persegue */
         var rp=passoPatrulha(G,WAYPOINTS,dt,t); gSpeed=rp.speed; gTargetRot=rp.targetRot;
         if(TEM2){ var rp2=passoPatrulha(G2,WAYPOINTS2,dt,t); g2Speed=rp2.speed; g2TargetRot=rp2.targetRot; }
       } else if(state==='alarm'||state==='moto'){
@@ -3814,7 +3984,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         vig.style.opacity=k>0.35?(k-0.35)*1.1:0;
         if(detection>70) drawMark('!','#ff4d4d'); else if(detection>25||G.mode==='investigate') drawMark('?','#ffd76b'); else drawMark('','rgba(0,0,0,0)');
         if(TEM2){ if(detection>70) drawMark2('!','#ff4d4d'); else if(detection>25||G2.mode==='investigate') drawMark2('?','#ffd76b'); else drawMark2('','rgba(0,0,0,0)'); }
-      } else if(state==='alarm'||state==='moto'){
+      } else if(state==='alarm'||(state==='moto'&&!modoLivre)){ /* ciclo 43: na moto do modo livre não há sirene, viatura nem anel de fuga */
         naMultidao=false; if(chipM) chipM.classList.remove('on');
         detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d'); if(TEM2) drawMark2('!','#ff4d4d');
         var pulse=(Math.sin(t*6.2)*0.5+0.5);
