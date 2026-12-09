@@ -36,7 +36,7 @@ O jogo guarda o progresso no navegador: a carteira (R$ dos roubos concluídos), 
 
 ## Loja de gadgets
 
-A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 5 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto) e **Moto Turbinada** (R$ 150.000, fuga mais rápida e perseguição mais lenta). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
+A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 6 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Bolsa Maior** (R$ 90.000, cada joia lateral pesa só 2% em vez de 4%), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto) e **Moto Turbinada** (R$ 150.000, fuga mais rápida e perseguição mais lenta). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
 
 A placa da fachada "JOALHERIA LUAR" some suavemente quando a câmera está fora da loja, no começo do roubo, para não cruzar a tela do celular — e volta quando a câmera entra no salão. No menu inicial ela aparece normal.
 
@@ -58,7 +58,7 @@ Tem uma câmera de segurança na parede do fundo de cada alvo, varrendo o salão
 
 ## Peso da bolsa
 
-Cada joia lateral que você põe na bolsa deixa você **4% mais devagar** — até **20% com as 5** — no roubo furtivo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe: o roubo completo continua vencível correndo na hora, só que a folga na porta encolhe (medido: o guarda chega a 1,20u de você, contra 3,30u de bolsa vazia). A Moto Turbinada (fuga 6,4) compensa o peso — de bolsa cheia e com ela, você ainda corre a 5,1 u/s. O alvo principal não pesa: ele dispara o alarme na hora, e a fuga já é a tensão dele.
+Cada joia lateral que você põe na bolsa deixa você **4% mais devagar** — até **20% com as 5** — no roubo furtivo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe: o roubo completo continua vencível correndo na hora, só que a folga na porta encolhe (medido: o guarda chega a 1,20u de você, contra 3,30u de bolsa vazia). A Moto Turbinada (fuga 6,4) compensa o peso — de bolsa cheia e com ela, você ainda corre a 5,1 u/s. A **Bolsa Maior** (R$ 90.000, na loja) corta o peso pela metade: cada joia passa a pesar só 2% (10% com a bolsa cheia) — de bolsa cheia e com ela, você corre a 5,1 u/s mesmo sem a moto, e a 5,8 u/s com a Moto Turbinada. O alvo principal não pesa: ele dispara o alarme na hora, e a fuga já é a tensão dele.
 
 ## Novidades
 
