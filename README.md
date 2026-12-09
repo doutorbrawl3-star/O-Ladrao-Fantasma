@@ -18,6 +18,7 @@ Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapid
 - **Animação com mais vida**: o segurança olha em volta com a cabeça quando para num ponto da patrulha e vira de repente para você ao quase te ver; o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto, baixa a cabeça ao se abaixar e respira quando está parado
 - **Bolsa cheia pesa**: cada joia lateral na bolsa deixa você 4% mais devagar (até 20% com as 5) — no roubo e na fuga. O HUD mostra **BOLSA n/5** com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe — e a Moto Turbinada vale mais ainda de bolsa cheia
 - **Fuga mais tensa**: na fuga, o segurança corta caminho pelo vão da porta em vez de correr atrás de você — ele não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra. Nos 1,6 s de graça do alarme ele fica parado, mas quem encostar nele é agarrado na hora — não dá mais para atravessar o segurança parado. E se a fuga demorar demais, a polícia chega de **viatura** e bloqueia a moto — corra sem enrolar depois do alarme
+- **Esconderijo**: atrás das cortinas escuras nas laterais do salão, ninguém te vê e a suspeita some 3 vezes mais rápido; espere o segurança passar
 - Fuja do segurança até a moto para vencer
 
 No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes você quase foi visto e a sua classificação de estilo (Fantasma ou Elegante). Se for pego, dá para tentar de novo.
@@ -67,6 +68,10 @@ Cada roubo vencido deixa a polícia mais atenta: o **calor** sobe 1 estrela (at�
 ## Viatura na fuga
 
 Se a fuga demorar demais depois do alarme, uma **viatura da polícia** entra na rua com o giroflex vermelho e azul piscando e dirige até a moto — se ela bloquear a moto antes de você chegar, o roubo acaba. A fuga imediata não muda nada (medido: 3,5 s de bolsa vazia e 4,4 s de bolsa cheia, e a viatura só bloqueia aos ~8,2 s depois do alarme); quem enrolar depois do alarme vê o carro chegando, com aviso no objetivo e uma dica na primeira vez. Com 1 s de espera de bolsa cheia a viatura já está na rua, mas a fuga ainda vence.
+
+## Esconderijos
+
+Cada alvo tem duas **cortinas escuras** nas laterais do salão, marcadas por um círculo dourado no chão: entrar no círculo durante o roubo furtivo esconde o ladrão — o segurança e a câmera não te veem ali, e a suspeita some **3 vezes mais rápido**. O HUD mostra o chip **ESCONDERIJO** quando você está perto de uma cortina e **ESCONDIDO** (dourado) quando está dentro do círculo; um véu escuro cobre o ladrão abaixado enquanto ele está escondido. Uma dica ensina o esconderijo na primeira vez que você entrar. Depois do alarme, o esconderijo não protege — na fuga, corra. E o barulho continua levando o segurança até a vitrine, não até a cortina: roube uma joia em pé, corra para a cortina e espere ele olhar em volta e ir embora.
 
 ## Novidades
 
