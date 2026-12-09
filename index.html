@@ -241,6 +241,7 @@
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
+          <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
         <div class="save-head" style="margin-top:14px">ESCOLHA O ALVO</div>
@@ -423,7 +424,7 @@
        per-pixel cost of every material. Lights alone carry the metals. */
 
     /* Lights */
-    scene.add(new THREE.HemisphereLight(0x46538a,0x0c0e18,1.05));
+    var hemi=new THREE.HemisphereLight(0x46538a,0x0c0e18,1.05); scene.add(hemi);
     var moon=new THREE.DirectionalLight(0x8fb0ff,0.55); moon.position.set(-8,16,18); scene.add(moon);
     var keySpot=new THREE.SpotLight(0xffd98a,3.6,40,Math.PI/3.2,0.45,0.7);
     keySpot.position.set(0,11,-1); keySpot.target.position.set(0,0,-1);
@@ -663,8 +664,15 @@
 
     var floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:floorTexture(ALVO.piso),roughness:0.55,metalness:0.05}));
     floor.rotation.x=-Math.PI/2; floor.position.z=3; floor.receiveShadow=true; scene.add(floor);
-    var street=new THREE.Mesh(new THREE.PlaneGeometry(60,10),std(0x0c0f1a,0.95,0));
+    var street=new THREE.Mesh(new THREE.PlaneGeometry(60,10),std(0x0a0d18,0.4,0.15)); /* ciclo 25: rua molhada — mais lisa e um pouco metálica, reflete as luzes */
     street.rotation.x=-Math.PI/2; street.position.set(0,0.01,11.5); street.receiveShadow=true; scene.add(street);
+    /* Ciclo 25 — poças d'água na rua: discos escuros e lisos que refletem
+       as luzes da noite. Só visual, sem colisão nenhuma. */
+    var pocas=[];
+    [[-6,9.5,1.6],[2,13,1.2],[8,10,1.4]].forEach(function(p){
+      var poca=new THREE.Mesh(new THREE.CircleGeometry(p[2],24),std(0x0a1226,0.08,0.6));
+      poca.rotation.x=-Math.PI/2; poca.position.set(p[0],0.02,p[1]); poca.receiveShadow=true; scene.add(poca); pocas.push(poca);
+    });
     var sidewalk=box(23,0.14,1.6,std(0x232838,0.9,0),0,0.07,6.9,scene,false); sidewalk.receiveShadow=true;
 
     var wallMat=std(ALVO.parede,0.85,0), wallMat2=std(ALVO.parede2,0.85,0);
@@ -926,6 +934,87 @@
     for(var s2=0;s2<300;s2++){ var a=Math.random()*Math.PI*2,r=30+Math.random()*25; stp.push(Math.cos(a)*r,14+Math.random()*22,Math.sin(a)*r+8); }
     starGeo.setAttribute('position',new THREE.Float32BufferAttribute(stp,3));
     scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({size:0.16,color:0xcdd8ff,transparent:true,opacity:0.8,fog:false})));
+
+    /* ================= CHUVA E RELÂMPAGO (ciclo 25) =================
+       Só atmosfera: nenhuma regra, valor ou sistema muda. A chuva cai
+       sobre a rua o tempo todo (menu, roubo, fuga e fim de roubo), os
+       relâmpagos piscam a luz do céu de vez em quando com um trovão
+       distante, e um ruído branco filtrado faz o som da chuva — mais
+       alto na rua, abafado dentro da loja. Nenhuma luz nova. */
+    var CHUVA_N=320, CHUVA_VEL=13, CHUVA_VENTO=-1.2;
+    /* Textura da gota: risco vertical de canvas, transparente nas pontas. */
+    var chuvaTex=(function(){
+      var c=document.createElement('canvas'); c.width=8; c.height=32; var g=c.getContext('2d');
+      var gr=g.createLinearGradient(0,0,0,32);
+      gr.addColorStop(0,'rgba(159,180,216,0)'); gr.addColorStop(0.5,'rgba(159,180,216,0.9)'); gr.addColorStop(1,'rgba(159,180,216,0)');
+      g.fillStyle=gr; g.fillRect(0,0,8,32);
+      return new THREE.CanvasTexture(c);
+    })();
+    var chuvaPos=new Float32Array(CHUVA_N*3);
+    for(var ci=0;ci<CHUVA_N;ci++){
+      chuvaPos[ci*3]=-16+Math.random()*32;   /* x: -16 a 16 */
+      chuvaPos[ci*3+1]=Math.random()*9;      /* y: 0 a 9 */
+      chuvaPos[ci*3+2]=5+Math.random()*13;   /* z: 5 a 18 (sobre a rua) */
+    }
+    var chuvaGeo=new THREE.BufferGeometry();
+    chuvaGeo.setAttribute('position',new THREE.BufferAttribute(chuvaPos,3));
+    var chuva=new THREE.Points(chuvaGeo,new THREE.PointsMaterial({size:0.55,map:chuvaTex,color:0x9fb4d8,transparent:true,opacity:0.5,depthWrite:false}));
+    scene.add(chuva);
+    /* Cada gota cai a CHUVA_VEL u/s e deriva com o vento; ao tocar o chão
+       (ou sair pelo lado do vento) volta para o alto, em posição nova. */
+    function atualizarChuva(dt){
+      for(var i=0;i<CHUVA_N;i++){
+        var j=i*3;
+        chuvaPos[j+1]-=CHUVA_VEL*dt;
+        chuvaPos[j]+=CHUVA_VENTO*dt;
+        if(chuvaPos[j+1]<0){
+          chuvaPos[j+1]=9+Math.random()*2;
+          chuvaPos[j]=-16+Math.random()*32;
+          chuvaPos[j+2]=5+Math.random()*13;
+        }
+        if(chuvaPos[j]<-16) chuvaPos[j]+=32;
+      }
+      chuvaGeo.attributes.position.needsUpdate=true;
+    }
+    /* Relâmpago: proxRelampago conta até o próximo clarão; flashT é o
+       tempo restante do clarão atual (0,5 s) e intensidadeRelampago
+       devolve o formato do clarão — pico, quase-apaga, pico de novo. */
+    var proxRelampago=6+Math.random()*8, flashT=0, trovoes=0;
+    function intensidadeRelampago(ft){
+      if(ft<=0) return 0;
+      if(ft>0.40) return 1;
+      if(ft>0.32) return 0.15;
+      if(ft>0.18) return 0.85;
+      return 0.1;
+    }
+    /* Trovão distante: dois graves de serra descendo, bem baixos. */
+    function sfxTrovao(){
+      trovoes++;
+      tone(55,1.4,'sawtooth',0.05,0.5,30);
+      tone(45,1.8,'sawtooth',0.04,0.7,28);
+    }
+    /* Som da chuva: ruído branco em loop com filtro passa-baixas — o
+       chiado contínuo da chuva. O ganho é ajustado no update conforme
+       o ladrão está na rua ou dentro da loja. */
+    var chuvaSom=null, chuvaGanho=null;
+    function iniciarSomChuva(){
+      var c=ac(); if(!c||chuvaSom) return;
+      try{
+        var buf=c.createBuffer(1,c.sampleRate,c.sampleRate);
+        var dados=buf.getChannelData(0);
+        for(var i=0;i<dados.length;i++) dados[i]=Math.random()*2-1;
+        var src=c.createBufferSource(); src.buffer=buf; src.loop=true;
+        var filtro=c.createBiquadFilter(); filtro.type='lowpass'; filtro.frequency.value=900;
+        var ganho=c.createGain(); ganho.gain.value=0;
+        src.connect(filtro); filtro.connect(ganho); ganho.connect(c.destination);
+        src.start();
+        chuvaSom=src; chuvaGanho=ganho;
+      }catch(e){ chuvaSom=null; chuvaGanho=null; }
+    }
+    function pararSomChuva(){
+      if(chuvaSom){ try{ chuvaSom.stop(); }catch(e){} }
+      chuvaSom=null; chuvaGanho=null;
+    }
 
     /* Motorcycle */
     var moto=new THREE.Group(); moto.position.set(4.5,0,12.5); moto.rotation.y=-0.5; scene.add(moto);
@@ -1362,6 +1451,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:25, data:'09/12', titulo:'Noite com chuva', texto:'Agora chove na rua a noite toda: gotas caindo na rua, poças refletindo as luzes e relâmpagos que iluminam o céu de vez em quando, com trovão distante. A rua molhada brilha mais e a fuga acontece na chuva — nenhuma regra mudou, só a noite ficou com mais cara de noite.'},
       {ciclo:24, data:'09/12', titulo:'Esconderijos atrás das cortinas', texto:'Duas cortinas escuras em cada alvo, nas laterais do salão: entre no círculo dourado e você some — o segurança e a câmera não te veem ali, e a suspeita some 3 vezes mais rápido. Espere o segurança passar e saia quando ele virar. Não funciona depois do alarme: na fuga, corra.'},
       {ciclo:23, data:'09/12', titulo:'Calor da polícia', texto:'Cada roubo vencido agora deixa a polícia mais atenta: o calor sobe 1 estrela (até 3) e os seguranças patrulham 8% mais rápido e te veem 10% mais rápido por estrela — a câmera também. Ser pego esfria 1 estrela, e dá para pagar um suborno no menu (R$ 30.000 por estrela) para baixar o calor. O menu mostra as estrelas e o roubo mostra o chip CALOR.'},
       {ciclo:22, data:'09/12', titulo:'Viatura na fuga', texto:'Se a fuga demorar demais, a polícia chega de viatura: ela entra na rua com o giroflex piscando e dirige até a moto — se ela bloquear a moto antes de você chegar, o roubo acaba. A fuga imediata continua igual; quem enrolar depois do alarme vai ver o carro chegando.'},
@@ -1664,7 +1754,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     }
 
     function endGame(win,reason){
-      state=win?'win':'caught'; stopAlarm(); esconderDica();
+      state=win?'win':'caught'; stopAlarm(); pararSomChuva(); esconderDica();
       vig.style.opacity=0; detWrap.classList.remove('show');
       document.getElementById('endCard').style.display='flex';
       hudEl.style.display='none'; ctrlEl.style.display='none';
@@ -1759,6 +1849,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
       batTimer=0; sireneFase=0; batimentos=0; sirenes=0;
+      proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; hemi.intensity=1.05; iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       P.x=0; P.z=4.2; P.rot=Math.PI; P.crouch=false; P.disguise=false;
       player.suitMat.color.set(0x14141f); playerApron.visible=false; player.hat.visible=true;
       btnCrouch.classList.remove('active'); btnDisguise.classList.remove('active');
@@ -1833,6 +1924,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get camZ(){ return camera.position.z; },
       get camRot(){ return camRot; }, get camVendo(){ return camVendo; }, get cameraGrupo(){ return camGroup; }, get camAlcance(){ return CAM_DIST; }, get camMeioAngulo(){ return CAM_HALF; },
       get escondido(){ return escondido; }, get esconderijos(){ return ESCONDERIJOS; }, esconderijoPerto:esconderijoPerto, get veuEsconderijo(){ return veuMat.opacity; },
+      get chuva(){ return {gotas:CHUVA_N, ativa:!!chuva, y0:chuvaPos[1]}; }, get chuvaPos(){ return chuvaPos; }, get chuvaArrayVivo(){ return chuvaGeo.attributes.position.array===chuvaPos; }, /* ciclo 25: o atributo usa o mesmo array — sem isso a chuva congela na tela (Float32BufferAttribute copia o array) */
+      get relampago(){ return {proximo:proxRelampago, flash:flashT, intensidade:hemi.intensity}; }, get trovoes(){ return trovoes; },
+      get somChuva(){ return {tocando:!!chuvaSom, ganho:chuvaGanho?chuvaGanho.gain.value:0}; },
+      get ruaMolhada(){ return {rugosidade:street.material.roughness, metal:street.material.metalness}; }, get pocas(){ return pocas.length; },
       get tempoFuga(){return chaseTime;},
       get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
       get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
@@ -1850,6 +1945,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
+        intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -1993,6 +2089,19 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(reachT>0)reachT=Math.max(0,reachT-dt);
       if(flinchT>0)flinchT=Math.max(0,flinchT-dt);
       if(snapT>0)snapT=Math.max(0,snapT-dt);
+      /* Chuva e relâmpago (ciclo 25): caem em todo estado — menu, roubo,
+         fuga e fim de roubo. O clarão soma na luz hemisférica existente;
+         o som da chuva fica mais alto na rua e abafado dentro da loja. */
+      atualizarChuva(dt);
+      proxRelampago-=dt;
+      if(proxRelampago<=0){ flashT=0.5; proxRelampago=9+Math.random()*11; sfxTrovao(); }
+      if(flashT>0) flashT=Math.max(0,flashT-dt);
+      hemi.intensity=1.05+intensidadeRelampago(flashT)*1.5;
+      if(chuvaGanho){
+        var alvoSomChuva=0;
+        if(state==='sneak'||state==='alarm') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
+        chuvaGanho.gain.value+=(alvoSomChuva-chuvaGanho.gain.value)*Math.min(1,dt*3);
+      }
       /* Câmera de segurança (ciclo 17): a varredura é calculada no início
          do update para a detecção deste mesmo frame já usar o ângulo
          atual da câmera. */
