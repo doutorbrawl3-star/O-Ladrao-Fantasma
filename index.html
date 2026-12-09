@@ -98,6 +98,12 @@
         box-shadow:0 6px 20px rgba(216,180,90,.35); visibility:hidden; }
       #btnAction.show{ visibility:visible; }
       #btnAction small{ color:#5a4510; }
+      /* ---------- Casa do Fantasma em 3D (ciclo 41) ---------- */
+      #btnSairCasa{ display:none; pointer-events:auto; cursor:pointer; font-family:inherit;
+        font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--gold-bright); }
+      #hud.casa #btnSairCasa{ display:block; }
+      #hud.casa .hud-right{ display:none; }
+      #controls.casa .btn-row{ display:none; }
 
       /* ---------- Cards ---------- */
       .card-veil{ position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center;
@@ -250,6 +256,7 @@
     <div id="hud" style="display:none">
       <div class="hud-row">
         <div class="plate" id="objective">Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.</div>
+        <button class="plate" id="btnSairCasa" type="button">SAIR DA CASA</button>
         <div class="hud-right">
           <div class="plate" id="timer">0:00</div>
           <div class="plate" id="loot">BOTIM<br /><b>R$ 0</b></div>
@@ -322,7 +329,7 @@
           <b>Arrombamento</b> — no Cofre da Organização, fique 6 s colado no cofre para abrir; se afastar, o arrombamento para mas o progresso fica.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
-          <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
+          <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
@@ -331,7 +338,7 @@
           <div id="alvoList"></div>
           <button id="casaPin" type="button"><span class="casa-ico"></span><div class="g-name">Casa do Fantasma</div><div class="g-efeito" id="casaInfo">Seu esconderijo</div></button>
         </div>
-        <div id="mapaLegenda">Toque num local do mapa para escolher onde roubar. A Casa do Fantasma é onde o botim fica guardado — toque nela para ver o plano do roubo e as peças roubadas.</div>
+        <div id="mapaLegenda">Toque num local do mapa para escolher onde roubar. A Casa do Fantasma é onde o botim fica guardado — toque nela para entrar na casa em 3D: andar pela sala, ver os troféus, o quadro, o guarda-roupa e a mesa de planejamento.</div>
         <div id="mapaReputacao" class="save-row save-main" style="margin-top:8px"><span>👤 Reputação</span><b id="mapaReputacaoTxt">DESCONHECIDO · 0 pts</b></div>
         <div class="save-head" style="margin-top:14px">MODO DESAFIO</div>
         <div id="desafioList"></div>
@@ -1792,6 +1799,260 @@
       }
       return best?{nome:best.nome,x:best.x,z:best.z,distancia:bd}:null;
     }
+    /* ================= CASA DO FANTASMA EM 3D (ciclo 41) =================
+       Nova direção do Isaac: o jogo se joga em 3D, não em menus. A casa
+       fica no mesmo cenário do jogo, à direita da rua, em x=34 (a loja vai
+       de x -12 a 12 e a rua de x -16 a 16): interior de x 28.4 a 39.6 e
+       z -4.6 a 4.6, piso de madeira próprio, 4 paredes de 4.6 de altura
+       com detalhe dourado e sem teto — o céu aparece por cima. Na parede
+       da frente, uma janela com céu azul e lua; na porta de saída,
+       maçaneta dourada e plaquinha SAÍDA. Dentro, 5 pontos de interação
+       (raio 1.9): Prateleira de Troféus, Quadro de Investigação,
+       Guarda-Roupa, Mesa de Planejamento e a porta de saída. Uma luz
+       quente a mais, só da casa — nada pesado para o celular. */
+    var CASA_X0=28.4, CASA_X1=39.6, CASA_Z0=-4.6, CASA_Z1=4.6;
+    var casaParedeMat=std(0x2a1e26,0.9,0), casaMadeiraMat=std(0x2e1c10,0.7,0.05);
+    function madeiraCasaTexture(){
+      var c=document.createElement('canvas'); c.width=c.height=256; var g=c.getContext('2d');
+      g.fillStyle='#4a2e1a'; g.fillRect(0,0,256,256);
+      for(var r=0;r<4;r++){
+        g.fillStyle=r%2?'#54341d':'#452a16'; g.fillRect(0,r*64,256,64);
+        g.fillStyle='rgba(0,0,0,0.45)'; g.fillRect(0,r*64,256,3);
+        g.fillStyle='rgba(255,220,160,0.07)';
+        for(var l=0;l<7;l++){ g.fillRect(Math.random()*256,r*64+8+Math.random()*48,30+Math.random()*70,2); }
+        g.fillStyle='rgba(0,0,0,0.35)'; g.fillRect((r*97)%256,r*64,3,64);
+      }
+      var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,3); t.encoding=THREE.sRGBEncoding; return t;
+    }
+    var casaPiso=new THREE.Mesh(new THREE.BoxGeometry(11.6,0.04,9.6),new THREE.MeshStandardMaterial({map:madeiraCasaTexture(),roughness:0.6,metalness:0.05}));
+    casaPiso.position.set(34,0.02,0); casaPiso.receiveShadow=true; scene.add(casaPiso);
+    /* Paredes de 4.6 de altura, sem teto, com filete dourado */
+    box(11.6,4.6,0.4,casaParedeMat,34,2.3,-4.8,scene,false);            /* fundo */
+    box(0.4,4.6,9.6,casaParedeMat,28.2,2.3,0,scene,false);             /* esquerda */
+    box(0.4,4.6,9.6,casaParedeMat,39.8,2.3,0,scene,false);             /* direita */
+    box(8.6,4.6,0.4,casaParedeMat,32.5,2.3,4.8,scene,false);           /* frente, à esquerda da porta */
+    box(1.6,4.6,0.4,casaParedeMat,39.0,2.3,4.8,scene,false);           /* frente, à direita da porta */
+    box(1.4,2.0,0.4,casaParedeMat,37.5,3.6,4.8,scene,false);           /* lintel sobre a porta */
+    box(11.6,0.14,0.46,trimMat,34,4.0,-4.8,scene,false);
+    box(0.46,0.14,9.6,trimMat,28.2,4.0,0,scene,false);
+    box(0.46,0.14,9.6,trimMat,39.8,4.0,0,scene,false);
+    box(11.6,0.14,0.46,trimMat,34,4.0,4.8,scene,false);
+    box(11.6,0.14,0.46,trimMat,34,0.7,-4.8,scene,false);
+    /* Janela na parede da frente: céu azul e lua */
+    function janelaCasaTexture(){
+      var c=document.createElement('canvas'); c.width=256; c.height=176; var g=c.getContext('2d');
+      var gr=g.createLinearGradient(0,0,0,176); gr.addColorStop(0,'#7fb3e0'); gr.addColorStop(1,'#dceeff');
+      g.fillStyle=gr; g.fillRect(0,0,256,176);
+      g.fillStyle='#f4f7ff'; g.beginPath(); g.arc(196,48,24,0,Math.PI*2); g.fill();
+      g.fillStyle='rgba(127,179,224,0.45)'; g.beginPath(); g.arc(186,42,22,0,Math.PI*2); g.fill();
+      g.fillStyle='rgba(255,255,255,0.85)';
+      g.beginPath(); g.ellipse(70,120,44,13,0,0,Math.PI*2); g.fill();
+      g.beginPath(); g.ellipse(122,134,52,15,0,0,Math.PI*2); g.fill();
+      g.beginPath(); g.ellipse(42,142,34,10,0,0,Math.PI*2); g.fill();
+      var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+    }
+    box(2.5,1.8,0.08,trimMat,31.5,2.7,4.42,scene,false);
+    var janelaCasa=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.6),new THREE.MeshBasicMaterial({map:janelaCasaTexture()}));
+    janelaCasa.position.set(31.5,2.7,4.37); janelaCasa.rotation.y=Math.PI; scene.add(janelaCasa);
+    box(0.07,1.6,0.05,trimMat,31.5,2.7,4.35,scene,false);
+    box(2.3,0.07,0.05,trimMat,31.5,2.7,4.35,scene,false);
+    /* Porta de saída: painel de madeira, maçaneta dourada e plaquinha SAÍDA */
+    box(1.4,2.6,0.1,casaMadeiraMat,37.5,1.3,4.55,scene,false);
+    var macanetaCasa=new THREE.Mesh(new THREE.SphereGeometry(0.07,12,10),brassMat); macanetaCasa.position.set(36.98,1.3,4.46); scene.add(macanetaCasa);
+    var placaSaidaCasa=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.24),new THREE.MeshBasicMaterial({map:placaTexture('SAÍDA')}));
+    placaSaidaCasa.position.set(37.5,2.95,4.48); placaSaidaCasa.rotation.y=Math.PI; scene.add(placaSaidaCasa);
+    /* (a) Prateleira de Troféus em (31.7,-4.2): 9 nichos, um por alvo,
+       cada um com uma gema na cor da peça principal do alvo. A gema só
+       brilha se aquela peça já foi roubada (catálogo do save) — quem
+       acende é atualizarCasa(). */
+    var trofeusGemas={}, ternosCasa={}, pinosCasa={};
+    (function(){
+      box(3.6,2.7,0.3,casaMadeiraMat,31.7,1.35,-4.42,scene,false);
+      box(3.8,0.1,0.4,trimMat,31.7,2.78,-4.42,scene,false);
+      var idsT=Object.keys(ALVOS);
+      for(var i=0;i<idsT.length;i++){
+        var nx=31.7+(i%3-1)*1.15, ny=2.25-Math.floor(i/3)*0.8;
+        box(1.0,0.68,0.06,std(0x171021,0.9,0),nx,ny,-4.25,scene,false);
+        var gemaT=new THREE.Mesh(new THREE.OctahedronGeometry(0.17),std(0x23232e,0.25,0.3));
+        gemaT.position.set(nx,ny,-4.12); gemaT.userData.brilha=false; scene.add(gemaT);
+        trofeusGemas[idsT[i]]=gemaT;
+      }
+      var placaTr=new THREE.Mesh(new THREE.PlaneGeometry(1.3,0.32),new THREE.MeshBasicMaterial({map:placaTexture('TROFÉUS')}));
+      placaTr.position.set(31.7,3.15,-4.55); scene.add(placaTr);
+    })();
+    /* (b) Quadro de Investigação em (37.5,-4.2): título e 4 pinos —
+       Corvo dourado, Mara roxo, Raposa laranja, Duarte azul. Cada pino
+       só aparece quando o personagem já é conhecido (a mesma regra do
+       Quadro de Investigação do card, via quadroPersonagens). */
+    (function(){
+      box(3.4,2.3,0.08,std(0x3a2a18,0.95,0),37.5,2.15,-4.52,scene,false);
+      box(3.5,0.08,0.1,trimMat,37.5,3.32,-4.52,scene,false);
+      var placaInv=new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.4),new THREE.MeshBasicMaterial({map:placaTexture('INVESTIGAÇÃO')}));
+      placaInv.position.set(37.5,2.95,-4.46); scene.add(placaInv);
+      var pinosDef=[['corvo',0xd8b45a],['mara',0xb18cff],['raposa',0xff8c3a],['duarte',0x3f8cff]];
+      pinosDef.forEach(function(pn,i){
+        var px=37.5+(i-1.5)*0.85;
+        box(0.56,0.7,0.03,std(0xe8e2d2,0.9,0),px,1.95,-4.46,scene,false);
+        var pin=new THREE.Mesh(new THREE.SphereGeometry(0.085,12,10),std(pn[1],0.3,0.4,pn[1],0.7));
+        pin.position.set(px,2.38,-4.42); pin.visible=false; scene.add(pin);
+        pinosCasa[pn[0]]=pin;
+      });
+    })();
+    /* (c) Guarda-Roupa aberto em (29.2,0): cabide com os 9 ternos, cada
+       um na cor do disfarce do alvo — só aparece o terno do alvo já
+       desbloqueado pelo nível de ladrão (atualizarCasa). */
+    (function(){
+      box(0.08,2.7,3.3,casaMadeiraMat,28.52,1.35,0,scene,false);
+      box(0.75,0.08,3.3,casaMadeiraMat,28.9,2.74,0,scene,false);
+      box(0.75,0.08,3.3,casaMadeiraMat,28.9,0.06,0,scene,false);
+      box(0.75,2.7,0.08,casaMadeiraMat,28.9,1.35,-1.65,scene,false);
+      box(0.75,2.7,0.08,casaMadeiraMat,28.9,1.35,1.65,scene,false);
+      var vara=cyl(0.03,0.03,3.1,brassMat,28.95,2.32,0,scene,10); vara.rotation.x=Math.PI/2;
+      var idsR=Object.keys(ALVOS);
+      for(var i=0;i<idsR.length;i++){
+        var tz=-1.38+i*0.345;
+        var terno=new THREE.Group(); terno.position.set(28.95,0,0); terno.visible=false; scene.add(terno);
+        box(0.3,0.95,0.24,std(ALVOS[idsR[i]].disfarce.terno,0.75,0.05),0,1.78,tz,terno,false);
+        box(0.05,0.32,0.05,brassMat,0,2.3,tz,terno,false);
+        ternosCasa[idsR[i]]=terno;
+      }
+    })();
+    /* (d) Mesa de Planejamento em (33,1.5): tampo de madeira com o mapa
+       da cidade desenhado — 9 pontos dourados (os alvos, nas posições do
+       Mapa da Noite) e 1 ponto vermelho (a casa). Alvo sem posição no
+       mapa é pulado no desenho, sem quebrar nada. */
+    function mapaCasaTexture(){
+      var c=document.createElement('canvas'); c.width=c.height=256; var g=c.getContext('2d');
+      g.fillStyle='#101527'; g.fillRect(0,0,256,256);
+      g.strokeStyle='rgba(216,180,90,0.25)'; g.lineWidth=2;
+      g.beginPath(); g.moveTo(0,150); g.lineTo(256,150); g.moveTo(128,0); g.lineTo(128,256); g.stroke();
+      Object.keys(ALVOS).forEach(function(id){
+        var a=ALVOS[id]; if(!a.mapa) return;
+        g.fillStyle='#d8b45a'; g.beginPath(); g.arc(a.mapa.x/100*256,a.mapa.y/100*256,7,0,Math.PI*2); g.fill();
+        g.strokeStyle='#0a0d18'; g.lineWidth=2; g.stroke();
+      });
+      g.fillStyle='#ff4d4d'; g.beginPath(); g.arc(128,225,8,0,Math.PI*2); g.fill();
+      g.strokeStyle='#f2ead2'; g.lineWidth=2; g.stroke();
+      var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+    }
+    (function(){
+      box(2.6,0.1,1.6,casaMadeiraMat,33,0.95,1.5,scene,false);
+      [[-1.15,-0.65],[1.15,-0.65],[-1.15,0.65],[1.15,0.65]].forEach(function(p){ box(0.12,0.9,0.12,casaMadeiraMat,33+p[0],0.45,1.5+p[1],scene,false); });
+      var mapaMesa=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.35),new THREE.MeshBasicMaterial({map:mapaCasaTexture()}));
+      mapaMesa.rotation.x=-Math.PI/2; mapaMesa.position.set(33,1.01,1.5); scene.add(mapaMesa);
+    })();
+    /* Tapete vermelho no meio da sala com anel dourado, luminária de pé
+       no canto e a única luz nova da cena: a luz quente da casa. */
+    var tapeteCasa=new THREE.Mesh(new THREE.CircleGeometry(1.7,28),std(0x6e1423,0.95,0));
+    tapeteCasa.rotation.x=-Math.PI/2; tapeteCasa.position.set(34.3,0.05,0.2); tapeteCasa.receiveShadow=true; scene.add(tapeteCasa);
+    var anelTapeteCasa=new THREE.Mesh(new THREE.RingGeometry(1.5,1.66,32),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.8,side:THREE.DoubleSide,depthWrite:false}));
+    anelTapeteCasa.rotation.x=-Math.PI/2; anelTapeteCasa.position.set(34.3,0.06,0.2); scene.add(anelTapeteCasa);
+    cyl(0.16,0.2,0.06,std(0x14141c,0.5,0.4),38.9,0.07,-3.9,scene,12);
+    cyl(0.035,0.035,1.65,std(0x14141c,0.5,0.4),38.9,0.9,-3.9,scene,8);
+    cyl(0.24,0.36,0.34,std(0xd8b45a,0.6,0.1,0xffc98a,0.7),38.9,1.85,-3.9,scene,16);
+    var casaLuz=new THREE.PointLight(0xffc98a,1.5,16,0.8); casaLuz.position.set(34,3.1,0); scene.add(casaLuz);
+    /* Os 5 pontos de interação da casa (raio 1.9) e os móveis que
+       bloqueiam a passagem (guarda-roupa, mesa e luminária). */
+    var CASA_PONTOS=[
+      {id:'trofeus', x:31.7, z:-4.2, rotulo:'TROFÉUS', sub:'o que você já roubou'},
+      {id:'quadro', x:37.5, z:-4.2, rotulo:'INVESTIGAÇÃO', sub:'quem conhece o Fantasma'},
+      {id:'roupa', x:29.2, z:0, rotulo:'GUARDA-ROUPA', sub:'seus disfarces'},
+      {id:'mesa', x:33, z:1.5, rotulo:'PLANO DO ROUBO', sub:'o alvo da noite'},
+      {id:'porta', x:37.5, z:4.2, rotulo:'SAÍDA', sub:'voltar ao menu'}
+    ];
+    var CASA_OBS=[
+      {minX:28.45,maxX:29.95,minZ:-1.65,maxZ:1.65},   /* guarda-roupa */
+      {minX:31.65,maxX:34.35,minZ:0.65,maxZ:2.35},    /* mesa */
+      {minX:38.58,maxX:39.22,minZ:-4.22,maxZ:-3.58}   /* luminária */
+    ];
+    /* Colisão da casa: o ladrão não sai do retângulo interno e não
+       atravessa os móveis. Separada do collide() da loja de propósito —
+       o roubo não muda em nada. */
+    function collideCasa(x,z,r){
+      if(x<CASA_X0+r)x=CASA_X0+r; if(x>CASA_X1-r)x=CASA_X1-r;
+      if(z<CASA_Z0+r)z=CASA_Z0+r; if(z>CASA_Z1-r)z=CASA_Z1-r;
+      for(var i=0;i<CASA_OBS.length;i++){ var o=CASA_OBS[i];
+        var nx=Math.max(o.minX,Math.min(x,o.maxX)), nz=Math.max(o.minZ,Math.min(z,o.maxZ));
+        var dx=x-nx, dz=z-nz, d2=dx*dx+dz*dz;
+        if(d2<r*r){ if(d2<0.0001){ x=o.maxX+r; } else { var d=Math.sqrt(d2); x=nx+dx/d*r; z=nz+dz/d*r; } }
+      }
+      return {x:x,z:z};
+    }
+    function casaPontoPerto(){
+      var best=null,bd=1.9;
+      for(var i=0;i<CASA_PONTOS.length;i++){ var p=CASA_PONTOS[i]; var d=Math.hypot(P.x-p.x,P.z-p.z); if(d<bd){best=p;bd=d;} }
+      return best;
+    }
+    var dentroCasa=false, casaPerto=null;
+    /* O estado da casa reflete o save na hora: troféus acendem conforme
+       o catálogo, pinos do quadro conforme os personagens conhecidos e
+       ternos conforme o nível de ladrão. Roda no boot (via mostrarSave),
+       ao entrar na casa e a cada mudança de save mostrada no menu. */
+    function atualizarCasa(){
+      Object.keys(ALVOS).forEach(function(id){
+        var a=ALVOS[id];
+        var gema=trofeusGemas[id];
+        if(gema){
+          var e=save.catalogo[a.alvo.id];
+          var brilha=!!(e&&e.n>0);
+          gema.userData.brilha=brilha;
+          if(brilha){ gema.material.color.set(a.alvo.luz); gema.material.emissive.set(a.alvo.luz); gema.material.emissiveIntensity=1.1; }
+          else{ gema.material.color.set(0x23232e); gema.material.emissive.set(0x000000); gema.material.emissiveIntensity=0; }
+        }
+        var terno=ternosCasa[id];
+        if(terno) terno.visible=alvoDesbloqueado(id);
+      });
+      quadroPersonagens(save).forEach(function(p){
+        var pin=pinosCasa[p.id];
+        if(pin) pin.visible=!p.bloqueado;
+      });
+    }
+    /* Entrar na casa: o ladrão nasce na porta (37.5,4.2) olhando para
+       dentro, a câmera vai para trás dele, o menu some e o HUD mostra
+       só o objetivo e o botão SAIR DA CASA. */
+    function entrarCasa(){
+      dentroCasa=true; state='casa';
+      document.getElementById('startCard').style.display='none';
+      document.getElementById('casaCard').style.display='none';
+      P.x=37.5; P.z=4.2; P.rot=Math.PI; P.moving=false; P.crouch=false; P.disguise=false;
+      aplicarVisualDisfarce();
+      camera.position.set(37.5,7.8,4.2);
+      hudEl.classList.add('casa'); ctrlEl.classList.add('casa');
+      hudEl.style.display='block'; ctrlEl.style.display='flex';
+      objEl.classList.remove('alarm');
+      objEl.innerHTML='Sua casa, seu refúgio. Ande até um móvel e toque no <b>botão de ação</b>.';
+      atualizarCasa();
+      toast('Bem-vindo à Casa do Fantasma.',1800);
+    }
+    /* Sair da casa: volta ao menu, com o ladrão de volta à posição
+       inicial do roubo (0,4.2). */
+    function sairCasa(){
+      dentroCasa=false; state='intro';
+      P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
+      casaPerto=null;
+      hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa');
+      hudEl.style.display='none'; ctrlEl.style.display='none';
+      btnAction.classList.remove('show');
+      document.getElementById('startCard').style.display='flex';
+    }
+    /* Ação (tecla E ou botão) num ponto da casa: troféus abrem o
+       Catálogo do Botim, o quadro abre o Quadro de Investigação, o
+       guarda-roupa conta os disfarces, a mesa abre o Plano do Roubo e
+       a porta sai da casa. */
+    function casaAcao(){
+      var p=casaPerto; if(!p||state!=='casa')return;
+      reachT=0.5;
+      if(p.id==='trofeus'){ mostrarCatalogo(); }
+      else if(p.id==='quadro'){ mostrarQuadro(); }
+      else if(p.id==='roupa'){
+        var nomes=[]; Object.keys(ALVOS).forEach(function(id){ if(alvoDesbloqueado(id)) nomes.push(ALVOS[id].disfarce.nome); });
+        toast('Guarda-roupa — '+nomes.length+' disfarce'+(nomes.length===1?'':'s')+': '+nomes.join(', ')+'.',3400);
+        tone(520,.1,'triangle',.09,0);
+      }
+      else if(p.id==='mesa'){ mostrarCasa(); }
+      else if(p.id==='porta'){ sairCasa(); }
+    }
+
     /* Detection marker above guard */
     function criarMarca(grupo){ var cv=document.createElement('canvas'); cv.width=64; cv.height=64; var tx=new THREE.CanvasTexture(cv); var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false})); sp.scale.set(0.6,0.6,1); sp.position.set(0,2.15,0); grupo.add(sp); return function(txt,color){ var g=cv.getContext('2d'); g.clearRect(0,0,64,64); g.font='bold 44px Georgia'; g.textAlign='center'; g.fillStyle=color; g.fillText(txt,32,48); tx.needsUpdate=true; }; }
     var drawMark=criarMarca(guard.group), drawMark2=criarMarca(guard2.group); drawMark('','rgba(0,0,0,0)'); drawMark2('','rgba(0,0,0,0)');
@@ -2183,6 +2444,7 @@
       atualizarBadgeMissoes();
       atualizarBadgeCatalogo();
       atualizarBadgeCapitulos();
+      atualizarCasa(); /* ciclo 41: a casa em 3D reflete o save na hora (troféus, pinos e ternos) */
     }
     /* Boot: carrega o progresso salvo e mostra no menu inicial. */
     carregarSave(); mostrarSave(); mostrarAlvos(); mostrarDesafios(); mostrarEntradas();
@@ -2268,6 +2530,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:41, data:'09/12', titulo:'A Casa do Fantasma em 3D (nova direção do Isaac)', texto:'A casa virou um lugar de verdade no jogo: toque no pino da Casa do Fantasma no Mapa da Noite e você entra nela em 3D — anda pela sala com o joystick ou o WASD, em volta do tapete vermelho, com a luminária acesa no canto. Encoste nos móveis e toque no botão de ação: a Prateleira de Troféus mostra as gemas das peças principais dos 9 alvos — e cada gema só brilha se você já roubou aquela peça; o Quadro de Investigação tem os pinos de quem já conhece o Fantasma (o Sr. Corvo, a Mara, o Raposa e o Detetive Duarte); o Guarda-Roupa guarda os ternos dos disfarces que o seu nível de ladrão já desbloqueou; e a Mesa de Planejamento, com o mapa da cidade desenhado no tampo, abre o Plano do Roubo. Para sair, vá até a porta e toque em SAÍDA — ou use o botão SAIR DA CASA. Fechar o catálogo, o quadro ou o plano dentro da casa volta para a sala em 3D, não para o menu. O roubo continua exatamente igual.'},
       {ciclo:40, data:'09/12', titulo:'Menu simples — só o essencial (nova direção do Isaac)', texto:'O menu inicial ficou simples: agora ele mostra só o essencial — o Mapa da Noite, o desafio, o botão COMEÇAR O ROUBO e o botão MAIS. A loja de gadgets, as novidades, as missões, os capítulos e o catálogo continuam lá, atrás do MAIS — um toque abre, outro fecha — e o guia COMO JOGAR também fica fechado até você abrir. Nada sumiu, só saiu do caminho: o menu deixou de ser o lugar onde o jogo acontece. É a primeira fatia da nova direção — a Casa do Fantasma em 3D e a moto dirigível são os próximos passos.'},
       {ciclo:39, data:'09/12', titulo:'Cofre da Organização — a sexta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: o Cofre da Organização, a fortaleza da Organização com 2 seguranças em patrulhas cruzadas e o Diamante Negro de R$ 2.000.000 — a maior peça única do jogo — trancado no cofre-forte, com 5 peças em vitrine (Barras de Ouro, Relógio de Platina, Coroa de Rubis, Anel de Platina e Caixa de Rubis). Destrava no Nível 9 de ladrão. O roubo completo vale R$ 3.200.000, o novo maior botim do jogo. Novidade de verdade: o arrombamento — encoste no cofre, toque em ARROMBAR O COFRE e fique 6 segundos colado nele enquanto o disco da fechadura gira; se afastar, o arrombamento para, mas o progresso fica guardado. O disfarce lá dentro é de Funcionário, a 13ª missão é O Diamante Negro e o Capítulo 9 acompanha seus objetivos. O catálogo agora tem 54 peças.'},
       {ciclo:38, data:'09/12', titulo:'Gala de Máscaras — a quinta grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: a Gala de Máscaras, um baile de gala com 2 seguranças em patrulhas cruzadas e a Diadema da Condessa de R$ 1.600.000, com 5 peças da gala em vitrine (Máscara de Prata, Pulseira de Rubis, Brincos de Esmeralda, Colar de Safiras e Broche de Diamante). Destrava no Nível 8 de ladrão. O roubo completo vale R$ 2.600.000, um dos maiores botins do jogo. Novidade de verdade: os convidados dançando no salão — perto deles você some no meio da multidão e a detecção cai pela metade (o chip NA MULTIDÃO acende no HUD). O disfarce lá dentro é de Convidado, a 12ª missão é A Diadema da Condessa e o Capítulo 8 acompanha seus objetivos. O catálogo agora tem 48 peças.'},
@@ -2519,7 +2782,9 @@
     function registrarNoCatalogo(estilo){ lootItems.forEach(function(it){ if(!it.id)return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; e.n++; e.total+=it.value; if(estilo>e.estilo)e.estilo=estilo; save.catalogo[it.id]=e; }); }
     function atualizarBadgeCatalogo(){ var b=document.getElementById('catalogoBadge'); if(b)b.textContent=catalogoUnicos()+'/'+itensCatalogo().length; }
     function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis'],['catalogoMansao','Mansão do Colecionador'],['catalogoCassino','Cassino Fortuna'],['catalogoHotel','Hotel Majestic'],['catalogoTrem','Expresso da Meia-Noite'],['catalogoGala','Gala de Máscaras'],['catalogoCofre','Cofre da Organização']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
-    function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
+    /* Ciclo 41: fechar o catálogo DENTRO da casa em 3D volta para a casa
+       (o menu não aparece); fora da casa, volta para o menu como antes. */
+    function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; if(!dentroCasa) document.getElementById('startCard').style.display='flex'; }
     /* ================= CASA DO FANTASMA (ciclo 28) =================
        A casa vira base de verdade: tocar nela no Mapa da Noite abre este
        card com o resumo do botim guardado, o Plano do Roubo do alvo
@@ -2585,7 +2850,9 @@
       document.getElementById('startCard').style.display='none';
       document.getElementById('casaCard').style.display='flex';
     }
-    function fecharCasa(){ document.getElementById('casaCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
+    /* Ciclo 41: fechar o Plano do Roubo DENTRO da casa em 3D volta para
+       a casa; fora da casa, volta para o menu como antes. */
+    function fecharCasa(){ document.getElementById('casaCard').style.display='none'; if(!dentroCasa) document.getElementById('startCard').style.display='flex'; }
     function mostrarQuadro(){
       var lista=document.getElementById('quadroLista');
       if(lista){
@@ -2599,7 +2866,9 @@
       document.getElementById('casaCard').style.display='none';
       document.getElementById('quadroCard').style.display='flex';
     }
-    function fecharQuadro(){ document.getElementById('quadroCard').style.display='none'; mostrarCasa(); }
+    /* Ciclo 41: fechar o quadro DENTRO da casa em 3D volta para a casa;
+       fora da casa, volta para o card da casa como antes. */
+    function fecharQuadro(){ document.getElementById('quadroCard').style.display='none'; if(dentroCasa) return; mostrarCasa(); }
     /* Carta do Sr. Corvo (Capítulo 1): mostra as duas opções de contrato
        enquanto nenhum foi aceito; com contrato ativo ou capítulo
        concluído, mostra o estado em vez das opções. */
@@ -2641,6 +2910,7 @@
         if(e.key.toLowerCase()==='f') toggleDisguise();
         if(e.key.toLowerCase()==='e'||e.key===' ') doAction();
       }
+      if(state==='casa'&&(e.key.toLowerCase()==='e'||e.key===' ')) casaAcao();
       if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(e.key)>=0) e.preventDefault();
     });
     window.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
@@ -2648,7 +2918,7 @@
     function bindBtn(el,fn){ el.addEventListener('pointerdown',function(e){ e.preventDefault(); ac(); fn(); }); }
     bindBtn(btnCrouch,function(){ toggleCrouch(); });
     bindBtn(btnDisguise,function(){ toggleDisguise(); });
-    bindBtn(btnAction,function(){ doAction(); });
+    bindBtn(btnAction,function(){ if(state==='casa') casaAcao(); else doAction(); });
 
     function toggleCrouch(){
       if(state!=='sneak'&&state!=='alarm')return;
@@ -2888,6 +3158,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
     function resetGame(){
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
+      dentroCasa=false; casaPerto=null; hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa'); /* ciclo 41: sair para o roubo tira o HUD/controls do modo casa */
       esconderDica();
       state='sneak'; detection=0; spots=0; spotLatch=false; elapsed=0; lootTotal=0; lootItems=[]; hasNecklace=false;
       arrombProgresso=0; arrombando=false; cofreAberto=false; /* ciclo 39: noite nova, cofre fechado de novo */
@@ -2955,7 +3226,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnCapitulos').addEventListener('click',function(){ ac(); mostrarCapitulos(); });
     document.getElementById('btnCapitulosBack').addEventListener('click',function(){ ac(); fecharCapitulos(); });
     document.getElementById('btnCatalogo').addEventListener('click',function(){ ac(); mostrarCatalogo(); });
-    var btnCasa=document.getElementById('casaPin'); if(btnCasa) btnCasa.addEventListener('click',function(){ ac(); mostrarCasa(); });
+    var btnCasa=document.getElementById('casaPin'); if(btnCasa) btnCasa.addEventListener('click',function(){ ac(); entrarCasa(); });
+    document.getElementById('btnSairCasa').addEventListener('click',function(){ ac(); sairCasa(); });
     document.getElementById('btnCatalogoBack').addEventListener('click',function(){ ac(); fecharCatalogo(); });
     document.getElementById('btnCasaBack').addEventListener('click',function(){ ac(); fecharCasa(); });
     document.getElementById('btnCasaCatalogo').addEventListener('click',function(){ ac(); mostrarCatalogo(); });
@@ -2997,6 +3269,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get missaoAtual(){var m=missaoAtual(); return m?m.id:null;},
       get novidades(){return NOVIDADES;}, get novidadesVistas(){return novidadesVistas();}, get temNovidadeNova(){return temNovidadeNova();},
       get maisAberto(){return maisAberto;}, get comoJogarAberto(){return comoJogarAberto;},
+      get emCasa(){return dentroCasa;}, get casaPertoId(){return casaPerto?casaPerto.id:null;},
+      get casaEstado(){ return {trofeus:Object.keys(trofeusGemas).map(function(id){return {id:id,brilha:!!trofeusGemas[id].userData.brilha};}), pinos:Object.keys(pinosCasa).map(function(id){return {id:id,visivel:pinosCasa[id].visible};}), ternos:Object.keys(ternosCasa).map(function(id){return {id:id,visivel:ternosCasa[id].visible};})}; },
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
@@ -3029,6 +3303,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
+        entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
@@ -3254,6 +3529,33 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         /* win check */
         if(state==='alarm'&&Math.hypot(P.x-4.5,P.z-12.5)<1.7){ sfxMoto(); endGame(true); }
       }
+      /* --- Casa do Fantasma em 3D (ciclo 41): andar livre pela casa ---
+         Mesmo joystick/WASD do roubo, a 3.5 u/s, com a colisão própria
+         da casa (paredes e móveis). Sem abaixar, sem disfarce, sem
+         timer nem botim: só andar e usar os 5 pontos. Com um card aberto
+         por cima da casa (catálogo, quadro ou plano), o ladrão fica
+         parado atrás do card. */
+      if(state==='casa'){
+        var cardAbertoCasa=false;
+        ['casaCard','catalogoCard','quadroCard','capituloCard'].forEach(function(idC){ var elC=document.getElementById(idC); if(elC&&elC.style.display==='flex') cardAbertoCasa=true; });
+        var hmx=cardAbertoCasa?0:joyVec.x, hmz=cardAbertoCasa?0:joyVec.y;
+        if(!cardAbertoCasa){
+          if(keys['w']||keys['arrowup'])hmz-=1; if(keys['s']||keys['arrowdown'])hmz+=1;
+          if(keys['a']||keys['arrowleft'])hmx-=1; if(keys['d']||keys['arrowright'])hmx+=1;
+        }
+        var hlen=Math.hypot(hmx,hmz); if(hlen>1){hmx/=hlen;hmz/=hlen;hlen=1;}
+        P.moving=hlen>0.12;
+        if(P.moving){
+          var resC=collideCasa(P.x+hmx*3.5*dt,P.z+hmz*3.5*dt,0.42);
+          P.x=resC.x; P.z=resC.z;
+          var alvoRotC=Math.atan2(hmx,hmz);
+          P.rot+=angDiff(alvoRotC,P.rot)*Math.min(1,dt*12);
+          P.walkPhase+=dt*3.5*2.4;
+        }
+        casaPerto=cardAbertoCasa?null:casaPontoPerto();
+        if(casaPerto){ btnAction.classList.add('show'); btnAction.innerHTML=casaPerto.rotulo+'<small>'+casaPerto.sub+'</small>'; }
+        else btnAction.classList.remove('show');
+      }
       /* Esconderijo (ciclo 24): dentro do círculo dourado durante o roubo
          furtivo, o ladrão está escondido. Depois do alarme, não protege. */
       var escAntes=escondido;
@@ -3416,6 +3718,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         camTarget=new THREE.Vector3(Math.sin(introAngle)*7,7.5,-1+Math.cos(introAngle)*9);
         camera.position.lerp(camTarget,Math.min(1,dt*2));
         camera.lookAt(0,1,-2);
+      } else if(state==='casa'){
+        /* Câmera atrás do ladrão, dentro do ar da casa (sem teto): sobe
+           com ele e nunca atravessa a parede da frente. */
+        camTarget=new THREE.Vector3(P.x,7.8,Math.min(P.z+6.0,4.2));
+        camera.position.lerp(camTarget,Math.min(1,dt*4.5));
+        camera.lookAt(P.x,0.6,P.z-0.5);
       } else {
         camTarget=new THREE.Vector3(P.x*0.9,8.6,P.z*0.9+7.0);
         camera.position.lerp(camTarget,Math.min(1,dt*4.5));
