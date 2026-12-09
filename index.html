@@ -34,6 +34,7 @@
       @keyframes pulseB{ 0%,100%{ box-shadow:0 0 0 rgba(255,77,77,0);} 50%{ box-shadow:0 0 14px rgba(255,77,77,.55);} }
       .hud-right{ display:flex; flex-direction:column; gap:6px; align-items:flex-end; }
       #timer{ font-variant-numeric:tabular-nums; font-size:15px; font-weight:700; color:var(--gold-bright); text-align:center; min-width:64px; }
+      #timer.alarm{ color:var(--red); }
       #loot{ font-size:12px; color:var(--dim); text-align:center; }
       #loot b{ color:var(--txt); font-variant-numeric:tabular-nums; }
       #stateChips{ display:flex; gap:6px; }
@@ -77,6 +78,7 @@
         font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.1em; text-align:center; }
       .gbtn small{ display:block; font-size:9px; font-weight:400; color:var(--dim); letter-spacing:.06em; margin-top:2px; }
       .gbtn.active{ background:#3d2f10; border-color:var(--gold-bright); color:var(--gold-bright); }
+      .gbtn.locked{ opacity:.45; }
       .gbtn:active{ transform:scale(.96); }
       #btnAction{ min-width:104px; min-height:64px; font-size:15px; color:#1a1405;
         background:linear-gradient(180deg,var(--gold-bright),var(--gold)); border-color:#ffe9ad;
@@ -163,6 +165,8 @@
       #catalogoCard{ display:none; }
       #endMissoes{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
       #endMissoes:empty{ display:none; }
+      #endDesafio{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
+      #endDesafio:empty{ display:none; }
       .missao{ display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:8px; }
       .missao.atual{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       .missao.feita{ border-color:var(--green); }
@@ -193,6 +197,7 @@
           <div id="stateChips">
             <span class="chip" id="chipCrouch">ABAIXADO</span>
             <span class="chip" id="chipDisguise">DISFARÇADO</span>
+            <span class="chip" id="chipDesafio">DESAFIO</span>
           </div>
         </div>
       </div>
@@ -230,6 +235,8 @@
         </div>
         <div class="save-head" style="margin-top:14px">ESCOLHA O ALVO</div>
         <div id="alvoList"></div>
+        <div class="save-head" style="margin-top:14px">MODO DESAFIO</div>
+        <div id="desafioList"></div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
@@ -251,6 +258,7 @@
               <div><b id="svGadgets">0/5</b><small>GADGETS</small></div>
               <div><b id="svMissoes">0/6</b><small>MISSÕES</small></div>
               <div><b id="svCatalogo">0/12</b><small>CATÁLOGO</small></div>
+              <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
             </div>
           </div>
         </div>
@@ -274,6 +282,7 @@
         <div id="endSave"></div>
         <div id="endLevelUp"></div>
         <div id="endMissoes"></div>
+        <div id="endDesafio"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
       </div>
     </div>
@@ -536,6 +545,45 @@
         info.innerHTML='<div class="g-name">'+a.nome+'</div><div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div><div class="g-preco">'+(desbloq?(id===ALVO.id?'✓ SELECIONADO':'Toque para escolher'):'Nível '+a.nivelMin+' de ladrão')+'</div>';
         row.appendChild(info);
         row.addEventListener('click',function(){ selecionarAlvo(id); });
+        lista.appendChild(row);
+      });
+    }
+    /* ================= MODO DESAFIO =================
+       Item 13 do backlog [P6/C]: antes de começar o roubo, o jogador pode
+       escolher um desafio — uma regra extra que vale bônus de XP se for
+       cumprida na vitória. Sem desafio, o roubo é o normal. A escolha fica
+       na chave ladraoFantasmaDesafio e sobrevive ao recarregar (como o
+       alvo); valor inválido volta a 'nenhum'. Desafios já cumpridos ficam
+       no save (save.desafios) e contam n/3 no painel. */
+    var DESAFIOS=[
+      {id:'nenhum', nome:'Sem Desafio', desc:'Roubo normal, sem regra extra.', xp:0},
+      {id:'relogio', nome:'Contra o Relógio', desc:'Termine o roubo em até 120 segundos — se o relógio zerar, a polícia cerca a rua e o roubo acaba.', xp:120, limite:120},
+      {id:'sem-disfarce', nome:'Sem Disfarce', desc:'O botão DISFARCE fica travado o roubo inteiro. Só o abaixar e o cone te salvam.', xp:80},
+      {id:'so-alvo', nome:'Só o Alvo', desc:'Leve só o alvo principal — se pegar qualquer joia lateral, o desafio está perdido.', xp:100}
+    ];
+    var DESAFIO_KEY='ladraoFantasmaDesafio';
+    function desafioPorId(id){ for(var i=0;i<DESAFIOS.length;i++) if(DESAFIOS[i].id===id) return DESAFIOS[i]; return DESAFIOS[0]; }
+    function desafioSalvo(){
+      try{ var id=localStorage.getItem(DESAFIO_KEY); }catch(e){ return 'nenhum'; }
+      return desafioPorId(id).id; /* id inválido volta a 'nenhum' */
+    }
+    var desafioId=desafioSalvo();
+    var desafioFalhou=false;
+    function selecionarDesafio(id){
+      var d=desafioPorId(id); desafioId=d.id;
+      try{ localStorage.setItem(DESAFIO_KEY,d.id); }catch(e){}
+      mostrarDesafios();
+      return true;
+    }
+    function mostrarDesafios(){
+      var lista=document.getElementById('desafioList'); if(!lista) return; lista.innerHTML='';
+      DESAFIOS.forEach(function(d){
+        var feito=save.desafios&&save.desafios.indexOf(d.id)>=0;
+        var row=document.createElement('div'); row.className='alvo'+(d.id===desafioId?' sel':'');
+        var info=document.createElement('div'); info.className='g-info';
+        info.innerHTML='<div class="g-name">'+d.nome+'</div><div class="g-efeito">'+d.desc+'</div><div class="g-preco">'+(d.xp?'+'+d.xp+' XP na vitória':'Sem bônus')+(feito?' · ✓ JÁ CUMPRIDO':'')+'</div>';
+        row.appendChild(info);
+        row.addEventListener('click',function(){ selecionarDesafio(d.id); });
         lista.appendChild(row);
       });
     }
@@ -998,7 +1046,7 @@
        mantém tudo. Qualquer problema de leitura volta aos padrões zerados
        sem nunca quebrar o jogo. */
     var ESTILOS=['—','QUASE LÁ','ELEGANTE','FANTASMA']; /* índice = código de estilo 0..3 */
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[]}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[]}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -1045,6 +1093,14 @@
             if(typeof d.dicas[m]==='string'&&ds.indexOf(d.dicas[m])<0)ds.push(d.dicas[m]);
           }
         }
+        /* Campo `desafios` (ids dos desafios já cumpridos): save antigo sem
+           o campo carrega com a lista vazia, sem perder nada. */
+        var dch=[];
+        if(Array.isArray(d.desafios)){
+          for(var n=0;n<d.desafios.length;n++){
+            if(typeof d.desafios[n]==='string'&&dch.indexOf(d.desafios[n])<0)dch.push(d.desafios[n]);
+          }
+        }
         /* Campo `catalogo` (registro do botim por peça): save antigo sem
            o campo carrega com o catálogo vazio, sem perder carteira nem
            XP. Se não for objeto simples (ou for array) vira {}; cada
@@ -1060,7 +1116,7 @@
             }
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -1090,11 +1146,12 @@
       var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/5';
       var mEl=document.getElementById('svMissoes'); if(mEl&&typeof MISSOES!=='undefined')mEl.textContent=save.missoes.length+'/'+MISSOES.length;
       var cEl=document.getElementById('svCatalogo'); if(cEl)cEl.textContent=catalogoUnicos()+'/'+itensCatalogo().length;
+      var dEl=document.getElementById('svDesafios'); if(dEl)dEl.textContent=(save.desafios||[]).length+'/3';
       atualizarBadgeMissoes();
       atualizarBadgeCatalogo();
     }
     /* Boot: carrega o progresso salvo e mostra no menu inicial. */
-    carregarSave(); mostrarSave(); mostrarAlvos();
+    carregarSave(); mostrarSave(); mostrarAlvos(); mostrarDesafios();
 
     /* ================= LOJA DE GADGETS =================
        Equipamentos comprados com a carteira do save. Cada gadget muda
@@ -1167,6 +1224,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:16, data:'09/12', titulo:'Modo Desafio', texto:'Novo MODO DESAFIO no menu: escolha uma regra extra antes do roubo — Contra o Relógio (termine em até 120 segundos), Sem Disfarce (o botão DISFARCE fica travado) ou Só o Alvo (leve só o alvo principal). Cumprir o desafio paga bônus de XP na vitória, e os desafios cumpridos contam no painel.'},
       {ciclo:15, data:'09/12', titulo:'Fuga mais tensa: o segurança corta pela porta', texto:'Na fuga o segurança não corre mais atrás de você — ele corta caminho pelo vão da porta, o único jeito de sair. Ele também não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra.'},
       {ciclo:14, data:'09/12', titulo:'Animação com mais vida', texto:'O jogo ganhou corpo: o segurança olha em volta com a cabeça quando para e vira de repente para você ao quase te ver, o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto e respira quando está parado. Nenhuma regra mudou — só o que você vê.'},
       {ciclo:13,data:'09/12',titulo:'Dois seguranças no Museu Noctis',texto:'O museu agora tem dois seguranças em patrulhas cruzadas: um barulho distrai só o mais próximo, e na fuga os dois perseguem você. É o alvo mais vigiado do jogo — e o roubo completo continua pagando R$ 1.050.000.'},
@@ -1390,6 +1448,7 @@
     }
     function toggleDisguise(){
       if(state!=='sneak')return;
+      if(desafioId==='sem-disfarce'){ toast('Desafio Sem Disfarce: o DISFARCE está travado neste roubo.',2000); return; }
       P.disguise=!P.disguise; if(P.disguise)mostrarDica('disfarce'); btnDisguise.classList.toggle('active',P.disguise); chipD.classList.toggle('on',P.disguise);
       player.suitMat.color.set(P.disguise?0x5b2333:0x14141f);
       playerApron.visible=P.disguise; player.hat.visible=!P.disguise;
@@ -1417,6 +1476,7 @@
         t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({id:t.id,name:t.name,value:t.value}); updateLootHUD();
         sfxGem(); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
         barulho(t.x,t.z); /* a vitrine estala: abaixado é silencioso; em pé, ele ouve e vem conferir */
+        if(desafioId==='so-alvo'&&!desafioFalhou){ desafioFalhou=true; toast('Desafio perdido: você levou uma joia lateral. O roubo continua.',2600); }
       }
     }
 
@@ -1476,6 +1536,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var codigoEstilo = rank==='FANTASMA' ? 3 : (rank==='ELEGANTE' ? 2 : 1);
         var bonusEstilo = codigoEstilo===3 ? 150 : (codigoEstilo===2 ? 80 : 30);
         var xpGanho = Math.round(lootTotal/1000)+bonusEstilo;
+        /* Modo Desafio (ciclo 16): cumprir o desafio da noite paga bônus
+           de XP e registra o desafio no save (uma vez na lista n/3). */
+        var desafio=desafioPorId(desafioId), desafioCumprido=false;
+        if(desafioId!=='nenhum'&&!desafioFalhou){
+          desafioCumprido=true; xpGanho+=desafio.xp;
+          if(save.desafios.indexOf(desafioId)<0)save.desafios.push(desafioId);
+        }
         var nivelAntes = nivelDe(save.xp);
         save.carteira+=lootTotal;
         save.xp+=xpGanho;
@@ -1495,6 +1562,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
         var recompensasConquista=verificarConquistas();
         mostrarRecompensasFim(recompensasMissao.concat(recompensasConquista));
+        var desEl=document.getElementById('endDesafio');
+        if(desEl){
+          if(desafioId==='nenhum')desEl.innerHTML='';
+          else if(desafioCumprido)desEl.innerHTML='★ Desafio cumprido: '+desafio.nome+' — +'+desafio.xp+' XP';
+          else desEl.innerHTML='Desafio '+desafio.nome+' não cumprido — sem bônus desta vez.';
+        }
       } else {
         sfxCaught();
         document.getElementById('endSub').textContent='FIM DO TESTE';
@@ -1507,6 +1580,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         document.getElementById('endSave').textContent='';
         document.getElementById('endLevelUp').style.display='none';
         mostrarRecompensasFim([]);
+        var desElD=document.getElementById('endDesafio');
+        if(desElD)desElD.innerHTML=desafioId==='nenhum'?'':'Desafio '+desafioPorId(desafioId).nome+' — não cumprido.';
       }
       document.getElementById('stTime').textContent=fmt(elapsed);
       document.getElementById('stSpots').textContent=spots;
@@ -1517,12 +1592,20 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       esconderDica();
       state='sneak'; detection=0; spots=0; spotLatch=false; elapsed=0; lootTotal=0; lootItems=[]; hasNecklace=false;
       reachT=0; flinchT=0; snapT=0; /* ciclo 14: zera os temporizadores de animação */
+      desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
       batTimer=0; sireneFase=0; batimentos=0; sirenes=0;
       P.x=0; P.z=4.2; P.rot=Math.PI; P.crouch=false; P.disguise=false;
       player.suitMat.color.set(0x14141f); playerApron.visible=false; player.hat.visible=true;
       btnCrouch.classList.remove('active'); btnDisguise.classList.remove('active');
+      btnDisguise.classList.toggle('locked',desafioId==='sem-disfarce');
+      timerEl.classList.remove('alarm');
+      var chipDes=document.getElementById('chipDesafio');
+      if(chipDes){
+        if(desafioId==='nenhum'){ chipDes.classList.remove('on'); }
+        else{ chipDes.textContent='DESAFIO: '+desafioPorId(desafioId).nome.toUpperCase(); chipDes.classList.add('on'); }
+      }
       chipC.classList.remove('on'); chipD.classList.remove('on');
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
       if(TEM2){ G2.x=ALVO.guarda2[0]; G2.z=ALVO.guarda2[1]; G2.wp=0; G2.pause=0; G2.rot=Math.PI; G2.mode='patrol'; G2.invScan=false; }
@@ -1568,6 +1651,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
       get dicas(){return save.dicas.slice();},
+      get desafio(){return desafioId;}, get desafioFalhou(){return desafioFalhou;}, get desafios(){return save.desafios.slice();}, get desafiosLista(){return DESAFIOS;},
       get dicaVisivel(){return dicaEl.classList.contains('show');},
       get dicaTexto(){return dicaEl.textContent;}, get missoesLista(){return MISSOES;}, get conquistasLista(){return CONQUISTAS;},
       get missaoAtual(){var m=missaoAtual(); return m?m.id:null;},
@@ -1586,7 +1670,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
-        alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
+        alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
@@ -1720,6 +1804,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       /* --- player movement --- */
       if(state==='sneak'||state==='alarm'){
         elapsed+=dt; timerEl.textContent=fmt(elapsed);
+        if(desafioId==='relogio'){
+          var restante=desafioPorId('relogio').limite-elapsed;
+          timerEl.textContent=fmt(Math.max(0,restante));
+          timerEl.classList.toggle('alarm',restante<=30);
+          if(restante<=0){ endGame(false,'O tempo acabou! A polícia cercou a rua antes de você sumir na moto.'); return; }
+        }
         var mx=joyVec.x, mz=joyVec.y;
         if(keys['w']||keys['arrowup'])mz-=1; if(keys['s']||keys['arrowdown'])mz+=1;
         if(keys['a']||keys['arrowleft'])mx-=1; if(keys['d']||keys['arrowright'])mx+=1;
