@@ -329,6 +329,7 @@
           <b>DISFARCE</b> — de longe, ele acha que você é <span id="howtoDisfarceNome">funcionário</span><br />
           <b>Isca Sonora</b> — gadget da loja (R$ 120.000): jogue uma moeda que tilinta com o botão ISCA ou a tecla Q — o segurança larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite<br />
           <b>Visão de Fantasma</b> — gadget da loja (R$ 160.000): toque no botão OLHO ou na tecla V para enxergar os seguranças e o botim através das paredes por 6 segundos, com 12 s de recarga<br />
+          <b>Scanner de Rondas</b> — gadget da loja (R$ 140.000): as rotas da patrulha aparecem desenhadas no chão do salão, em dourado, para planejar o caminho antes de atravessar<br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
           <b>Esconderijo</b> — atrás das cortinas escuras nas laterais, ninguém te vê e a suspeita some rápido; espere o segurança passar<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
@@ -391,7 +392,7 @@
               <div><b id="svTempo">—</b><small>MELHOR TEMPO</small></div>
               <div><b id="svJoias">0</b><small>JOIAS</small></div>
               <div><b id="svPegos">0</b><small>PEGOS</small></div>
-              <div><b id="svGadgets">0/8</b><small>GADGETS</small></div>
+              <div><b id="svGadgets">0/9</b><small>GADGETS</small></div>
               <div><b id="svMissoes">0/13</b><small>MISSÕES</small></div>
               <div><b id="svCatalogo">0/54</b><small>CATÁLOGO</small></div>
               <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
@@ -2217,6 +2218,38 @@
     var G2={ x:TEM2?ALVO.guarda2[0]:7, z:TEM2?ALVO.guarda2[1]:3, rot:Math.PI, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false };
     var WAYPOINTS=ALVO.waypoints;
     var WAYPOINTS2=TEM2?ALVO.waypoints2:[];
+    /* Scanner de Rondas (ciclo 46 — OPERAÇÃO LENDA, Etapa C): as linhas que
+       desenham no chão do salão a rota de cada segurança — uma THREE.Line
+       fechando o circuito dos waypoints (o primeiro ponto se repete no fim)
+       e um THREE.Points com um ponto em cada waypoint. Criadas uma vez no
+       boot, começando invisíveis: quem liga e desliga é atualizarScanner().
+       Guarda 1 em dourado (0xd4af37) a 0,05 de altura; guarda 2 em laranja
+       (0xe07b39) a 0,08 — a altura diferente evita briga de profundidade
+       onde as duas rotas se sobrepõem. Nenhuma luz nova, nenhum mesh novo
+       por frame — só o flag visible muda. */
+    var scannerLinhas=[], scannerPontos=[];
+    function criarRotaScanner(waypoints, cor, y){
+      var pts=[];
+      for(var i=0;i<waypoints.length;i++) pts.push(new THREE.Vector3(waypoints[i][0],y,waypoints[i][1]));
+      if(waypoints.length) pts.push(new THREE.Vector3(waypoints[0][0],y,waypoints[0][1])); /* fecha o circuito */
+      var linha=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:cor,transparent:true,opacity:0.55}));
+      linha.visible=false; scene.add(linha); scannerLinhas.push(linha);
+      var marcos=[];
+      for(var j=0;j<waypoints.length;j++) marcos.push(new THREE.Vector3(waypoints[j][0],y+0.01,waypoints[j][1]));
+      var pontos=new THREE.Points(new THREE.BufferGeometry().setFromPoints(marcos),new THREE.PointsMaterial({color:cor,size:0.22}));
+      pontos.visible=false; scene.add(pontos); scannerPontos.push(pontos);
+    }
+    criarRotaScanner(WAYPOINTS,0xd4af37,0.05);
+    if(TEM2) criarRotaScanner(WAYPOINTS2,0xe07b39,0.08);
+    /* Visibilidade do Scanner: as rotas só aparecem com o gadget comprado e
+       enquanto o segurança está em patrulha — roubo furtivo (sneak), modo
+       livre (livre) e a abertura (intro). Escondidas no alarme, na moto, na
+       casa e nas telas de fim. */
+    function atualizarScanner(){
+      var mostrar=temGadget('scanner')&&(state==='sneak'||state==='livre'||state==='intro');
+      for(var i=0;i<scannerLinhas.length;i++) scannerLinhas[i].visible=mostrar;
+      for(var j=0;j<scannerPontos.length;j++) scannerPontos[j].visible=mostrar;
+    }
     var detection=0, spots=0, spotLatch=false, elapsed=0, lootTotal=0, lootItems=[], hasNecklace=false, alarmGrace=0, chaseTime=0;
     /* Ciclo 39 — arrombamento do Cofre da Organização: progresso de 0 a 1
        (6 s colado no cofre), arrombando liga/desliga no botão de ação e
@@ -2259,7 +2292,8 @@
       multidao:'Na multidão! Perto de um convidado dançando, você some no meio da festa — a detecção do segurança e da câmera cai pela metade.',
       cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.',
       isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.',
-      visao:'A Visão de Fantasma! Por alguns segundos você enxerga os seguranças e o botim através das paredes — planeje o caminho antes de andar.'
+      visao:'A Visão de Fantasma! Por alguns segundos você enxerga os seguranças e o botim através das paredes — planeje o caminho antes de andar.',
+      scanner:'O Scanner de Rondas! As linhas douradas no chão são o caminho da patrulha — cruze entre um guarda e outro, nunca na frente dele.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2601,7 +2635,7 @@
       document.getElementById('svTempo').textContent=save.melhorTempo>0?fmt(save.melhorTempo):'—';
       var jEl=document.getElementById('svJoias'); if(jEl)jEl.textContent=save.joias;
       var pEl=document.getElementById('svPegos'); if(pEl)pEl.textContent=save.pegos;
-      var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/8';
+      var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/9';
       var mEl=document.getElementById('svMissoes'); if(mEl&&typeof MISSOES!=='undefined')mEl.textContent=save.missoes.length+'/'+MISSOES.length;
       var cEl=document.getElementById('svCatalogo'); if(cEl)cEl.textContent=catalogoUnicos()+'/'+itensCatalogo().length;
       var dEl=document.getElementById('svDesafios'); if(dEl)dEl.textContent=(save.desafios||[]).length+'/3';
@@ -2630,6 +2664,7 @@
       {id:'bolsaMaior',  nome:'Bolsa Maior',      preco:90000,  efeito:'Cada joia na bolsa pesa metade: só 2% de velocidade por joia, 10% com a bolsa cheia.'},
       {id:'disfarceLuxo',nome:'Disfarce de Luxo', preco:100000, efeito:'O disfarce engana até de perto: ele só desconfia colado em você.'},
       {id:'isca',        nome:'Isca Sonora',     preco:120000, efeito:'Jogue uma moeda que tilinta e atrai o segurança: ele larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite.'},
+      {id:'scanner',     nome:'Scanner de Rondas', preco:140000, efeito:'As rotas da patrulha aparecem desenhadas no chão do salão: linhas douradas com os pontos por onde cada segurança passa. Planeje o caminho antes de atravessar.'},
       {id:'moto',        nome:'Moto Turbinada',   preco:150000, efeito:'Na fuga, você corre mais rápido e o segurança persegue mais devagar.'},
       {id:'visao', nome:'Visão de Fantasma', preco:160000, efeito:'Toque no OLHO (ou na tecla V) para enxergar os seguranças e o botim através das paredes por 6 s — depois, 12 s de recarga.'}
     ];
@@ -2665,7 +2700,7 @@
     function pesoBolsa(){ return 1-(temGadget('bolsaMaior')?0.02:0.04)*joiasNaBolsa(); }
     function tetoPerseguicao(){ return temGadget('moto') ? 3.9 : 4.3; }       /* Moto Turbinada: segurança persegue no máximo 3.9 */
     function alcanceVisao(){ return VIEW_DIST*(temGadget('manto') ? 0.8 : 1); } /* Manto Sombrio: cone 20% mais curto */
-    /* Abre a loja: carteira no topo e a lista dos 8 gadgets com preço e
+    /* Abre a loja: carteira no topo e a lista dos 9 gadgets com preço e
        botão (COMPRAR / FALTA R$ / ✓ COMPRADO). */
     function mostrarLoja(){
       document.getElementById('shopCarteira').textContent=fmtR$(save.carteira);
@@ -2701,6 +2736,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:46, data:'09/12', titulo:'Scanner de Rondas — o terceiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende o Scanner de Rondas por R$ 140.000: depois de comprado, as rotas da patrulha aparecem desenhadas no chão do salão — linhas douradas com os pontos por onde cada segurança passa. Dá para planejar o caminho antes de atravessar o salão, sem depender da sorte. O segundo segurança tem a rota em laranja, para não confundir com a do primeiro. As linhas somem na fuga — lá, corra.'},
       {ciclo:45, data:'09/12', titulo:'Visão de Fantasma — o segundo gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Visão de Fantasma por R$ 160.000: durante o roubo, toque no botão OLHO (ou na tecla V) e, por 6 segundos, você enxerga os seguranças e o botim através das paredes — os marcadores dourados mostram onde está cada guarda, cada peça lateral que falta e o alvo principal. Depois, 12 segundos de recarga. Use para planejar o caminho antes de andar: a visão não engana ninguém, só mostra onde está todo mundo.'},
       {ciclo:44, data:'09/12', titulo:'Isca Sonora — o primeiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Isca Sonora por R$ 120.000: durante o roubo, toque no botão ISCA (ou na tecla Q) e uma moeda dourada cai tilintando 3 passos à sua frente — o segurança mais próximo larga a patrulha e vai conferir onde ela caiu, sem desconfiar de você. São 3 iscas por noite, e o botão mostra quantas restam. Se ninguém estiver perto o bastante para ouvir, a moeda tilinta à toa — jogue perto da ronda, não no vazio. A câmera não se distrai com a isca: ela continua varrendo o salão.'},
       {ciclo:43, data:'09/12', titulo:'Modo livre — a cidade é sua esta noite (nova direção do Isaac)', texto:'O menu ganhou o botão MODO LIVRE: a rua à noite fora de um roubo — sem guarda, sem alarme, sem timer, sem botim e sem XP, e sem tocar no seu progresso. Você nasce na rua olhando para a joalheria (que fica fechada — a parede da frente é sólida), anda pela rua inteira com o joystick ou o WASD e segue pela nova calçada leste até a porta da Casa do Fantasma. Perto da moto, o botão de ação vira MONTAR NA MOTO: pilote de verdade, até o fim da rua e de volta — ninguém te persegue, a viatura não vem e a detecção nunca sobe; o segurança só faz a patrulha dele. Perto da porta da casa, o botão vira ENTRAR NA CASA: você entra na Casa do Fantasma em 3D e sai pela porta de volta para a rua livre, não para o menu. O botão SAIR DO MODO LIVRE no topo volta ao menu quando você quiser. O roubo continua exatamente igual: depois do modo livre, COMEÇAR O ROUBO começa do zero.'},
@@ -3526,6 +3562,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnStart').addEventListener('click',function(){ ac(); tone(660,.12,'triangle',.1,0);
       document.getElementById('startCard').style.display='none'; resetGame();
       mostrarDica('andar');
+      if(temGadget('scanner'))mostrarDica('scanner');
       toast(dicaInicioAtual(),2600);
     });
     document.getElementById('btnLivre').addEventListener('click',function(){ ac(); tone(520,.12,'triangle',.1,0); entrarModoLivre(); });
@@ -3552,6 +3589,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnCasaRoubar').addEventListener('click',function(){ ac(); tone(660,.12,'triangle',.1,0);
       document.getElementById('casaCard').style.display='none'; resetGame();
       mostrarDica('andar');
+      if(temGadget('scanner'))mostrarDica('scanner');
       toast(dicaInicioAtual(),2600);
     });
     document.getElementById('btnRecado').addEventListener('click',function(){ ac(); mostrarCapitulo(); });
@@ -3576,6 +3614,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
       get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
+      get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false}; },
       get visao(){ return {ativa:visaoT>0, restante:visaoT, recarga:visaoCd, marcadores:visaoMarcadores.filter(function(m){return m.visible;}).length, totalMarcadores:visaoMarcadores.length, veu:visaoVeil?visaoVeil.classList.contains('on'):false, profundidade:visaoMatGuarda?visaoMatGuarda.depthTest:null, guarda1:{x:visaoMarcGuarda1.position.x,z:visaoMarcGuarda1.position.z,visivel:visaoMarcGuarda1.visible}, alvo:{x:visaoMarcAlvo.position.x,z:visaoMarcAlvo.position.z,visivel:visaoMarcAlvo.visible}}; },
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
@@ -3808,6 +3847,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(visaoT<=0){ visaoCd=VISAO_RECARGA; esconderMarcadoresVisao(); }
       }
       atualizarMarcadoresVisao(dt,t);
+      /* Scanner de Rondas (ciclo 46): as rotas no chão ligam/desligam todo
+         frame conforme o gadget e o estado — só o flag visible. */
+      atualizarScanner();
       /* Chuva e relâmpago (ciclo 25): caem em todo estado — menu, roubo,
          fuga e fim de roubo. O clarão soma na luz hemisférica existente;
          o som da chuva fica mais alto na rua e abafado dentro da loja. */
