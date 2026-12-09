@@ -1167,6 +1167,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:15, data:'09/12', titulo:'Fuga mais tensa: o segurança corta pela porta', texto:'Na fuga o segurança não corre mais atrás de você — ele corta caminho pelo vão da porta, o único jeito de sair. Ele também não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra.'},
       {ciclo:14, data:'09/12', titulo:'Animação com mais vida', texto:'O jogo ganhou corpo: o segurança olha em volta com a cabeça quando para e vira de repente para você ao quase te ver, o ladrão estende o braço ao saquear uma joia, encolhe ao ser quase visto e respira quando está parado. Nenhuma regra mudou — só o que você vê.'},
       {ciclo:13,data:'09/12',titulo:'Dois seguranças no Museu Noctis',texto:'O museu agora tem dois seguranças em patrulhas cruzadas: um barulho distrai só o mais próximo, e na fuga os dois perseguem você. É o alvo mais vigiado do jogo — e o roubo completo continua pagando R$ 1.050.000.'},
       {ciclo:12,data:'09/12',titulo:'Som de tensão e sirene na fuga',texto:'Agora o coração do ladrão bate mais rápido conforme o segurança desconfia de você — e, na fuga, uma sirene distante toca junto com o alarme. O som usa só o que já existe no jogo, sem pesar no celular.'},
@@ -1587,7 +1588,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
-        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, taxaVisao:taxaVisao, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
+        passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -1633,13 +1634,38 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       }
       return {speed:speed,targetRot:targetRot};
     }
+    /* Ciclo 15 — funil da porta (item 17): na fuga o segurança não corre
+       atrás do ladrão — ele corta caminho pela porta, o único jeito de
+       sair da loja. Sem isso ele mirava o jogador (ou a porta em linha
+       reta) e grudava na lateral das vitrines da frente, ou ficava preso
+       atrás da vitrine central (Ametista) quando perseguia em linha reta
+       pelo meio: o rumo apontava para dentro da caixa e o empurrão do
+       collide() não tinha componente tangencial. O funil tem 3 pernas,
+       todas livres de vitrine:
+       - sombra da Ametista (|x|<1.5, z<2.2): sai de lado para (±2.6,-0.5);
+       - fora do corredor (|x|>3, z<4): entra no corredor do meio por
+         baixo (z 1.8) ou por cima (z 4.6) da fileira da frente — o rumo
+         fica paralelo à borda da vitrine e ele desliza rápido por ela;
+       - no corredor ou já perto da porta: direto ao vão (0,6.0), o centro
+         do vão — a linha até ele cruza a parede dentro do vão, sem
+         deslizar na parede. Perto do jogador (<2u) ele caça direto, sem
+         desviar. Fora da loja a perseguição continua direta. */
+    function alvoPerseguicao(st){
+      var dentroG=st.z<5.6, dentroP=P.z<5.6;
+      if(!dentroG&&!dentroP) return {x:P.x,z:P.z}; /* rua: perseguição direta */
+      if(!dentroG&&dentroP) return {x:0,z:6.0}; /* volta para dentro pelo vão */
+      var lado= st.x!==0 ? (st.x>0?1:-1) : (P.x!==0 ? (P.x>0?1:-1) : 1);
+      if(Math.abs(st.x)<1.5&&st.z<2.2) return {x:lado*2.6,z:-0.5}; /* sombra da Ametista */
+      var dPJ=Math.hypot(P.x-st.x,P.z-st.z);
+      if(dPJ<2) return {x:P.x,z:P.z}; /* perto o bastante para agarrar: caça direto */
+      if(Math.abs(st.x)>3.0&&st.z<4.0) return {x:lado*2.6,z:st.z<=3.2?1.8:4.6}; /* entra no corredor */
+      return {x:0,z:6.0}; /* vão da porta */
+    }
     function passoPerseguicao(st,mult,dt,emGraca){
       var speed=0, targetRot=st.rot;
       if(emGraca){ speed=0; targetRot=Math.atan2(P.x-st.x,P.z-st.z); }
       else{
-        var tx=P.x, tz=P.z;
-        if(st.z<5.6&&P.z>6.4){ tx=0; tz=6.6; }
-        if(st.z>6.4&&P.z<5.6){ tx=0; tz=5.2; }
+        var al=alvoPerseguicao(st), tx=al.x, tz=al.z;
         var dx2=tx-st.x, dz2=tz-st.z, d2=Math.hypot(dx2,dz2);
         targetRot=Math.atan2(dx2,dz2); speed=Math.min(tetoPerseguicao()*mult,2.4+chaseTime*0.75);
         if(d2>0.05){ var res2=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res2.x; st.z=res2.z; }
