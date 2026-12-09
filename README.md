@@ -27,6 +27,10 @@ A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 
 
 A placa da fachada "JOALHERIA LUAR" some suavemente quando a câmera está fora da loja, no começo do roubo, para não cruzar a tela do celular — e volta quando a câmera entra no salão. No menu inicial ela aparece normal.
 
+## Novidades
+
+No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
+
 ## Jogar
 
 Abra o `index.html` no navegador, ou jogue pela página publicada no GitHub Pages.
