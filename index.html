@@ -369,7 +369,7 @@
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O teste não muda o roubo: lá dentro, o disfarce é sempre o do lugar<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — ande pela rua à noite, sem alarme e sem guarda. Pilote a moto de verdade e entre na casa pela porta da rua<br />
-          <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite, VOLTAR À RUA te devolve à rua livre<br />
+          <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite, VOLTAR À RUA te devolve à rua livre; no roubo normal (que começou pelo menu), o botão é VOLTAR AO MENU, que volta ao menu inicial<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão
         </div>
@@ -444,6 +444,7 @@
         <div id="endDesafio"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
         <button class="big-btn ghost" id="btnRua" style="display:none">VOLTAR À RUA</button>
+        <button class="big-btn ghost" id="btnMenu" style="display:none">VOLTAR AO MENU</button>
       </div>
     </div>
 
@@ -2341,6 +2342,20 @@
       btnAction.classList.remove('show');
       document.getElementById('startCard').style.display='flex';
     }
+    /* Ciclo 54 — item 51: VOLTAR AO MENU no fim de um roubo normal.
+       Zera a origem da noite, restaura joias/guardas/moto/câmera com o
+       resetGame, volta ao estado 'intro' e mostra o menu inicial. Não
+       toca no save: o botim da vitória já foi guardado e o pego da
+       derrota já foi contado dentro do endGame. */
+    function voltarAoMenu(){
+      veioDaRua=false;
+      resetGame();
+      state='intro';
+      hudEl.style.display='none'; ctrlEl.style.display='none';
+      pararSomChuva();
+      document.getElementById('endCard').style.display='none';
+      document.getElementById('startCard').style.display='flex';
+    }
     /* Montar na moto no modo livre: a mesma pilotagem do ciclo 42
        (state 'moto'), mas com modoLivre ligado — o update usa os
        limites da rua livre, sem vitória, sem timer e sem perseguição. */
@@ -2972,6 +2987,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:54, data:'09/12', titulo:'Botão VOLTAR no fim do roubo (item 51)', texto:'No fim de um roubo que começou pelo menu, agora aparece o botão VOLTAR AO MENU — um toque volta ao menu inicial, sem precisar recarregar a página nem jogar de novo na hora. O JOGAR DE NOVO continua lá, para outra noite no mesmo lugar. Quem veio da rua livre continua vendo o VOLTAR À RUA no lugar dele.'},
       {ciclo:53, data:'09/12', titulo:'Botão FECHAR no topo das Novidades (item 50)', texto:'O painel de Novidades ganhou um botão FECHAR (✕) no canto superior direito: agora dá para fechar a lista sem descer até o fim dela — um toque no ✕ volta ao menu na hora. O botão VOLTAR continua lá embaixo, fazendo a mesma coisa. Abrir o painel continua marcando tudo como visto e apagando o selo NOVO.'},
       {ciclo:52, data:'09/12', titulo:'Provador de Disfarces — teste os disfarces na Casa (item 49)', texto:'O Guarda-Roupa da Casa do Fantasma virou um provador: encoste nele e toque no botão de ação para ver os 9 disfarces do jogo — Vendedor, Visitante, Guia, Mordomo, Croupier, Camareiro, Condutor, Convidado e Funcionário — e vestir qualquer um dos lugares que o seu nível já desbloqueou. O ladrão na sala muda de roupa na hora (sem cartola, sem máscara, com o avental ou a gravata do lugar) e o card mostra como aquele disfarce engana: quanto o segurança te nota de longe, de perto e parado — com o efeito do Disfarce de Luxo, se você já comprou. Feche o card e olhe para o ladrão na sala: ele está vestido. O teste não muda o roubo — lá dentro, o disfarce continua sendo o do lugar. Para provar, toque na casa no Mapa da Noite e ande até o Guarda-Roupa.'},
       {ciclo:51, data:'09/12', titulo:'Planejar o roubo com a Mara (item 48, fatia 2)', texto:'A Mara, a Olheira, agora está na Casa do Fantasma em 3D — de casaco roxo, ao lado da Mesa de Planejamento. Encoste nela e toque no botão de ação: o Plano do Roubo ganhou a seção A MARA DIZ, com os horários da ronda, a câmera, o ponto fraco do alvo e a janela certa de entrar. Os horários da ronda ela só passa quando confia em você — depois de 5 roubos. E na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão: a frente fica livre para saquear as vitrines da frente. Para planejar, toque na casa no Mapa da Noite e ande até a Mesa de Planejamento.'},
@@ -3810,6 +3826,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          quem entrou no roubo pela porta, no modo livre — na vitória e na
          derrota. Quem começou pelo menu não vê o botão. */
       document.getElementById('btnRua').style.display = veioDaRua ? 'block' : 'none';
+      /* Ciclo 54 — item 51: no roubo normal (começou pelo menu, veioDaRua
+         falso) aparece o VOLTAR AO MENU no lugar do VOLTAR À RUA — os
+         dois botões nunca aparecem juntos. */
+      document.getElementById('btnMenu').style.display = veioDaRua ? 'none' : 'block';
       hudEl.style.display='none'; ctrlEl.style.display='none';
       var title=document.getElementById('endTitle'), txt=document.getElementById('endText');
       var list=document.getElementById('lootList');
@@ -4011,6 +4031,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
        moto no lugar, sem tocar no save (o botim da vitória já foi guardado
        e a derrota já contou o pego). */
     document.getElementById('btnRua').addEventListener('click',function(){ ac(); document.getElementById('endCard').style.display='none'; entrarModoLivre(); });
+    /* Ciclo 54 — item 51: VOLTAR AO MENU — depois de um roubo que começou
+       pelo menu, um toque volta ao menu inicial, sem recarregar a página. */
+    document.getElementById('btnMenu').addEventListener('click',function(){ ac(); voltarAoMenu(); });
     document.getElementById('btnMais').addEventListener('click',function(){ ac(); alternarMais(); });
     document.getElementById('btnComoJogar').addEventListener('click',function(){ ac(); alternarComoJogar(); });
     document.getElementById('btnShop').addEventListener('click',function(){ ac(); mostrarLoja(); });
@@ -4124,7 +4147,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
-        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
+        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, voltarAoMenu:voltarAoMenu, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
