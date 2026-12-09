@@ -147,6 +147,11 @@
       .g-buy:active{ transform:scale(.96); }
       .g-buy:disabled{ cursor:default; opacity:.55; background:rgba(255,255,255,.06); color:var(--dim); border-color:var(--line); }
       .g-buy.owned{ color:var(--green); border-color:var(--green); opacity:1; }
+      /* ---------- Seletor de alvo (galeria) ---------- */
+      .alvo{ display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--line);
+        border-radius:6px; padding:10px 12px; margin-top:8px; background:rgba(255,255,255,.03); cursor:pointer; }
+      .alvo.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
+      .alvo.locked{ opacity:.6; cursor:default; }
       #lootList{ text-align:left; font-size:13.5px; line-height:1.7; color:var(--txt); max-width:320px; margin:6px auto 0; }
       #lootList .val{ float:right; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
       #errBox{ position:fixed; left:8px; right:8px; bottom:8px; z-index:50; display:none;
@@ -198,7 +203,7 @@
         <div class="sub">TESTE JOGÁVEL · 2 MINUTOS</div>
         <h1>O Ladrão Fantasma</h1>
         <div class="rule"></div>
-        <p>Noite fechada. Uma joalheria, um segurança, e o <b style="color:var(--gold-bright)">Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.</p>
+        <p id="menuIntro">Noite fechada. Uma joalheria, um segurança, e o <b style="color:var(--gold-bright)">Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.</p>
         <div class="howto">
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é funcionário<br />
@@ -222,6 +227,8 @@
             </div>
           </div>
         </div>
+        <div class="save-head" style="margin-top:14px">ESCOLHA O ALVO</div>
+        <div id="alvoList"></div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
@@ -336,9 +343,9 @@
     function cyl(rt,rb,h,mat,x,y,z,parent,seg){ var ms=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),mat); ms.position.set(x||0,y||0,z||0); ms.castShadow=true; ms.receiveShadow=true; (parent||scene).add(ms); return ms; }
 
     /* Floor texture: dark marble diamonds with gold veins */
-    function floorTexture(){
+    function floorTexture(base){
       var c=document.createElement('canvas'); c.width=c.height=512; var g=c.getContext('2d');
-      g.fillStyle='#141827'; g.fillRect(0,0,512,512);
+      g.fillStyle=base||'#141827'; g.fillRect(0,0,512,512);
       for(var i=0;i<2600;i++){ g.fillStyle='rgba(255,255,255,'+(Math.random()*0.03)+')'; g.fillRect(Math.random()*512,Math.random()*512,2,2); }
       g.strokeStyle='rgba(216,180,90,0.5)'; g.lineWidth=3;
       g.beginPath(); g.moveTo(256,6); g.lineTo(506,256); g.lineTo(256,506); g.lineTo(6,256); g.closePath(); g.stroke();
@@ -346,17 +353,160 @@
       var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(6,5); t.encoding=THREE.sRGBEncoding; return t;
     }
 
+    /* ================= ALVOS (ciclo 7: segundo alvo, Galeria Aurora) ======
+       O jogo tem dois alvos jogáveis no mesmo casco (mesma rua, mesma porta,
+       mesma moto, mesmas regras): a Joalheria Luar e a Galeria Aurora. Cada
+       alvo tem placa, cores, itens laterais, alvo principal, patrulha e
+       textos próprios. A galeria destrava no Nível 2 de ladrão e paga mais:
+       o roubo completo dela vale R$ 750.000 contra R$ 485.000 da joalheria.
+       O alvo escolhido fica na chave ladraoFantasmaAlvo e o mundo é montado
+       a partir dele no boot — trocar de alvo recarrega a página. */
+    var SAVE_KEY='ladraoFantasmaSaveV1';
+    var ALVOS={
+      joalheria:{
+        id:'joalheria', nome:'Joalheria Luar', placa:'J O A L H E R I A   L U A R', placaFonte:72,
+        parede:0x1b2138, parede2:0x232a47, piso:'#141827', nivelMin:1,
+        alvo:{nome:'Colar de Rubi', valor:250000, tipo:'colar', acao:'PEGAR O COLAR', luz:0xff3050},
+        objetivo:'Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.',
+        intro:'Noite fechada. Uma joalheria, um segurança, e o <b>Colar de Rubi</b> esperando no fundo da loja. Entre, pegue — e quando o alarme tocar, corra até a moto.',
+        dicaInicio:'A joalheria está quieta. O colar fica no fundo da loja, atrás das vitrines.',
+        textoVitoria:'Você sumiu na noite com o Colar de Rubi. A joalheria só vai perceber de manhã.',
+        guarda:[-7,-4],
+        waypoints:[[-7,-4],[7,-4],[7,2.5],[2.6,2.5],[2.6,-3.9],[-2.6,-3.9],[-2.6,2.5],[-7,2.5]],
+        quadrosDecor:[[-6.5,-7.95,0],[6.5,-7.95,0]],
+        itens:[
+          {tipo:'vitrine',forma:'esmeralda',cor:0x2fe08a,nome:'Esmeralda Imperial',valor:40000,x:-5.5,z:-1.5},
+          {tipo:'vitrine',forma:'gota',cor:0x3f8cff,nome:'Safira do Mar',valor:60000,x:5.5,z:-1.5},
+          {tipo:'vitrine',forma:'dodecaedro',cor:0xffd23f,nome:'Topázio Dourado',valor:35000,x:-5.5,z:3.2},
+          {tipo:'vitrine',forma:'anel',cor:0xff7ad9,nome:'Turmalina Rosa',valor:45000,x:5.5,z:3.2},
+          {tipo:'vitrine',forma:'drusa',cor:0xb18cff,nome:'Ametista Real',valor:55000,x:0,z:1.2}
+        ]
+      },
+      galeria:{
+        id:'galeria', nome:'Galeria Aurora', placa:'G A L E R I A   A U R O R A', placaFonte:58,
+        parede:0x331a26, parede2:0x3d2230, piso:'#1a1214', nivelMin:2,
+        alvo:{nome:'Máscara de Ouro', valor:400000, tipo:'mascara', acao:'PEGAR A MÁSCARA', luz:0xffc766},
+        objetivo:'Entre, pegue a <b>Máscara de Ouro</b> e suma sem ser visto.',
+        intro:'Noite fechada. Uma galeria de arte, um segurança, e a <b>Máscara de Ouro</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
+        dicaInicio:'A galeria está quieta. A máscara fica no fundo do salão, atrás das obras.',
+        textoVitoria:'Você sumiu na noite com a Máscara de Ouro. A galeria só vai perceber de manhã.',
+        guarda:[-7,-4],
+        waypoints:[[-7,-4],[7,-4],[7,3],[-7,3]],
+        quadrosDecor:[[0,-7.95,0],[10.9,0,-Math.PI/2]],
+        itens:[
+          {tipo:'quadro',pintura:'retrato',cor:0xc9a86a,nome:'Retrato da Dama de Prata',valor:70000,x:-6.5,z:-7.6,rot:0},
+          {tipo:'quadro',pintura:'mar',cor:0x3f8cff,nome:'Maré de Safira',valor:65000,x:6.5,z:-7.6,rot:0},
+          {tipo:'quadro',pintura:'floresta',cor:0x2fe08a,nome:'Floresta de Esmeralda',valor:60000,x:-10.9,z:0,rot:Math.PI/2},
+          {tipo:'escultura',forma:'busto',cor:0xe8e2d2,nome:'Busto de Mármore',valor:80000,x:-5.5,z:3.2},
+          {tipo:'escultura',forma:'dodecaedro',cor:0xb08d3f,nome:'Abstrato de Bronze',valor:75000,x:5.5,z:3.2}
+        ]
+      }
+    };
+    var ALVO_KEY='ladraoFantasmaAlvo';
+    function xpSalvo(){
+      try{ var d=JSON.parse(localStorage.getItem(SAVE_KEY)); return (d&&typeof d.xp==='number'&&isFinite(d.xp))?d.xp:0; }
+      catch(e){ return 0; }
+    }
+    function alvoAtual(){
+      var id=null;
+      try{ id=localStorage.getItem(ALVO_KEY); }catch(e){}
+      if(!id||!ALVOS[id]) return 'joalheria';
+      if(nivelDe(xpSalvo())<ALVOS[id].nivelMin) return 'joalheria';
+      return id;
+    }
+    var ALVO=ALVOS[alvoAtual()];
+    var menuIntroEl=document.getElementById('menuIntro');
+    if(menuIntroEl) menuIntroEl.innerHTML=ALVO.intro;
+    function alvoDesbloqueado(id){ return !!ALVOS[id]&&nivelDe(save.xp)>=ALVOS[id].nivelMin; }
+    function selecionarAlvo(id){
+      if(!ALVOS[id]) return false;
+      if(nivelDe(save.xp)<ALVOS[id].nivelMin){
+        toast('A '+ALVOS[id].nome+' pede Nível '+ALVOS[id].nivelMin+' de ladrão. Roube mais na Joalheria Luar.',2600);
+        return false;
+      }
+      if(id===ALVO.id) return true;
+      try{ localStorage.setItem(ALVO_KEY,id); }catch(e){ return false; }
+      try{ if(window.location&&window.location.reload) window.location.reload(); }catch(e){}
+      return true;
+    }
+    function mostrarAlvos(){
+      var lista=document.getElementById('alvoList'); if(!lista) return; lista.innerHTML='';
+      Object.keys(ALVOS).forEach(function(id){
+        var a=ALVOS[id];
+        var desbloq=alvoDesbloqueado(id);
+        var row=document.createElement('div'); row.className='alvo'+(id===ALVO.id?' sel':'')+(!desbloq?' locked':'');
+        var info=document.createElement('div'); info.className='g-info';
+        info.innerHTML='<div class="g-name">'+a.nome+'</div><div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+'</div><div class="g-preco">'+(desbloq?(id===ALVO.id?'✓ SELECIONADO':'Toque para escolher'):'Nível '+a.nivelMin+' de ladrão')+'</div>';
+        row.appendChild(info);
+        row.addEventListener('click',function(){ selecionarAlvo(id); });
+        lista.appendChild(row);
+      });
+    }
+    function tom(cor,f){
+      var r=Math.min(255,Math.round(((cor>>16)&255)*f)), g2=Math.min(255,Math.round(((cor>>8)&255)*f)), b=Math.min(255,Math.round((cor&255)*f));
+      return 'rgb('+r+','+g2+','+b+')';
+    }
+    function quadroTexture(cor,pintura){
+      var c=document.createElement('canvas'); c.width=256; c.height=192; var g=c.getContext('2d');
+      var hex='#'+('000000'+cor.toString(16)).slice(-6);
+      g.fillStyle='#0d1020'; g.fillRect(0,0,256,192);
+      if(pintura==='retrato'){
+        g.fillStyle='#241a12'; g.fillRect(0,0,256,192);
+        g.fillStyle='#5b2333'; g.beginPath(); g.moveTo(48,192); g.lineTo(128,110); g.lineTo(208,192); g.closePath(); g.fill();
+        g.fillStyle='#e8e2d2'; g.beginPath(); g.arc(128,72,40,0,Math.PI*2); g.fill();
+        g.fillStyle=hex; g.beginPath(); g.arc(128,58,40,0,Math.PI); g.fill();
+        g.fillStyle='#d8b45a'; g.fillRect(108,128,40,6);
+      } else if(pintura==='mar'){
+        g.fillStyle='#0d1a2e'; g.fillRect(0,0,256,192);
+        g.fillStyle='#f3d98b'; g.beginPath(); g.arc(200,44,20,0,Math.PI*2); g.fill();
+        g.fillStyle=tom(cor,0.55); g.fillRect(0,96,256,28);
+        g.fillStyle=hex; g.fillRect(0,124,256,26);
+        g.fillStyle=tom(cor,1.25); g.fillRect(0,150,256,22);
+        g.fillStyle='rgba(243,217,139,0.7)'; g.fillRect(186,96,28,54);
+      } else {
+        g.fillStyle='#0d1a12'; g.fillRect(0,0,256,192);
+        g.fillStyle=tom(cor,0.5); g.beginPath(); g.moveTo(20,192); g.lineTo(70,60); g.lineTo(120,192); g.closePath(); g.fill();
+        g.fillStyle=hex; g.beginPath(); g.moveTo(90,192); g.lineTo(150,40); g.lineTo(210,192); g.closePath(); g.fill();
+        g.fillStyle=tom(cor,1.3); g.beginPath(); g.moveTo(170,192); g.lineTo(210,90); g.lineTo(250,192); g.closePath(); g.fill();
+        g.fillStyle='#3a2a18'; g.fillRect(140,150,10,42);
+      }
+      g.strokeStyle='rgba(216,180,90,0.5)'; g.lineWidth=3; g.strokeRect(4,4,248,184);
+      return new THREE.CanvasTexture(c);
+    }
+    function montarQuadro(it){
+      var g=new THREE.Group(); g.position.set(it.x,0,it.z); g.rotation.y=it.rot||0; scene.add(g);
+      box(2.6,1.9,0.08,trimMat,0,2.9,0,g,false);
+      var tela=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.6),new THREE.MeshBasicMaterial({map:quadroTexture(it.cor,it.pintura)}));
+      tela.position.set(0,2.9,0.05); g.add(tela);
+      return g;
+    }
+    function montarEscultura(it){
+      var g=new THREE.Group(); g.position.set(it.x,0,it.z); scene.add(g);
+      cyl(0.5,0.65,1.0,woodMat,0,0.5,0,g,20);
+      box(1.1,0.08,1.1,brassMat,0,1.02,0,g);
+      var gema=montarPedra(it.forma,it.cor);
+      gema.position.set(0,1.35,0); g.add(gema);
+      var brilho=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:it.cor,transparent:true,opacity:0.32,depthWrite:false,blending:THREE.AdditiveBlending}));
+      brilho.scale.set(1.6,1.6,1); brilho.position.set(0,0.03,0); gema.add(brilho);
+      gema.brilho=brilho;
+      var placa=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.25),new THREE.MeshBasicMaterial({map:placaTexture(it.nome)}));
+      placa.position.set(0,0.45,0.67); g.add(placa);
+      gema.placa=placa;
+      addObstacle(it.x,it.z,0.7,0.7);
+      return gema;
+    }
+
     /* ================= WORLD ================= */
     var obstacles=[]; // {minX,maxX,minZ,maxZ}
     function addObstacle(cx,cz,hw,hd){ obstacles.push({minX:cx-hw,maxX:cx+hw,minZ:cz-hd,maxZ:cz+hd}); }
 
-    var floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:floorTexture(),roughness:0.55,metalness:0.05}));
+    var floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:floorTexture(ALVO.piso),roughness:0.55,metalness:0.05}));
     floor.rotation.x=-Math.PI/2; floor.position.z=3; floor.receiveShadow=true; scene.add(floor);
     var street=new THREE.Mesh(new THREE.PlaneGeometry(60,10),std(0x0c0f1a,0.95,0));
     street.rotation.x=-Math.PI/2; street.position.set(0,0.01,11.5); street.receiveShadow=true; scene.add(street);
     var sidewalk=box(23,0.14,1.6,std(0x232838,0.9,0),0,0.07,6.9,scene,false); sidewalk.receiveShadow=true;
 
-    var wallMat=std(0x1b2138,0.85,0), wallMat2=std(0x232a47,0.85,0);
+    var wallMat=std(ALVO.parede,0.85,0), wallMat2=std(ALVO.parede2,0.85,0);
     var trimMat=std(0x9a7b34,0.35,0.9);
     /* Back + side walls */
     box(23,5,0.4,wallMat,0,2.5,-8.2); box(0.4,5,16.8,wallMat,-11.3,2.5,0); box(0.4,5,16.8,wallMat,11.3,2.5,0);
@@ -372,8 +522,8 @@
       var c=document.createElement('canvas'); c.width=1024; c.height=160; var g=c.getContext('2d');
       g.fillStyle='#0d1020'; g.fillRect(0,0,1024,160);
       g.strokeStyle='#d8b45a'; g.lineWidth=5; g.strokeRect(10,10,1004,140);
-      g.font='72px Georgia, serif'; g.textAlign='center'; g.fillStyle='#f3d98b';
-      g.fillText('J O A L H E R I A   L U A R',512,102);
+      g.font=ALVO.placaFonte+'px Georgia, serif'; g.textAlign='center'; g.fillStyle='#f3d98b';
+      g.fillText(ALVO.placa,512,102);
       var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding;
       var sign=new THREE.Mesh(new THREE.PlaneGeometry(11,1.35),new THREE.MeshBasicMaterial({map:t}));
       sign.material.transparent=true; /* permite o fade sem trocar de material */
@@ -389,9 +539,10 @@
       bulb.position.set(p[0],3.72,p[1]); scene.add(bulb); lampGlow.push(bulb);
     });
     /* Back wall paintings */
-    [[-6.5,-7.95],[6.5,-7.95]].forEach(function(p){
-      box(2.6,1.9,0.08,trimMat,p[0],2.9,p[1],scene,false);
-      box(2.3,1.6,0.1,std(0x2c3a5e,0.6,0.1),p[0],2.9,p[1]+0.03,scene,false);
+    ALVO.quadrosDecor.forEach(function(p){
+      var qg=new THREE.Group(); qg.position.set(p[0],0,p[1]); qg.rotation.y=p[2]||0; scene.add(qg);
+      box(2.6,1.9,0.08,trimMat,0,2.9,0,qg,false);
+      box(2.3,1.6,0.1,std(0x2c3a5e,0.6,0.1),0,2.9,0.03,qg,false);
     });
     /* Plants */
     [[-10.2,-7.2],[10.2,-7.2],[-10.2,5],[10.2,5]].forEach(function(p){
@@ -441,6 +592,10 @@
       } else if(forma==='anel'){ /* turmalina em anel, com pedra no aro */
         pedra(new THREE.TorusGeometry(0.23,0.07,12,28),0,0,0);
         pedra(new THREE.OctahedronGeometry(0.1),0,0.3,0);
+      } else if(forma==='busto'){ /* busto de mármore: cabeça + pescoço + ombros */
+        pedra(new THREE.SphereGeometry(0.17,18,14),0,0.14,0);
+        pedra(new THREE.CylinderGeometry(0.08,0.11,0.2,12),0,-0.06,0);
+        pedra(new THREE.CylinderGeometry(0.2,0.26,0.14,14),0,-0.2,0);
       } else { /* drusa de ametista: 3 cristais de alturas diferentes */
         var c1=pedra(new THREE.OctahedronGeometry(0.17),-0.12,0.08,0.02); c1.scale.set(1,1.5,1); c1.rotation.z=0.18;
         var c2=pedra(new THREE.OctahedronGeometry(0.13),0.1,0.05,-0.05); c2.scale.set(1,1.6,1); c2.rotation.z=-0.22;
@@ -487,11 +642,13 @@
       return gema;
     }
     var sideGems=[];
-    sideGems.push({gem:displayCase(-5.5,-1.5,{cor:0x2fe08a,forma:'esmeralda',nome:'Esmeralda Imperial'}),x:-5.5,z:-1.5,name:'Esmeralda Imperial',value:40000,taken:false,kind:'gem',forma:'esmeralda',cor:0x2fe08a});
-    sideGems.push({gem:displayCase(5.5,-1.5,{cor:0x3f8cff,forma:'gota',nome:'Safira do Mar'}),x:5.5,z:-1.5,name:'Safira do Mar',value:60000,taken:false,kind:'gem',forma:'gota',cor:0x3f8cff});
-    sideGems.push({gem:displayCase(-5.5,3.2,{cor:0xffd23f,forma:'dodecaedro',nome:'Topázio Dourado'}),x:-5.5,z:3.2,name:'Topázio Dourado',value:35000,taken:false,kind:'gem',forma:'dodecaedro',cor:0xffd23f});
-    sideGems.push({gem:displayCase(5.5,3.2,{cor:0xff7ad9,forma:'anel',nome:'Turmalina Rosa'}),x:5.5,z:3.2,name:'Turmalina Rosa',value:45000,taken:false,kind:'gem',forma:'anel',cor:0xff7ad9});
-    sideGems.push({gem:displayCase(0,1.2,{cor:0xb18cff,forma:'drusa',nome:'Ametista Real'}),x:0,z:1.2,name:'Ametista Real',value:55000,taken:false,kind:'gem',forma:'drusa',cor:0xb18cff});
+    ALVO.itens.forEach(function(it){
+      var gema;
+      if(it.tipo==='quadro') gema=montarQuadro(it);
+      else if(it.tipo==='escultura') gema=montarEscultura(it);
+      else gema=displayCase(it.x,it.z,{cor:it.cor,forma:it.forma,nome:it.nome});
+      sideGems.push({gem:gema,x:it.x,z:it.z,name:it.nome,value:it.valor,taken:false,kind:'gem',tipo:it.tipo,forma:it.forma,cor:it.cor,gira:it.tipo!=='quadro'});
+    });
 
     /* Main pedestal + necklace */
     var pedGroup=new THREE.Group(); pedGroup.position.set(0,0,-6.2); scene.add(pedGroup);
@@ -500,11 +657,23 @@
     var pedGlass=box(1.5,1.15,1.5,glassMat,0,2.05,0,pedGroup,false); pedGlass.castShadow=false;
     box(1.6,0.08,1.6,brassMat,0,1.5,0,pedGroup);
     var necklace=new THREE.Group(); necklace.position.set(0,2.15,-6.2); scene.add(necklace);
-    var chain=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.045,12,40),std(0xd8b45a,0.22,1));
-    necklace.add(chain);
-    var ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.19),std(0xff2040,0.1,0.2,0xff2040,1.4));
-    ruby.position.set(0,-0.36,0); necklace.add(ruby);
-    var neckLight=new THREE.PointLight(0xff3050,1.3,6,0.8); neckLight.position.set(0,2.2,-6.2); scene.add(neckLight);
+    var ruby;
+    if(ALVO.alvo.tipo==='mascara'){
+      var ouro=std(0xd8b45a,0.25,1);
+      var aro=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.06,12,40),ouro); aro.castShadow=true; necklace.add(aro);
+      var olhoE=new THREE.Mesh(new THREE.OctahedronGeometry(0.09),std(0xff2040,0.1,0.2,0xff2040,1.4));
+      olhoE.position.set(-0.13,0.06,0); necklace.add(olhoE);
+      var olhoD=new THREE.Mesh(new THREE.OctahedronGeometry(0.09),std(0xff2040,0.1,0.2,0xff2040,1.4));
+      olhoD.position.set(0.13,0.06,0); necklace.add(olhoD);
+      ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.11),std(0xff2040,0.1,0.2,0xff2040,1.4));
+      ruby.position.set(0,0.26,0); necklace.add(ruby);
+    } else {
+      var chain=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.045,12,40),std(0xd8b45a,0.22,1));
+      necklace.add(chain);
+      ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.19),std(0xff2040,0.1,0.2,0xff2040,1.4));
+      ruby.position.set(0,-0.36,0); necklace.add(ruby);
+    }
+    var neckLight=new THREE.PointLight(ALVO.alvo.luz,1.3,6,0.8); neckLight.position.set(0,2.2,-6.2); scene.add(neckLight);
     addObstacle(0,-6.2,0.95,0.95);
     /* Sparkles around necklace */
     function sparkTexture(){
@@ -617,8 +786,8 @@
     /* ================= GAME STATE ================= */
     var state='intro';
     var P={ x:0,z:4.2, rot:Math.PI, crouch:false, disguise:false, walkPhase:0, moving:false };
-    var G={ x:-7,z:-4, rot:Math.PI/2, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false };
-    var WAYPOINTS=[[-7,-4],[7,-4],[7,2.5],[2.6,2.5],[2.6,-3.9],[-2.6,-3.9],[-2.6,2.5],[-7,2.5]];
+    var G={ x:ALVO.guarda[0],z:ALVO.guarda[1], rot:Math.PI/2, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false };
+    var WAYPOINTS=ALVO.waypoints;
     var detection=0, spots=0, spotLatch=false, elapsed=0, lootTotal=0, lootItems=[], hasNecklace=false, alarmGrace=0, chaseTime=0;
     var camPos=new THREE.Vector3(0,11,16);
     var toastEl=document.getElementById('toast'), toastT=null;
@@ -639,7 +808,6 @@
        no navegador, na chave versionada abaixo. Fechar e abrir o jogo
        mantém tudo. Qualquer problema de leitura volta aos padrões zerados
        sem nunca quebrar o jogo. */
-    var SAVE_KEY='ladraoFantasmaSaveV1';
     var ESTILOS=['—','QUASE LÁ','ELEGANTE','FANTASMA']; /* índice = código de estilo 0..3 */
     function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[]}; }
     var save=savePadrao();
@@ -693,7 +861,7 @@
       var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/5';
     }
     /* Boot: carrega o progresso salvo e mostra no menu inicial. */
-    carregarSave(); mostrarSave();
+    carregarSave(); mostrarSave(); mostrarAlvos();
 
     /* ================= LOJA DE GADGETS =================
        Equipamentos comprados com a carteira do save. Cada gadget muda
@@ -763,6 +931,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:7,data:'09/12',titulo:'Galeria Aurora — segundo alvo',texto:'Novo alvo no menu: a Galeria Aurora, com 3 quadros e 2 esculturas e a Máscara de Ouro de R$ 400.000. Destrava no Nível 2 de ladrão.'},
       {ciclo:6,data:'09/12',titulo:'Painel de Novidades',texto:'Agora cada mudança do jogo aparece aqui, no menu. Você está lendo a primeira lista.'},
       {ciclo:5,data:'09/12',titulo:'Placa da fachada',texto:'A placa “JOALHERIA LUAR” não cruza mais a tela no início do roubo no celular: ela some quando você está perto da porta.'},
       {ciclo:4,data:'09/12',titulo:'Vitrines com identidade',texto:'Cada joia ganhou forma, suporte e brilho próprios: Esmeralda lapidada, Safira em gota, Topázio facetado, Turmalina em anel e Ametista em drusa.'},
@@ -866,7 +1035,7 @@
       var t=nearTarget; if(!t||state!=='sneak')return;
       if(t.kind==='necklace'){
         hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
-        lootTotal+=250000; lootItems.push({name:'Colar de Rubi',value:250000}); updateLootHUD();
+        lootTotal+=ALVO.alvo.valor; lootItems.push({name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
         sfxSteal(); startAlarmPhase();
       } else {
         t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({name:t.name,value:t.value}); updateLootHUD();
@@ -923,7 +1092,7 @@ function waypointMaisProximo(){
         document.getElementById('endSub').textContent='FUGA COMPLETA';
         var rank = spots===0 ? 'FANTASMA' : (spots<=2 ? 'ELEGANTE' : 'QUASE LÁ');
         title.textContent = spots===0 ? 'Um fantasma passou por aqui' : 'Fuga completa!';
-        txt.textContent = reason||'Você sumiu na noite com o Colar de Rubi. A joalheria só vai perceber de manhã.';
+        txt.textContent = reason||ALVO.textoVitoria;
         document.getElementById('stRank').textContent=rank;
         var html=''; lootItems.forEach(function(it){ html+='<div>'+it.name+'<span class="val">'+fmtR$(it.value)+'</span></div>'; });
         list.innerHTML=html||'<div style="color:var(--dim)">Nada no bolso.</div>';
@@ -969,12 +1138,12 @@ function waypointMaisProximo(){
       player.suitMat.color.set(0x14141f); playerApron.visible=false; player.hat.visible=true;
       btnCrouch.classList.remove('active'); btnDisguise.classList.remove('active');
       chipC.classList.remove('on'); chipD.classList.remove('on');
-      G.x=-7; G.z=-4; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
+      G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
       necklace.visible=true; sparks.visible=true; neckLight.intensity=1.3;
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
       motoRing.material.opacity=0;
-      objEl.innerHTML='Entre, pegue o <b>Colar de Rubi</b> e suma sem ser visto.';
+      objEl.innerHTML=ALVO.objetivo;
       objEl.classList.remove('alarm');
       updateLootHUD(); timerEl.textContent='0:00';
       camera.position.set(P.x*0.9,8.6,P.z*0.9+7.0);
@@ -984,7 +1153,7 @@ function waypointMaisProximo(){
 
     document.getElementById('btnStart').addEventListener('click',function(){ ac(); tone(660,.12,'triangle',.1,0);
       document.getElementById('startCard').style.display='none'; resetGame();
-      toast('A joalheria está quieta. O colar fica no fundo da loja, atrás das vitrines.',2600);
+      toast(ALVO.dicaInicio,2600);
     });
     document.getElementById('btnAgain').addEventListener('click',function(){ ac(); resetGame(); toast('Outra noite, outra chance. Vai com calma.',2000); });
     document.getElementById('btnShop').addEventListener('click',function(){ ac(); mostrarLoja(); });
@@ -1003,12 +1172,16 @@ function waypointMaisProximo(){
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
+      get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
+      get alvoPrincipal(){ return {nome:ALVO.alvo.nome,valor:ALVO.alvo.valor}; },
+      get waypoints(){ return WAYPOINTS; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
-        gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
+        alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
+        gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
       if(x<-10.7)x=-10.7; if(x>10.7)x=10.7;
@@ -1057,7 +1230,7 @@ function waypointMaisProximo(){
         nearTarget=currentTarget();
         if(nearTarget){
           btnAction.classList.add('show');
-          btnAction.innerHTML=(nearTarget.kind==='necklace'?'PEGAR O COLAR<small>o alarme vai tocar</small>':'PEGAR JOIA<small>'+nearTarget.name+'</small>');
+          btnAction.innerHTML=(nearTarget.kind==='necklace'?ALVO.alvo.acao+'<small>o alarme vai tocar</small>':'PEGAR JOIA<small>'+nearTarget.name+'</small>');
         } else btnAction.classList.remove('show');
         /* win check */
         if(state==='alarm'&&Math.hypot(P.x-4.5,P.z-12.5)<1.7){ sfxMoto(); endGame(true); }
@@ -1162,7 +1335,7 @@ function waypointMaisProximo(){
       /* ambient animation */
       necklace.rotation.y+=dt*0.9; ruby.rotation.y+=dt*1.6;
       sparks.rotation.y+=dt*0.25;
-      sideGems.forEach(function(s){ if(!s.taken)s.gem.rotation.y+=dt*1.3; });
+      sideGems.forEach(function(s){ if(!s.taken&&s.gira!==false)s.gem.rotation.y+=dt*1.3; });
       lampGlow.forEach(function(b,i){ b.material.color.setHSL(0.11,0.85,0.82+0.05*Math.sin(t*7+i*1.7)); });
 
       /* --- camera --- */
