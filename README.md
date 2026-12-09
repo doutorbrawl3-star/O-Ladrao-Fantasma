@@ -4,6 +4,8 @@ Jogo 3D de roubo furtivo em terceira pessoa, feito para celular e computador.
 
 Você é um ladrão de cartola numa joalheria à noite. O segurança patrulha a loja com um cone de visão visível no chão: desvie dele, use **ABAIXAR** para passar quieto e **DISFARCE** para ele te confundir com um funcionário. Saqueie as joias laterais opcionais e roube o **Colar de Rubi** — aí o alarme dispara e começa a fuga até a moto na rua.
 
+Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapidação retangular sobre coluna de latão, a **Safira do Mar** em gota sobre almofada de veludo azul, o **Topázio Dourado** facetado em haste com argola dourada, a **Turmalina Rosa** em anel sobre base escura e a **Ametista Real** em drusa de três cristais sobre rocha — cada uma com seu brilho colorido e uma placa dourada com o nome na frente da vitrine.
+
 ## Como jogar
 
 - **Joystick virtual** (ou WASD no PC) para andar
