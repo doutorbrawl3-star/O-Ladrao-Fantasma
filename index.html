@@ -124,6 +124,16 @@
       #endCard{ display:none; }
       /* ---------- Loja de Gadgets ---------- */
       #shopCard{ display:none; }
+      /* ---------- Painel de Novidades ---------- */
+      #newsCard{ display:none; }
+      .news-item{ text-align:left; border:1px solid var(--line); border-radius:6px;
+        padding:10px 12px; margin-top:8px; background:rgba(255,255,255,.03); }
+      .news-data{ font-size:12px; color:var(--gold-bright); font-weight:700; }
+      .news-titulo{ font-size:14px; font-weight:700; color:var(--txt); margin-top:2px; }
+      .news-texto{ font-size:12px; color:var(--dim); line-height:1.4; margin-top:2px; }
+      .news-badge{ font-size:10px; font-weight:800; letter-spacing:.06em;
+        background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
+        padding:2px 7px; border-radius:10px; margin-left:6px; }
       .big-btn.ghost{ background:transparent; color:var(--gold-bright); border-color:var(--line); margin-top:10px; }
       .gadget{ display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--line);
         border-radius:6px; padding:10px 12px; margin-top:8px; background:rgba(255,255,255,.03); }
@@ -214,6 +224,7 @@
         </div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
+        <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
         <p class="dim">Se ele te vir por completo, acabou. Elegância é não ser visto.</p>
       </div>
     </div>
@@ -245,6 +256,16 @@
         <div class="save-row save-main"><span>Carteira</span><b id="shopCarteira">R$ 0</b></div>
         <div id="gadgetList"></div>
         <button class="big-btn ghost" id="btnShopBack">VOLTAR</button>
+      </div>
+    </div>
+
+    <div class="card-veil" id="newsCard">
+      <div class="card">
+        <div class="sub">O QUE MUDOU NO JOGO</div>
+        <h2>Novidades</h2>
+        <div class="rule"></div>
+        <div id="newsList"></div>
+        <button class="big-btn ghost" id="btnNewsBack">VOLTAR</button>
       </div>
     </div>
 
@@ -734,6 +755,58 @@
       document.getElementById('startCard').style.display='flex';
     }
 
+    /* ================= NOVIDADES =================
+       Painel do menu inicial com o que mudou no jogo, ciclo a ciclo,
+       do mais recente para o mais antigo. A chave abaixo guarda o maior
+       número de ciclo já visto: enquanto houver ciclo mais novo que o
+       visto, o botão NOVIDADES mostra o selo NOVO. Abrir o painel marca
+       tudo como visto. Leitura protegida: qualquer problema volta 0
+       (nada visto) sem nunca quebrar o boot. */
+    var NOVIDADES=[
+      {ciclo:6,data:'09/12',titulo:'Painel de Novidades',texto:'Agora cada mudança do jogo aparece aqui, no menu. Você está lendo a primeira lista.'},
+      {ciclo:5,data:'09/12',titulo:'Placa da fachada',texto:'A placa “JOALHERIA LUAR” não cruza mais a tela no início do roubo no celular: ela some quando você está perto da porta.'},
+      {ciclo:4,data:'09/12',titulo:'Vitrines com identidade',texto:'Cada joia ganhou forma, suporte e brilho próprios: Esmeralda lapidada, Safira em gota, Topázio facetado, Turmalina em anel e Ametista em drusa.'},
+      {ciclo:3,data:'09/12',titulo:'Loja de Gadgets',texto:'O botim agora compra 5 gadgets que mudam o jogo de verdade: luvas silenciosas, sapatos, manto, disfarce de luxo e moto turbinada.'},
+      {ciclo:2,data:'09/12',titulo:'Segurança investiga',texto:'Saquear uma vitrine em pé faz barulho: o segurança vai conferir o local. Abaixado, você é silencioso.'},
+      {ciclo:1,data:'09/12',titulo:'Progresso salvo',texto:'Carteira, XP e nível de ladrão ficam guardados entre as sessões. O botim da vitória não some mais ao fechar o jogo.'}
+    ];
+    var NEWS_KEY='ladraoFantasmaNewsVistas';
+    function novidadesVistas(){
+      try{
+        var n=parseInt(localStorage.getItem(NEWS_KEY),10);
+        return (isFinite(n)&&n>0)?n:0;
+      }catch(e){ return 0; }
+    }
+    function salvarNovidadesVistas(n){
+      try{ localStorage.setItem(NEWS_KEY,String(n)); }catch(e){ /* sem localStorage: o selo só não persiste */ }
+    }
+    function temNovidadeNova(){ return NOVIDADES.length>0&&NOVIDADES[0].ciclo>novidadesVistas(); }
+    function atualizarBadgeNovidades(){
+      var b=document.getElementById('newsBadge');
+      if(b)b.style.display=temNovidadeNova()?'':'none';
+    }
+    /* Abre o painel: renderiza a lista, marca o ciclo mais recente como
+       visto (o selo some) e troca o menu inicial pelo card de novidades. */
+    function mostrarNovidades(){
+      var lista=document.getElementById('newsList'); lista.innerHTML='';
+      NOVIDADES.forEach(function(n){
+        var item=document.createElement('div'); item.className='news-item';
+        item.innerHTML='<div class="news-data">'+n.data+' · Ciclo '+n.ciclo+'</div><div class="news-titulo">'+n.titulo+'</div><div class="news-texto">'+n.texto+'</div>';
+        lista.appendChild(item);
+      });
+      if(NOVIDADES.length)salvarNovidadesVistas(NOVIDADES[0].ciclo);
+      atualizarBadgeNovidades();
+      document.getElementById('startCard').style.display='none';
+      document.getElementById('newsCard').style.display='flex';
+    }
+    function fecharNovidades(){
+      document.getElementById('newsCard').style.display='none';
+      document.getElementById('startCard').style.display='flex';
+    }
+    /* Boot das novidades: o selo reflete o que já foi visto (o painel de
+       save acima já foi mostrado por mostrarSave() no boot do save). */
+    atualizarBadgeNovidades();
+
     /* ================= INPUT ================= */
     var joyVec={x:0,y:0}, keys={};
     var joy=document.getElementById('joy'), knob=document.getElementById('joyKnob');
@@ -916,6 +989,8 @@ function waypointMaisProximo(){
     document.getElementById('btnAgain').addEventListener('click',function(){ ac(); resetGame(); toast('Outra noite, outra chance. Vai com calma.',2000); });
     document.getElementById('btnShop').addEventListener('click',function(){ ac(); mostrarLoja(); });
     document.getElementById('btnShopBack').addEventListener('click',function(){ ac(); fecharLoja(); });
+    document.getElementById('btnNews').addEventListener('click',function(){ ac(); mostrarNovidades(); });
+    document.getElementById('btnNewsBack').addEventListener('click',function(){ ac(); fecharNovidades(); });
 
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G,
@@ -924,6 +999,7 @@ function waypointMaisProximo(){
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
       get gadgets(){return save.gadgets;},
+      get novidades(){return NOVIDADES;}, get novidadesVistas(){return novidadesVistas();}, get temNovidadeNova(){return temNovidadeNova();},
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
@@ -931,6 +1007,7 @@ function waypointMaisProximo(){
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
+        mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
