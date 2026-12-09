@@ -17,6 +17,10 @@ Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapid
 
 No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes você quase foi visto e a sua classificação de estilo (Fantasma ou Elegante). Se for pego, dá para tentar de novo.
 
+## Segundo alvo: Galeria Aurora
+
+No menu inicial, em **ESCOLHA O ALVO**, há dois alvos: a **Joalheria Luar** (sempre aberta) e a **Galeria Aurora**, que destrava no **Nível 2** de ladrão. A galeria tem outro salão — paredes vinho, 3 quadros com arte própria (**Retrato da Dama de Prata**, **Maré de Safira** e **Floresta de Esmeralda**) e 2 esculturas em pedestal (**Busto de Mármore** e **Abstrato de Bronze**) — e outro alvo principal: a **Máscara de Ouro**, de R$ 400.000. O roubo completo da galeria vale R$ 750.000. O segurança patrulha o salão em outro trajeto. Trocar de alvo grava a escolha e o jogo reabre já no alvo escolhido; todo o resto (joystick, ABAIXAR, DISFARCE, barulho, alarme, fuga de moto, gadgets) funciona igual nos dois.
+
 ## Progresso salvo
 
 O jogo guarda o progresso no navegador: a carteira (R$ dos roubos concluídos), o XP e o nível de ladrão (1 nível a cada 250 XP), quantos roubos você completou, quantas vezes foi pego e os recordes de estilo e tempo. Tudo aparece no menu inicial. Se for pego no meio do roubo, o botim daquela noite se perde — só o que já estava guardado fica.
