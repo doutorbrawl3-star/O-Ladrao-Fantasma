@@ -89,6 +89,10 @@ O menu inicial agora é um **mapa da cidade à noite** — com a lua, as ruas e 
 
 A casa agora é uma base de verdade: tocar nela no mapa abre o card **A Casa do Fantasma**, com o resumo do botim guardado e o **Plano do Roubo** do alvo selecionado — uma planta do lugar com a sala, a rua, a porta, a patrulha do segurança (e a segunda patrulha no museu), as joias laterais coloridas, o alvo principal, a câmera, os esconderijos e a moto. Abaixo do plano, **O que você leva**: seus gadgets, o calor da polícia, o desafio escolhido e o botim total do alvo. Do card dá para ver o botim guardado ou sair direto para o roubo.
 
+## Reputação (Operação Lenda — Etapa A)
+
+Começou a **OPERAÇÃO LENDA**, a campanha do Ladrão Fantasma. A primeira fatia é a **Reputação**: cada roubo vencido soma pontos pelo estilo — **Fantasma +3, Elegante +2, Quase Lá +1** — e você sobe de **Desconhecido** (0) a **Promissor** (3), **Conhecido** (6), **Famoso** (12) e **Lendário** (20). A reputação aparece no painel de progresso, no Mapa da Noite e na tela de fim de roubo, com a falta para o próximo nível. Ser pego não tira pontos. A partir de **Promissor**, clientes misteriosos vão te procurar — o card de Missões mostra quando o primeiro cliente chega, e o Capítulo 1 é o próximo passo da campanha.
+
 ## Instalar no celular (PWA)
 
 O jogo é instalável: no Chrome do celular, abra a página do GitHub Pages, toque no menu e em **"Instalar app"** — o jogo ganha o ícone da cartola com o rubi na tela inicial, abre em tela cheia com uma tela de abertura dourada e funciona até sem internet, porque o jogo fica guardado no aparelho (service worker com cache). O ícone foi desenhado para o jogo: céu noturno, lua dourada, a cartola preta do ladrão com faixa dourada e o rubi do Colar de Rubi. Nada no roubo muda por instalar: é o mesmo jogo, só mais perto da mão. A cada publicação nova, a versão do service worker sobe para o celular trocar o jogo guardado pelo novo.
