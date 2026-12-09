@@ -331,6 +331,7 @@
           <b>Visão de Fantasma</b> — gadget da loja (R$ 160.000): toque no botão OLHO ou na tecla V para enxergar os seguranças e o botim através das paredes por 6 segundos, com 12 s de recarga<br />
           <b>Scanner de Rondas</b> — gadget da loja (R$ 140.000): as rotas da patrulha aparecem desenhadas no chão do salão, em dourado, para planejar o caminho antes de atravessar<br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
+          <b>Suspeita</b> — o segurança tem 3 estados: calmo, desconfiado (depois de investigar sem achar nada: anda devagar, para mais tempo nos cantos e te vê mais rápido — o '?' fica acima dele) e alerta (quando ele te vê de relance, vem conferir onde você estava — o '!' fica acima dele; saia do caminho dele)<br />
           <b>Esconderijo</b> — atrás das cortinas escuras nas laterais, ninguém te vê e a suspeita some rápido; espere o segurança passar<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
@@ -2214,8 +2215,13 @@
     /* ================= GAME STATE ================= */
     var state='intro';
     var P={ x:0,z:4.2, rot:Math.PI, crouch:false, disguise:false, walkPhase:0, moving:false };
-    var G={ x:ALVO.guarda[0],z:ALVO.guarda[1], rot:Math.PI/2, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false };
-    var G2={ x:TEM2?ALVO.guarda2[0]:7, z:TEM2?ALVO.guarda2[1]:3, rot:Math.PI, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false };
+    /* Ciclo 47 — níveis de suspeita (OPERAÇÃO LENDA, Etapa C): cada guarda
+       tem susp ('calmo'|'desconfiado'|'alerta'), suspT (segundos restantes
+       do estado), alX/alZ (alvo do alerta: o último lugar onde ele te viu),
+       alScan (varredura ao chegar no alvo do alerta) e marca (o último
+       símbolo desenhado acima da cabeça: '', '?' ou '!'). */
+    var G={ x:ALVO.guarda[0],z:ALVO.guarda[1], rot:Math.PI/2, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false, susp:'calmo', suspT:0, alX:0, alZ:0, alScan:false, marca:'' };
+    var G2={ x:TEM2?ALVO.guarda2[0]:7, z:TEM2?ALVO.guarda2[1]:3, rot:Math.PI, wp:0, pause:0, walkPhase:0, mode:'patrol', invX:0, invZ:0, invScan:false, susp:'calmo', suspT:0, alX:0, alZ:0, alScan:false, marca:'' };
     var WAYPOINTS=ALVO.waypoints;
     var WAYPOINTS2=TEM2?ALVO.waypoints2:[];
     /* Scanner de Rondas (ciclo 46 — OPERAÇÃO LENDA, Etapa C): as linhas que
@@ -2293,7 +2299,8 @@
       cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.',
       isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.',
       visao:'A Visão de Fantasma! Por alguns segundos você enxerga os seguranças e o botim através das paredes — planeje o caminho antes de andar.',
-      scanner:'O Scanner de Rondas! As linhas douradas no chão são o caminho da patrulha — cruze entre um guarda e outro, nunca na frente dele.'
+      scanner:'O Scanner de Rondas! As linhas douradas no chão são o caminho da patrulha — cruze entre um guarda e outro, nunca na frente dele.',
+      desconfiado:'Ele ficou desconfiado! Depois de investigar sem achar nada, o segurança anda devagar, para mais tempo nos cantos e te vê mais rápido — espere ele relaxar.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2736,6 +2743,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:47, data:'09/12', titulo:'Níveis de suspeita — os seguranças agora desconfiam de você (OPERAÇÃO LENDA, Etapa C)', texto:'Os seguranças ganharam memória: depois de investigar um barulho sem achar nada, o guarda fica DESCONFIADO por alguns segundos — anda devagar, para mais tempo nos cantos e te vê mais rápido, com o \'?\' acima dele. E se ele te vir de relance, fica em ALERTA e vem conferir onde você estava, com o \'!\' acima dele — saia do caminho dele até ele relaxar. Espere o \'?\' apagar antes de atravessar o salão.'},
       {ciclo:46, data:'09/12', titulo:'Scanner de Rondas — o terceiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende o Scanner de Rondas por R$ 140.000: depois de comprado, as rotas da patrulha aparecem desenhadas no chão do salão — linhas douradas com os pontos por onde cada segurança passa. Dá para planejar o caminho antes de atravessar o salão, sem depender da sorte. O segundo segurança tem a rota em laranja, para não confundir com a do primeiro. As linhas somem na fuga — lá, corra.'},
       {ciclo:45, data:'09/12', titulo:'Visão de Fantasma — o segundo gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Visão de Fantasma por R$ 160.000: durante o roubo, toque no botão OLHO (ou na tecla V) e, por 6 segundos, você enxerga os seguranças e o botim através das paredes — os marcadores dourados mostram onde está cada guarda, cada peça lateral que falta e o alvo principal. Depois, 12 segundos de recarga. Use para planejar o caminho antes de andar: a visão não engana ninguém, só mostra onde está todo mundo.'},
       {ciclo:44, data:'09/12', titulo:'Isca Sonora — o primeiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Isca Sonora por R$ 120.000: durante o roubo, toque no botão ISCA (ou na tecla Q) e uma moeda dourada cai tilintando 3 passos à sua frente — o segurança mais próximo larga a patrulha e vai conferir onde ela caiu, sem desconfiar de você. São 3 iscas por noite, e o botão mostra quantas restam. Se ninguém estiver perto o bastante para ouvir, a moeda tilinta à toa — jogue perto da ronda, não no vazio. A câmera não se distrai com a isca: ela continua varrendo o salão.'},
@@ -3212,6 +3220,55 @@
       }
     }
 
+/* ================= SUSPEITA DOS SEGURANÇAS (ciclo 47 — OPERAÇÃO LENDA, Etapa C) =================
+   Três estados visíveis por guarda, sem mudar nenhuma regra-base:
+   - CALMO: a patrulha de sempre.
+   - DESCONFIADO: depois de uma investigação (barulho de vitrine ou Isca
+     Sonora) terminar sem achar nada, o guarda volta à patrulha
+     desconfiado por 8 s — anda 30% mais devagar, para 2,6 s nos
+     waypoints (em vez de 1,4 s) e te vê 1,5× mais rápido, com o '?'
+     amarelo acima dele o tempo todo. Passado o tempo, relaxa para CALMO.
+   - ALERTA: quando a detecção cruza 55 (o mesmo ponto do "quase visto"),
+     o guarda QUE TE VÊ larga tudo e caminha a 2,0 u/s até o último lugar
+     onde te viu, com '!' vermelho e o medidor dizendo "ELE ESTÁ VINDO
+     AQUI!". A câmera sozinha não alerta ninguém. Chegando lá, ele olha
+     em volta por 1,8 s e volta DESCONFIADO por 5 s; se perder você de
+     vista (detecção abaixo de 25) antes disso, desiste e fica
+     DESCONFIADO por 5 s. Alarme e noite nova zeram a suspeita. */
+function ficarDesconfiado(st,seg){
+  st.susp='desconfiado'; st.suspT=seg;
+  mostrarDica('desconfiado');
+}
+function entrarAlerta(st){
+  st.susp='alerta'; st.suspT=0; st.mode='alert'; st.alX=P.x; st.alZ=P.z; st.alScan=false; st.invScan=false; st.pause=0;
+}
+function sairAlerta(st){
+  st.mode='patrol'; st.alScan=false;
+  st.wp=waypointMaisProximoDe(st,(st===G2&&TEM2)?WAYPOINTS2:WAYPOINTS);
+  ficarDesconfiado(st,5);
+}
+function zerarSuspeita(st){
+  st.susp='calmo'; st.suspT=0; st.alScan=false;
+}
+function tickSuspeita(st,dt){
+  if(st.susp!=='desconfiado')return;
+  st.suspT-=dt;
+  if(st.suspT<=0){ st.susp='calmo'; st.suspT=0; }
+}
+/* Símbolo acima da cabeça do guarda neste frame: '!' em alerta ou com a
+   detecção acima de 70; '?' desconfiado, investigando ou com a detecção
+   acima de 25; nada nos demais casos. Na fuga quem desenha é o ramo do
+   alarme, que força '!' — aqui só vale o roubo furtivo. */
+function simboloMarca(st){
+  if(st.susp==='alerta'||detection>70)return '!';
+  if(st.susp==='desconfiado'||st.mode==='investigate'||detection>25)return '?';
+  return '';
+}
+function atualizarMarca(st,desenhar){
+  var s=simboloMarca(st); st.marca=s;
+  desenhar(s, s==='!'?'#ff4d4d':(s==='?'?'#ffd76b':'rgba(0,0,0,0)'));
+}
+
 /* ================= BARULHO / INVESTIGAÇÃO =================
    A vitrine estala ao ser saqueada. Abaixado, o ladrão é silencioso e
    nada acontece. Em pé e a menos de 6 do segurança, ele ouve: a
@@ -3364,7 +3421,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0;
       visaoT=0; esconderMarcadoresVisao(); /* ciclo 45: o alarme apaga a visão — na fuga, corra */
-      G.mode='patrol'; G.invScan=false; if(TEM2){ G2.mode='patrol'; G2.invScan=false; } /* o alarme vence o barulho: ele persegue, não investiga */
+      G.mode='patrol'; G.invScan=false; zerarSuspeita(G); if(TEM2){ G2.mode='patrol'; G2.invScan=false; zerarSuspeita(G2); } /* o alarme vence o barulho: ele persegue, não investiga; ciclo 47: o alarme também zera a suspeita — na fuga só existe a perseguição */
       objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
       objEl.classList.add('alarm');
       startAlarm(); toast('O ALARME DISPAROU! Corre pra moto!',2400);
@@ -3539,8 +3596,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       naMultidao=false; if(chipM) chipM.classList.remove('on');
       escondido=false; veuMat.opacity=0; veuEscond.visible=false; /* ciclo 24: o roubo novo começa fora do esconderijo */
       if(chipE)chipE.classList.remove('near'); if(chipH)chipH.classList.remove('on');
-      G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
-      if(TEM2){ G2.x=ALVO.guarda2[0]; G2.z=ALVO.guarda2[1]; G2.wp=0; G2.pause=0; G2.rot=Math.PI; G2.mode='patrol'; G2.invScan=false; }
+      G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false; G.susp='calmo'; G.suspT=0; G.alScan=false; G.marca=''; /* ciclo 47: noite nova, suspeita zerada */
+      if(TEM2){ G2.x=ALVO.guarda2[0]; G2.z=ALVO.guarda2[1]; G2.wp=0; G2.pause=0; G2.rot=Math.PI; G2.mode='patrol'; G2.invScan=false; G2.susp='calmo'; G2.suspT=0; G2.alScan=false; G2.marca=''; }
       necklace.visible=!ALVO.cofre; sparks.visible=!ALVO.cofre; neckLight.intensity=1.3; /* ciclo 39: no cofre, o diamante continua trancado — nada no pedestal */
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
@@ -3614,6 +3671,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
       get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
+      get suspeita(){ return (TEM2?[G,G2]:[G]).map(function(st){ return {modo:st.mode, suspeita:st.susp, tempo:st.suspT, alvo:{x:st.alX,z:st.alZ}, varredura:st.alScan, marca:st.marca}; }); },
       get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false}; },
       get visao(){ return {ativa:visaoT>0, restante:visaoT, recarga:visaoCd, marcadores:visaoMarcadores.filter(function(m){return m.visible;}).length, totalMarcadores:visaoMarcadores.length, veu:visaoVeil?visaoVeil.classList.contains('on'):false, profundidade:visaoMatGuarda?visaoMatGuarda.depthTest:null, guarda1:{x:visaoMarcGuarda1.position.x,z:visaoMarcGuarda1.position.z,visivel:visaoMarcGuarda1.visible}, alvo:{x:visaoMarcAlvo.position.x,z:visaoMarcAlvo.position.z,visivel:visaoMarcAlvo.visible}}; },
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
@@ -3681,6 +3739,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         capituloDe:capituloDe, capituloFeitos:capituloFeitos, capitulosTotal:capitulosTotal, sanitizarCapitulos:sanitizarCapitulos, mostrarCapitulos:mostrarCapitulos, fecharCapitulos:fecharCapitulos, atualizarBadgeCapitulos:atualizarBadgeCapitulos,
         intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto, convidadoPerto:convidadoPerto, posicaoConvidado:posicaoConvidado,
+        entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
       /* walls */
@@ -3708,12 +3767,27 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
     function passoPatrulha(st,wps,dt,t){
       var speed=0, targetRot=st.rot;
-      if(st.mode==='investigate'){
+      if(st.mode==='alert'){
+        /* Ciclo 47 — ALERTA: o guarda caminha a 2,0 u/s até o último lugar
+           onde viu o ladrão (o alvo acompanha o ladrão enquanto ele o vê —
+           quem atualiza alX/alZ é o bloco de detecção). Chegando a menos
+           de 1u, olha em volta por 1,8 s (a mesma varredura da
+           investigação) e volta à patrulha DESCONFIADO por 5 s. */
+        if(st.alScan){
+          if(st.pause>0){ st.pause-=dt; targetRot=st.rot+Math.sin(t*1.4)*0.9; }
+          else{ st.mode='patrol'; st.alScan=false; st.wp=waypointMaisProximoDe(st,wps); ficarDesconfiado(st,5); }
+        } else {
+          var ax=st.alX-st.x, az=st.alZ-st.z, ad=Math.hypot(ax,az);
+          if(ad<1){ st.alScan=true; st.pause=1.8; }
+          else{ targetRot=Math.atan2(ax,az); speed=2.0; var resA=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=resA.x; st.z=resA.z; }
+        }
+      }
+      else if(st.mode==='investigate'){
         var ix=st.invX-st.x, iz=st.invZ-st.z, id=Math.hypot(ix,iz);
         if(id<1.4){
           if(!st.invScan){ st.invScan=true; st.pause=1.8; }
           if(st.pause>0){ st.pause-=dt; targetRot=st.rot+Math.sin(t*1.4)*0.9; }
-          else{ st.mode='patrol'; st.invScan=false; st.wp=waypointMaisProximoDe(st,wps); }
+          else{ st.mode='patrol'; st.invScan=false; st.wp=waypointMaisProximoDe(st,wps); ficarDesconfiado(st,8); /* ciclo 47: investigou e não achou nada — volta DESCONFIADO por 8 s */ }
         } else {
           targetRot=Math.atan2(ix,iz); speed=2.1;
           var resI=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=resI.x; st.z=resI.z;
@@ -3722,8 +3796,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       else if(st.pause>0){ st.pause-=dt; targetRot=st.rot+Math.sin(t*0.7)*0.55; }
       else{
         var wp=wps[st.wp], dx=wp[0]-st.x, dz=wp[1]-st.z, d=Math.hypot(dx,dz);
-        if(d<0.25){ st.wp=(st.wp+1)%wps.length; st.pause=1.4; }
-        else{ targetRot=Math.atan2(dx,dz); speed=1.55*multPatrulhaCalor(); /* ciclo 23: com calor, a patrulha é mais rápida */ var res=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res.x; st.z=res.z; }
+        if(d<0.25){ st.wp=(st.wp+1)%wps.length; st.pause=st.susp==='desconfiado'?2.6:1.4; /* ciclo 47: desconfiado para mais tempo nos cantos */ }
+        else{ targetRot=Math.atan2(dx,dz); speed=1.55*multPatrulhaCalor()*(st.susp==='desconfiado'?0.7:1); /* ciclo 23: com calor, a patrulha é mais rápida; ciclo 47: desconfiado anda 30% mais devagar */ var res=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res.x; st.z=res.z; }
       }
       return {speed:speed,targetRot:targetRot};
     }
@@ -3813,7 +3887,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     function animarCabecaGuarda(parts,st,dt,t){
       var alvo=0, vel=6;
       if(snapT>0){ alvo=Math.max(-1.2,Math.min(1.2,angDiff(Math.atan2(P.x-st.x,P.z-st.z),st.rot))); vel=16; }
-      else if((state==='sneak'||state==='intro')&&st.invScan){ alvo=Math.sin(t*1.4)*0.7; }
+      else if((state==='sneak'||state==='intro')&&(st.invScan||st.alScan)){ alvo=Math.sin(t*1.4)*0.7; } /* ciclo 47: a varredura do alerta vira a cabeça igual à da investigação */
       else if((state==='sneak'||state==='intro')&&st.pause>0){ alvo=Math.sin(t*0.7)*0.45; }
       parts.head.rotation.y+=(alvo-parts.head.rotation.y)*Math.min(1,dt*vel);
     }
@@ -4151,18 +4225,35 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
       /* --- detection (sneak) --- */
       if(state==='sneak'){
-        var rateG=taxaVisao(G); if(TEM2) rateG=Math.max(rateG,taxaVisao(G2));
+        /* Ciclo 47: a taxa de visão é por guarda — DESCONFIADO, ele te vê
+           1,5× mais rápido (só o guarda; a câmera não muda). */
+        var rateG1=taxaVisao(G)*(G.susp==='desconfiado'?1.5:1);
+        var rateG2=TEM2?taxaVisao(G2)*(G2.susp==='desconfiado'?1.5:1):0;
+        var rateG=Math.max(rateG1,rateG2);
         var rateC=taxaCamera();
-        if(escondido){ rateG=0; rateC=0; } /* ciclo 24: atrás da cortina, ninguém vê o ladrão */
+        if(escondido){ rateG=0; rateG1=0; rateG2=0; rateC=0; } /* ciclo 24: atrás da cortina, ninguém vê o ladrão */
         /* Multidão (ciclo 38): perto de um convidado dançando (<1.6u), sem estar escondido, a detecção cai pela metade. */
         naMultidao=false;
         if(!escondido&&convidadosDancando.length){ var cpM=convidadoPerto(t); if(cpM&&cpM.distancia<1.6) naMultidao=true; }
-        if(naMultidao){ rateG*=0.5; rateC*=0.5; mostrarDica('multidao'); }
+        if(naMultidao){ rateG*=0.5; rateG1*=0.5; rateG2*=0.5; rateC*=0.5; mostrarDica('multidao'); }
         if(chipM) chipM.classList.toggle('on',naMultidao);
         var rate=Math.max(rateG,rateC);
         camVendo=rateC>0;
         if(rateC>0&&rateG===0) mostrarDica('camera');
-        if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; flinchT=0.35; snapT=0.4; } } else { detection=Math.max(0,detection-(escondido?51:17)*dt); if(detection<25)spotLatch=false; } /* ciclo 24: escondido, a suspeita some 3× mais rápido (51/s) */
+        if(rate>0){ detection=Math.min(100,detection+rate*dt); if(detection>25)mostrarDica('abaixar'); if(detection>55&&!spotLatch){ spots++; spotLatch=true; flinchT=0.35; snapT=0.4;
+          /* Ciclo 47 — ALERTA: no mesmo ponto do "quase visto", o guarda
+             que está te vendo (o de maior taxa) larga a patrulha e vem
+             conferir onde você estava. Se só a câmera te vê, ninguém
+             entra em alerta. */
+          if(rateG1>0||rateG2>0){ var vendo=rateG2>rateG1?G2:G; if(vendo.susp!=='alerta') entrarAlerta(vendo); }
+        } } else { detection=Math.max(0,detection-(escondido?51:17)*dt); if(detection<25)spotLatch=false; } /* ciclo 24: escondido, a suspeita some 3× mais rápido (51/s) */
+        /* Ciclo 47: em alerta, o alvo acompanha o ladrão enquanto o guarda
+           o vê; perdeu de vista (detecção abaixo de 25), ele desiste da
+           busca e fica DESCONFIADO por 5 s (quem cuida é sairAlerta). */
+        if(G.susp==='alerta'){ if(rateG1>0){ G.alX=P.x; G.alZ=P.z; } if(detection<25&&rateG1===0&&!G.alScan) sairAlerta(G); }
+        if(TEM2&&G2.susp==='alerta'){ if(rateG2>0){ G2.alX=P.x; G2.alZ=P.z; } if(detection<25&&rateG2===0&&!G2.alScan) sairAlerta(G2); }
+        /* Ciclo 47: o relógio do DESCONFIADO anda — zerou, ele relaxa. */
+        tickSuspeita(G,dt); if(TEM2)tickSuspeita(G2,dt);
         /* Coração do ladrão: bate mais rápido conforme a detecção sobe (ciclo 12). */
         if(detection>8){ batTimer-=dt; if(batTimer<=0){ sfxBatimento(); batTimer=intervaloBatimento(detection); } } else batTimer=0;
         if(detection>=100){ endGame(false,(rateC>0&&rateG===0)?'A câmera de segurança te flagrou. Um fantasma de verdade some antes do grito.':'O segurança te viu com todas as letras. Um fantasma de verdade some antes do grito.'); }
@@ -4172,15 +4263,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         coneMat.opacity=0.14+0.14*k;
         if(camVendo){ camConeMat.color.setRGB(1,0.35,0.3); camConeMat.opacity=0.14+0.14*k; } else { camConeMat.color.setRGB(1,0.78,0.38); camConeMat.opacity=0.10; }
         camLed.material.color.setRGB(camVendo?1:1, camVendo?0.3:0.78, camVendo?0.3:0.38);
-        detLabel.textContent=(rateC>0&&rateG===0)?'A CÂMERA ESTÁ TE VENDO':'O SEGURANÇA ESTÁ TE VENDO';
+        detLabel.textContent=(G.susp==='alerta'||(TEM2&&G2.susp==='alerta'))?'ELE ESTÁ VINDO AQUI!':((rateC>0&&rateG===0)?'A CÂMERA ESTÁ TE VENDO':'O SEGURANÇA ESTÁ TE VENDO'); /* ciclo 47: em alerta, o medidor avisa que ele vem conferir */
         detWrap.classList.toggle('show',detection>3);
         detBar.style.width=detection+'%';
         vig.style.opacity=k>0.35?(k-0.35)*1.1:0;
-        if(detection>70) drawMark('!','#ff4d4d'); else if(detection>25||G.mode==='investigate') drawMark('?','#ffd76b'); else drawMark('','rgba(0,0,0,0)');
-        if(TEM2){ if(detection>70) drawMark2('!','#ff4d4d'); else if(detection>25||G2.mode==='investigate') drawMark2('?','#ffd76b'); else drawMark2('','rgba(0,0,0,0)'); }
+        atualizarMarca(G,drawMark); if(TEM2)atualizarMarca(G2,drawMark2); /* ciclo 47: a marca segue o estado de suspeita de cada guarda */
       } else if(state==='alarm'||(state==='moto'&&!modoLivre)){ /* ciclo 43: na moto do modo livre não há sirene, viatura nem anel de fuga */
         naMultidao=false; if(chipM) chipM.classList.remove('on');
-        detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d'); if(TEM2) drawMark2('!','#ff4d4d');
+        detWrap.classList.remove('show'); vig.style.opacity=0; drawMark('!','#ff4d4d'); G.marca='!'; if(TEM2){ drawMark2('!','#ff4d4d'); G2.marca='!'; } /* ciclo 47: na fuga a marca é sempre '!' */
         var pulse=(Math.sin(t*6.2)*0.5+0.5);
         keySpot.color.setHSL(0,0.9,0.5+0.18*pulse); keySpot.intensity=2.3+1.3*pulse;
         goldPt.color.setHSL(0,0.9,0.45+0.2*(1-pulse)); goldPt.intensity=1.5+1.3*(1-pulse);
