@@ -152,6 +152,15 @@
         border-radius:6px; padding:10px 12px; margin-top:8px; background:rgba(255,255,255,.03); cursor:pointer; }
       .alvo.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       .alvo.locked{ opacity:.6; cursor:default; }
+      #missoesCard{ display:none; }
+      #endMissoes{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
+      #endMissoes:empty{ display:none; }
+      .missao{ display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:8px; }
+      .missao.atual{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
+      .missao.feita{ border-color:var(--green); }
+      .missao.travada{ opacity:.55; }
+      .missao-tag{ flex:none; font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--gold-bright); text-align:right; max-width:92px; }
+      .missao.feita .missao-tag{ color:var(--green); }
       #lootList{ text-align:left; font-size:13.5px; line-height:1.7; color:var(--txt); max-width:320px; margin:6px auto 0; }
       #lootList .val{ float:right; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
       #errBox{ position:fixed; left:8px; right:8px; bottom:8px; z-index:50; display:none;
@@ -215,6 +224,7 @@
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
+        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/6</span></button>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
           <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
@@ -229,6 +239,7 @@
               <div><b id="svJoias">0</b><small>JOIAS</small></div>
               <div><b id="svPegos">0</b><small>PEGOS</small></div>
               <div><b id="svGadgets">0/5</b><small>GADGETS</small></div>
+              <div><b id="svMissoes">0/6</b><small>MISSÕES</small></div>
             </div>
           </div>
         </div>
@@ -251,6 +262,7 @@
         </div>
         <div id="endSave"></div>
         <div id="endLevelUp"></div>
+        <div id="endMissoes"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
       </div>
     </div>
@@ -273,6 +285,19 @@
         <div class="rule"></div>
         <div id="newsList"></div>
         <button class="big-btn ghost" id="btnNewsBack">VOLTAR</button>
+      </div>
+    </div>
+
+    <div class="card-veil" id="missoesCard">
+      <div class="card">
+        <div class="sub">TRABALHO DO FANTASMA</div>
+        <h2>Missões e Conquistas</h2>
+        <div class="rule"></div>
+        <div class="save-head" style="margin-top:6px">MISSÕES — EM ORDEM</div>
+        <div id="missaoList"></div>
+        <div class="save-head" style="margin-top:14px">CONQUISTAS</div>
+        <div id="conquistaList"></div>
+        <button class="big-btn ghost" id="btnMissoesBack">VOLTAR</button>
       </div>
     </div>
 
@@ -809,7 +834,7 @@
        mantém tudo. Qualquer problema de leitura volta aos padrões zerados
        sem nunca quebrar o jogo. */
     var ESTILOS=['—','QUASE LÁ','ELEGANTE','FANTASMA']; /* índice = código de estilo 0..3 */
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[]}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -819,7 +844,10 @@
         if(!bruto){ save=savePadrao(); return save; }
         var d=JSON.parse(bruto);
         if(!d||d.v!==1){ save=savePadrao(); return save; }
-        var campos=['carteira','xp','roubos','pegos','joias','melhorEstilo','melhorTempo'];
+        /* Save antigo sem o campo `fantasmas` carrega com 0, sem perder
+           carteira nem XP: o campo só é exigido quando está presente. */
+        if(typeof d.fantasmas==='undefined')d.fantasmas=0;
+        var campos=['carteira','xp','roubos','pegos','joias','melhorEstilo','melhorTempo','fantasmas'];
         for(var i=0;i<campos.length;i++){
           if(typeof d[campos[i]]!=='number'||!isFinite(d[campos[i]])){ save=savePadrao(); return save; }
         }
@@ -831,7 +859,21 @@
             if(typeof d.gadgets[j]==='string'&&gads.indexOf(d.gadgets[j])<0)gads.push(d.gadgets[j]);
           }
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads};
+        /* Campos `missoes` e `conquistas` (ids já feitos): save antigo sem
+           os campos carrega com as listas vazias, sem perder nada. */
+        var ms=[];
+        if(Array.isArray(d.missoes)){
+          for(var k=0;k<d.missoes.length;k++){
+            if(typeof d.missoes[k]==='string'&&ms.indexOf(d.missoes[k])<0)ms.push(d.missoes[k]);
+          }
+        }
+        var cs=[];
+        if(Array.isArray(d.conquistas)){
+          for(var l=0;l<d.conquistas.length;l++){
+            if(typeof d.conquistas[l]==='string'&&cs.indexOf(d.conquistas[l])<0)cs.push(d.conquistas[l]);
+          }
+        }
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -859,6 +901,8 @@
       var jEl=document.getElementById('svJoias'); if(jEl)jEl.textContent=save.joias;
       var pEl=document.getElementById('svPegos'); if(pEl)pEl.textContent=save.pegos;
       var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/5';
+      var mEl=document.getElementById('svMissoes'); if(mEl&&typeof MISSOES!=='undefined')mEl.textContent=save.missoes.length+'/'+MISSOES.length;
+      atualizarBadgeMissoes();
     }
     /* Boot: carrega o progresso salvo e mostra no menu inicial. */
     carregarSave(); mostrarSave(); mostrarAlvos();
@@ -886,8 +930,11 @@
       if(save.carteira<g.preco) return false;
       save.carteira-=g.preco; save.gadgets.push(id);
       salvarSave(); mostrarSave();
+      var concComprar=verificarConquistas();
+      var msgComprar=g.nome+' comprado! O gadget já está valendo.';
+      if(concComprar.length)msgComprar+=' ★ Conquista: '+concComprar[0].nome+' — +'+fmtR$(concComprar[0].recompensa)+' · +'+concComprar[0].xp+' XP';
       sfxGem();
-      toast(g.nome+' comprado! O gadget já está valendo.',2200);
+      toast(msgComprar, concComprar.length?3200:2200);
       return true;
     }
     /* Regras de efeito dos gadgets, usadas no update e no barulho. */
@@ -931,6 +978,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:8,data:'09/12',titulo:'Missões e conquistas',texto:'Novo botão MISSÕES no menu: 6 missões em ordem, do Primeiro Passo ao Grande Golpe na Galeria Aurora, e 5 conquistas — todas com recompensa em R$ e XP. A missão atual aparece durante o roubo.'},
       {ciclo:7,data:'09/12',titulo:'Galeria Aurora — segundo alvo',texto:'Novo alvo no menu: a Galeria Aurora, com 3 quadros e 2 esculturas e a Máscara de Ouro de R$ 400.000. Destrava no Nível 2 de ladrão.'},
       {ciclo:6,data:'09/12',titulo:'Painel de Novidades',texto:'Agora cada mudança do jogo aparece aqui, no menu. Você está lendo a primeira lista.'},
       {ciclo:5,data:'09/12',titulo:'Placa da fachada',texto:'A placa “JOALHERIA LUAR” não cruza mais a tela no início do roubo no celular: ela some quando você está perto da porta.'},
@@ -975,6 +1023,121 @@
     /* Boot das novidades: o selo reflete o que já foi visto (o painel de
        save acima já foi mostrado por mostrarSave() no boot do save). */
     atualizarBadgeNovidades();
+
+    /* ================= MISSÕES E CONQUISTAS =================
+       Trabalho fixo do Fantasma: 6 missões em ordem (só a atual pode
+       completar, uma por roubo) e 5 conquistas de longo prazo (várias
+       podem completar de uma vez). Cada uma paga R$ e XP uma única vez:
+       o id feito fica no save e nunca é pago de novo. Nada aqui muda o
+       botim, o XP do roubo, os preços ou as regras de detecção e fuga. */
+    var MISSOES=[
+      {id:'primeiro-passo', nome:'Primeiro Passo', desc:'Complete um roubo qualquer.', recompensa:10000, xp:50},
+      {id:'mao-leve', nome:'Mão Leve', desc:'Leve pelo menos 1 joia lateral num roubo.', recompensa:15000, xp:50},
+      {id:'fantasma', nome:'Fantasma', desc:'Vença um roubo sem ser quase visto nenhuma vez.', recompensa:30000, xp:100},
+      {id:'limpa-tudo', nome:'Limpa Tudo', desc:'Leve as 5 joias laterais num só roubo.', recompensa:40000, xp:100},
+      {id:'fuga-relampago', nome:'Fuga Relâmpago', desc:'Vença um roubo em menos de 90 segundos.', recompensa:40000, xp:100},
+      {id:'grande-golpe', nome:'Grande Golpe', desc:'Complete um roubo na Galeria Aurora.', recompensa:60000, xp:150}
+    ];
+    function condicaoMissao(id,r){
+      if(id==='primeiro-passo') return true;
+      if(id==='mao-leve') return r.joias>=1;
+      if(id==='fantasma') return r.spots===0;
+      if(id==='limpa-tudo') return r.joias>=5;
+      if(id==='fuga-relampago') return r.tempo<90;
+      if(id==='grande-golpe') return r.alvo==='galeria';
+      return false;
+    }
+    var CONQUISTAS=[
+      {id:'fantasma-3x', nome:'Fantasma de Verdade', desc:'Vença 3 roubos sem ser quase visto.', recompensa:50000, xp:100},
+      {id:'colecionador', nome:'Colecionador', desc:'Roube 25 joias laterais no total.', recompensa:40000, xp:100},
+      {id:'bem-equipado', nome:'Bem Equipado', desc:'Compre 3 gadgets na loja.', recompensa:30000, xp:50},
+      {id:'dez-roubos', nome:'Lenda da Noite', desc:'Complete 10 roubos.', recompensa:80000, xp:150},
+      {id:'carteira-pesada', nome:'Carteira Pesada', desc:'Junte R$ 1.000.000 na carteira.', recompensa:100000, xp:200}
+    ];
+    function condicaoConquista(id){
+      if(id==='fantasma-3x') return save.fantasmas>=3;
+      if(id==='colecionador') return save.joias>=25;
+      if(id==='bem-equipado') return save.gadgets.length>=3;
+      if(id==='dez-roubos') return save.roubos>=10;
+      if(id==='carteira-pesada') return save.carteira>=1000000;
+      return false;
+    }
+    function progressoConquista(id){
+      if(id==='fantasma-3x') return Math.min(save.fantasmas,3)+'/3';
+      if(id==='colecionador') return Math.min(save.joias,25)+'/25';
+      if(id==='bem-equipado') return Math.min(save.gadgets.length,3)+'/3';
+      if(id==='dez-roubos') return Math.min(save.roubos,10)+'/10';
+      if(id==='carteira-pesada') return fmtR$(Math.min(save.carteira,1000000))+' / R$ 1.000.000';
+      return '';
+    }
+    function missaoAtual(){
+      for(var i=0;i<MISSOES.length;i++) if(save.missoes.indexOf(MISSOES[i].id)<0) return MISSOES[i];
+      return null;
+    }
+    function missaoPorId(id){ for(var i=0;i<MISSOES.length;i++) if(MISSOES[i].id===id) return MISSOES[i]; return null; }
+    function conquistaPorId(id){ for(var i=0;i<CONQUISTAS.length;i++) if(CONQUISTAS[i].id===id) return CONQUISTAS[i]; return null; }
+    function verificarMissao(r){
+      var feitas=[];
+      var m=missaoAtual(); if(!m) return feitas;
+      if(!condicaoMissao(m.id,r)) return feitas;
+      save.missoes.push(m.id);
+      save.carteira+=m.recompensa; save.xp+=m.xp;
+      feitas.push({tipo:'missao',nome:m.nome,recompensa:m.recompensa,xp:m.xp});
+      salvarSave(); mostrarSave();
+      return feitas;
+    }
+    function verificarConquistas(){
+      var feitas=[];
+      for(var i=0;i<CONQUISTAS.length;i++){
+        var c=CONQUISTAS[i];
+        if(save.conquistas.indexOf(c.id)>=0) continue;
+        if(!condicaoConquista(c.id)) continue;
+        save.conquistas.push(c.id);
+        save.carteira+=c.recompensa; save.xp+=c.xp;
+        feitas.push({tipo:'conquista',nome:c.nome,recompensa:c.recompensa,xp:c.xp});
+      }
+      if(feitas.length){ salvarSave(); mostrarSave(); }
+      return feitas;
+    }
+    function mostrarRecompensasFim(lista){
+      var el=document.getElementById('endMissoes'); if(!el) return;
+      if(!lista||!lista.length){ el.innerHTML=''; return; }
+      var html='';
+      lista.forEach(function(f){
+        html+='<div>'+(f.tipo==='missao'?'✓ Missão completa: ':'★ Conquista: ')+f.nome+' — +'+fmtR$(f.recompensa)+' · +'+f.xp+' XP</div>';
+      });
+      el.innerHTML=html;
+    }
+    function atualizarBadgeMissoes(){
+      var b=document.getElementById('missoesBadge');
+      if(b&&typeof MISSOES!=='undefined')b.textContent=save.missoes.length+'/'+MISSOES.length;
+    }
+    function mostrarMissoes(){
+      var lista=document.getElementById('missaoList'); lista.innerHTML='';
+      MISSOES.forEach(function(m){
+        var feita=save.missoes.indexOf(m.id)>=0;
+        var atual=!feita&&missaoAtual()&&missaoAtual().id===m.id;
+        var row=document.createElement('div');
+        row.className='missao'+(feita?' feita':(atual?' atual':' travada'));
+        row.innerHTML='<div class="g-info"><div class="g-name">'+m.nome+'</div><div class="g-efeito">'+m.desc+'</div><div class="g-preco">Recompensa: '+fmtR$(m.recompensa)+' · +'+m.xp+' XP</div></div><div class="missao-tag">'+(feita?'✓ FEITA':(atual?'MISSÃO ATUAL':'BLOQUEADA'))+'</div>';
+        lista.appendChild(row);
+      });
+      var listaC=document.getElementById('conquistaList'); listaC.innerHTML='';
+      CONQUISTAS.forEach(function(c){
+        var feita=save.conquistas.indexOf(c.id)>=0;
+        var row=document.createElement('div');
+        row.className='missao'+(feita?' feita':'');
+        row.innerHTML='<div class="g-info"><div class="g-name">'+c.nome+'</div><div class="g-efeito">'+c.desc+'</div><div class="g-preco">'+(feita?'Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP':'Progresso: '+progressoConquista(c.id)+' · Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP')+'</div></div><div class="missao-tag">'+(feita?'✓ FEITA':'EM ANDAMENTO')+'</div>';
+        listaC.appendChild(row);
+      });
+      document.getElementById('startCard').style.display='none';
+      document.getElementById('missoesCard').style.display='flex';
+    }
+    function fecharMissoes(){
+      document.getElementById('missoesCard').style.display='none';
+      document.getElementById('startCard').style.display='flex';
+    }
+    mostrarSave(); atualizarBadgeMissoes();
 
     /* ================= INPUT ================= */
     var joyVec={x:0,y:0}, keys={};
@@ -1115,6 +1278,10 @@ function waypointMaisProximo(){
         var nivelEl=document.getElementById('endLevelUp');
         if(nivelDepois>nivelAntes){ nivelEl.textContent='NOVO NÍVEL! Nível '+nivelDepois; nivelEl.style.display='block'; }
         else nivelEl.style.display='none';
+        if(spots===0)save.fantasmas++;
+        var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
+        var recompensasConquista=verificarConquistas();
+        mostrarRecompensasFim(recompensasMissao.concat(recompensasConquista));
       } else {
         sfxCaught();
         document.getElementById('endSub').textContent='FIM DO TESTE';
@@ -1126,6 +1293,7 @@ function waypointMaisProximo(){
         save.pegos++; salvarSave(); mostrarSave();
         document.getElementById('endSave').textContent='';
         document.getElementById('endLevelUp').style.display='none';
+        mostrarRecompensasFim([]);
       }
       document.getElementById('stTime').textContent=fmt(elapsed);
       document.getElementById('stSpots').textContent=spots;
@@ -1143,7 +1311,8 @@ function waypointMaisProximo(){
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); keySpot.intensity=3.6; goldPt.color.set(0xffc766); goldPt.intensity=2.2;
       motoRing.material.opacity=0;
-      objEl.innerHTML=ALVO.objetivo;
+      var mMissao=missaoAtual();
+      objEl.innerHTML=ALVO.objetivo+(mMissao?' <b style="color:var(--gold-bright)">Missão: '+mMissao.nome+'</b>':'');
       objEl.classList.remove('alarm');
       updateLootHUD(); timerEl.textContent='0:00';
       camera.position.set(P.x*0.9,8.6,P.z*0.9+7.0);
@@ -1160,6 +1329,8 @@ function waypointMaisProximo(){
     document.getElementById('btnShopBack').addEventListener('click',function(){ ac(); fecharLoja(); });
     document.getElementById('btnNews').addEventListener('click',function(){ ac(); mostrarNovidades(); });
     document.getElementById('btnNewsBack').addEventListener('click',function(){ ac(); fecharNovidades(); });
+    document.getElementById('btnMissoes').addEventListener('click',function(){ ac(); mostrarMissoes(); });
+    document.getElementById('btnMissoesBack').addEventListener('click',function(){ ac(); fecharMissoes(); });
 
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G,
@@ -1168,6 +1339,9 @@ function waypointMaisProximo(){
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
       get gadgets(){return save.gadgets;},
+      get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
+      get fantasmas(){return save.fantasmas;}, get missoesLista(){return MISSOES;}, get conquistasLista(){return CONQUISTAS;},
+      get missaoAtual(){var m=missaoAtual(); return m?m.id:null;},
       get novidades(){return NOVIDADES;}, get novidadesVistas(){return novidadesVistas();}, get temNovidadeNova(){return temNovidadeNova();},
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
@@ -1180,6 +1354,7 @@ function waypointMaisProximo(){
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
+        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
