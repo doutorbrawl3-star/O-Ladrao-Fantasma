@@ -100,6 +100,27 @@
       .stat{ border:1px solid var(--line); border-radius:6px; padding:9px 6px; background:rgba(255,255,255,.03); }
       .stat .v{ font-size:19px; font-weight:800; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
       .stat .k{ font-size:10px; letter-spacing:.14em; color:var(--dim); margin-top:2px; }
+      /* ---------- Painel de progresso (save) ---------- */
+      .save-panel{ margin-top:14px; border:1px solid var(--line); border-radius:6px;
+        background:rgba(255,255,255,.03); padding:12px 14px; text-align:left; }
+      .save-head{ font-size:10px; letter-spacing:.22em; color:var(--dim); text-align:center; margin-bottom:8px; }
+      #svEmpty{ font-size:13px; color:var(--dim); line-height:1.5; text-align:center; }
+      .save-row{ display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+        font-size:13px; color:var(--dim); margin-top:4px; }
+      .save-row b{ color:var(--gold-bright); font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .save-main{ font-size:14px; color:var(--txt); }
+      .save-main b{ font-size:19px; }
+      .xp-track{ height:8px; margin-top:7px; border:1px solid var(--line); border-radius:4px;
+        background:rgba(0,0,0,.35); overflow:hidden; }
+      #svXpBar{ height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--gold-bright)); transition:width .3s; }
+      .save-stats{ display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:10px; }
+      .save-stats div{ display:flex; flex-direction:column; }
+      .save-stats b{ color:var(--txt); font-size:14px; font-variant-numeric:tabular-nums; }
+      .save-stats small{ font-size:9px; letter-spacing:.12em; color:var(--dim); margin-top:1px; }
+      #endSave{ margin-top:12px; font-size:14px; font-weight:700; color:var(--gold-bright); line-height:1.5; }
+      #endLevelUp{ display:none; margin-top:8px; padding:9px 10px; border-radius:6px;
+        background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
+        font-family:Georgia,serif; font-size:20px; font-weight:700; letter-spacing:.08em; }
       #endCard{ display:none; }
       #lootList{ text-align:left; font-size:13.5px; line-height:1.7; color:var(--txt); max-width:320px; margin:6px auto 0; }
       #lootList .val{ float:right; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
@@ -159,6 +180,22 @@
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
+        <div class="save-panel" id="svPanel">
+          <div class="save-head">PROGRESSO DO LADRÃO</div>
+          <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
+          <div id="svGrid" style="display:none">
+            <div class="save-row save-main"><span>Carteira</span><b id="svCarteira">R$ 0</b></div>
+            <div class="save-row"><span id="svNivel">Nível 1</span><span id="svXp">0 / 250 XP</span></div>
+            <div class="xp-track"><div id="svXpBar"></div></div>
+            <div class="save-stats">
+              <div><b id="svRoubos">0</b><small>ROUBOS</small></div>
+              <div><b id="svEstilo">—</b><small>MELHOR ESTILO</small></div>
+              <div><b id="svTempo">—</b><small>MELHOR TEMPO</small></div>
+              <div><b id="svJoias">0</b><small>JOIAS</small></div>
+              <div><b id="svPegos">0</b><small>PEGOS</small></div>
+            </div>
+          </div>
+        </div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <p class="dim">Se ele te vir por completo, acabou. Elegância é não ser visto.</p>
       </div>
@@ -177,6 +214,8 @@
           <div class="stat"><div class="v" id="stLoot">R$ 0</div><div class="k">BOTIM TOTAL</div></div>
           <div class="stat"><div class="v" id="stRank">—</div><div class="k">ESTILO</div></div>
         </div>
+        <div id="endSave"></div>
+        <div id="endLevelUp"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
       </div>
     </div>
@@ -474,6 +513,58 @@
     function fmtR$(v){ return 'R$ '+v.toLocaleString('pt-BR'); }
     function updateLootHUD(){ lootEl.innerHTML='BOTIM<br /><b>'+fmtR$(lootTotal)+'</b>'; }
 
+    /* ================= SAVE / PROGRESSO PERSISTENTE =================
+       O progresso do ladrão (carteira, XP, nível e recordes) fica guardado
+       no navegador, na chave versionada abaixo. Fechar e abrir o jogo
+       mantém tudo. Qualquer problema de leitura volta aos padrões zerados
+       sem nunca quebrar o jogo. */
+    var SAVE_KEY='ladraoFantasmaSaveV1';
+    var ESTILOS=['—','QUASE LÁ','ELEGANTE','FANTASMA']; /* índice = código de estilo 0..3 */
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0}; }
+    var save=savePadrao();
+    /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
+    function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
+    function carregarSave(){
+      try{
+        var bruto=localStorage.getItem(SAVE_KEY);
+        if(!bruto){ save=savePadrao(); return save; }
+        var d=JSON.parse(bruto);
+        if(!d||d.v!==1){ save=savePadrao(); return save; }
+        var campos=['carteira','xp','roubos','pegos','joias','melhorEstilo','melhorTempo'];
+        for(var i=0;i<campos.length;i++){
+          if(typeof d[campos[i]]!=='number'||!isFinite(d[campos[i]])){ save=savePadrao(); return save; }
+        }
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo};
+      }catch(e){ save=savePadrao(); }
+      return save;
+    }
+    function salvarSave(){
+      try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch(e){ /* sem localStorage: o jogo segue sem salvar */ }
+    }
+    function apagarSave(){
+      try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+      save=savePadrao(); mostrarSave(); return save;
+    }
+    /* Preenche o painel de progresso do menu inicial com o save atual. */
+    function mostrarSave(){
+      var vazio=(save.carteira===0&&save.xp===0&&save.roubos===0&&save.pegos===0);
+      var vazioEl=document.getElementById('svEmpty'), gridEl=document.getElementById('svGrid');
+      if(vazioEl)vazioEl.style.display=vazio?'block':'none';
+      if(gridEl)gridEl.style.display=vazio?'none':'block';
+      var nv=nivelDe(save.xp), prog=save.xp%250;
+      document.getElementById('svCarteira').textContent=fmtR$(save.carteira);
+      document.getElementById('svNivel').textContent='Nível '+nv;
+      document.getElementById('svXp').textContent=prog+' / 250 XP';
+      document.getElementById('svXpBar').style.width=(prog/250*100)+'%';
+      document.getElementById('svRoubos').textContent=save.roubos;
+      document.getElementById('svEstilo').textContent=ESTILOS[Math.max(0,Math.min(3,save.melhorEstilo))];
+      document.getElementById('svTempo').textContent=save.melhorTempo>0?fmt(save.melhorTempo):'—';
+      var jEl=document.getElementById('svJoias'); if(jEl)jEl.textContent=save.joias;
+      var pEl=document.getElementById('svPegos'); if(pEl)pEl.textContent=save.pegos;
+    }
+    /* Boot: carrega o progresso salvo e mostra no menu inicial. */
+    carregarSave(); mostrarSave();
+
     /* ================= INPUT ================= */
     var joyVec={x:0,y:0}, keys={};
     var joy=document.getElementById('joy'), knob=document.getElementById('joyKnob');
@@ -568,13 +659,36 @@
         document.getElementById('stRank').textContent=rank;
         var html=''; lootItems.forEach(function(it){ html+='<div>'+it.name+'<span class="val">'+fmtR$(it.value)+'</span></div>'; });
         list.innerHTML=html||'<div style="color:var(--dim)">Nada no bolso.</div>';
+        /* Vitória: o botim da noite vai para a carteira e rende XP.
+           XP = 1 por mil do botim + bônus de estilo (FANTASMA 150, ELEGANTE 80, QUASE LÁ 30). */
+        var codigoEstilo = rank==='FANTASMA' ? 3 : (rank==='ELEGANTE' ? 2 : 1);
+        var bonusEstilo = codigoEstilo===3 ? 150 : (codigoEstilo===2 ? 80 : 30);
+        var xpGanho = Math.round(lootTotal/1000)+bonusEstilo;
+        var nivelAntes = nivelDe(save.xp);
+        save.carteira+=lootTotal;
+        save.xp+=xpGanho;
+        save.roubos++;
+        var joiasDaNoite=0; sideGems.forEach(function(s){ if(s.taken)joiasDaNoite++; });
+        save.joias+=joiasDaNoite;
+        if(codigoEstilo>save.melhorEstilo)save.melhorEstilo=codigoEstilo;
+        if(save.melhorTempo===0||elapsed<save.melhorTempo)save.melhorTempo=elapsed;
+        salvarSave(); mostrarSave();
+        var nivelDepois=nivelDe(save.xp);
+        document.getElementById('endSave').textContent='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
+        var nivelEl=document.getElementById('endLevelUp');
+        if(nivelDepois>nivelAntes){ nivelEl.textContent='NOVO NÍVEL! Nível '+nivelDepois; nivelEl.style.display='block'; }
+        else nivelEl.style.display='none';
       } else {
         sfxCaught();
         document.getElementById('endSub').textContent='FIM DO TESTE';
         title.textContent='Pego em flagrante!';
-        txt.textContent=reason||'O segurança te alcançou. Um ladrão fantasma não deixa rastro — tente de novo, mais quieto.';
+        txt.textContent=(reason||'O segurança te alcançou. Um ladrão fantasma não deixa rastro — tente de novo, mais quieto.')+' E o botim da noite se perdeu: nada foi guardado na carteira.';
         document.getElementById('stRank').textContent='—';
         list.innerHTML='';
+        /* Derrota: conta como "pego" no save, mas o botim da noite se perde. */
+        save.pegos++; salvarSave(); mostrarSave();
+        document.getElementById('endSave').textContent='';
+        document.getElementById('endLevelUp').style.display='none';
       }
       document.getElementById('stTime').textContent=fmt(elapsed);
       document.getElementById('stSpots').textContent=spots;
@@ -609,7 +723,11 @@
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G,
       get state(){return state;}, get detection(){return detection;},
-      get loot(){return lootTotal;} };
+      get loot(){return lootTotal;},
+      get save(){return save;}, get nivel(){return nivelDe(save.xp);},
+      get xp(){return save.xp;}, get carteira(){return save.carteira;},
+      teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update,
+        carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave } };
     function collide(x,z,r,prevZ){
       /* walls */
       if(x<-10.7)x=-10.7; if(x>10.7)x=10.7;
