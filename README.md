@@ -161,6 +161,16 @@ A segunda fatia da Etapa C: a loja vende a **Visão de Fantasma** por **R$ 160.0
 
 A terceira fatia da Etapa C: a loja vende o **Scanner de Rondas** por **R$ 140.000** — o 9º gadget do jogo. Depois de comprado, as **rotas da patrulha aparecem desenhadas no chão do salão**: uma linha dourada fecha o circuito que cada segurança anda, com um ponto dourado em cada parada da ronda — o segundo segurança tem a rota em laranja, um pouco mais alta, para não confundir com a do primeiro onde as duas se sobrepõem. As linhas aparecem no roubo furtivo, no modo livre e já na abertura, atrás do menu — e somem no alarme, na moto e na casa. É o gadget de planejar: olhe o chão, espere o guarda passar e cruze entre um e outro, nunca na frente dele. A dica do scanner aparece uma só vez por save, no início do primeiro roubo com o gadget.
 
+## Níveis de suspeita (Operação Lenda — Etapa C)
+
+A quarta fatia da Etapa C: os seguranças agora **desconfiam de você** — e mostram isso. Cada guarda tem 3 estados, com um símbolo acima da cabeça:
+
+- **CALMO** — a patrulha de sempre, sem símbolo.
+- **DESCONFIADO** (símbolo `?` amarelo) — depois de uma investigação (barulho de vitrine ou Isca Sonora) terminar sem achar nada, o guarda volta à patrulha desconfiado por **8 segundos**: anda **30% mais devagar**, para **2,6 s** nos cantos (em vez de 1,4 s) e te vê **1,5× mais rápido**. Passado o tempo, ele relaxa. A dica aparece uma só vez por save.
+- **ALERTA** (símbolo `!` vermelho) — quando a detecção cruza **55** (o mesmo ponto do "quase visto") e um guarda está te vendo, ele larga a patrulha e **caminha até o último lugar onde te viu**, a 2,0 u/s — o medidor avisa **"ELE ESTÁ VINDO AQUI!"**. A câmera sozinha não alerta ninguém. Chegando lá, ele olha em volta por **1,8 s** e volta desconfiado por **5 s**; se perder você de vista (detecção abaixo de 25), desiste da busca e fica desconfiado por 5 s. O alarme e a noite nova zeram a suspeita.
+
+O segundo segurança do museu usa a mesma regra. Nada mudou nos valores de patrulha, detecção, preço ou XP — só o comportamento: agora o guarda lembra de você.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** (atrás do MAIS) mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão MAIS mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
