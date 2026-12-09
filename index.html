@@ -71,6 +71,8 @@
         background:rgba(18,16,8,.92); color:var(--txt); font-size:13.5px; line-height:1.45; text-align:left;
         box-shadow:0 6px 24px rgba(0,0,0,.6); opacity:0; pointer-events:none; transition:opacity .25s; }
       #dica.show{ opacity:1; pointer-events:auto; }
+      #visaoVeil{ position:fixed; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .25s; background:radial-gradient(ellipse at center, rgba(255,211,77,0) 55%, rgba(255,211,77,.14) 100%); }
+      #visaoVeil.on{ opacity:1; }
       #dica b{ color:var(--gold-bright); letter-spacing:.12em; margin-right:6px; }
       #vig{ position:fixed; inset:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .15s;
         box-shadow:inset 0 0 90px 30px rgba(255,30,30,.55); }
@@ -298,6 +300,7 @@
 
     <div id="toast"></div>
     <div id="dica"></div>
+    <div id="visaoVeil"></div>
 
     <div id="controls" style="display:none">
       <div id="joy"><div id="joyKnob"></div></div>
@@ -308,6 +311,7 @@
           <button class="gbtn" id="btnCrouch">ABAIXAR<small>anda quieto</small></button>
           <button class="gbtn" id="btnDisguise">DISFARCE<small id="btnDisguiseSub">vira funcionário</small></button>
           <button class="gbtn" id="btnIsca" style="display:none">ISCA<small>3 por noite</small></button>
+          <button class="gbtn" id="btnVisao" style="display:none">OLHO<small>ver através das paredes</small></button>
         </div>
       </div>
     </div>
@@ -324,6 +328,7 @@
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é <span id="howtoDisfarceNome">funcionário</span><br />
           <b>Isca Sonora</b> — gadget da loja (R$ 120.000): jogue uma moeda que tilinta com o botão ISCA ou a tecla Q — o segurança larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite<br />
+          <b>Visão de Fantasma</b> — gadget da loja (R$ 160.000): toque no botão OLHO ou na tecla V para enxergar os seguranças e o botim através das paredes por 6 segundos, com 12 s de recarga<br />
           <b>Câmera</b> — o cone amarelo dela também te vê; passe quando ela olhar para o outro lado<br />
           <b>Esconderijo</b> — atrás das cortinas escuras nas laterais, ninguém te vê e a suspeita some rápido; espere o segurança passar<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
@@ -350,7 +355,7 @@
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Modo livre</b> — ande pela rua à noite, sem alarme e sem guarda. Pilote a moto de verdade e entre na casa pela porta da rua<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
-          No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca
+          No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão
         </div>
         <div class="save-head" style="margin-top:14px">MAPA DA NOITE</div>
         <div id="mapaNoite">
@@ -386,7 +391,7 @@
               <div><b id="svTempo">—</b><small>MELHOR TEMPO</small></div>
               <div><b id="svJoias">0</b><small>JOIAS</small></div>
               <div><b id="svPegos">0</b><small>PEGOS</small></div>
-              <div><b id="svGadgets">0/7</b><small>GADGETS</small></div>
+              <div><b id="svGadgets">0/8</b><small>GADGETS</small></div>
               <div><b id="svMissoes">0/13</b><small>MISSÕES</small></div>
               <div><b id="svCatalogo">0/54</b><small>CATÁLOGO</small></div>
               <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
@@ -1670,6 +1675,22 @@
     iscaMoeda.visible=false; scene.add(iscaMoeda);
     var iscaAnel=new THREE.Mesh(new THREE.RingGeometry(0.2,0.35,32),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
     iscaAnel.rotation.x=-Math.PI/2; iscaAnel.visible=false; scene.add(iscaAnel);
+    /* Visão de Fantasma (ciclo 45 — OPERAÇÃO LENDA, Etapa C): marcadores
+       dourados que aparecem através das paredes enquanto a visão está ativa —
+       um octaedro sobre cada segurança, um sobre cada peça lateral ainda não
+       roubada e um maior sobre o alvo principal. MeshBasicMaterial com
+       depthTest:false (sem luz nova, sem custo de FPS): o marcador desenha por
+       cima da parede. Os marcadores são criados uma vez e só mudam de posição
+       e visibilidade no update(). */
+    var visaoMatGuarda=new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.95,depthTest:false});
+    var visaoMatBotim=new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.85,depthTest:false});
+    var visaoMarcadores=[];
+    function criarMarcadorVisao(raio,mat){ var m=new THREE.Mesh(new THREE.OctahedronGeometry(raio),mat); m.visible=false; m.renderOrder=999; scene.add(m); visaoMarcadores.push(m); return m; }
+    var visaoMarcGuarda1=criarMarcadorVisao(0.3,visaoMatGuarda);
+    var visaoMarcGuarda2=criarMarcadorVisao(0.3,visaoMatGuarda);
+    var visaoMarcAlvo=criarMarcadorVisao(0.38,visaoMatBotim);
+    var visaoMarcLaterais=[];
+    sideGems.forEach(function(s){ visaoMarcLaterais.push(criarMarcadorVisao(0.2,visaoMatBotim)); });
     var iscasRestantes=3, iscaX=0, iscaZ=0, iscaT=0, iscaBtnUltimo='';
 
     /* Police car (ciclo 22): aparece na fuga se o jogador enrolar depois do
@@ -2237,7 +2258,8 @@
       esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
       multidao:'Na multidão! Perto de um convidado dançando, você some no meio da festa — a detecção do segurança e da câmera cai pela metade.',
       cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.',
-      isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.'
+      isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.',
+      visao:'A Visão de Fantasma! Por alguns segundos você enxerga os seguranças e o botim através das paredes — planeje o caminho antes de andar.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2268,8 +2290,9 @@
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
     var chipM=document.getElementById('chipMultidao');
     var chipMoto=document.getElementById('chipMoto');
-    var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise'), btnIsca=document.getElementById('btnIsca');
+    var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise'), btnIsca=document.getElementById('btnIsca'), btnVisao=document.getElementById('btnVisao');
     var btnDescer=document.getElementById('btnDescer');
+    var visaoVeil=document.getElementById('visaoVeil');
     /* o botão DISFARCE e o "Como jogar" mostram o disfarce deste alvo (vendedor, visitante ou guia), não um funcionário genérico */
     var btnDisguiseSub=document.getElementById('btnDisguiseSub'); if(btnDisguiseSub) btnDisguiseSub.textContent='vira '+ALVO.disfarce.rotulo; var howtoDisfarceNome=document.getElementById('howtoDisfarceNome'); if(howtoDisfarceNome) howtoDisfarceNome.textContent=ALVO.disfarce.rotulo;
 
@@ -2578,7 +2601,7 @@
       document.getElementById('svTempo').textContent=save.melhorTempo>0?fmt(save.melhorTempo):'—';
       var jEl=document.getElementById('svJoias'); if(jEl)jEl.textContent=save.joias;
       var pEl=document.getElementById('svPegos'); if(pEl)pEl.textContent=save.pegos;
-      var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/7';
+      var gEl=document.getElementById('svGadgets'); if(gEl)gEl.textContent=save.gadgets.length+'/8';
       var mEl=document.getElementById('svMissoes'); if(mEl&&typeof MISSOES!=='undefined')mEl.textContent=save.missoes.length+'/'+MISSOES.length;
       var cEl=document.getElementById('svCatalogo'); if(cEl)cEl.textContent=catalogoUnicos()+'/'+itensCatalogo().length;
       var dEl=document.getElementById('svDesafios'); if(dEl)dEl.textContent=(save.desafios||[]).length+'/3';
@@ -2607,7 +2630,8 @@
       {id:'bolsaMaior',  nome:'Bolsa Maior',      preco:90000,  efeito:'Cada joia na bolsa pesa metade: só 2% de velocidade por joia, 10% com a bolsa cheia.'},
       {id:'disfarceLuxo',nome:'Disfarce de Luxo', preco:100000, efeito:'O disfarce engana até de perto: ele só desconfia colado em você.'},
       {id:'isca',        nome:'Isca Sonora',     preco:120000, efeito:'Jogue uma moeda que tilinta e atrai o segurança: ele larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite.'},
-      {id:'moto',        nome:'Moto Turbinada',   preco:150000, efeito:'Na fuga, você corre mais rápido e o segurança persegue mais devagar.'}
+      {id:'moto',        nome:'Moto Turbinada',   preco:150000, efeito:'Na fuga, você corre mais rápido e o segurança persegue mais devagar.'},
+      {id:'visao', nome:'Visão de Fantasma', preco:160000, efeito:'Toque no OLHO (ou na tecla V) para enxergar os seguranças e o botim através das paredes por 6 s — depois, 12 s de recarga.'}
     ];
     function temGadget(id){ return save.gadgets.indexOf(id)>=0; }
     function gadgetPorId(id){ for(var i=0;i<GADGETS.length;i++) if(GADGETS[i].id===id) return GADGETS[i]; return null; }
@@ -2641,7 +2665,7 @@
     function pesoBolsa(){ return 1-(temGadget('bolsaMaior')?0.02:0.04)*joiasNaBolsa(); }
     function tetoPerseguicao(){ return temGadget('moto') ? 3.9 : 4.3; }       /* Moto Turbinada: segurança persegue no máximo 3.9 */
     function alcanceVisao(){ return VIEW_DIST*(temGadget('manto') ? 0.8 : 1); } /* Manto Sombrio: cone 20% mais curto */
-    /* Abre a loja: carteira no topo e a lista dos 6 gadgets com preço e
+    /* Abre a loja: carteira no topo e a lista dos 8 gadgets com preço e
        botão (COMPRAR / FALTA R$ / ✓ COMPRADO). */
     function mostrarLoja(){
       document.getElementById('shopCarteira').textContent=fmtR$(save.carteira);
@@ -2677,6 +2701,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:45, data:'09/12', titulo:'Visão de Fantasma — o segundo gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Visão de Fantasma por R$ 160.000: durante o roubo, toque no botão OLHO (ou na tecla V) e, por 6 segundos, você enxerga os seguranças e o botim através das paredes — os marcadores dourados mostram onde está cada guarda, cada peça lateral que falta e o alvo principal. Depois, 12 segundos de recarga. Use para planejar o caminho antes de andar: a visão não engana ninguém, só mostra onde está todo mundo.'},
       {ciclo:44, data:'09/12', titulo:'Isca Sonora — o primeiro gadget da OPERAÇÃO LENDA, Etapa C', texto:'A loja de gadgets vende a Isca Sonora por R$ 120.000: durante o roubo, toque no botão ISCA (ou na tecla Q) e uma moeda dourada cai tilintando 3 passos à sua frente — o segurança mais próximo larga a patrulha e vai conferir onde ela caiu, sem desconfiar de você. São 3 iscas por noite, e o botão mostra quantas restam. Se ninguém estiver perto o bastante para ouvir, a moeda tilinta à toa — jogue perto da ronda, não no vazio. A câmera não se distrai com a isca: ela continua varrendo o salão.'},
       {ciclo:43, data:'09/12', titulo:'Modo livre — a cidade é sua esta noite (nova direção do Isaac)', texto:'O menu ganhou o botão MODO LIVRE: a rua à noite fora de um roubo — sem guarda, sem alarme, sem timer, sem botim e sem XP, e sem tocar no seu progresso. Você nasce na rua olhando para a joalheria (que fica fechada — a parede da frente é sólida), anda pela rua inteira com o joystick ou o WASD e segue pela nova calçada leste até a porta da Casa do Fantasma. Perto da moto, o botão de ação vira MONTAR NA MOTO: pilote de verdade, até o fim da rua e de volta — ninguém te persegue, a viatura não vem e a detecção nunca sobe; o segurança só faz a patrulha dele. Perto da porta da casa, o botão vira ENTRAR NA CASA: você entra na Casa do Fantasma em 3D e sai pela porta de volta para a rua livre, não para o menu. O botão SAIR DO MODO LIVRE no topo volta ao menu quando você quiser. O roubo continua exatamente igual: depois do modo livre, COMEÇAR O ROUBO começa do zero.'},
       {ciclo:42, data:'09/12', titulo:'Moto dirigível — pilote a fuga', texto:'Chegar na moto não vence o roubo na hora mais: agora você monta nela e pilota de verdade pela rua — acelere, esterçe, freie e suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto; a viatura só bloqueia a moto antes de você montar. A Moto Turbinada deixa a fuga mais rápida. A rua ganhou mais postes e a chuva cobre o passeio inteiro.'},
@@ -3059,6 +3084,7 @@
         if(e.key.toLowerCase()==='c') toggleCrouch();
         if(e.key.toLowerCase()==='f') toggleDisguise();
         if(e.key.toLowerCase()==='q') jogarIsca();
+        if(e.key.toLowerCase()==='v') ativarVisao();
         if(e.key.toLowerCase()==='e'||e.key===' ') doAction();
       }
       if(state==='casa'&&(e.key.toLowerCase()==='e'||e.key===' ')) casaAcao();
@@ -3071,6 +3097,7 @@
     bindBtn(btnCrouch,function(){ toggleCrouch(); });
     bindBtn(btnDisguise,function(){ toggleDisguise(); });
     bindBtn(btnIsca,function(){ jogarIsca(); });
+    bindBtn(btnVisao,function(){ ativarVisao(); });
     bindBtn(btnAction,function(){ if(state==='casa') casaAcao(); else if(state==='livre') livreAcao(); else doAction(); });
     bindBtn(btnDescer,function(){ descerMoto(); });
 
@@ -3210,6 +3237,42 @@ function atualizarBotaoIsca(){
   btnIsca.innerHTML='ISCA<small>'+(iscasRestantes>0?(iscasRestantes+' por noite'):'sem iscas')+'</small>';
   btnIsca.classList.toggle('locked',iscasRestantes<=0);
 }
+/* Visão de Fantasma (ciclo 45): 6 s de visão, 12 s de recarga. Só no roubo
+   furtivo (state 'sneak') e só com o gadget comprado. Ativar de novo com a
+   visão ligada ou em recarga recusa (false) sem gastar nada; o alarme e o
+   reset desligam a visão e escondem os marcadores. */
+var VISAO_DURACAO=6, VISAO_RECARGA=12, visaoT=0, visaoCd=0, visaoBtnUltimo='';
+function ativarVisao(){
+  if(state!=='sneak')return false;
+  if(!temGadget('visao'))return false;
+  if(visaoT>0)return false;
+  if(visaoCd>0){ toast('A visão ainda está recarregando — espere '+Math.ceil(visaoCd)+' s.',1800); return false; }
+  visaoT=VISAO_DURACAO;
+  mostrarDica('visao');
+  atualizarBotaoVisao();
+  return true;
+}
+function esconderMarcadoresVisao(){ for(var i=0;i<visaoMarcadores.length;i++)visaoMarcadores[i].visible=false; }
+function atualizarMarcadoresVisao(dt,t){
+  if(visaoT<=0)return;
+  var pulso=1+0.25*Math.sin(t*6);
+  visaoMarcGuarda1.position.set(G.x,2.6,G.z); visaoMarcGuarda1.visible=true; visaoMarcGuarda1.scale.set(pulso,pulso,pulso); visaoMarcGuarda1.rotation.y+=dt*2;
+  visaoMarcGuarda2.visible=!!TEM2; if(TEM2){ visaoMarcGuarda2.position.set(G2.x,2.6,G2.z); visaoMarcGuarda2.scale.set(pulso,pulso,pulso); visaoMarcGuarda2.rotation.y+=dt*2; }
+  visaoMarcAlvo.visible=!hasNecklace; if(!hasNecklace){ visaoMarcAlvo.position.set(0,3.0,-6.2); visaoMarcAlvo.scale.set(pulso,pulso,pulso); visaoMarcAlvo.rotation.y+=dt*2; }
+  for(var i=0;i<sideGems.length;i++){ var mk=visaoMarcLaterais[i]; var s=sideGems[i]; mk.visible=!s.taken; if(!s.taken){ mk.position.set(s.x,2.2,s.z); mk.scale.set(pulso,pulso,pulso); mk.rotation.y+=dt*2; } }
+}
+function atualizarBotaoVisao(){
+  var mostrar=(state==='sneak'&&temGadget('visao'));
+  var chave=mostrar?(visaoT>0?('on'+Math.ceil(visaoT)):(visaoCd>0?('cd'+Math.ceil(visaoCd)):'pronto')):'off';
+  if(chave===visaoBtnUltimo)return;
+  visaoBtnUltimo=chave;
+  if(visaoVeil)visaoVeil.classList.toggle('on',visaoT>0);
+  if(!mostrar){ btnVisao.style.display='none'; btnVisao.classList.remove('active'); btnVisao.classList.remove('locked'); return; }
+  btnVisao.style.display='';
+  if(visaoT>0){ btnVisao.innerHTML='OLHO<small>'+Math.ceil(visaoT)+'s de visão</small>'; btnVisao.classList.add('active'); btnVisao.classList.remove('locked'); }
+  else if(visaoCd>0){ btnVisao.innerHTML='OLHO<small>recarga '+Math.ceil(visaoCd)+'s</small>'; btnVisao.classList.remove('active'); btnVisao.classList.add('locked'); }
+  else{ btnVisao.innerHTML='OLHO<small>ver através das paredes</small>'; btnVisao.classList.remove('active'); btnVisao.classList.remove('locked'); }
+}
 function waypointMaisProximoDe(st,wps){
   var bi=0, bd=1e9;
   for(var i=0;i<wps.length;i++){
@@ -3264,6 +3327,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     function startAlarmPhase(){
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0;
+      visaoT=0; esconderMarcadoresVisao(); /* ciclo 45: o alarme apaga a visão — na fuga, corra */
       G.mode='patrol'; G.invScan=false; if(TEM2){ G2.mode='patrol'; G2.invScan=false; } /* o alarme vence o barulho: ele persegue, não investiga */
       objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
       objEl.classList.add('alarm');
@@ -3410,6 +3474,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(cofreWrap)cofreWrap.classList.remove('show');
       reachT=0; flinchT=0; snapT=0; /* ciclo 14: zera os temporizadores de animação */
       iscasRestantes=3; iscaT=0; iscaMoeda.visible=false; iscaAnel.visible=false; atualizarBotaoIsca(); /* ciclo 44: noite nova, 3 iscas de volta e moeda escondida */
+      visaoT=0; visaoCd=0; esconderMarcadoresVisao(); atualizarBotaoVisao(); /* ciclo 45: noite nova, visão zerada e marcadores escondidos */
       desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
@@ -3511,6 +3576,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
       get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
+      get visao(){ return {ativa:visaoT>0, restante:visaoT, recarga:visaoCd, marcadores:visaoMarcadores.filter(function(m){return m.visible;}).length, totalMarcadores:visaoMarcadores.length, veu:visaoVeil?visaoVeil.classList.contains('on'):false, profundidade:visaoMatGuarda?visaoMatGuarda.depthTest:null, guarda1:{x:visaoMarcGuarda1.position.x,z:visaoMarcGuarda1.position.z,visivel:visaoMarcGuarda1.visible}, alvo:{x:visaoMarcAlvo.position.x,z:visaoMarcAlvo.position.z,visivel:visaoMarcAlvo.visible}}; },
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
@@ -3558,6 +3624,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
+        ativarVisao:ativarVisao, atualizarBotaoVisao:atualizarBotaoVisao,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
@@ -3732,6 +3799,15 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         iscaAnel.material.opacity=0.9*(iscaT/2);
         if(iscaT<=0){ iscaMoeda.visible=false; iscaAnel.visible=false; }
       }
+      /* Visão de Fantasma (ciclo 45): o botão reflete o estado todo frame;
+         a visão dura 6 s e, ao acabar, entra em recarga de 12 s. */
+      atualizarBotaoVisao();
+      if(visaoCd>0)visaoCd=Math.max(0,visaoCd-dt);
+      if(visaoT>0){
+        visaoT=Math.max(0,visaoT-dt);
+        if(visaoT<=0){ visaoCd=VISAO_RECARGA; esconderMarcadoresVisao(); }
+      }
+      atualizarMarcadoresVisao(dt,t);
       /* Chuva e relâmpago (ciclo 25): caem em todo estado — menu, roubo,
          fuga e fim de roubo. O clarão soma na luz hemisférica existente;
          o som da chuva fica mais alto na rua e abafado dentro da loja. */
