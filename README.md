@@ -133,9 +133,13 @@ Cada alvo agora é um **capítulo** da campanha: **Capítulo 1 — O Recado do S
 
 O jogo é instalável: no Chrome do celular, abra a página do GitHub Pages, toque no menu e em **"Instalar app"** — o jogo ganha o ícone da cartola com o rubi na tela inicial, abre em tela cheia com uma tela de abertura dourada e funciona até sem internet, porque o jogo fica guardado no aparelho (service worker com cache). O ícone foi desenhado para o jogo: céu noturno, lua dourada, a cartola preta do ladrão com faixa dourada e o rubi do Colar de Rubi. Nada no roubo muda por instalar: é o mesmo jogo, só mais perto da mão. A cada publicação nova, a versão do service worker sobe para o celular trocar o jogo guardado pelo novo.
 
+## Menu simples (nova direção)
+
+O menu inicial mostra só o essencial: o **Mapa da Noite** (onde você escolhe o alvo), o **MODO DESAFIO**, o botão **COMEÇAR O ROUBO** e o botão **☰ MAIS**. A **LOJA DE GADGETS**, as **NOVIDADES**, as **MISSÕES**, os **CAPÍTULOS** e o **CATÁLOGO DO BOTIM** continuam lá, atrás do MAIS — um toque abre, outro fecha — e o guia **COMO JOGAR** também fica fechado até você abrir. Nada sumiu, só saiu do caminho: o menu deixou de ser o lugar onde o jogo acontece. O selo dourado **NOVO** aparece no botão MAIS quando há uma novidade que você ainda não viu, e some junto com o selo da NOVIDADES ao abrir o painel. É a primeira fatia da nova direção — a Casa do Fantasma em 3D e a moto dirigível são os próximos passos.
+
 ## Novidades
 
-No menu inicial, o botão **NOVIDADES** mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
+No menu inicial, o botão **NOVIDADES** (atrás do MAIS) mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão MAIS mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some.
 
 ## Jogar
 
