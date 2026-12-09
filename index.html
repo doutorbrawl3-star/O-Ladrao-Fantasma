@@ -292,6 +292,7 @@
           <b>Cliente misterioso</b> — a partir de Promissor, um recado te espera na Casa do Fantasma: o Sr. Corvo quer o Colar de Rubi do jeito dele — aceite o contrato e ganhe um bônus se cumprir.<br />
           <b>Capítulos</b> — cada alvo é um capítulo da campanha: roube a peça principal e cumpra os objetivos de cada um — vencer como Fantasma sem ser quase visto, levar as 5 peças laterais numa só noite e fugir em menos de 90 segundos. Veja o progresso no botão CAPÍTULOS.<br />
           <b>Quadro de Investigação</b> — na Casa do Fantasma: o Sr. Corvo, a aliada Mara, o rival Raposa e o Detetive Duarte — o que cada um sabe de você muda conforme você rouba.<br />
+          <b>Mansão do Colecionador</b> — a primeira grande operação: dois seguranças em patrulhas cruzadas e o Ovo Fabergé de R$ 800.000. Destrava no Nível 4 de ladrão.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
@@ -310,9 +311,9 @@
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
         <button class="big-btn ghost" id="btnShop">LOJA DE GADGETS</button>
         <button class="big-btn ghost" id="btnNews">NOVIDADES <span id="newsBadge" class="news-badge">NOVO</span></button>
-        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/7</span></button>
-        <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/12</span></button>
-        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/18</span></button>
+        <button class="big-btn ghost" id="btnMissoes">MISSÕES <span id="missoesBadge" class="news-badge">0/8</span></button>
+        <button class="big-btn ghost" id="btnCapitulos">CAPÍTULOS <span id="capitulosBadge" class="news-badge">0/16</span></button>
+        <button class="big-btn ghost" id="btnCatalogo">CATÁLOGO DO BOTIM <span id="catalogoBadge" class="news-badge">0/24</span></button>
         <div class="save-panel" id="svPanel">
           <div class="save-head">PROGRESSO DO LADRÃO</div>
           <div id="svEmpty">Primeiro roubo — carteira vazia. O botim fica guardado aqui.</div>
@@ -401,7 +402,7 @@
       </div>
     </div>
 
-    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/18</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="catalogoCard"><div class="card"><div class="sub">TUDO QUE O FANTASMA JÁ LEVOU</div><h2>Catálogo do Botim</h2><div class="rule"></div><div class="save-row save-main"><span>Peças únicas</span><b id="catalogoResumo">0/24</b></div><div class="save-row"><span>Total roubado</span><b id="catalogoTotal">R$ 0</b></div><div class="save-head" style="margin-top:14px">JOALHERIA LUAR</div><div id="catalogoJoalheria"></div><div class="save-head" style="margin-top:14px">GALERIA AURORA</div><div id="catalogoGaleria"></div><div class="save-head" style="margin-top:14px">MUSEU NOCTIS</div><div id="catalogoMuseu"></div><div class="save-head" style="margin-top:14px">MANSÃO DO COLECIONADOR</div><div id="catalogoMansao"></div><button class="big-btn ghost" id="btnCatalogoBack">VOLTAR</button></div></div>
 
     <div class="card-veil" id="casaCard">
       <div class="card">
@@ -550,14 +551,17 @@
     }
 
     /* ================= ALVOS (ciclo 7: segundo alvo, Galeria Aurora;
-       ciclo 10: terceiro alvo, Museu Noctis) ==========================
-       O jogo tem três alvos jogáveis no mesmo casco (mesma rua, mesma porta,
-       mesma moto, mesmas regras): a Joalheria Luar, a Galeria Aurora e o
-       Museu Noctis. Cada alvo tem placa, cores, itens laterais, alvo
+       ciclo 10: terceiro alvo, Museu Noctis; ciclo 34: quarto alvo,
+       Mansão do Colecionador — OPERAÇÃO LENDA, Etapa B) =================
+       O jogo tem quatro alvos jogáveis no mesmo casco (mesma rua, mesma porta,
+       mesma moto, mesmas regras): a Joalheria Luar, a Galeria Aurora, o
+       Museu Noctis e a Mansão do Colecionador. Cada alvo tem placa, cores, itens laterais, alvo
        principal, patrulha, textos e disfarce próprios. A galeria destrava no Nível 2
        de ladrão e paga mais: o roubo completo dela vale R$ 750.000 contra
        R$ 485.000 da joalheria. O museu destrava no Nível 3 e paga ainda
-       mais: o roubo completo dele vale R$ 1.050.000.
+       mais: o roubo completo dele vale R$ 1.050.000. A mansão destrava no
+       Nível 4 e paga o maior botim de todos: o roubo completo dela vale
+       R$ 1.300.000.
        O alvo escolhido fica na chave ladraoFantasmaAlvo e o mundo é montado
        a partir dele no boot — trocar de alvo recarrega a página.
        Ciclo 27: cada alvo tem mapa:{x,y} (posição em % no Mapa da Noite do menu); a Casa do Fantasma aparece no mapa como base — tocar nela abre o catálogo (o botim guardado em casa). */
@@ -628,6 +632,29 @@
           {id:'manuscrito',tipo:'vitrine',forma:'livro',cor:0xc9a86a,nome:'Manuscrito Iluminado',valor:80000,x:5.5,z:3.2},
           {id:'elmo-bronze',tipo:'vitrine',forma:'elmo',cor:0xb08d3f,nome:'Elmo de Bronze',valor:95000,x:0,z:1.2}
         ]
+      },
+      mansao:{
+        id:'mansao', nome:'Mansão do Colecionador', placa:'M A N S Ã O   D O   C O L E C I O N A D O R', placaFonte:40,
+        parede:0x2e1620, parede2:0x381c28, piso:'#191014', nivelMin:4, escondZ:-1.5, mapa:{x:82,y:62}, sigla:'C',
+        /* Mordomo — engana de longe quase como o guia (0.05), mas de perto o mordomo de verdade é conhecido (0.42); parado, quase some (×0.8). */
+        disfarce:{nome:'Mordomo', rotulo:'mordomo', terno:0x33302a, avental:false, gravata:true, longe:0.05, perto:0.42, pertoLuxo:0.16, parado:0.8},
+        alvo:{id:'ovo-faberge',nome:'Ovo Fabergé', valor:800000, tipo:'ovo', acao:'PEGAR O OVO', luz:0xffb347},
+        objetivo:'Entre, pegue o <b>Ovo Fabergé</b> e suma sem ser visto.',
+        intro:'Noite fechada. Uma mansão, dois seguranças, e o <b>Ovo Fabergé</b> esperando no fundo do salão. Entre, pegue — e quando o alarme tocar, corra até a moto.',
+        dicaInicio:'A mansão tem dois seguranças em patrulhas cruzadas — um no retângulo do salão e outro numa volta interna entre as vitrines. O ovo fica no fundo do salão, atrás das vitrines.',
+        textoVitoria:'Você sumiu na noite com o Ovo Fabergé. O colecionador só vai perceber de manhã.',
+        guarda:[-7,-4],
+        guarda2:[3.5,2.5],
+        waypoints:[[-7,-4],[7,-4],[7,3],[-7,3]],
+        waypoints2:[[3.5,2.5],[-3.5,2.5],[-3.5,-2.5],[3.5,-2.5]],
+        quadrosDecor:[[-6.5,-7.95,0],[6.5,-7.95,0]],
+        itens:[
+          {id:'relogio-bolso',tipo:'vitrine',forma:'relogio',cor:0xffd23f,nome:'Relógio de Bolso de Ouro',valor:110000,x:-5.5,z:-1.5},
+          {id:'broche-esmeralda',tipo:'vitrine',forma:'broche',cor:0x2fe08a,nome:'Broche de Esmeralda',valor:95000,x:5.5,z:-1.5},
+          {id:'anel-diamante',tipo:'vitrine',forma:'anel',cor:0xd8ecff,nome:'Anel de Diamante',valor:120000,x:-5.5,z:3.2},
+          {id:'estatueta-jade',tipo:'vitrine',forma:'busto',cor:0x4da66a,nome:'Estatueta de Jade',valor:90000,x:5.5,z:3.2},
+          {id:'caixa-musica',tipo:'vitrine',forma:'caixa',cor:0xd8b45a,nome:'Caixa de Música',valor:85000,x:0,z:1.2}
+        ]
       }
     };
     var ALVO_KEY='ladraoFantasmaAlvo';
@@ -668,7 +695,7 @@
         var capFicha=capituloDe(id);
         info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div><div class="g-preco">'+(desbloq?(id===ALVO.id?'✓ SELECIONADO':'Toque para escolher'):'Nível '+a.nivelMin+' de ladrão')+'</div>';
         row.appendChild(info);
-        var mk=document.createElement('div'); mk.className='mapa-marcador'; mk.textContent=a.nome.charAt(0); row.appendChild(mk);
+        var mk=document.createElement('div'); mk.className='mapa-marcador'; mk.textContent=a.sigla||a.nome.charAt(0); row.appendChild(mk);
         row.addEventListener('click',function(){ selecionarAlvo(id); });
         lista.appendChild(row);
       });
@@ -941,6 +968,16 @@
         pedra(new THREE.CylinderGeometry(0.21,0.23,0.05,18),0,0,0);
         pedra(new THREE.BoxGeometry(0.05,0.16,0.03),0,-0.06,0.19);
         pedra(new THREE.BoxGeometry(0.05,0.1,0.3),0,0.24,0);
+      } else if(forma==='broche'){ /* broche: aro oval achatado + gema central + alfinete de latão */
+        var aroB=pedra(new THREE.TorusGeometry(0.2,0.05,12,28),0,0,0); aroB.scale.set(1.25,1,0.55);
+        pedra(new THREE.OctahedronGeometry(0.11),0,0,0.07);
+        var alfinete=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.42,8),std(0xa8823c,0.3,1));
+        alfinete.rotation.z=Math.PI/2; alfinete.position.set(0,-0.02,-0.07); alfinete.castShadow=true; gema.add(alfinete);
+      } else if(forma==='caixa'){ /* caixa de música: caixa dourada + tampa entreaberta + manivela de latão */
+        pedra(new THREE.BoxGeometry(0.36,0.16,0.26),0,-0.04,0);
+        var tampaC=pedra(new THREE.BoxGeometry(0.36,0.04,0.26),0,0.09,-0.05); tampaC.rotation.x=-0.5;
+        var manivela=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.12,8),std(0xa8823c,0.3,1));
+        manivela.rotation.z=Math.PI/2; manivela.position.set(0.24,-0.02,0); manivela.castShadow=true; gema.add(manivela);
       } else { /* drusa de ametista: 3 cristais de alturas diferentes */
         var c1=pedra(new THREE.OctahedronGeometry(0.17),-0.12,0.08,0.02); c1.scale.set(1,1.5,1); c1.rotation.z=0.18;
         var c2=pedra(new THREE.OctahedronGeometry(0.13),0.1,0.05,-0.05); c2.scale.set(1,1.6,1); c2.rotation.z=-0.22;
@@ -979,6 +1016,14 @@
       else if(forma==='elmo'){ /* coluna de latão + disco sob o elmo */
         cyl(0.08,0.12,0.3,brassMat,0,1.07,0,g,14);
         cyl(0.24,0.24,0.05,brassMat,0,1.25,0,g,20);
+      }
+      else if(forma==='broche'){ /* base escura + pino de latão (como o anel) */
+        box(0.4,0.1,0.26,std(0x1a1420,0.7,0),0,0.98,0,g);
+        cyl(0.04,0.05,0.12,brassMat,0,1.08,0,g,10);
+      }
+      else if(forma==='caixa'){ /* coluna de latão + almofada de veludo vinho (como o relógio) */
+        cyl(0.07,0.1,0.24,brassMat,0,1.04,0,g,12);
+        box(0.46,0.07,0.36,std(0x5b1f2e,0.95,0),0,1.19,0,g);
       }
       else { /* drusa: base de rocha escura */
         var rocha=new THREE.Mesh(new THREE.DodecahedronGeometry(0.3),std(0x2a2a33,0.9,0));
@@ -1046,6 +1091,18 @@
         var angS=(si+1)/4*Math.PI*2;
         var saf=new THREE.Mesh(new THREE.OctahedronGeometry(0.05),std(0x3f8cff,0.1,0.2,0x3f8cff,1.2));
         saf.position.set(Math.sin(angS)*0.36,0,Math.cos(angS)*0.36); necklace.add(saf);
+      }
+    } else if(ALVO.alvo.tipo==='ovo'){
+      var ouroO=std(0xd8b45a,0.25,1);
+      var corpoO=new THREE.Mesh(new THREE.SphereGeometry(0.26,20,16),ouroO); corpoO.scale.set(1,1.35,1); corpoO.castShadow=true; necklace.add(corpoO);
+      var faixaO=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.028,10,36),ouroO); faixaO.rotation.x=Math.PI/2; faixaO.position.set(0,0,0); faixaO.castShadow=true; necklace.add(faixaO);
+      ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.09),std(0xff2040,0.1,0.2,0xff2040,1.4));
+      ruby.position.set(0,0.42,0); necklace.add(ruby);
+      for(var gi=0;gi<4;gi++){ /* 4 geminhas ao redor da faixa: esmeralda e safira alternadas */
+        var angG=gi/4*Math.PI*2+Math.PI/4;
+        var corG=gi%2===0?0x2fe08a:0x3f8cff;
+        var gemO=new THREE.Mesh(new THREE.OctahedronGeometry(0.045),std(corG,0.1,0.2,corG,1.2));
+        gemO.position.set(Math.sin(angG)*0.27,0,Math.cos(angG)*0.27); necklace.add(gemO);
       }
     } else {
       var chain=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.045,12,40),std(0xd8b45a,0.22,1));
@@ -1477,11 +1534,13 @@
         {id:'duarte',nome:'Detetive Duarte',papel:'ANTAGONISTA',desc:'O detetive que caça o Fantasma desde o primeiro roubo.',status:duarteStatus,bloqueado:false}
       ];
     }
-    /* ================= CAPÍTULOS DA CAMPANHA (OPERAÇÃO LENDA, Etapa A4) =================
-       Cada um dos 3 alvos vira um capítulo da campanha: Capítulo 1, O
+    /* ================= CAPÍTULOS DA CAMPANHA (OPERAÇÃO LENDA, Etapa A4;
+       ciclo 34: Capítulo 4, Etapa B) =================
+       Cada um dos 4 alvos vira um capítulo da campanha: Capítulo 1, O
        Recado do Sr. Corvo, na Joalheria Luar; Capítulo 2, A Máscara da
        Aurora, na Galeria Aurora; Capítulo 3, A Coroa Imperial, no Museu
-       Noctis. Cada capítulo tem 4 objetivos: o principal (roubar a peça
+       Noctis; Capítulo 4, A Mansão do Colecionador, na Mansão do
+       Colecionador. Cada capítulo tem 4 objetivos: o principal (roubar a peça
        principal do alvo) e três secundários — vencer como Fantasma sem
        ser quase visto nenhuma vez, levar as 5 peças laterais numa só
        noite e fugir em menos de 90 segundos. O progresso é por alvo e
@@ -1491,11 +1550,12 @@
     var CAPITULOS=[
       {alvo:'joalheria', n:1, titulo:'O Recado do Sr. Corvo', historia:'Um cliente misterioso ouviu falar do Fantasma — e quer o Colar de Rubi da Joalheria Luar para provar que as histórias são verdade.', principalTxt:'Roubar o Colar de Rubi', lateralPlural:'joias laterais'},
       {alvo:'galeria', n:2, titulo:'A Máscara da Aurora', historia:'A fama do Fantasma chegou à Galeria Aurora: a Máscara de Ouro espera no fundo do salão, e a cidade já sussurra o seu nome.', principalTxt:'Roubar a Máscara de Ouro', lateralPlural:'obras'},
-      {alvo:'museu', n:3, titulo:'A Coroa Imperial', historia:'O golpe final da campanha: a Coroa Imperial, a peça mais vigiada do Museu Noctis — dois seguranças e o botim mais alto da cidade.', principalTxt:'Roubar a Coroa Imperial', lateralPlural:'peças'}
+      {alvo:'museu', n:3, titulo:'A Coroa Imperial', historia:'O golpe final da campanha: a Coroa Imperial, a peça mais vigiada do Museu Noctis — dois seguranças e o botim mais alto da cidade.', principalTxt:'Roubar a Coroa Imperial', lateralPlural:'peças'},
+      {alvo:'mansao', n:4, titulo:'A Mansão do Colecionador', historia:'A primeira grande operação: a mansão do colecionador mais rico da cidade guarda o Ovo Fabergé — dois seguranças, uma volta interna e o botim mais alto até agora.', principalTxt:'Roubar o Ovo Fabergé', lateralPlural:'peças da coleção'}
     ];
     function capituloDe(alvoId){ for(var i=0;i<CAPITULOS.length;i++) if(CAPITULOS[i].alvo===alvoId) return CAPITULOS[i]; return null; }
     function capituloVazio(){ return {vitorias:0,principal:false,fantasma:false,limpa:false,relampago:false}; }
-    function capitulosPadrao(){ return {joalheria:capituloVazio(),galeria:capituloVazio(),museu:capituloVazio()}; }
+    function capitulosPadrao(){ return {joalheria:capituloVazio(),galeria:capituloVazio(),museu:capituloVazio(),mansao:capituloVazio()}; }
     /* Higieniza um capítulo salvo: vitorias vira inteiro >= 0 e os
        objetivos só valem se forem booleanos de verdade; qualquer outra
        coisa volta ao padrão daquele campo, sem perder o resto do save. */
@@ -1510,7 +1570,7 @@
     function sanitizarCapitulos(d){
       var out=capitulosPadrao();
       if(d&&typeof d==='object'&&!Array.isArray(d)){
-        ['joalheria','galeria','museu'].forEach(function(id){ out[id]=sanitizarCapitulo(d[id]); });
+        ['joalheria','galeria','museu','mansao'].forEach(function(id){ out[id]=sanitizarCapitulo(d[id]); });
       }
       return out;
     }
@@ -1521,7 +1581,7 @@
     function capitulosTotal(){ var t=0; CAPITULOS.forEach(function(c){ t+=capituloFeitos(c.alvo); }); return t; }
     function atualizarBadgeCapitulos(){
       var b=document.getElementById('capitulosBadge');
-      if(b)b.textContent=capitulosTotal()+'/12';
+      if(b)b.textContent=capitulosTotal()+'/'+(CAPITULOS.length*4);
     }
     /* Card CAPÍTULOS do menu: os 3 capítulos com título, história curta,
        os 4 objetivos com ✓/○, o progresso x/4 e a trava por nível dos
@@ -1775,6 +1835,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:34, data:'09/12', titulo:'Mansão do Colecionador — a primeira grande operação (OPERAÇÃO LENDA, Etapa B)', texto:'Novo alvo no menu: a Mansão do Colecionador, com 2 seguranças em patrulhas cruzadas (um no retângulo do salão, outro numa volta interna entre as vitrines) e o Ovo Fabergé de R$ 800.000, com 5 peças da coleção em vitrine (Relógio de Bolso de Ouro, Broche de Esmeralda, Anel de Diamante, Estatueta de Jade e Caixa de Música). Destrava no Nível 4 de ladrão. O roubo completo vale R$ 1.300.000. O disfarce lá dentro é de Mordomo, a 8ª missão é O Ovo Fabergé e o Capítulo 4 acompanha seus objetivos. O catálogo agora tem 24 peças.'},
       {ciclo:33, data:'09/12', titulo:'Capítulos — cada alvo é um capítulo (OPERAÇÃO LENDA, Etapa A4)', texto:'A campanha ganhou estrutura: cada alvo agora é um capítulo — Capítulo 1, O Recado do Sr. Corvo, na Joalheria Luar (roubar o Colar de Rubi); Capítulo 2, A Máscara da Aurora, na Galeria Aurora (roubar a Máscara de Ouro); e Capítulo 3, A Coroa Imperial, no Museu Noctis (roubar a Coroa Imperial). Cada capítulo tem 4 objetivos: o principal, roubar a peça principal do alvo, e três secundários — vencer como Fantasma sem ser quase visto nenhuma vez, levar as 5 peças laterais numa só noite (joias na joalheria, obras na galeria, peças no museu) e fugir em menos de 90 segundos. O novo botão CAPÍTULOS no menu mostra o progresso de cada capítulo (n/12 no total), as fichas do Mapa da Noite indicam o capítulo de cada alvo e a tela de fim de roubo mostra quantos objetivos do capítulo você já cumpriu. Nenhuma regra, valor ou recompensa mudou — os capítulos só registram o que você já faz.'},
       {ciclo:32, data:'09/12', titulo:'Quadro de Investigação — OPERAÇÃO LENDA, Etapa A3', texto:'A campanha ganhou rostos: na Casa do Fantasma, o Quadro de Investigação mostra quem é quem na cidade — o Sr. Corvo, o cliente misterioso; Mara, a Olheira, sua aliada; O Raposa, o rival que rouba os mesmos alvos; e o Detetive Duarte, que caça o Fantasma. O que cada um sabe de você muda conforme você rouba: o Corvo destrava em Promissor, o Raposa aparece em Conhecido e o detetive fica mais perto conforme o calor da polícia sobe.'},
       {ciclo:31, data:'09/12', titulo:'Capítulo 1 — O Recado do Sr. Corvo', texto:'Começou a história: a partir de Promissor, um cliente misterioso deixa um recado na Casa do Fantasma. O Sr. Corvo quer o Colar de Rubi da Joalheria Luar — do jeito dele. Escolha DISCRETO (só o Colar, +R$ 75.000 e +150 XP) ou OUSADO (Colar + 3 joias laterais, +R$ 50.000 e +100 XP). Cumpra o contrato na joalheria e o bônus é seu; se não cumprir, o recado continua valendo na próxima noite.'},
@@ -1847,7 +1908,7 @@
     atualizarBadgeNovidades();
 
     /* ================= MISSÕES E CONQUISTAS =================
-       Trabalho fixo do Fantasma: 7 missões em ordem (só a atual pode
+       Trabalho fixo do Fantasma: 8 missões em ordem (só a atual pode
        completar, uma por roubo) e 5 conquistas de longo prazo (várias
        podem completar de uma vez). Cada uma paga R$ e XP uma única vez:
        o id feito fica no save e nunca é pago de novo. Nada aqui muda o
@@ -1859,7 +1920,8 @@
       {id:'limpa-tudo', nome:'Limpa Tudo', desc:'Leve as 5 joias laterais num só roubo.', recompensa:40000, xp:100},
       {id:'fuga-relampago', nome:'Fuga Relâmpago', desc:'Vença um roubo em menos de 90 segundos.', recompensa:40000, xp:100},
       {id:'grande-golpe', nome:'Grande Golpe', desc:'Complete um roubo na Galeria Aurora.', recompensa:60000, xp:150},
-      {id:'coroa-imperial', nome:'Coroa Imperial', desc:'Complete um roubo no Museu Noctis.', recompensa:80000, xp:200}
+      {id:'coroa-imperial', nome:'Coroa Imperial', desc:'Complete um roubo no Museu Noctis.', recompensa:80000, xp:200},
+      {id:'ovo-faberge', nome:'O Ovo Fabergé', desc:'Complete um roubo na Mansão do Colecionador.', recompensa:100000, xp:250}
     ];
     function condicaoMissao(id,r){
       if(id==='primeiro-passo') return true;
@@ -1869,6 +1931,7 @@
       if(id==='fuga-relampago') return r.tempo<90;
       if(id==='grande-golpe') return r.alvo==='galeria';
       if(id==='coroa-imperial') return r.alvo==='museu';
+      if(id==='ovo-faberge') return r.alvo==='mansao';
       return false;
     }
     var CONQUISTAS=[
@@ -1975,7 +2038,7 @@
     function catalogoTotalRoubado(){ var t=0; Object.keys(save.catalogo).forEach(function(id){ t+=save.catalogo[id].total||0; }); return t; }
     function registrarNoCatalogo(estilo){ lootItems.forEach(function(it){ if(!it.id)return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; e.n++; e.total+=it.value; if(estilo>e.estilo)e.estilo=estilo; save.catalogo[it.id]=e; }); }
     function atualizarBadgeCatalogo(){ var b=document.getElementById('catalogoBadge'); if(b)b.textContent=catalogoUnicos()+'/'+itensCatalogo().length; }
-    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
+    function mostrarCatalogo(){ var resumo=document.getElementById('catalogoResumo'); if(resumo)resumo.textContent=catalogoUnicos()+'/'+itensCatalogo().length; var totalEl=document.getElementById('catalogoTotal'); if(totalEl)totalEl.textContent=fmtR$(catalogoTotalRoubado()); [['catalogoJoalheria','Joalheria Luar'],['catalogoGaleria','Galeria Aurora'],['catalogoMuseu','Museu Noctis'],['catalogoMansao','Mansão do Colecionador']].forEach(function(par){ var lista=document.getElementById(par[0]); if(!lista)return; lista.innerHTML=''; itensCatalogo().forEach(function(it){ if(it.alvo!==par[1])return; var e=save.catalogo[it.id]||{n:0,total:0,estilo:0}; var row=document.createElement('div'); row.className='missao'+(e.n===0?' travada':''); row.innerHTML='<div class="g-info"><div class="g-name">'+it.nome+'</div><div class="g-efeito">'+(e.n===0?'Valor: '+fmtR$(it.valor)+' · Ainda não roubado':'Valor: '+fmtR$(it.valor)+' · ×'+e.n+' · Total: '+fmtR$(e.total))+'</div></div><div class="missao-tag">'+(e.n===0?'NÃO ROUBADO':ESTILOS[e.estilo])+'</div>'; lista.appendChild(row); }); }); document.getElementById('startCard').style.display='none'; document.getElementById('casaCard').style.display='none'; document.getElementById('catalogoCard').style.display='flex'; }
     function fecharCatalogo(){ document.getElementById('catalogoCard').style.display='none'; document.getElementById('startCard').style.display='flex'; }
     /* ================= CASA DO FANTASMA (ciclo 28) =================
        A casa vira base de verdade: tocar nela no Mapa da Noite abre este
