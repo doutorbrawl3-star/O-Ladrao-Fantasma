@@ -14,6 +14,10 @@ Você é um ladrão de cartola numa joalheria à noite. O segurança patrulha a 
 
 No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes você quase foi visto e a sua classificação de estilo (Fantasma ou Elegante). Se for pego, dá para tentar de novo.
 
+## Progresso salvo
+
+O jogo guarda o progresso no navegador: a carteira (R$ dos roubos concluídos), o XP e o nível de ladrão (1 nível a cada 250 XP), quantos roubos você completou, quantas vezes foi pego e os recordes de estilo e tempo. Tudo aparece no menu inicial. Se for pego no meio do roubo, o botim daquela noite se perde — só o que já estava guardado fica.
+
 ## Jogar
 
 Abra o `index.html` no navegador, ou jogue pela página publicada no GitHub Pages.
