@@ -135,6 +135,7 @@
       .save-stats small{ font-size:9px; letter-spacing:.12em; color:var(--dim); margin-top:1px; }
       #endSave{ margin-top:12px; font-size:14px; font-weight:700; color:var(--gold-bright); line-height:1.5; }
       #endCalor{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
+      #endReputacao{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
       #endLevelUp{ display:none; margin-top:8px; padding:9px 10px; border-radius:6px;
         background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
         font-family:Georgia,serif; font-size:20px; font-weight:700; letter-spacing:.08em; }
@@ -280,6 +281,7 @@
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
+          <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Mapa da Noite</b> — toque num local do mapa para escolher onde roubar; a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para ver o plano do roubo antes de sair: a patrulha, as joias, a câmera e os esconderijos<br />
@@ -292,6 +294,7 @@
           <button id="casaPin" type="button"><span class="casa-ico"></span><div class="g-name">Casa do Fantasma</div><div class="g-efeito" id="casaInfo">Seu esconderijo</div></button>
         </div>
         <div id="mapaLegenda">Toque num local do mapa para escolher onde roubar. A Casa do Fantasma é onde o botim fica guardado — toque nela para ver o plano do roubo e as peças roubadas.</div>
+        <div id="mapaReputacao" class="save-row save-main" style="margin-top:8px"><span>👤 Reputação</span><b id="mapaReputacaoTxt">DESCONHECIDO · 0 pts</b></div>
         <div class="save-head" style="margin-top:14px">MODO DESAFIO</div>
         <div id="desafioList"></div>
         <button class="big-btn" id="btnStart">COMEÇAR O ROUBO</button>
@@ -317,6 +320,7 @@
               <div><b id="svCatalogo">0/12</b><small>CATÁLOGO</small></div>
               <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
               <div><b id="svCalor">☆☆☆</b><small>CALOR</small></div>
+              <div><b id="svReputacao">DESCONHECIDO</b><small>REPUTAÇÃO</small></div>
             </div>
             <button class="big-btn ghost" id="btnSuborno" style="margin-top:10px">PAGAR SUBORNO · R$ 0</button>
           </div>
@@ -341,6 +345,7 @@
         <div id="endSave"></div>
         <div id="endCalor"></div>
         <div id="endLevelUp"></div>
+        <div id="endReputacao"></div>
         <div id="endMissoes"></div>
         <div id="endDesafio"></div>
         <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
@@ -377,6 +382,8 @@
         <div id="missaoList"></div>
         <div class="save-head" style="margin-top:14px">CONQUISTAS</div>
         <div id="conquistaList"></div>
+        <div class="save-head" style="margin-top:14px">CLIENTE MISTERIOSO</div>
+        <div id="clienteRow" class="save-row"><span>Um cliente misterioso vai te procurar</span><b id="clienteTxt">🔒 Promissor</b></div>
         <button class="big-btn ghost" id="btnMissoesBack">VOLTAR</button>
       </div>
     </div>
@@ -1372,13 +1379,19 @@
     function estrelasCalor(){ var c=save.calor||0; return '★'.repeat(c)+'☆'.repeat(CALOR_MAX-c); }
     function multPatrulhaCalor(){ return 1+0.08*(save.calor||0); }
     function multDeteccaoCalor(){ return 1+0.10*(save.calor||0); }
+    var REPUTACAO_NIVEIS=[{nome:'Desconhecido',min:0},{nome:'Promissor',min:3},{nome:'Conhecido',min:6},{nome:'Famoso',min:12},{nome:'Lendário',min:20}];
+    function pontosReputacaoPorEstilo(codigoEstilo){ return codigoEstilo===3?3:(codigoEstilo===2?2:1); }
+    function reputacaoDe(pontos){ pontos=Math.max(0,Math.floor(+pontos||0)); var tier=0; for(var i=0;i<REPUTACAO_NIVEIS.length;i++){ if(pontos>=REPUTACAO_NIVEIS[i].min)tier=i; } var atual=REPUTACAO_NIVEIS[tier], prox=REPUTACAO_NIVEIS[tier+1]||null; return {tier:tier,nome:atual.nome,pontos:pontos,min:atual.min,proxMin:prox?prox.min:null,proxNome:prox?prox.nome:null,faltam:prox?(prox.min-pontos):0}; }
+    function reputacaoAtual(){ return reputacaoDe(save.reputacao||0); }
+    function clienteDisponivel(){ return reputacaoAtual().tier>=1; }
+    function textoReputacao(){ var r=reputacaoAtual(); return r.nome.toUpperCase()+' · '+r.pontos+' pts'+(r.proxMin!==null?(' · faltam '+r.faltam+' para '+r.proxNome):' · no topo'); }
     function custoSuborno(){ return 30000*(save.calor||0); }
     function pagarSuborno(){
       if(!(save.calor>0)) return false;
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -1396,6 +1409,8 @@
            0..3 sem perder o resto do save. */
         if(typeof d.calor!=='number'||!isFinite(d.calor))d.calor=0;
         d.calor=Math.max(0,Math.min(CALOR_MAX,Math.floor(d.calor)));
+        if(typeof d.reputacao!=='number'||!isFinite(d.reputacao))d.reputacao=0;
+        d.reputacao=Math.max(0,Math.floor(d.reputacao));
         var campos=['carteira','xp','roubos','pegos','joias','melhorEstilo','melhorTempo','fantasmas'];
         for(var i=0;i<campos.length;i++){
           if(typeof d[campos[i]]!=='number'||!isFinite(d[campos[i]])){ save=savePadrao(); return save; }
@@ -1453,7 +1468,7 @@
             }
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -1485,6 +1500,8 @@
       var cEl=document.getElementById('svCatalogo'); if(cEl)cEl.textContent=catalogoUnicos()+'/'+itensCatalogo().length;
       var dEl=document.getElementById('svDesafios'); if(dEl)dEl.textContent=(save.desafios||[]).length+'/3';
       var calEl=document.getElementById('svCalor'); if(calEl)calEl.textContent=estrelasCalor();
+      var repEl2=document.getElementById('svReputacao'); if(repEl2)repEl2.textContent=reputacaoAtual().nome.toUpperCase();
+      var mapaRep=document.getElementById('mapaReputacaoTxt'); if(mapaRep)mapaRep.textContent=textoReputacao();
       var subEl=document.getElementById('btnSuborno');
       if(subEl)subEl.textContent=save.calor>0?('PAGAR SUBORNO · '+fmtR$(custoSuborno())+' (−1 ★)'):'SEM CALOR — NADA A PAGAR';
       atualizarBadgeMissoes();
@@ -1574,6 +1591,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:30, data:'09/12', titulo:'Reputação — OPERAÇÃO LENDA, Etapa A', texto:'Começou a OPERAÇÃO LENDA: a campanha do Ladrão Fantasma. A primeira fatia é a Reputação — cada roubo vencido soma pontos pelo estilo (Fantasma +3, Elegante +2, Quase Lá +1) e você sobe de Desconhecido a Promissor, Conhecido, Famoso e Lendário. A reputação aparece no painel de progresso, no Mapa da Noite e na tela de fim de roubo — e a partir de Promissor, clientes misteriosos vão te procurar. O Capítulo 1 é o próximo passo da campanha.'},
       {ciclo:29, data:'09/12', titulo:'Instale o jogo no celular (PWA)', texto:'O Ladrão Fantasma agora é instalável: no Chrome do celular, toque no menu e em "Instalar app" — o jogo ganha o ícone da cartola com o rubi na tela inicial, abre em tela cheia com uma tela de abertura dourada e funciona até sem internet, porque o jogo fica guardado no aparelho. Nada no roubo mudou.'},
       {ciclo:28, data:'09/12', titulo:'Plano do Roubo na Casa do Fantasma', texto:'A Casa do Fantasma agora é a sua base de verdade: toque na casa no mapa e veja o plano do roubo do alvo escolhido — a planta do lugar com a patrulha do segurança, as joias laterais, o alvo, a câmera, os esconderijos e a moto. Abaixo do plano, o que você leva: seus gadgets, o calor da polícia, o desafio e o botim total do alvo. Dá para sair para o roubo direto da casa.'},
       {ciclo:27, data:'09/12', titulo:'Mapa da Noite e Casa do Fantasma', texto:'O menu agora é um mapa da cidade à noite: os alvos são marcadores no mapa — toque num local para escolher onde roubar. E a Casa do Fantasma aparece no mapa: é onde o seu botim fica guardado. Toque na casa para ver as peças que você já roubou e quanto elas já renderam.'},
@@ -1749,6 +1767,7 @@
         row.innerHTML='<div class="g-info"><div class="g-name">'+c.nome+'</div><div class="g-efeito">'+c.desc+'</div><div class="g-preco">'+(feita?'Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP':'Progresso: '+progressoConquista(c.id)+' · Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP')+'</div></div><div class="missao-tag">'+(feita?'✓ FEITA':'EM ANDAMENTO')+'</div>';
         listaC.appendChild(row);
       });
+      var cliTxt=document.getElementById('clienteTxt'); if(cliTxt)cliTxt.textContent=clienteDisponivel()?'✓ Disponível — um recado te espera na Casa do Fantasma':'🔒 Desbloqueia em Promissor ('+reputacaoAtual().pontos+'/3 pts)';
       document.getElementById('startCard').style.display='none';
       document.getElementById('missoesCard').style.display='flex';
     }
@@ -1980,6 +1999,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var nivelAntes = nivelDe(save.xp);
         save.carteira+=lootTotal;
         save.xp+=xpGanho;
+        var repAntes=reputacaoAtual(); save.reputacao=(save.reputacao||0)+pontosReputacaoPorEstilo(codigoEstilo); var repDepois=reputacaoAtual();
         save.roubos++;
         /* Ciclo 23 — calor: a vitória deixa a polícia mais atenta (+1
            estrela, máx. 3). */
@@ -1998,6 +2018,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var nivelEl=document.getElementById('endLevelUp');
         if(nivelDepois>nivelAntes){ nivelEl.textContent='NOVO NÍVEL! Nível '+nivelDepois; nivelEl.style.display='block'; }
         else nivelEl.style.display='none';
+        var repEl=document.getElementById('endReputacao'); if(repEl){ repEl.textContent='Reputação: '+repDepois.nome+' ('+repDepois.pontos+' pts, +'+pontosReputacaoPorEstilo(codigoEstilo)+' nesta noite)'+(repDepois.tier>repAntes.tier?(' — você agora é '+repDepois.nome.toUpperCase()+'!'):''); }
         if(spots===0)save.fantasmas++;
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
         var recompensasConquista=verificarConquistas();
@@ -2111,6 +2132,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
       get calor(){return save.calor;}, get custoSuborno(){return custoSuborno();},
+      get reputacao(){return save.reputacao||0;},
       get gadgets(){return save.gadgets;},
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
@@ -2149,6 +2171,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
+        reputacaoDe:reputacaoDe, reputacaoAtual:reputacaoAtual, pontosReputacaoPorEstilo:pontosReputacaoPorEstilo, clienteDisponivel:clienteDisponivel, textoReputacao:textoReputacao,
         intensidadeRelampago:intensidadeRelampago, sfxTrovao:sfxTrovao, atualizarChuva:atualizarChuva, iniciarSomChuva:iniciarSomChuva, pararSomChuva:pararSomChuva,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
