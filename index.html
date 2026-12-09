@@ -127,6 +127,7 @@
       .save-stats b{ color:var(--txt); font-size:14px; font-variant-numeric:tabular-nums; }
       .save-stats small{ font-size:9px; letter-spacing:.12em; color:var(--dim); margin-top:1px; }
       #endSave{ margin-top:12px; font-size:14px; font-weight:700; color:var(--gold-bright); line-height:1.5; }
+      #endCalor{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
       #endLevelUp{ display:none; margin-top:8px; padding:9px 10px; border-radius:6px;
         background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
         font-family:Georgia,serif; font-size:20px; font-weight:700; letter-spacing:.08em; }
@@ -198,6 +199,7 @@
             <span class="chip" id="chipCrouch">ABAIXADO</span>
             <span class="chip" id="chipDisguise">DISFARÇADO</span>
             <span class="chip" id="chipDesafio">DESAFIO</span>
+            <span class="chip" id="chipCalor">CALOR</span>
           </div>
         </div>
       </div>
@@ -234,6 +236,7 @@
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
+          <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega
         </div>
         <div class="save-head" style="margin-top:14px">ESCOLHA O ALVO</div>
@@ -262,7 +265,9 @@
               <div><b id="svMissoes">0/6</b><small>MISSÕES</small></div>
               <div><b id="svCatalogo">0/12</b><small>CATÁLOGO</small></div>
               <div><b id="svDesafios">0/3</b><small>DESAFIOS</small></div>
+              <div><b id="svCalor">☆☆☆</b><small>CALOR</small></div>
             </div>
+            <button class="big-btn ghost" id="btnSuborno" style="margin-top:10px">PAGAR SUBORNO · R$ 0</button>
           </div>
         </div>
         <p class="dim">Se ele te vir por completo, acabou. Elegância é não ser visto.</p>
@@ -283,6 +288,7 @@
           <div class="stat"><div class="v" id="stRank">—</div><div class="k">ESTILO</div></div>
         </div>
         <div id="endSave"></div>
+        <div id="endCalor"></div>
         <div id="endLevelUp"></div>
         <div id="endMissoes"></div>
         <div id="endDesafio"></div>
@@ -1094,7 +1100,25 @@
        mantém tudo. Qualquer problema de leitura volta aos padrões zerados
        sem nunca quebrar o jogo. */
     var ESTILOS=['—','QUASE LÁ','ELEGANTE','FANTASMA']; /* índice = código de estilo 0..3 */
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[]}; }
+    /* ================= CALOR DA POLÍCIA (ciclo 23) =================
+       Cada roubo vencido deixa a polícia mais atenta: o calor sobe 1
+       estrela (máx. 3). Com calor, os seguranças patrulham mais rápido
+       (+8% por estrela) e te veem mais rápido (+10% por estrela) — a
+       câmera também, porque passa pela mesma taxaVisaoEm. Ser pego
+       esfria 1 estrela; um suborno no menu baixa 1 estrela por
+       R$ 30.000. O calor é o destino da carteira depois que os 6
+       gadgets já foram comprados. */
+    var CALOR_MAX=3;
+    function estrelasCalor(){ var c=save.calor||0; return '★'.repeat(c)+'☆'.repeat(CALOR_MAX-c); }
+    function multPatrulhaCalor(){ return 1+0.08*(save.calor||0); }
+    function multDeteccaoCalor(){ return 1+0.10*(save.calor||0); }
+    function custoSuborno(){ return 30000*(save.calor||0); }
+    function pagarSuborno(){
+      if(!(save.calor>0)) return false;
+      var c=custoSuborno(); if(save.carteira<c) return false;
+      save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
+    }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -1107,6 +1131,11 @@
         /* Save antigo sem o campo `fantasmas` carrega com 0, sem perder
            carteira nem XP: o campo só é exigido quando está presente. */
         if(typeof d.fantasmas==='undefined')d.fantasmas=0;
+        /* Campo `calor` (estrelas de atenção da polícia, 0 a 3): save antigo
+           sem o campo carrega com 0; valor fora do intervalo é aparado para
+           0..3 sem perder o resto do save. */
+        if(typeof d.calor!=='number'||!isFinite(d.calor))d.calor=0;
+        d.calor=Math.max(0,Math.min(CALOR_MAX,Math.floor(d.calor)));
         var campos=['carteira','xp','roubos','pegos','joias','melhorEstilo','melhorTempo','fantasmas'];
         for(var i=0;i<campos.length;i++){
           if(typeof d[campos[i]]!=='number'||!isFinite(d[campos[i]])){ save=savePadrao(); return save; }
@@ -1164,7 +1193,7 @@
             }
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -1195,6 +1224,9 @@
       var mEl=document.getElementById('svMissoes'); if(mEl&&typeof MISSOES!=='undefined')mEl.textContent=save.missoes.length+'/'+MISSOES.length;
       var cEl=document.getElementById('svCatalogo'); if(cEl)cEl.textContent=catalogoUnicos()+'/'+itensCatalogo().length;
       var dEl=document.getElementById('svDesafios'); if(dEl)dEl.textContent=(save.desafios||[]).length+'/3';
+      var calEl=document.getElementById('svCalor'); if(calEl)calEl.textContent=estrelasCalor();
+      var subEl=document.getElementById('btnSuborno');
+      if(subEl)subEl.textContent=save.calor>0?('PAGAR SUBORNO · '+fmtR$(custoSuborno())+' (−1 ★)'):'SEM CALOR — NADA A PAGAR';
       atualizarBadgeMissoes();
       atualizarBadgeCatalogo();
     }
@@ -1282,6 +1314,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:23, data:'09/12', titulo:'Calor da polícia', texto:'Cada roubo vencido agora deixa a polícia mais atenta: o calor sobe 1 estrela (até 3) e os seguranças patrulham 8% mais rápido e te veem 10% mais rápido por estrela — a câmera também. Ser pego esfria 1 estrela, e dá para pagar um suborno no menu (R$ 30.000 por estrela) para baixar o calor. O menu mostra as estrelas e o roubo mostra o chip CALOR.'},
       {ciclo:22, data:'09/12', titulo:'Viatura na fuga', texto:'Se a fuga demorar demais, a polícia chega de viatura: ela entra na rua com o giroflex piscando e dirige até a moto — se ela bloquear a moto antes de você chegar, o roubo acaba. A fuga imediata continua igual; quem enrolar depois do alarme vai ver o carro chegando.'},
       {ciclo:21, data:'09/12', titulo:'Bônus de XP do desafio só na primeira vez', texto:'Cumprir um desafio pagava o bônus de XP em toda vitória — dava para farmar +80 XP por roubo no Sem Disfarce para sempre. Agora o bônus só vale na primeira vez que cada desafio é cumprido, como o das missões: a ficha avisa "só na 1ª vez" e a tela de fim de roubo diz quando o bônus já foi pago.'},
       {ciclo:20, data:'09/12', titulo:'Bolsa Maior na loja de gadgets', texto:'Novo gadget por R$ 90.000 que corta o peso da bolsa pela metade: cada joia passa a pesar só 2% de velocidade (10% com a bolsa cheia, em vez de 20%) — no roubo furtivo e na fuga. O HUD da bolsa mostra o peso real com o gadget.'},
@@ -1615,6 +1648,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         save.carteira+=lootTotal;
         save.xp+=xpGanho;
         save.roubos++;
+        /* Ciclo 23 — calor: a vitória deixa a polícia mais atenta (+1
+           estrela, máx. 3). */
+        var calorAntes=save.calor;
+        if(save.calor<CALOR_MAX)save.calor++;
         var joiasDaNoite=0; sideGems.forEach(function(s){ if(s.taken)joiasDaNoite++; });
         save.joias+=joiasDaNoite;
         if(codigoEstilo>save.melhorEstilo)save.melhorEstilo=codigoEstilo;
@@ -1623,6 +1660,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         salvarSave(); mostrarSave();
         var nivelDepois=nivelDe(save.xp);
         document.getElementById('endSave').textContent='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
+        var calFimEl=document.getElementById('endCalor');
+        if(calFimEl)calFimEl.textContent=save.calor>calorAntes?('A polícia ficou mais atenta: CALOR '+estrelasCalor()+' — patrulha mais rápida, te veem mais rápido.'):('CALOR no máximo '+estrelasCalor()+' — pague um suborno no menu para esfriar.');
         var nivelEl=document.getElementById('endLevelUp');
         if(nivelDepois>nivelAntes){ nivelEl.textContent='NOVO NÍVEL! Nível '+nivelDepois; nivelEl.style.display='block'; }
         else nivelEl.style.display='none';
@@ -1644,8 +1683,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         document.getElementById('stRank').textContent='—';
         list.innerHTML='';
         /* Derrota: conta como "pego" no save, mas o botim da noite se perde. */
-        save.pegos++; salvarSave(); mostrarSave();
+        save.pegos++;
+        /* Ciclo 23 — calor: ser pego esfria a polícia em 1 estrela. */
+        var calorAntesD=save.calor;
+        if(save.calor>0)save.calor--;
+        salvarSave(); mostrarSave();
         document.getElementById('endSave').textContent='';
+        var calFimElD=document.getElementById('endCalor');
+        if(calFimElD)calFimElD.textContent=calorAntesD>0?('Ser pego esfriou a polícia: CALOR '+estrelasCalor()+'.'):'';
         document.getElementById('endLevelUp').style.display='none';
         mostrarRecompensasFim([]);
         var desElD=document.getElementById('endDesafio');
@@ -1674,6 +1719,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(chipDes){
         if(desafioId==='nenhum'){ chipDes.classList.remove('on'); }
         else{ chipDes.textContent='DESAFIO: '+desafioPorId(desafioId).nome.toUpperCase(); chipDes.classList.add('on'); }
+      }
+      var chipCal=document.getElementById('chipCalor');
+      if(chipCal){
+        if(save.calor>0){ chipCal.textContent='CALOR '+estrelasCalor(); chipCal.classList.add('on'); }
+        else chipCal.classList.remove('on');
       }
       chipC.classList.remove('on'); chipD.classList.remove('on');
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false;
@@ -1705,6 +1755,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnMissoesBack').addEventListener('click',function(){ ac(); fecharMissoes(); });
     document.getElementById('btnCatalogo').addEventListener('click',function(){ ac(); mostrarCatalogo(); });
     document.getElementById('btnCatalogoBack').addEventListener('click',function(){ ac(); fecharCatalogo(); });
+    document.getElementById('btnSuborno').addEventListener('click',function(){ ac(); if(pagarSuborno()){ toast('Suborno pago: a polícia esfriou uma estrela.'); sfxGem(); } else { toast(save.calor===0?'Sem calor para pagar — a polícia nem lembra de você.':'Falta dinheiro para o suborno.'); } });
 
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G, G2:G2,
@@ -1715,6 +1766,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
+      get calor(){return save.calor;}, get custoSuborno(){return custoSuborno();},
       get gadgets(){return save.gadgets;},
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
@@ -1745,6 +1797,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, selecionarAlvo:selecionarAlvo, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
+        multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -1788,7 +1841,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       else{
         var wp=wps[st.wp], dx=wp[0]-st.x, dz=wp[1]-st.z, d=Math.hypot(dx,dz);
         if(d<0.25){ st.wp=(st.wp+1)%wps.length; st.pause=1.4; }
-        else{ targetRot=Math.atan2(dx,dz); speed=1.55; var res=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res.x; st.z=res.z; }
+        else{ targetRot=Math.atan2(dx,dz); speed=1.55*multPatrulhaCalor(); /* ciclo 23: com calor, a patrulha é mais rápida */ var res=collide(st.x+Math.sin(st.rot)*speed*dt,st.z+Math.cos(st.rot)*speed*dt,0.42,st.z); st.x=res.x; st.z=res.z; }
       }
       return {speed:speed,targetRot:targetRot};
     }
@@ -1861,7 +1914,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       }
       if(P.crouch&&P.disguise)rate*=0.6;
       if(!P.moving)rate*=0.8;
-      return rate;
+      return rate*multDeteccaoCalor(); /* ciclo 23: com calor, todo observador te vê mais rápido (segurança e câmera) */
     }
     function taxaVisao(st){ return taxaVisaoEm(st.x,st.z,st.rot,alcanceVisao(),VIEW_HALF); }
     function taxaCamera(){ return taxaVisaoEm(CAM.x,CAM.z,camRot,CAM_DIST,CAM_HALF,true); }
