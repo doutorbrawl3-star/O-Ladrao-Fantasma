@@ -19,6 +19,10 @@ No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes voc�
 
 O jogo guarda o progresso no navegador: a carteira (R$ dos roubos concluídos), o XP e o nível de ladrão (1 nível a cada 250 XP), quantos roubos você completou, quantas vezes foi pego e os recordes de estilo e tempo. Tudo aparece no menu inicial. Se for pego no meio do roubo, o botim daquela noite se perde — só o que já estava guardado fica.
 
+## Loja de gadgets
+
+A carteira não é só um número: no menu inicial, a **LOJA DE GADGETS** vende 5 equipamentos que mudam o jogo de verdade — **Luvas de Seda** (R$ 40.000, vitrines sem barulho), **Sapatos de Veludo** (R$ 60.000, abaixado mais rápido), **Manto Sombrio** (R$ 80.000, o cone de visão te alcança menos longe), **Disfarce de Luxo** (R$ 100.000, o disfarce engana até de perto) e **Moto Turbinada** (R$ 150.000, fuga mais rápida e perseguição mais lenta). Cada gadget só pode ser comprado uma vez e já vale no próximo roubo.
+
 ## Jogar
 
 Abra o `index.html` no navegador, ou jogue pela página publicada no GitHub Pages.
