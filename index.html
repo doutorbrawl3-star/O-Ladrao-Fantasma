@@ -1250,6 +1250,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:19, data:'09/12', titulo:'Na graça do alarme, encostar no segurança pega', texto:'Quando o alarme dispara, o segurança fica parado 1,6 segundos — mas agora quem encostar nele nesse tempo é agarrado na hora. Antes dava para atravessar o segurança parado sem ser pego; agora o corpo dele existe na fuga. Fora da graça, continua valendo a captura normal.'},
       {ciclo:18, data:'09/12', titulo:'A bolsa cheia pesa', texto:'Cada joia lateral na bolsa deixa você 4% mais devagar (até 20% com as 5) — no roubo e na fuga. O HUD mostra BOLSA n/5 com o peso, e uma dica avisa na 3ª joia. Levar tudo paga mais, mas a moto fica mais longe: agora vale pesar se o botim completo compensa o risco.'},
       {ciclo:17, data:'09/12', titulo:'Câmera de segurança no salão', texto:'Tem uma câmera de segurança na parede do fundo, varrendo o salão com um cone amarelo — ela vê como o segurança e alimenta o mesmo medidor de detecção. O colar e as joias do fundo agora pedem timing: atravesse quando ela olhar para o outro lado. Abaixado e disfarce também enganam ela, e as vitrines bloqueiam a visão dela.'},
       {ciclo:16, data:'09/12', titulo:'Modo Desafio', texto:'Novo MODO DESAFIO no menu: escolha uma regra extra antes do roubo — Contra o Relógio (termine em até 120 segundos), Sem Disfarce (o botão DISFARCE fica travado) ou Só o Alvo (leve só o alvo principal). Cumprir o desafio paga bônus de XP na vitória, e os desafios cumpridos contam no painel.'},
@@ -1778,7 +1779,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     }
     function passoPerseguicao(st,mult,dt,emGraca){
       var speed=0, targetRot=st.rot;
-      if(emGraca){ speed=0; targetRot=Math.atan2(P.x-st.x,P.z-st.z); }
+      if(emGraca){ speed=0; targetRot=Math.atan2(P.x-st.x,P.z-st.z);
+        /* Ciclo 19: na graça o segurança está parado, mas o corpo dele
+           existe — encostar nele (<0,5u) é agarrado na hora, com a mesma
+           mensagem da captura normal da fuga (0,8u). A 0,6u ou mais a
+           graça continua protegendo. */
+        var pdG=Math.hypot(P.x-st.x,P.z-st.z);
+        if(pdG<0.5) endGame(false,'O segurança te agarrou na fuga, a poucos passos da moto.');
+      }
       else{
         var al=alvoPerseguicao(st), tx=al.x, tz=al.z;
         var dx2=tx-st.x, dz2=tz-st.z, d2=Math.hypot(dx2,dz2);
