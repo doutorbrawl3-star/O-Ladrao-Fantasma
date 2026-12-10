@@ -20,6 +20,7 @@ Cada joia lateral tem apresentação própria: a **Esmeralda Imperial** em lapid
 - **Fuga mais tensa**: na fuga, o segurança corta caminho pelo vão da porta em vez de correr atrás de você — ele não gruda mais nas vitrines da frente nem fica preso atrás da vitrine do meio. Se ele estiver perto da porta quando o alarme tocar, corra sem parar: 1 segundo parado lá dentro e ele te agarra. Nos 1,6 s de graça do alarme ele fica parado, mas quem encostar nele é agarrado na hora — não dá mais para atravessar o segurança parado. E se a fuga demorar demais, a polícia chega de **viatura** e bloqueia a moto — se ela chegar antes de você montar, o roubo acaba; depois de montado, ela não te pega mais. Corra sem enrolar depois do alarme
 - **Esconderijo**: atrás das cortinas escuras nas laterais do salão, ninguém te vê e a suspeita some 3 vezes mais rápido; espere o segurança passar
 - **Moto dirigível**: ao tocar na moto durante a fuga você monta nela — acelere com o joystick para frente (ou W), esterçe com os lados (ou A/D), freie e dê ré com para trás (ou S). Suma no fim da rua, de qualquer um dos dois lados, para vencer. Devagar, o segurança te puxa da moto; nos 0,8 s do arranque ele não alcança. O botão **DESCER DA MOTO** deixa você descer e montar de novo. A **Moto Turbinada** (loja) deixa a fuga mais rápida
+- **Sair sem o Colar**: no meio do roubo, perto da porta da frente, o botão vira **SAIR SEM O COLAR** — você abandona a noite e volta livre para a rua, ficando com as joias laterais que já pegou (vão para a carteira e para o catálogo). Atravessar a porta faz o mesmo. Não dá XP nem marca missão — o prêmio grande continua sendo a peça principal com a fuga de moto
 
 No fim, a tela de vitória mostra o botim itemizado, o tempo, quantas vezes você quase foi visto e a sua classificação de estilo (Fantasma ou Elegante). Se for pego, dá para tentar de novo.
 
@@ -204,6 +205,10 @@ Veredito de playtest do Isaac: o jogo estava escuro demais, quase não dava para
 ## Prateleira de Troféus completa (Operação Lenda — Etapa D)
 
 A primeira fatia da Etapa D: o botim inteiro aparece na Casa do Fantasma. A **Prateleira de Troféus** agora mostra as 54 peças do jogo — em cada um dos 9 nichos, abaixo da gema grande da peça principal, há uma fileira com 5 geminhas, uma para cada peça lateral daquele alvo. Cada geminha acende na cor da peça quando ela é roubada, do mesmo jeito que a gema grande; peça que ainda falta continua cinza e apagada. Para ver, toque na casa no Mapa da Noite e ande até a Prateleira de Troféus — ou abra o Catálogo do Botim, que continua contando n/54. Nada mudou em valores, preços, XP, guardas, patrulhas, detecção, disfarces, alarme, fuga, moto, missões, conquistas, capítulos, catálogo, loja, calor, reputação ou no formato do save.
+
+## Sair do roubo sem o Colar (item 54)
+
+Veredito de playtest do Isaac: às vezes ele não pegava a peça principal e ia para a casa — e não dava. Dentro do roubo não existia nenhuma saída sem a joia principal. Agora existe: no meio do roubo furtivo, perto da porta da frente, o botão de ação vira **SAIR SEM O COLAR** — ou é só atravessar a porta. Você abandona a noite e volta livre para a rua, sem tela de fim de roubo, e **fica com as joias laterais que já pegou**: elas vão para a carteira, para o contador de joias e para o catálogo (sem estilo, como "—"). Abandonar **não dá XP**, não muda o calor nem a reputação, não soma roubo e não marca missão, conquista, capítulo, desafio nem contrato. Na fuga (depois do alarme) nada muda: atravessar a porta continua sendo a rota para a moto. Nada mudou em valores, preços, XP, guardas, patrulhas, detecção, disfarces, alarme, fuga, moto, missões, conquistas, capítulos, catálogo, loja, calor, reputação ou no formato do save.
 
 ## Novidades
 
