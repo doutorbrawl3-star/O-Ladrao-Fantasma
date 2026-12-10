@@ -74,6 +74,14 @@
       #visaoVeil{ position:fixed; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .25s; background:radial-gradient(ellipse at center, rgba(255,211,77,0) 55%, rgba(255,211,77,.14) 100%); }
       #visaoVeil.on{ opacity:1; }
       #dica b{ color:var(--gold-bright); letter-spacing:.12em; margin-right:6px; }
+      /* Ciclo 73 — abertura cinematográfica do roubo (OPERAÇÃO LENDA, Etapa F):
+         overlay de tela cheia com o nome do lugar e a peça principal. */
+      #cinemaTitulo{ position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:6px; z-index:60; text-align:center; pointer-events:auto; }
+      #cinemaTitulo.show{ display:flex; }
+      #cinemaLugar{ font-family:Georgia,"Times New Roman",serif; font-size:34px; letter-spacing:4px; color:var(--gold-bright); text-shadow:0 2px 14px rgba(0,0,0,.95); }
+      #cinemaPeca{ font-size:17px; color:var(--txt); text-shadow:0 2px 10px rgba(0,0,0,.95); }
+      #cinemaTitulo small{ font-size:12px; letter-spacing:.18em; color:var(--txt); opacity:.55; margin-top:16px; }
+      #controls.cinema{ display:none!important; }
       #vig{ position:fixed; inset:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .15s;
         box-shadow:inset 0 0 90px 30px rgba(255,30,30,.55); }
 
@@ -319,6 +327,7 @@
 
     <div id="toast"></div>
     <div id="dica"></div>
+    <div id="cinemaTitulo"><b id="cinemaLugar"></b><span id="cinemaPeca"></span><small>toque para pular</small></div>
     <div id="visaoVeil"></div>
 
     <div id="controls" style="display:none">
@@ -346,6 +355,7 @@
         <button class="big-btn ghost" id="btnComoJogar">COMO JOGAR ▾</button>
         <div class="howto" id="howtoBox" style="display:none">
           <b>Menu simples</b> — o menu mostra só o essencial: mapa, desafio, SAIR À RUA e MAIS. Loja, missões, capítulos, catálogo e novidades moram atrás do MAIS<br />
+          <b>Abertura do roubo</b> — cada noite começa com uma cena curta: a câmera varre o salão até a peça principal, com o nome do lugar e o valor dela. Toque na tela para pular e começar a roubar<br />
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é <span id="howtoDisfarceNome">funcionário</span><br />
           <b>Isca Sonora</b> — gadget da loja (R$ 120.000): jogue uma moeda que tilinta com o botão ISCA ou a tecla Q — o segurança larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite<br />
@@ -2933,12 +2943,30 @@
        por vez, então a da porta fica visível e a de andar fica
        registrada como vista. Com o Scanner de Rondas, a dica dele vem
        em seguida. */
-    function comecarRouboDaRua(){
-      resetGame();
+    /* Ciclo 73 — a cena de abertura: mostra o nome do lugar e a peça
+       principal (com o valor) e segura o jogo por CINEMA_DUR segundos.
+       As dicas e o toast de início, que antes eram imediatos, agora só
+       disparam quando a cena termina (ou é pulada) — ver terminarCinema. */
+    function iniciarCinema(){
+      cinemaLugar.textContent=ALVO.nome.toUpperCase();
+      cinemaPeca.textContent=ALVO.alvo.nome+' · '+fmtR$(ALVO.alvo.valor);
+      cinemaEl.classList.add('show');
+      ctrlEl.classList.add('cinema');
+      cinemaT=CINEMA_DUR;
+    }
+    function terminarCinema(){
+      if(!cinemaEl.classList.contains('show'))return;
+      cinemaT=0;
+      cinemaEl.classList.remove('show');
+      ctrlEl.classList.remove('cinema');
       mostrarDica('andar');
       mostrarDica('porta');
       if(temGadget('scanner'))mostrarDica('scanner');
       toast(dicaInicioAtual(),2600);
+    }
+    function comecarRouboDaRua(){
+      resetGame();
+      iniciarCinema();
     }
     /* Ciclo 49 — entrar no roubo pela porta de QUALQUER alvo, no modo
        livre: o id padrão é a porta mais perto (livrePerto). Alvo
@@ -2980,6 +3008,11 @@
 
     /* ================= GAME STATE ================= */
     var state='intro';
+    /* Ciclo 73 — abertura cinematográfica (Etapa F, fatia 1): cinemaT é o
+       tempo restante da cena; enquanto >0, o state continua 'sneak', mas o
+       jogador não anda, ninguém detecta e a câmera faz a varredura. */
+    var cinemaT=0; var CINEMA_DUR=3.5;
+    var cinemaEl=document.getElementById('cinemaTitulo'), cinemaLugar=document.getElementById('cinemaLugar'), cinemaPeca=document.getElementById('cinemaPeca');
     var P={ x:0,z:4.2, rot:Math.PI, crouch:false, disguise:false, walkPhase:0, moving:false };
     /* Ciclo 47 — níveis de suspeita (OPERAÇÃO LENDA, Etapa C): cada guarda
        tem susp ('calmo'|'desconfiado'|'alerta'), suspT (segundos restantes
@@ -3654,6 +3687,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:73, data:'10/12', titulo:'Abertura cinematográfica — cada roubo começa com uma cena (OPERAÇÃO LENDA, Etapa F)', texto:'Cada noite agora começa com uma cena curta: ao entrar no roubo, a câmera varre o salão até a peça principal, com o nome do lugar e o valor dela na tela. A cena dura 3,5 segundos — e dá para pular com um toque na tela (ou qualquer tecla) e começar a roubar na hora. Durante a cena você não anda, ninguém te detecta e o relógio da noite não corre; os seguranças seguem a patrulha normalmente. Nada muda nas regras, nos valores, no XP ou no botim: é só a apresentação da noite, a primeira fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:72, data:'10/12', titulo:'A cidade cresceu para o oeste — o Largo das Flores (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o oeste até o Largo das Flores: coreto no meio, árvores, canteiros de flores, bancos e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o largo inteiro. Para ver, saia à rua no menu e siga para o oeste.'},
       {ciclo:71, data:'10/12', titulo:'Prêmio de nota S — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP (OPERAÇÃO LENDA, Etapa E)', texto:'A nota S agora vale prêmio de verdade: a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo — são 10 alvos, até R$ 1.500.000 + 3.000 XP para quem roubar limpo em todos. O prêmio aparece no toast da vitória, no detalhe da nota no bloco Última noite e na ficha do alvo no Mapa da Noite, que mostra se ele já foi pago. O save antigo carrega com a lista de prêmios vazia, sem perder nada — quem já tem nota S num alvo precisa tirar S de novo para receber. Na derrota e no abandono não há prêmio. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: o prêmio só dá um motivo a mais para voltar e tentar o roubo perfeito.'},
       {ciclo:70, data:'10/12', titulo:'Pistas e missões secretas — explore o salão e revele missões escondidas (OPERAÇÃO LENDA, Etapa E)', texto:'Cada lugar esconde uma pista fora do caminho principal: um bilhete amassado na Joalheria Luar, um convite rasgado na Galeria Aurora e uma chave enferrujada no Museu Noctis. Encoste na pista para ler o bilhete — ela revela uma missão secreta no card de Missões, com recompensa em R$ e XP paga uma só vez. Uma delas pede nota S no roubo; outra, vencer na galeria sem levar nada e sem ser quase visto; a terceira, levar as 5 peças do museu numa só noite. Antes de achar a pista, a missão aparece como "???" — procure nos cantos do fundo do salão, longe da patrulha. Nada muda nas regras, no XP ou no botim: as pistas só dão um motivo a mais para explorar cada lugar.'},
@@ -4221,6 +4255,7 @@
     joy.addEventListener('pointerup',joyEnd); joy.addEventListener('pointercancel',joyEnd);
 
     window.addEventListener('keydown',function(e){
+      if(cinemaT>0){ terminarCinema(); return; } /* ciclo 73: qualquer tecla pula a cena — e não executa mais nada */
       keys[e.key.toLowerCase()]=true;
       if(state==='sneak'||state==='alarm'){
         if(e.key.toLowerCase()==='c') toggleCrouch();
@@ -4868,6 +4903,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     }
 
     function resetGame(){
+      cinemaT=0; cinemaEl.classList.remove('show'); ctrlEl.classList.remove('cinema'); /* ciclo 73: noite nova nunca começa no meio da cena de abertura */
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       dentroCasa=false; casaPerto=null; hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa'); /* ciclo 41: sair para o roubo tira o HUD/controls do modo casa */
       modoLivre=false; casaDaRua=false; livrePerto=null; hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre'); /* ciclo 43: o roubo novo começa do zero, sem modo livre */
@@ -4936,6 +4972,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       hudEl.style.display='block'; ctrlEl.style.display='flex';
     }
 
+    document.getElementById('cinemaTitulo').addEventListener('click',function(){ terminarCinema(); });
     document.getElementById('btnLivre').addEventListener('click',function(){ ac(); tone(520,.12,'triangle',.1,0); entrarModoLivre(); });
     document.getElementById('btnSairLivre').addEventListener('click',function(){ ac(); sairModoLivre(); });
     document.getElementById('btnMais').addEventListener('click',function(){ ac(); alternarMais(); });
@@ -4970,6 +5007,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     /* Debug/testing hook: live positions and state (read-only use). */
     window.__LF={ P:P, G:G, G2:G2,
       get state(){return state;}, get detection(){return detection;},
+      get cinema(){ return {ativo:cinemaT>0, t:cinemaT, dur:CINEMA_DUR}; },
+      get cinemaTitulo(){ var e=document.getElementById('cinemaTitulo'); return e?{visivel:e.classList.contains('show'), lugar:document.getElementById('cinemaLugar').textContent, peca:document.getElementById('cinemaPeca').textContent}:null; },
       get jogador(){return player;}, get guarda(){return guard;}, get guardaDois(){return guard2;},
       get alcance(){return reachT;}, get susto(){return flinchT;}, get olhar(){return snapT;},
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
@@ -5064,7 +5103,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
-        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
+        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, iniciarCinema:iniciarCinema, terminarCinema:terminarCinema, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
@@ -5381,8 +5420,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          do update para a detecção deste mesmo frame já usar o ângulo
          atual da câmera. */
       camRot=Math.sin(t*0.45)*0.6; camGroup.rotation.y=camRot;
+      /* Ciclo 73: o relógio da cena de abertura — ao zerar, a cena termina
+         e as dicas/toast de início disparam (terminarCinema). */
+      if(cinemaT>0){ cinemaT-=dt; if(cinemaT<=0) terminarCinema(); }
       /* --- player movement --- */
-      if(state==='sneak'||state==='alarm'){
+      if((state==='sneak'||state==='alarm')&&cinemaT<=0){
         elapsed+=dt; timerEl.textContent=fmt(elapsed);
         if(desafioId==='relogio'){
           var restante=desafioPorId('relogio').limite-elapsed;
@@ -5781,7 +5823,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       atualizarDuarte(dt,t);
 
       /* --- detection (sneak) --- */
-      if(state==='sneak'){
+      if(state==='sneak'&&cinemaT<=0){
         /* Ciclo 47: a taxa de visão é por guarda — DESCONFIADO, ele te vê
            1,5× mais rápido (só o guarda; a câmera não muda). */
         var rateG1=taxaVisao(G)*(G.susp==='desconfiado'?1.5:1);
@@ -5879,7 +5921,15 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
       /* --- camera --- */
       var camTarget;
-      if(state==='intro'){
+      if(cinemaT>0){
+        /* Ciclo 73 — varredura da abertura: a câmera desce de (0, 9.5, 12.5)
+           até a câmera normal de jogo enquanto o olhar desliza da peça
+           principal, no fundo do salão, até o ladrão. k suavizado. */
+        var kCin=1-cinemaT/CINEMA_DUR; kCin=kCin*kCin*(3-2*kCin);
+        camTarget=new THREE.Vector3(0+(P.x*0.9-0)*kCin, 9.5+(8.6-9.5)*kCin, 12.5+((P.z*0.9+7.0)-12.5)*kCin);
+        camera.position.lerp(camTarget,Math.min(1,dt*4.5));
+        camera.lookAt(0+(P.x*0.95-0)*kCin, 1.2+(0.6-1.2)*kCin, -6.2+((P.z*0.95-0.6)-(-6.2))*kCin);
+      } else if(state==='intro'){
         introAngle+=dt*0.12;
         camTarget=new THREE.Vector3(Math.sin(introAngle)*7,7.5,-1+Math.cos(introAngle)*9);
         camera.position.lerp(camTarget,Math.min(1,dt*2));
