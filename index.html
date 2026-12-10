@@ -387,6 +387,7 @@
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
           <b>Decore a Casa</b> — na Casa do Fantasma, encoste no ponto DECORAR e compre decorações com o botim: planta, quadro, tapete, poltrona e cofre aparecem na sala e ficam lá. É o seu esconderijo evoluindo — nada muda no roubo.<br />
           <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
+          <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — uma pede nota S no roubo, outra vencer na galeria sem levar nada e sem ser quase visto, e a terceira levar as 5 peças do museu numa só noite.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
@@ -485,6 +486,8 @@
         <div id="missaoList"></div>
         <div class="save-head" style="margin-top:14px">CONQUISTAS</div>
         <div id="conquistaList"></div>
+        <div class="save-head" style="margin-top:14px">MISSÕES SECRETAS — <span id="secretaResumo">0/3</span></div>
+        <div id="secretaList"></div>
         <div class="save-head" style="margin-top:14px">CLIENTE MISTERIOSO</div>
         <div id="clienteRow" class="save-row"><span>Um cliente misterioso vai te procurar</span><b id="clienteTxt">🔒 Promissor</b></div>
         <button class="big-btn ghost" id="btnMissoesBack">VOLTAR</button>
@@ -2291,6 +2294,67 @@
       }
       return best?{nome:best.nome,x:best.x,z:best.z,distancia:bd}:null;
     }
+    /* ================= PISTA DO SALÃO (ciclo 70) =================
+       OPERAÇÃO LENDA, Etapa E, fatia 2: cada um dos 3 primeiros alvos
+       esconde uma pista fora do caminho principal, num canto do fundo
+       do salão (a tabela PISTAS fica junto das MISSOES, mais abaixo).
+       O visual é um envelope dourado fino no chão, com um brilho
+       dourado por cima e um anel dourado fino em volta — como o anel
+       do esconderijo. Nenhuma luz nova, nenhuma textura nova: o brilho
+       usa a brilhoTex que já existe. A pista só aparece durante o
+       roubo furtivo e some para sempre depois de coletada; encostar
+       nela (menos de 1,2u) lê o bilhete e revela a missão secreta
+       ligada a ela no card de Missões. O grupo é montado por
+       criarPistaVisual(), chamada logo depois da tabela PISTAS ser
+       declarada — neste trecho do arquivo a tabela ainda não existe
+       (o mesmo cuidado de ordem do ciclo 68 com DECORACOES). */
+    var pistaAtual=null;
+    var pistaGrupo=null;
+    /* Pista do alvo atual, com nome e distância do ladrão. */
+    function pistaPerto(){
+      if(!pistaAtual) return null;
+      return {nome:pistaAtual.nome, x:pistaAtual.x, z:pistaAtual.z, distancia:Math.hypot(P.x-pistaAtual.x,P.z-pistaAtual.z)};
+    }
+    function criarPistaVisual(){
+      pistaAtual=null; pistaGrupo=null;
+      if(typeof PISTAS==='undefined') return;
+      for(var i=0;i<PISTAS.length;i++){ if(PISTAS[i].alvo===ALVO.id){ pistaAtual=PISTAS[i]; break; } }
+      if(!pistaAtual) return;
+      pistaGrupo=new THREE.Group();
+      pistaGrupo.position.set(pistaAtual.x,0,pistaAtual.z);
+      var envelope=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.03,0.35),std(0xd8b45a,0.35,0.9));
+      envelope.position.y=0.06; envelope.rotation.y=0.5; pistaGrupo.add(envelope); /* envelope dourado fino, levemente girado */
+      var brilhoPista=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xd8b45a,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+      brilhoPista.scale.set(1.2,1.2,1); brilhoPista.position.y=0.55; pistaGrupo.add(brilhoPista); /* brilho dourado */
+      var anelPista=new THREE.Mesh(new THREE.RingGeometry(0.55,0.65,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
+      anelPista.rotation.x=-Math.PI/2; anelPista.position.y=0.02; pistaGrupo.add(anelPista); /* anel dourado fino no chão */
+      pistaGrupo.visible=false;
+      scene.add(pistaGrupo);
+    }
+    /* Coleta a pista: registra no save, some com o visual, toca o som
+       de joia, lê o bilhete no toast e mostra a dica (uma vez por
+       save). Devolve true só quando coletou de verdade. */
+    function coletarPista(p){
+      if(!p||pistaEncontrada(p.id)) return false;
+      save.pistas.push(p.id);
+      salvarSave();
+      if(pistaGrupo)pistaGrupo.visible=false;
+      sfxGem();
+      toast('🔍 PISTA ENCONTRADA — '+p.nome+': '+p.texto,4000);
+      mostrarDica('pista');
+      return true;
+    }
+    /* A pista só existe no roubo furtivo e antes de ser coletada:
+       escondida no menu, na casa, no modo livre, no alarme, na moto e
+       no carro. Encostar (menos de 1,2u) coleta na hora. */
+    function atualizarPista(){
+      if(!pistaAtual||!pistaGrupo) return;
+      pistaGrupo.visible=(state==='sneak'&&!pistaEncontrada(pistaAtual.id));
+      if(state==='sneak'&&pistaGrupo.visible){
+        var pp=pistaPerto();
+        if(pp&&pp.distancia<1.2) coletarPista(pistaAtual);
+      }
+    }
     /* ================= CASA DO FANTASMA EM 3D (ciclo 41) =================
        Nova direção do Isaac: o jogo se joga em 3D, não em menus. A casa
        fica no mesmo cenário do jogo, à direita da rua, em x=34 (a loja vai
@@ -2944,6 +3008,7 @@
       viatura:'A viatura está chegando! Se ela bloquear a moto, a fuga acaba — corra sem parar.',
       moto:'Você está na moto! Empurre o joystick para frente para acelerar e vire com os lados — suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto.',
       esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
+      pista:'Uma pista! Alguém deixou um bilhete escondido neste lugar — encoste para ler. Pistas revelam missões secretas no card de Missões.',
       multidao:'Na multidão! Perto de um convidado dançando, você some no meio da festa — a detecção do segurança e da câmera cai pela metade.',
       cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.',
       isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.',
@@ -3189,7 +3254,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],pistas:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -3268,6 +3333,32 @@
             if(typeof d.conquistas[l]==='string'&&cs.indexOf(d.conquistas[l])<0)cs.push(d.conquistas[l]);
           }
         }
+        /* Campos `pistas` e `secretas` (ciclo 70 — ids das pistas
+           encontradas e das missões secretas já feitas): save antigo sem
+           os campos carrega com as listas vazias, sem perder nada. Como
+           nas missões, só strings sem duplicar — e, para pistas, só os
+           ids que existem na tabela PISTAS (ids desconhecidos são
+           descartados). A tabela é declarada mais abaixo no arquivo,
+           depois do boot do save: no boot ela ainda não existe, então a
+           checagem de existência só vale quando a tabela já foi
+           carregada — sem isso, um save com pistas seria esvaziado a
+           cada abertura do jogo (o mesmo cuidado do ciclo 68 com
+           DECORACOES). */
+        var pis=[];
+        if(Array.isArray(d.pistas)){
+          for(var o=0;o<d.pistas.length;o++){
+            var idPista=d.pistas[o];
+            if(typeof idPista!=='string'||pis.indexOf(idPista)>=0)continue;
+            if(typeof PISTAS!=='undefined'&&!pistaPorId(idPista))continue;
+            pis.push(idPista);
+          }
+        }
+        var secs=[];
+        if(Array.isArray(d.secretas)){
+          for(var p=0;p<d.secretas.length;p++){
+            if(typeof d.secretas[p]==='string'&&secs.indexOf(d.secretas[p])<0)secs.push(d.secretas[p]);
+          }
+        }
         /* Campo `dicas` (ids das dicas do tutorial já vistas): save antigo sem
            o campo carrega com a lista vazia — todas as dicas aparecem uma vez. */
         var ds=[];
@@ -3315,7 +3406,7 @@
             if(typeof chave==='string'&&(v==='S'||v==='A'||v==='B'||v==='C'))nts[chave]=v;
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,ultimaNoite:un};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -3486,6 +3577,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:70, data:'10/12', titulo:'Pistas e missões secretas — explore o salão e revele missões escondidas (OPERAÇÃO LENDA, Etapa E)', texto:'Cada lugar esconde uma pista fora do caminho principal: um bilhete amassado na Joalheria Luar, um convite rasgado na Galeria Aurora e uma chave enferrujada no Museu Noctis. Encoste na pista para ler o bilhete — ela revela uma missão secreta no card de Missões, com recompensa em R$ e XP paga uma só vez. Uma delas pede nota S no roubo; outra, vencer na galeria sem levar nada e sem ser quase visto; a terceira, levar as 5 peças do museu numa só noite. Antes de achar a pista, a missão aparece como "???" — procure nos cantos do fundo do salão, longe da patrulha. Nada muda nas regras, no XP ou no botim: as pistas só dão um motivo a mais para explorar cada lugar.'},
       {ciclo:69, data:'10/12', titulo:'Classificação do roubo — nota S, A, B ou C por noite (OPERAÇÃO LENDA, Etapa E)', texto:'Cada roubo vencido agora ganha uma nota, de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A nota aparece no chip ÚLTIMA NOITE, no bloco Última noite do menu e a melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — dá para voltar e tentar melhorar. Nada muda nas regras, no XP ou no botim: a nota só mede o quanto o roubo foi limpo.'},
       {ciclo:68, data:'10/12', titulo:'Decore a Casa do Fantasma — o esconderijo evolui (OPERAÇÃO LENDA, Etapa D)', texto:'A Casa do Fantasma agora é sua de verdade: encoste no novo ponto DECORAR, na parede norte da sala, e gaste o botim em 5 decorações — Planta da Sorte (R$ 20.000), Quadro do Fantasma (R$ 50.000), Tapete Persa (R$ 80.000), Poltrona de Veludo (R$ 120.000) e Cofre Dourado (R$ 200.000). Cada uma comprada aparece na sala na hora e fica lá para sempre — a casa muda conforme o seu progresso. Nada muda no roubo: as decorações são só o seu esconderijo ficando com a sua cara.'},
       {ciclo:67, data:'10/12', titulo:'Menu sem rolagem lateral no celular (item 59)', texto:'A linha de reputação do Mapa da Noite agora quebra em duas linhas no celular e o card do menu não rola mais para o lado — nada muda nas regras do jogo.'},
@@ -3624,6 +3716,38 @@
       return comoJogarAberto;
     }
 
+    /* ================= PISTAS E MISSÕES SECRETAS (ciclo 70) =================
+       OPERAÇÃO LENDA, Etapa E, fatia 2: cada um dos 3 primeiros alvos
+       esconde uma pista fora do caminho principal, num canto do fundo
+       do salão. Encontrar a pista revela a missão secreta ligada a ela
+       no card de Missões (antes disso, ela aparece como "???"). Cada
+       missão secreta paga R$ e XP uma única vez, como as missões: o id
+       feito fica no save e nunca é pago de novo. Nada aqui muda o
+       botim, o XP do roubo, os preços ou as regras de detecção e fuga. */
+    var PISTAS=[
+      {id:'bilhete', nome:'Bilhete amassado', alvo:'joalheria', alvoNome:'Joalheria Luar', x:-9, z:-6.8, texto:'"Ele nunca olha para o canto do fundo." — C.'},
+      {id:'convite', nome:'Convite rasgado', alvo:'galeria', alvoNome:'Galeria Aurora', x:9, z:-6.8, texto:'"Entre como convidado. Saia como fantasma." — M.'},
+      {id:'chave', nome:'Chave enferrujada', alvo:'museu', alvoNome:'Museu Noctis', x:-9, z:-6.8, texto:'"O zelador guarda a chave do cofre velho." — R.'}
+    ];
+    var MISSOES_SECRETAS=[
+      {id:'sem-rastros', pista:'bilhete', nome:'Sem Deixar Rastros', desc:'Vença um roubo com nota S — limpo, rápido e completo.', recompensa:100000, xp:250},
+      {id:'convidado-perfeito', pista:'convite', nome:'O Convidado Perfeito', desc:'Vença na Galeria Aurora sem levar nenhuma peça lateral e sem ser quase visto.', recompensa:120000, xp:300},
+      {id:'cofre-do-zelador', pista:'chave', nome:'O Cofre do Zelador', desc:'Vença no Museu Noctis levando as 5 peças em vitrine numa só noite.', recompensa:150000, xp:350}
+    ];
+    function pistaPorId(id){ for(var i=0;i<PISTAS.length;i++) if(PISTAS[i].id===id) return PISTAS[i]; return null; }
+    function secretaPorId(id){ for(var i=0;i<MISSOES_SECRETAS.length;i++) if(MISSOES_SECRETAS[i].id===id) return MISSOES_SECRETAS[i]; return null; }
+    function pistaEncontrada(id){ return Array.isArray(save.pistas)&&save.pistas.indexOf(id)>=0; }
+    function condicaoSecreta(id,r){
+      if(id==='sem-rastros') return r.nota==='S';
+      if(id==='convidado-perfeito') return r.alvo==='galeria'&&r.joias===0&&r.spots===0;
+      if(id==='cofre-do-zelador') return r.alvo==='museu'&&r.joias>=5;
+      return false;
+    }
+    /* Ciclo 70: com a tabela PISTAS já declarada, monta o visual 3D da
+       pista do alvo atual (a função mora junto dos esconderijos, onde
+       a tabela ainda não existia neste arquivo). */
+    criarPistaVisual();
+
     /* ================= MISSÕES E CONQUISTAS =================
        Trabalho fixo do Fantasma: 13 missões em ordem (só a atual pode
        completar, uma por roubo) e 5 conquistas de longo prazo (várias
@@ -3715,6 +3839,23 @@
       if(feitas.length){ salvarSave(); mostrarSave(); }
       return feitas;
     }
+    /* Ciclo 70 — missões secretas: só contam na vitória, só depois de
+       a pista ligada a elas ter sido encontrada, e cada uma paga uma
+       única vez (o id feito fica no save). */
+    function verificarSecretas(r){
+      var feitas=[];
+      for(var i=0;i<MISSOES_SECRETAS.length;i++){
+        var s=MISSOES_SECRETAS[i];
+        if(save.secretas.indexOf(s.id)>=0) continue;
+        if(!pistaEncontrada(s.pista)) continue;
+        if(!condicaoSecreta(s.id,r)) continue;
+        save.secretas.push(s.id);
+        save.carteira+=s.recompensa; save.xp+=s.xp;
+        feitas.push({tipo:'secreta',nome:s.nome,recompensa:s.recompensa,xp:s.xp});
+      }
+      if(feitas.length){ salvarSave(); mostrarSave(); }
+      return feitas;
+    }
     /* Ciclo 60 — item 55: as recompensas da noite (missões e conquistas)
        viram linhas HTML do bloco Última noite do painel de progresso —
        as mesmas frases que a antiga tela de fim de roubo mostrava. */
@@ -3722,7 +3863,7 @@
       if(!lista||!lista.length) return '';
       var html='';
       lista.forEach(function(f){
-        html+='<div>'+(f.tipo==='missao'?'✓ Missão completa: ':'★ Conquista: ')+f.nome+' — +'+fmtR$(f.recompensa)+' · +'+f.xp+' XP</div>';
+        html+='<div>'+(f.tipo==='missao'?'✓ Missão completa: ':f.tipo==='secreta'?'🔍 Missão secreta: ':'★ Conquista: ')+f.nome+' — +'+fmtR$(f.recompensa)+' · +'+f.xp+' XP</div>';
       });
       return html;
     }
@@ -3781,6 +3922,24 @@
         row.innerHTML='<div class="g-info"><div class="g-name">'+c.nome+'</div><div class="g-efeito">'+c.desc+'</div><div class="g-preco">'+(feita?'Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP':'Progresso: '+progressoConquista(c.id)+' · Recompensa: '+fmtR$(c.recompensa)+' · +'+c.xp+' XP')+'</div></div><div class="missao-tag">'+(feita?'✓ FEITA':'EM ANDAMENTO')+'</div>';
         listaC.appendChild(row);
       });
+      var listaS=document.getElementById('secretaList'); listaS.innerHTML='';
+      MISSOES_SECRETAS.forEach(function(s){
+        var feitaS=save.secretas.indexOf(s.id)>=0;
+        var rowS=document.createElement('div');
+        if(feitaS){
+          rowS.className='missao feita';
+          rowS.innerHTML='<div class="g-info"><div class="g-name">'+s.nome+'</div><div class="g-efeito">'+s.desc+'</div><div class="g-preco">Recompensa: '+fmtR$(s.recompensa)+' · +'+s.xp+' XP</div></div><div class="missao-tag">✓ FEITA</div>';
+        } else if(pistaEncontrada(s.pista)){
+          rowS.className='missao';
+          rowS.innerHTML='<div class="g-info"><div class="g-name">'+s.nome+'</div><div class="g-efeito">'+s.desc+'</div><div class="g-preco">Recompensa: '+fmtR$(s.recompensa)+' · +'+s.xp+' XP</div></div><div class="missao-tag">SECRETA</div>';
+        } else {
+          var pS=pistaPorId(s.pista);
+          rowS.className='missao travada';
+          rowS.innerHTML='<div class="g-info"><div class="g-name">???</div><div class="g-efeito">Encontre a pista em '+(pS?pS.alvoNome:'')+'</div></div><div class="missao-tag">🔒 ESCONDIDA</div>';
+        }
+        listaS.appendChild(rowS);
+      });
+      var secResumo=document.getElementById('secretaResumo'); if(secResumo)secResumo.textContent=save.secretas.length+'/3';
       var cliTxt=document.getElementById('clienteTxt'); if(cliTxt)cliTxt.textContent=(save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído — o Sr. Corvo pagou o bônus':(contratoAtivo()?('✓ Contrato ativo: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' — o Colar de Rubi te espera'):(clienteDisponivel()?'✓ Disponível — um recado te espera na Casa do Fantasma':'🔒 Desbloqueia em Promissor ('+reputacaoAtual().pontos+'/3 pts)'));
       document.getElementById('startCard').style.display='none';
       document.getElementById('missoesCard').style.display='flex';
@@ -4573,7 +4732,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(spots===0)save.fantasmas++;
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
         var recompensasConquista=verificarConquistas();
-        var recompensasTodas=recompensasMissao.concat(recompensasConquista);
+        var recompensasSecretas=verificarSecretas({joias:joiasDaNoite, spots:spots, tempo:elapsed, alvo:ALVO.id, nota:notaNoite.nota});
+        var recompensasTodas=recompensasMissao.concat(recompensasConquista).concat(recompensasSecretas);
         detalhe.recompensas=htmlRecompensas(recompensasTodas);
         ultimoFim={vitoria:true, estilo:rank, loot:lootTotal, xp:xpGanho, tempo:elapsed, spots:spots, nota:notaNoite.nota, notaPontos:notaNoite.pontos, notaPartes:notaNoite.partes};
         if(desafioId!=='nenhum'){
@@ -4584,7 +4744,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         resumo='FUGA COMPLETA · '+notaNoite.nota+' · '+rank+' · '+ALVO.alvo.nome+' · '+fmtR$(lootTotal);
         toastTxt='Fuga completa! '+rank+' · '+ALVO.alvo.nome+' · Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP'+' · Nota '+notaNoite.nota+' ('+notaNoite.pontos+' pts)';
         if(nivelDepois>nivelAntes) toastTxt+=' · NOVO NÍVEL! Nível '+nivelDepois;
-        recompensasTodas.forEach(function(f){ toastTxt+=' · '+(f.tipo==='missao'?'✓ Missão completa: ':'★ Conquista: ')+f.nome; });
+        recompensasTodas.forEach(function(f){ toastTxt+=' · '+(f.tipo==='missao'?'✓ Missão completa: ':f.tipo==='secreta'?'🔍 Missão secreta: ':'★ Conquista: ')+f.nome; });
         if(desafioId!=='nenhum'&&desafioCumprido) toastTxt+=' · ★ Desafio cumprido: '+desafio.nome;
       } else {
         sfxCaught();
@@ -4733,6 +4893,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false}; },
       get visao(){ return {ativa:visaoT>0, restante:visaoT, recarga:visaoCd, marcadores:visaoMarcadores.filter(function(m){return m.visible;}).length, totalMarcadores:visaoMarcadores.length, veu:visaoVeil?visaoVeil.classList.contains('on'):false, profundidade:visaoMatGuarda?visaoMatGuarda.depthTest:null, guarda1:{x:visaoMarcGuarda1.position.x,z:visaoMarcGuarda1.position.z,visivel:visaoMarcGuarda1.visible}, alvo:{x:visaoMarcAlvo.position.x,z:visaoMarcAlvo.position.z,visivel:visaoMarcAlvo.visible}}; },
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
+      get pistas(){return save.pistas.slice();}, get secretas(){return save.secretas.slice();},
+      get pistasLista(){return PISTAS;}, get secretasLista(){return MISSOES_SECRETAS;},
+      get pista(){ var pp=pistaPerto(); return {atual:pistaAtual?pistaAtual.id:null, nome:pistaAtual?pistaAtual.nome:null, x:pistaAtual?pistaAtual.x:null, z:pistaAtual?pistaAtual.z:null, encontrada:pistaAtual?pistaEncontrada(pistaAtual.id):false, visivel:pistaGrupo?pistaGrupo.visible:false, dist:pp?pp.distancia:null}; }, pistaPerto:pistaPerto,
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
       get dicas(){return save.dicas.slice();},
@@ -4801,7 +4964,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
         entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
-        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
+        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
@@ -5403,6 +5566,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       escondido=false;
       if(state==='sneak'){ var ep0=esconderijoPerto(); if(ep0&&ep0.distancia<ESC_RAIO) escondido=true; }
       if(escondido&&!escAntes) mostrarDica('esconderijo');
+      atualizarPista(); /* ciclo 70: a pista do salão só aparece no roubo furtivo e some ao ser coletada */
       /* apply player transform */
       player.group.position.set(P.x,0,P.z);
       player.group.rotation.y=P.rot;
