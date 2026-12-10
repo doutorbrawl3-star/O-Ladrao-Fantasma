@@ -351,6 +351,7 @@
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           <b>Moto</b> — Depois do alarme, chegue na moto e pilote de verdade: acelere com o joystick para frente, esterçe com os lados, freie com para trás. Suma no fim da rua — devagar, o segurança te alcança. A Moto Turbinada da loja deixa a fuga mais rápida.<br />
           <b>Carro de fuga</b> — no modo livre, o seu carro preto de faixa dourada fica estacionado na rua, perto da casa: chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua. Ele é mais pesado que a moto, mas corre até 110 km/h — toque em DESCER DO CARRO para estacionar onde você parar. No roubo, a fuga continua sendo a moto.<br />
+          <b>Praça do Relógio</b> — a rua continua para o leste até a praça: chafariz, torre do relógio com o mostrador à meia-noite, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>O Detetive Duarte</b> — com o calor em 2 estrelas ou mais, o detetive ronda a rua no modo livre, em frente à joalheria: se ele te vir, para e te observa (um "?" aparece acima dele e o chip acende). Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto de você.<br />
           <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
@@ -1594,7 +1595,7 @@
        um halo suave na lâmpada (sprite aditivo). Só visual: nenhuma
        intensidade de luz, nível de brilho ou regra muda. */
     var pocosRua=[], halosPoste=[];
-    [[-8,10.5],[8,10.5],[-8,15],[8,15],[-16,15],[16,15],[-24,15],[24,15]].forEach(function(p){
+    [[-8,10.5],[8,10.5],[-8,15],[8,15],[-16,15],[16,15],[-24,15],[24,15],[44,8],[60,8],[44,16.5],[62,16.5]].forEach(function(p){
       cyl(0.06,0.08,3.4,std(0x141824,0.6,0.5),p[0],1.7,p[1],scene,8);
       var b=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10),new THREE.MeshBasicMaterial({color:0xcfe2ff}));
       b.position.set(p[0],3.5,p[1]); scene.add(b);
@@ -1603,7 +1604,66 @@
       var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xffd9a0,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
       halo.scale.set(1.7,1.7,1); halo.position.set(p[0],3.5,p[1]); scene.add(halo); halosPoste.push(halo);
     });
-    [[-16,20,7,14],[16,21,8,16],[0,26,12,18],[-17,8,6,10],[17,7,6,11]].forEach(function(b){
+    /* Ciclo 65 — item 57, fatia 1: a Praça do Relógio, o quarteirão novo
+       a leste da rua livre (x de 40.4 a 68, z de 5 a 22): piso de pedra
+       mais clara, chafariz, torre do relógio com o mostrador à
+       meia-noite, dois bancos de madeira e um muro baixo na borda
+       oeste. Só cenário e colisão da rua livre — nenhuma regra,
+       valor ou sistema muda, e nenhuma luz nova. */
+    var PRACA_OBST=[{x:54,z:18.5,r:2.2},{x:65.5,z:19.5,r:2.0},{x:47,z:20.3,r:0.9},{x:61,z:20.3,r:0.9}];
+    box(27.6,0.02,17,std(0x141824,1,0),54.2,0.005,13.5,scene,false); /* o piso de pedra da praça */
+    /* Chafariz em (54, 18.5): bacia, disco de água, coluna e bola dourada */
+    cyl(2.2,2.4,0.5,std(0x3a3f4a,0.8,0.1),54,0.25,18.5,scene);
+    var aguaChaf=new THREE.Mesh(new THREE.CircleGeometry(2.0,28),std(0x2a4a6e,0.35,0.15));
+    aguaChaf.rotation.x=-Math.PI/2; aguaChaf.position.set(54,0.46,18.5); scene.add(aguaChaf);
+    cyl(0.22,0.3,1.1,std(0x3a3f4a,0.8,0.1),54,1.0,18.5,scene);
+    var bolaChaf=new THREE.Mesh(new THREE.SphereGeometry(0.3,14,12),std(0xd8b45a,0.3,0.9));
+    bolaChaf.position.set(54,1.7,18.5); bolaChaf.castShadow=true; scene.add(bolaChaf);
+    /* Torre do relógio em (65.5, 19.5): o mostrador é uma textura de
+       canvas — fundo escuro, face creme, aro dourado, 12 marcas
+       (seno/cosseno), números 12/3/6/9 e os dois ponteiros para as
+       12: meia-noite, a hora do Fantasma. Só métodos simples de
+       canvas (fillRect, fillText, beginPath, moveTo, lineTo, stroke,
+       arc, fill) — nada de save/restore/rotate/translate. */
+    function relogioTexture(){
+      var c=document.createElement('canvas'); c.width=c.height=256; var g=c.getContext('2d');
+      g.fillStyle='#0a0e1e'; g.fillRect(0,0,256,256);
+      g.beginPath(); g.arc(128,128,112,0,Math.PI*2); g.fillStyle='#f2e8cf'; g.fill();
+      g.beginPath(); g.arc(128,128,112,0,Math.PI*2); g.strokeStyle='#d8b45a'; g.lineWidth=9; g.stroke();
+      g.strokeStyle='#232838';
+      for(var mi=0;mi<12;mi++){
+        var am=mi*Math.PI/6, rIn=(mi%3===0)?88:97, rOut=105;
+        g.beginPath(); g.lineWidth=(mi%3===0)?6:3;
+        g.moveTo(128+Math.sin(am)*rIn,128-Math.cos(am)*rIn);
+        g.lineTo(128+Math.sin(am)*rOut,128-Math.cos(am)*rOut);
+        g.stroke();
+      }
+      g.fillStyle='#232838'; g.font='bold 34px Georgia, serif'; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText('12',128,54); g.fillText('3',202,128); g.fillText('6',128,202); g.fillText('9',54,128);
+      g.strokeStyle='#141824'; g.lineCap='round';
+      g.beginPath(); g.lineWidth=9; g.moveTo(128,128); g.lineTo(128,74); g.stroke(); /* ponteiro das horas: para as 12 */
+      g.beginPath(); g.lineWidth=6; g.moveTo(128,128); g.lineTo(128,52); g.stroke(); /* ponteiro dos minutos: para as 12 */
+      g.beginPath(); g.arc(128,128,8,0,Math.PI*2); g.fillStyle='#d8b45a'; g.fill();
+      return new THREE.CanvasTexture(c);
+    }
+    box(2.8,9,2.8,std(0x1c2233,1,0),65.5,4.5,19.5,scene,false);
+    box(3.0,0.2,3.0,std(0xd8b45a,0.35,0.9),65.5,9.05,19.5,scene); /* o filete dourado do topo */
+    var bolaTorre=new THREE.Mesh(new THREE.SphereGeometry(0.25,14,12),std(0xd8b45a,0.3,0.9));
+    bolaTorre.position.set(65.5,9.4,19.5); bolaTorre.castShadow=true; scene.add(bolaTorre);
+    var mostrador=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.0),new THREE.MeshBasicMaterial({map:relogioTexture()}));
+    mostrador.rotation.y=-Math.PI/2; mostrador.position.set(64.04,7.2,19.5); scene.add(mostrador); /* virado para a rua (oeste) */
+    /* Bancos de madeira em (47, 20.3) e (61, 20.3), olhando para o chafariz */
+    [47,61].forEach(function(bx){
+      var mad=std(0x6b4a2f,0.85,0);
+      box(1.6,0.12,0.5,mad,bx,0.45,20.3,scene);
+      box(1.6,0.55,0.1,mad,bx,0.78,20.52,scene);
+      box(0.12,0.45,0.45,mad,bx-0.6,0.22,20.3,scene);
+      box(0.12,0.45,0.45,mad,bx+0.6,0.22,20.3,scene);
+    });
+    /* Muro baixo na borda oeste da praça (z de 15.6 a 22): a passagem
+       para a praça é só pela faixa da rua, ao sul dele. */
+    box(0.4,0.9,6.4,std(0x232838,1,0),40,0.45,18.8,scene,false);
+    [[-16,20,7,14],[16,21,8,16],[0,26,12,18],[-17,8,6,10],[17,7,6,11],[52,26,10,13],[64,26,8,11],[71,20,6,12],[71,6.5,6,10],[48,-2,8,12],[62,-2,8,12]].forEach(function(b){
       var bd=box(b[2],b[3],5,std(0x0a0e1e,1,0),b[0],b[3]/2,b[1],scene,false); bd.castShadow=false;
     });
     var moonMesh=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,16),new THREE.MeshBasicMaterial({color:0xe8eeff}));
@@ -1635,9 +1695,9 @@
     })();
     var chuvaPos=new Float32Array(CHUVA_N*3);
     for(var ci=0;ci<CHUVA_N;ci++){
-      chuvaPos[ci*3]=-30+Math.random()*60;   /* x: -30 a 30 (ciclo 42: cobre a rua pilotável inteira) */
+      chuvaPos[ci*3]=-30+Math.random()*102;  /* x: -30 a 72 (ciclo 65: cobre a rua e a Praça do Relógio) */
       chuvaPos[ci*3+1]=Math.random()*9;      /* y: 0 a 9 */
-      chuvaPos[ci*3+2]=5+Math.random()*13;   /* z: 5 a 18 (sobre a rua) */
+      chuvaPos[ci*3+2]=5+Math.random()*17;   /* z: 5 a 22 (sobre a rua e a praça) */
     }
     var chuvaGeo=new THREE.BufferGeometry();
     chuvaGeo.setAttribute('position',new THREE.BufferAttribute(chuvaPos,3));
@@ -1652,10 +1712,10 @@
         chuvaPos[j]+=CHUVA_VENTO*dt;
         if(chuvaPos[j+1]<0){
           chuvaPos[j+1]=9+Math.random()*2;
-          chuvaPos[j]=-30+Math.random()*60;
-          chuvaPos[j+2]=5+Math.random()*13;
+          chuvaPos[j]=-30+Math.random()*102;
+          chuvaPos[j+2]=5+Math.random()*17;
         }
-        if(chuvaPos[j]<-30) chuvaPos[j]+=60;
+        if(chuvaPos[j]<-30) chuvaPos[j]+=102;
       }
       chuvaGeo.attributes.position.needsUpdate=true;
     }
@@ -1921,7 +1981,7 @@
           carro.espera-=dt;
           if(carro.espera<=0){
             carro.espera=0;
-            carro.grupo.position.x=carro.dir>0?-32:44;
+            carro.grupo.position.x=carro.dir>0?-32:72;
             carro.grupo.position.z=carro.faixa;
             carro.grupo.visible=true;
             carro.v=carro.cruzeiro;
@@ -1948,7 +2008,7 @@
           else carro.v=Math.min(tetoT,carro.v+4*dt);
         }
         carro.grupo.position.x+=carro.dir*carro.v*dt;
-        if((carro.dir>0&&carro.grupo.position.x>44)||(carro.dir<0&&carro.grupo.position.x<-32)){
+        if((carro.dir>0&&carro.grupo.position.x>72)||(carro.dir<0&&carro.grupo.position.x<-32)){
           carro.grupo.visible=false; carro.espera=3+Math.random()*5; carro.v=carro.cruzeiro; carro.parado=false;
         }
       });
@@ -2494,17 +2554,24 @@
        frente da joalheria continua sólida, mas a porta abre pela ação:
        chegue perto dela e toque no botão para entrar no roubo (ciclo 48). */
     var modoLivre=false, casaDaRua=false, livrePerto=null;
-    var OBJ_LIVRE='Modo livre — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar e entre para roubar aquela noite. A moto está na rua: pilote à vontade. A porta da casa está aberta. Sair do modo livre quando quiser.';
+    var OBJ_LIVRE='Modo livre — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar e entre para roubar aquela noite. A moto está na rua: pilote à vontade — e a rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio. A porta da casa está aberta. Sair do modo livre quando quiser.';
     var CASA_PORTA_RUA={x:37.5,z:5.6};
     function pontoCasa(id){ for(var i=0;i<CASA_PONTOS.length;i++){ if(CASA_PONTOS[i].id===id) return CASA_PONTOS[i]; } return null; }
     /* Colisão do modo livre: o retângulo da rua (x de -28 a 40, z de
        5.0 a 15.6), a parede da frente da joalheria sólida (o ladrão
        para em z=6) e a parede da frente da casa (só a ação na porta
        leva para dentro). Separada do collide() da loja de propósito —
-       o roubo não muda em nada. */
+       o roubo não muda em nada. Ciclo 65: a praça estende o retângulo
+       para x até 68 e z até 22, com o muro da borda oeste em x=40 —
+       ao norte da rua (z>15.6) só se passa vindo da praça. */
     function collideLivre(x,z,r){
-      if(x<-28)x=-28; if(x>40)x=40;
-      if(z<5.0)z=5.0; if(z>15.6)z=15.6;
+      if(x<-28)x=-28; if(x>68)x=68;
+      if(z<5.0)z=5.0; if(z>22)z=22;
+      /* Ciclo 65 — a borda oeste da praça: quem vem da praça
+         (P.x>=40.2) para em x=40.62, na frente do muro; quem vem da
+         rua velha (P.x<40.2) para em z=15.6, no fim da rua — sem
+         teleporte para o sul. */
+      if(x<40.62&&z>15.6){ if(P.x>=40.2)x=40.62; else z=15.6; }
       if(x>-11.5&&x<11.5&&z<6+r)z=6+r;
       if(x>28.0&&x<40.0&&z<5.0+r)z=5.0+r;
       /* Ciclo 49: as fachadas das novas portas são sólidas — cada uma para
@@ -2762,7 +2829,8 @@
       provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui sai com você para a rua — no roubo, o disfarce é sempre o do lugar.',
       roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.',
       transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.',
-      carro:'Seu carro de fuga! Preto, com faixa dourada, estacionado perto da casa. Toque em ENTRAR NO CARRO para dirigir pela rua — ele é mais pesado que a moto, mas corre até 110 km/h.'
+      carro:'Seu carro de fuga! Preto, com faixa dourada, estacionado perto da casa. Toque em ENTRAR NO CARRO para dirigir pela rua — ele é mais pesado que a moto, mas corre até 110 km/h.',
+      praca:'A Praça do Relógio! A rua continua para o leste — chafariz, torre do relógio com o mostrador à meia-noite e bancos para descansar. Dá para chegar a pé, de moto ou de carro.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -3226,6 +3294,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:65, data:'10/12', titulo:'A cidade cresceu — a Praça do Relógio (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o leste até a Praça do Relógio: chafariz no meio, torre do relógio com o mostrador à meia-noite, bancos e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre a praça inteira. Para ver, saia à rua no menu e siga para o leste.'},
       {ciclo:64, data:'10/12', titulo:'O carro de fuga — dirija pela rua (item 56)', texto:'Você pediu mais liberdade — e agora tem um carro: o carro de fuga do Fantasma, preto com faixa dourada, fica estacionado na rua perto da casa, no modo livre. Chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua, com o mesmo joystick da moto: ele é mais pesado, mas corre até 110 km/h. Toque em DESCER DO CARRO para estacionar onde você parar — e desça onde quiser, o carro fica lá esperando. No roubo, a fuga continua sendo a moto. E o trânsito ficou esperto: agora um carro freia atrás do outro na mesma faixa, em vez de atravessar. Para ver, saia à rua no menu.'},
       {ciclo:63, data:'10/12', titulo:'Carros na rua — o trânsito da noite (item 56)', texto:'Você pediu carros na cidade — e a rua ganhou trânsito: três carros passam pela rua à noite no modo livre, cada um na sua faixa e na sua velocidade, com farol aceso e lanterna vermelha atrás. Se você estiver andando (ou pilotando a moto) na frente de um deles, ele freia e buzina até você sair da pista — e não dá para atravessar um carro: contorne pela calçada. Durante o roubo a rua esvazia, para a fuga continuar do mesmo jeito. Para ver, saia à rua no menu.'},
       {ciclo:62, data:'10/12', titulo:'O disfarce sai da casa (item 56)', texto:'Você pediu para ser mais livre com as roupas — e agora o disfarce do provador sai da Casa com você: vista o Vendedor, o Guia, o Convidado ou qualquer um dos 9 disfarces no Guarda-Roupa e saia pela porta vestido dele, para andar pela rua e pilotar a moto daquele jeito. Na rua, o disfarce é só o visual; no roubo, continua valendo o disfarce do lugar. Para vestir, entre na Casa do Fantasma e encoste no Guarda-Roupa.'},
@@ -4421,6 +4490,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get somChuva(){ return {tocando:!!chuvaSom, ganho:chuvaGanho?chuvaGanho.gain.value:0}; },
       get ruaMolhada(){ return {rugosidade:street.material.roughness, metal:street.material.metalness}; }, get pocas(){ return pocas.length; },
       get luzRua(){ return {pocos:pocosRua.length, halos:halosPoste.length, lua:!!luaBrilho}; },
+      get praca(){ return {limiteX:68, limiteZ:22, poucos:pocosRua.length, halos:halosPoste.length, chafariz:{x:54,z:18.5,r:2.2}, torre:{x:65.5,z:19.5,r:2.0}, obstaculos:PRACA_OBST.length}; },
       get tempoFuga(){return chaseTime;},
       get moto(){ return {montado:state==='moto', vel:motoVel, ang:motoAng, x:moto.position.x, z:moto.position.z, topo:velMotoMaxima(), arranque:motoArranque}; },
       get motoKmH(){ return Math.round(motoVel*10); },
@@ -4477,7 +4547,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto, convidadoPerto:convidadoPerto, posicaoConvidado:posicaoConvidado,
         entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
         passoDuarte:passoDuarte, atualizarDuarte:atualizarDuarte, duarteVeJogador:duarteVeJogador, duarteAtivo:duarteAtivo, duarteVel:duarteVel,
-        carroDeveFrear:carroDeveFrear, passoTransito:passoTransito, transito:TRANSITO, liderFaixa:liderFaixa, tetoTransito:tetoTransito,
+        carroDeveFrear:carroDeveFrear, passoTransito:passoTransito, transito:TRANSITO, liderFaixa:liderFaixa, tetoTransito:tetoTransito, pracaObst:PRACA_OBST,
         intelMara:intelMara, tempoVoltaPatrulha:tempoVoltaPatrulha, janelaMara:janelaMara,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -4764,6 +4834,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(state==='sneak'||state==='alarm'||state==='moto'||state==='livre'||state==='carro') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
         chuvaGanho.gain.value+=(alvoSomChuva-chuvaGanho.gain.value)*Math.min(1,dt*3);
       }
+      /* Ciclo 65 — dica da Praça do Relógio: dispara uma só vez por
+         save quando o jogador passa de x=44 no modo livre — a pé, de
+         moto ou de carro. */
+      if(modoLivre&&(state==='livre'||state==='moto'||state==='carro')&&P.x>44) mostrarDica('praca');
       /* Câmera de segurança (ciclo 17): a varredura é calculada no início
          do update para a detecção deste mesmo frame já usar o ângulo
          atual da câmera. */
@@ -4868,15 +4942,20 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         motoAng+=estM*2.4*fatorEst*dt*(motoVel<0?-1:1);
         var leanAlvo=-estM*0.35*Math.min(1,Math.abs(motoVel)/topoM)*(motoVel<0?-1:1);
         motoLean+=(leanAlvo-motoLean)*Math.min(1,dt*8);
+        var pxM=P.x; /* ciclo 65: a posição antes do movimento — é ela que decide a borda oeste da praça */
         P.x+=Math.sin(motoAng)*motoVel*dt;
         P.z+=Math.cos(motoAng)*motoVel*dt;
         /* Limites da faixa da rua: x de -28 a 28, z de 11 a 16 — bateu, para no limite. */
         if(modoLivre){
           /* Ciclo 43: no modo livre a moto roda pela área livre inteira
-             (x de -28 a 40, z de 5.0 a 15.6) e as paredes da frente da
-             joalheria e da casa continuam sólidas para ela também. */
-          if(P.x<-28)P.x=-28; if(P.x>40)P.x=40;
-          if(P.z<5.0)P.z=5.0; if(P.z>15.6)P.z=15.6;
+             e as paredes da frente da joalheria e da casa continuam
+             sólidas para ela também. Ciclo 65: a área cresceu para a
+             Praça do Relógio (x até 68, z até 22), com o muro da borda
+             oeste em x=40 — ao norte da rua, só passa quem já está na
+             praça; quem vem da rua velha para em z=15.6. */
+          if(P.x<-28)P.x=-28; if(P.x>68)P.x=68;
+          if(P.z<5.0)P.z=5.0; if(P.z>22)P.z=22;
+          if(P.x<40.2&&P.z>15.6){ if(pxM>=40.2)P.x=40.2; else P.z=15.6; }
           if(Math.abs(P.x)<11.5&&P.z<7.0)P.z=7.0;
           if(P.x>28.0&&P.x<40.0&&P.z<6.2)P.z=6.2;
         } else {
@@ -4889,6 +4968,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(viatura.visible) empurrarCirculoMoto(viatura.position.x,viatura.position.z,2.0);
         TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* ciclo 63: na moto, carro civil também é obstáculo */
         if(modoLivre) empurrarCirculoMoto(carroFuga.position.x,carroFuga.position.z,2.0); /* ciclo 64: de moto, o carro de fuga estacionado também é obstáculo (raio 2.0) */
+        if(modoLivre) PRACA_OBST.forEach(function(obM){ empurrarCirculoMoto(obM.x,obM.z,obM.r); }); /* ciclo 65: de moto na praça, chafariz, torre e bancos também são obstáculo */
         P.rot=motoAng;
         P.moving=Math.abs(motoVel)>0.3;
         if(rodaDianteira){ rodaDianteira.rotation.z-=motoVel*dt/0.42; rodaTraseira.rotation.z-=motoVel*dt/0.42; }
@@ -4906,8 +4986,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          modo livre (state 'carro') — o mesmo joystick/WASD da moto,
          mas mais pesado: acelera 5 u/s², esterça a 2,0 rad/s, teto de
          11 u/s (110 km/h), ré até -2,5, freio 12 e sem inclinação nas
-         curvas. Os limites são os da rua livre da moto (x -28..40,
-         z 5.0..15.6, paredes da joalheria e da casa), com colisão nos
+         curvas. Os limites são os da rua livre da moto (x -28..68 com
+         a praça do ciclo 65, z 5.0..22, o muro da borda oeste da
+         praça e as paredes da joalheria e da casa), com colisão nos
          6 postes e nos carros do trânsito (raio 2.0). Sem vitória, sem
          timer e sem perseguição: a rua é sua. --- */
       if(state==='carro'){
@@ -4924,16 +5005,19 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var estC=-cmx; /* esquerda (A) positivo: o rumo gira para a esquerda */
         var fatorEstC=Math.min(1,Math.max(0.3,Math.abs(carroVel)/4)); /* clamp(|vel|/4, 0,3, 1): parado, quase não vira — como a moto */
         carroAng+=estC*2.0*fatorEstC*dt*(carroVel<0?-1:1);
+        var pxC=P.x; /* ciclo 65: a posição antes do movimento — é ela que decide a borda oeste da praça */
         P.x+=Math.sin(carroAng)*carroVel*dt;
         P.z+=Math.cos(carroAng)*carroVel*dt;
-        if(P.x<-28)P.x=-28; if(P.x>40)P.x=40;
-        if(P.z<5.0)P.z=5.0; if(P.z>15.6)P.z=15.6;
+        if(P.x<-28)P.x=-28; if(P.x>68)P.x=68;
+        if(P.z<5.0)P.z=5.0; if(P.z>22)P.z=22;
+        if(P.x<40.2&&P.z>15.6){ if(pxC>=40.2)P.x=40.2; else P.z=15.6; } /* ciclo 65: o muro da borda oeste da praça, como na moto */
         if(Math.abs(P.x)<11.5&&P.z<7.0)P.z=7.0;
         if(P.x>28.0&&P.x<40.0&&P.z<6.2)P.z=6.2;
         empurrarCirculoMoto(-8,15,0.3); empurrarCirculoMoto(8,15,0.3);
         empurrarCirculoMoto(-16,15,0.3); empurrarCirculoMoto(16,15,0.3);
         empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
         TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* dirigindo, carro civil também é obstáculo */
+        PRACA_OBST.forEach(function(obC){ empurrarCirculoMoto(obC.x,obC.z,obC.r); }); /* ciclo 65: dirigindo na praça, chafariz, torre e bancos também são obstáculo */
         P.rot=carroAng;
         P.moving=Math.abs(carroVel)>0.3;
         carroFuga.position.set(P.x,0,P.z);
@@ -5000,6 +5084,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
            — empurra o jogador para fora do círculo de 1.6u. */
         var dxF=P.x-carroFuga.position.x, dzF=P.z-carroFuga.position.z, dF=Math.hypot(dxF,dzF);
         if(dF<1.6){ if(dF<0.001){ P.x=carroFuga.position.x+1.6; } else { P.x=carroFuga.position.x+dxF/dF*1.6; P.z=carroFuga.position.z+dzF/dF*1.6; } }
+        /* Ciclo 65: a pé na praça, chafariz, torre e bancos também
+           empurram o jogador para fora do círculo deles. */
+        PRACA_OBST.forEach(function(obP){ empurrarCirculoMoto(obP.x,obP.z,obP.r); });
         livrePerto=null;
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
         else if(Math.hypot(P.x-carroFuga.position.x,P.z-carroFuga.position.z)<1.9) livrePerto='carro'; /* ciclo 64: perto do carro de fuga (<1,9u), o botão vira ENTRAR NO CARRO */
