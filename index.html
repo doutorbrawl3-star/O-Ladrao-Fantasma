@@ -43,7 +43,7 @@
       #timer.alarm{ color:var(--red); }
       #loot{ font-size:12px; color:var(--dim); text-align:center; }
       #loot b{ color:var(--txt); font-variant-numeric:tabular-nums; }
-      #stateChips{ display:flex; gap:6px; }
+      #stateChips{ display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
       .chip{ font-size:11px; letter-spacing:.08em; padding:5px 8px; border-radius:4px; border:1px solid var(--line);
         background:var(--panel); color:var(--dim); display:none; }
       .chip.on{ display:block; color:var(--gold-bright); border-color:var(--gold); }
@@ -141,10 +141,6 @@
         border:1px solid #ffe9ad; background:linear-gradient(180deg,var(--gold-bright),var(--gold));
         color:#1a1405; font-family:inherit; font-size:16px; font-weight:800; letter-spacing:.12em; }
       .big-btn:active{ transform:scale(.98); }
-      .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
-      .stat{ border:1px solid var(--line); border-radius:6px; padding:9px 6px; background:rgba(255,255,255,.03); }
-      .stat .v{ font-size:19px; font-weight:800; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
-      .stat .k{ font-size:10px; letter-spacing:.14em; color:var(--dim); margin-top:2px; }
       /* ---------- Painel de progresso (save) ---------- */
       .save-panel{ margin-top:14px; border:1px solid var(--line); border-radius:6px;
         background:rgba(255,255,255,.03); padding:12px 14px; text-align:left; }
@@ -162,17 +158,17 @@
       .save-stats div{ display:flex; flex-direction:column; }
       .save-stats b{ color:var(--txt); font-size:14px; font-variant-numeric:tabular-nums; }
       .save-stats small{ font-size:9px; letter-spacing:.12em; color:var(--dim); margin-top:1px; }
-      #endSave{ margin-top:12px; font-size:14px; font-weight:700; color:var(--gold-bright); line-height:1.5; }
-      #endCalor{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
-      #endReputacao{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
-      #endCapitulo{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
-      #endCapitulo:empty{ display:none; }
-      #endCapitulos{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
-      #endCapitulos:empty{ display:none; }
-      #endLevelUp{ display:none; margin-top:8px; padding:9px 10px; border-radius:6px;
+      /* ---------- Última noite (ciclo 60 — item 55) ----------
+         Sem tela de fim de roubo: o resultado da noite mora no chip
+         ÚLTIMA NOITE do HUD e neste bloco do painel de progresso. */
+      #svUltimaNoiteRow b{ white-space:normal; text-align:right; }
+      .noite-linha{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
+      .noite-linha:empty{ display:none; }
+      #svNoiteSave{ font-size:14px; font-weight:700; }
+      #svNoiteNivel{ padding:9px 10px; border-radius:6px; text-align:center;
         background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
-        font-family:Georgia,serif; font-size:20px; font-weight:700; letter-spacing:.08em; }
-      #endCard{ display:none; }
+        font-family:Georgia,serif; font-size:18px; font-weight:700; letter-spacing:.08em; }
+      #svNoiteRecompensas, #svNoiteDesafio{ line-height:1.6; }
       /* ---------- Loja de Gadgets ---------- */
       #shopCard{ display:none; }
       /* ---------- Painel de Novidades ---------- */
@@ -253,18 +249,12 @@
       #missoesCard{ display:none; }
       #capitulosCard{ display:none; }
       #catalogoCard{ display:none; }
-      #endMissoes{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
-      #endMissoes:empty{ display:none; }
-      #endDesafio{ margin-top:10px; font-size:13px; line-height:1.6; color:var(--gold-bright); }
-      #endDesafio:empty{ display:none; }
       .missao{ display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:8px; }
       .missao.atual{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       .missao.feita{ border-color:var(--green); }
       .missao.travada{ opacity:.55; }
       .missao-tag{ flex:none; font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--gold-bright); text-align:right; max-width:92px; }
       .missao.feita .missao-tag{ color:var(--green); }
-      #lootList{ text-align:left; font-size:13.5px; line-height:1.7; color:var(--txt); max-width:320px; margin:6px auto 0; }
-      #lootList .val{ float:right; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
       #errBox{ position:fixed; left:8px; right:8px; bottom:8px; z-index:50; display:none;
         background:#3d0a0a; color:#ffd7d7; border:1px solid var(--red); border-radius:6px; padding:10px; font-size:12px; }
       @media (min-width:760px){
@@ -298,6 +288,7 @@
             <span class="chip" id="chipMoto">NA MOTO</span>
             <span class="chip" id="chipDuarte">O DETETIVE ESTÁ TE OBSERVANDO</span>
             <span class="chip" id="chipMara">MARA · FRENTE LIVRE</span>
+            <span class="chip" id="chipNoite">ÚLTIMA NOITE</span>
           </div>
         </div>
       </div>
@@ -377,7 +368,7 @@
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O teste não muda o roubo: lá dentro, o disfarce é sempre o do lugar<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
-          <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite, VOLTAR À RUA te devolve à rua livre<br />
+          <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite não há tela nenhuma: na vitória ou na derrota, você já está de volta à rua livre, andando, sem tocar em nada — o resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso do menu<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão
         </div>
@@ -424,34 +415,19 @@
             </div>
             <button class="big-btn ghost" id="btnSuborno" style="margin-top:10px">PAGAR SUBORNO · R$ 0</button>
           </div>
+          <div class="save-row" id="svUltimaNoiteRow" style="display:none;margin-top:10px"><span>Última noite</span><b id="svUltimaNoite"></b></div>
+          <div id="svUltimaDetalhe" style="display:none">
+            <div class="noite-linha" id="svNoiteSave"></div>
+            <div class="noite-linha" id="svNoiteNivel"></div>
+            <div class="noite-linha" id="svNoiteCalor"></div>
+            <div class="noite-linha" id="svNoiteReputacao"></div>
+            <div class="noite-linha" id="svNoiteCapitulo"></div>
+            <div class="noite-linha" id="svNoiteCapitulos"></div>
+            <div class="noite-linha" id="svNoiteRecompensas"></div>
+            <div class="noite-linha" id="svNoiteDesafio"></div>
+          </div>
         </div>
         <p class="dim">Se ele te vir por completo, acabou. Elegância é não ser visto.</p>
-      </div>
-    </div>
-
-    <div class="card-veil" id="endCard">
-      <div class="card">
-        <div class="sub" id="endSub">FIM DO TESTE</div>
-        <h2 id="endTitle">Fuga perfeita</h2>
-        <div class="rule"></div>
-        <p id="endText"></p>
-        <div id="lootList"></div>
-        <div class="stat-grid">
-          <div class="stat"><div class="v" id="stTime">0:00</div><div class="k">TEMPO</div></div>
-          <div class="stat"><div class="v" id="stSpots">0</div><div class="k">VEZES QUASE VISTO</div></div>
-          <div class="stat"><div class="v" id="stLoot">R$ 0</div><div class="k">BOTIM TOTAL</div></div>
-          <div class="stat"><div class="v" id="stRank">—</div><div class="k">ESTILO</div></div>
-        </div>
-        <div id="endSave"></div>
-        <div id="endCalor"></div>
-        <div id="endLevelUp"></div>
-        <div id="endReputacao"></div>
-        <div id="endCapitulo"></div>
-        <div id="endCapitulos"></div>
-        <div id="endMissoes"></div>
-        <div id="endDesafio"></div>
-        <button class="big-btn" id="btnAgain">JOGAR DE NOVO</button>
-        <button class="big-btn ghost" id="btnRua" style="display:none">VOLTAR À RUA</button>
       </div>
     </div>
 
@@ -2792,7 +2768,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao()}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -2883,7 +2859,12 @@
             }
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps};
+        /* Campo `ultimaNoite` (ciclo 60 — item 55): o resumo compacto da
+           última noite, mostrado no chip do HUD e no painel de progresso.
+           Save antigo sem o campo carrega vazio; valor que não é string
+           (corrompido) vira '' sem perder o resto do save. */
+        var un=(typeof d.ultimaNoite==='string')?d.ultimaNoite:'';
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -2922,6 +2903,13 @@
       var mapaRep=document.getElementById('mapaReputacaoTxt'); if(mapaRep)mapaRep.textContent=textoReputacao();
       var subEl=document.getElementById('btnSuborno');
       if(subEl)subEl.textContent=save.calor>0?('PAGAR SUBORNO · '+fmtR$(custoSuborno())+' (−1 ★)'):'SEM CALOR — NADA A PAGAR';
+      /* Ciclo 60 — item 55: a linha compacta 'Última noite' do painel vem
+         do save (persiste entre sessões); sem noite registrada, some. */
+      var unRow=document.getElementById('svUltimaNoiteRow'), unTxt=document.getElementById('svUltimaNoite');
+      if(unRow&&unTxt){
+        if(save.ultimaNoite){ unTxt.textContent=save.ultimaNoite; unRow.style.display='flex'; }
+        else{ unTxt.textContent=''; unRow.style.display='none'; }
+      }
       atualizarBadgeMissoes();
       atualizarBadgeCatalogo();
       atualizarBadgeCapitulos();
@@ -3015,6 +3003,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo: 60, data: '09/12', titulo: 'Fim do roubo sem tela — você continua livre na rua (item 55)', texto: 'Acabou a tela de fim de roubo: nada de JOGAR DE NOVO nem VOLTAR À RUA. Quando a noite termina — na vitória ou na derrota — você já está de volta à rua livre, andando, sem tocar em nada. O resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso; o detalhe (peça por peça, missões, capítulos) continua no Catálogo, nas Missões e nos Capítulos. Sair sem o Colar pela porta também registra a noite no chip.'},
       {ciclo:59, data:'09/12', titulo:'Sair do roubo sem o Colar — a porta agora é saída (item 54)', texto:'Você pediu e agora dá: no meio do roubo, dá para sair pela porta da frente sem pegar a peça principal. Perto da porta, o botão vira SAIR SEM O COLAR — ou é só atravessar a porta. Você abandona a noite e volta livre para a rua, e fica com as joias laterais que já pegou (vão para a carteira e para o catálogo). Sem XP, sem calor e sem marcar missão: o prêmio grande continua sendo o Colar com a fuga de moto.'},
       {ciclo:58, data:'09/12', titulo:'Prateleira de Troféus completa — o botim inteiro aparece na Casa (OPERAÇÃO LENDA, Etapa D)', texto:'A Prateleira de Troféus da Casa do Fantasma agora mostra o botim inteiro: cada um dos 9 nichos ganhou, abaixo da gema grande da peça principal, uma fileira com 5 geminhas — uma para cada peça lateral daquele alvo. Cada geminha acende na cor da peça quando ela é roubada, do mesmo jeito que a gema grande; peça que ainda falta continua cinza e apagada. As 9 gemas grandes continuam exatamente como antes. Para ver, toque na casa no Mapa da Noite e ande até a Prateleira de Troféus.'},
       {ciclo:57, data:'09/12', titulo:'Menu moderno: a carteira sempre à vista (item 53)', texto:'Você disse que as moedas ficavam escondidas lá embaixo, com rolagem — agora não: o menu ganhou uma barra fixa no topo, sempre visível, com a carteira, o nível de ladrão e a reputação. Role o menu à vontade que a barra fica — e os números dela são os mesmos do painel de progresso.'},
@@ -3232,14 +3221,49 @@
       if(feitas.length){ salvarSave(); mostrarSave(); }
       return feitas;
     }
-    function mostrarRecompensasFim(lista){
-      var el=document.getElementById('endMissoes'); if(!el) return;
-      if(!lista||!lista.length){ el.innerHTML=''; return; }
+    /* Ciclo 60 — item 55: as recompensas da noite (missões e conquistas)
+       viram linhas HTML do bloco Última noite do painel de progresso —
+       as mesmas frases que a antiga tela de fim de roubo mostrava. */
+    function htmlRecompensas(lista){
+      if(!lista||!lista.length) return '';
       var html='';
       lista.forEach(function(f){
         html+='<div>'+(f.tipo==='missao'?'✓ Missão completa: ':'★ Conquista: ')+f.nome+' — +'+fmtR$(f.recompensa)+' · +'+f.xp+' XP</div>';
       });
-      el.innerHTML=html;
+      return html;
+    }
+    /* Ciclo 60 — item 55: registra a noite que acabou de terminar.
+       `resumo` é a linha compacta: vai para o save (save.ultimaNoite),
+       para o chip ÚLTIMA NOITE do HUD e para a linha 'Última noite' do
+       painel de progresso. `detalhe` preenche as 8 linhas do bloco
+       svUltimaDetalhe — detalhe é só da sessão (não persiste). */
+    function registrarNoite(resumo,detalhe){
+      detalhe=detalhe||{};
+      save.ultimaNoite=resumo;
+      salvarSave();
+      var chip=document.getElementById('chipNoite');
+      if(chip){ chip.textContent='ÚLTIMA NOITE · '+resumo; chip.classList.add('on'); }
+      var linhas={svNoiteSave:'save',svNoiteNivel:'nivel',svNoiteCalor:'calor',svNoiteReputacao:'reputacao',svNoiteCapitulo:'capitulo',svNoiteCapitulos:'capitulos',svNoiteRecompensas:'recompensas',svNoiteDesafio:'desafio'};
+      Object.keys(linhas).forEach(function(id){
+        var el=document.getElementById(id); if(!el) return;
+        var v=detalhe[linhas[id]]||'';
+        if(id==='svNoiteRecompensas') el.innerHTML=v; else el.textContent=v;
+      });
+      var det=document.getElementById('svUltimaDetalhe');
+      if(det) det.style.display='block';
+      mostrarSave();
+    }
+    /* Ciclo 60 — item 55: apaga o registro da noite (chip, linha do
+       painel e bloco de detalhe) — usado pelo resetGame. */
+    function limparRegistroNoite(){
+      ultimoFim=null;
+      var chip=document.getElementById('chipNoite');
+      if(chip){ chip.textContent='ÚLTIMA NOITE'; chip.classList.remove('on'); }
+      var det=document.getElementById('svUltimaDetalhe');
+      if(det) det.style.display='none';
+      ['svNoiteSave','svNoiteNivel','svNoiteCalor','svNoiteReputacao','svNoiteCapitulo','svNoiteCapitulos','svNoiteRecompensas','svNoiteDesafio'].forEach(function(id){
+        var el=document.getElementById(id); if(el){ el.textContent=''; el.innerHTML=''; }
+      });
     }
     function atualizarBadgeMissoes(){
       var b=document.getElementById('missoesBadge');
@@ -3640,6 +3664,11 @@
       save.joias+=joiasNaBolsa();
       registrarNoCatalogo(0);
       salvarSave(); mostrarSave();
+      ultimoFim={vitoria:null, abandono:true, estilo:null, loot:valorBotim, xp:0, tempo:elapsed, spots:spots};
+      /* Ciclo 60 — item 55: sair sem o Colar também registra a noite no
+         chip ÚLTIMA NOITE e no painel de progresso. */
+      registrarNoite(tinhaBotim?('SAIU SEM O COLAR · '+fmtR$(valorBotim)):('SAIU SEM O COLAR · de mãos vazias'),
+        {save:tinhaBotim?('Saiu sem o Colar: ficou com '+fmtR$(valorBotim)+' das joias laterais, guardados na carteira.'):('Saiu sem o Colar, de mãos vazias: nada foi guardado na carteira.'),nivel:'',calor:'',reputacao:'',capitulo:'',capitulos:'',recompensas:'',desafio:''});
       /* some com o medidor de detecção e a vinheta, apaga as marcas
          '?'/'!' e devolve os seguranças à patrulha, sem suspeita */
       detWrap.classList.remove('show'); vig.style.opacity=0;
@@ -3889,28 +3918,25 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       motoRing.material.opacity=0.85;
     }
 
+    /* Ciclo 60 — item 55: fim da noite SEM tela de fim de roubo.
+       A contabilidade é exatamente a de sempre (carteira, XP = botim/1000
+       + bônus de estilo, calor, reputação, capítulos, missões, conquistas,
+       catálogo) — o que mudou é a saída: em vez do card com JOGAR DE NOVO /
+       VOLTAR À RUA, o jogador volta direto para a rua livre com
+       entrarModoLivre() e o resultado aparece no toast (5 s), no chip
+       ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso. */
+    var ultimoFim=null;
     function endGame(win,reason){
-      state=win?'win':'caught'; stopAlarm(); pararSomChuva(); esconderDica();
+      detection=0; spotLatch=false; /* a barra de detecção não fica acesa na rua */
+      stopAlarm(); pararSomChuva(); esconderDica();
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on'); /* ciclo 42: fim de noite sai do modo moto */
       camera.fov=50; camera.updateProjectionMatrix(); /* ciclo 42: o FOV da pilotagem volta ao normal */
       vig.style.opacity=0; detWrap.classList.remove('show');
-      document.getElementById('endCard').style.display='flex';
-      /* Ciclo 55 — item 52: o botão VOLTAR À RUA aparece SEMPRE no fim da
-         noite — na vitória e na derrota. O modo livre é o jogo: todo
-         roubo começa pela porta da rua e volta para a rua. */
-      document.getElementById('btnRua').style.display = 'block';
-      hudEl.style.display='none'; ctrlEl.style.display='none';
-      var title=document.getElementById('endTitle'), txt=document.getElementById('endText');
-      var list=document.getElementById('lootList');
+      var detalhe={save:'',nivel:'',calor:'',reputacao:'',capitulo:'',capitulos:'',recompensas:'',desafio:''};
+      var resumo='', toastTxt='';
       if(win){
         sfxWin();
-        document.getElementById('endSub').textContent='FUGA COMPLETA';
         var rank = spots===0 ? 'FANTASMA' : (spots<=2 ? 'ELEGANTE' : 'QUASE LÁ');
-        title.textContent = spots===0 ? 'Um fantasma passou por aqui' : 'Fuga completa!';
-        txt.textContent = reason||ALVO.textoVitoria;
-        document.getElementById('stRank').textContent=rank;
-        var html=''; lootItems.forEach(function(it){ html+='<div>'+it.name+'<span class="val">'+fmtR$(it.value)+'</span></div>'; });
-        list.innerHTML=html||'<div style="color:var(--dim)">Nada no bolso.</div>';
         /* Vitória: o botim da noite vai para a carteira e rende XP.
            XP = 1 por mil do botim + bônus de estilo (FANTASMA 150, ELEGANTE 80, QUASE LÁ 30). */
         var codigoEstilo = rank==='FANTASMA' ? 3 : (rank==='ELEGANTE' ? 2 : 1);
@@ -3973,51 +3999,47 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         }
         salvarSave(); mostrarSave();
         var nivelDepois=nivelDe(save.xp);
-        document.getElementById('endSave').textContent='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
-        var calFimEl=document.getElementById('endCalor');
-        if(calFimEl)calFimEl.textContent=save.calor>calorAntes?('A polícia ficou mais atenta: CALOR '+estrelasCalor()+' — patrulha mais rápida, te veem mais rápido.'):('CALOR no máximo '+estrelasCalor()+' — pague um suborno no menu para esfriar.');
-        var nivelEl=document.getElementById('endLevelUp');
-        if(nivelDepois>nivelAntes){ nivelEl.textContent='NOVO NÍVEL! Nível '+nivelDepois; nivelEl.style.display='block'; }
-        else nivelEl.style.display='none';
-        var repEl=document.getElementById('endReputacao'); if(repEl){ repEl.textContent='Reputação: '+repDepois.nome+' ('+repDepois.pontos+' pts, +'+pontosReputacaoPorEstilo(codigoEstilo)+' nesta noite)'+(repDepois.tier>repAntes.tier?(' — você agora é '+repDepois.nome.toUpperCase()+'!'):''); }
-        var capEl=document.getElementById('endCapitulo'); if(capEl){ capEl.textContent=capituloTentado?(capituloCumprido?('★ Capítulo 1 — O Recado do Sr. Corvo: contrato '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' cumprido! +'+fmtR$(bonusCapitulo)+' do cliente · +'+bonusCapituloXP+' XP'):('Contrato do Sr. Corvo não cumprido ('+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+') — o recado continua valendo na próxima noite.')):''; }
-        var capsEl=document.getElementById('endCapitulos'); if(capsEl&&capDefNoite) capsEl.textContent='Capítulo '+capDefNoite.n+' — '+ALVO.nome+': '+capituloFeitos(ALVO.id)+'/4 objetivos';
+        detalhe.save='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
+        detalhe.calor=save.calor>calorAntes?('A polícia ficou mais atenta: CALOR '+estrelasCalor()+' — patrulha mais rápida, te veem mais rápido.'):('CALOR no máximo '+estrelasCalor()+' — pague um suborno no menu para esfriar.');
+        if(nivelDepois>nivelAntes) detalhe.nivel='NOVO NÍVEL! Nível '+nivelDepois;
+        detalhe.reputacao='Reputação: '+repDepois.nome+' ('+repDepois.pontos+' pts, +'+pontosReputacaoPorEstilo(codigoEstilo)+' nesta noite)'+(repDepois.tier>repAntes.tier?(' — você agora é '+repDepois.nome.toUpperCase()+'!'):'');
+        if(capituloTentado) detalhe.capitulo=capituloCumprido?('★ Capítulo 1 — O Recado do Sr. Corvo: contrato '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' cumprido! +'+fmtR$(bonusCapitulo)+' do cliente · +'+bonusCapituloXP+' XP'):('Contrato do Sr. Corvo não cumprido ('+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+') — o recado continua valendo na próxima noite.');
+        if(capDefNoite) detalhe.capitulos='Capítulo '+capDefNoite.n+' — '+ALVO.nome+': '+capituloFeitos(ALVO.id)+'/4 objetivos';
         if(spots===0)save.fantasmas++;
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
         var recompensasConquista=verificarConquistas();
-        mostrarRecompensasFim(recompensasMissao.concat(recompensasConquista));
-        var desEl=document.getElementById('endDesafio');
-        if(desEl){
-          if(desafioId==='nenhum')desEl.innerHTML='';
-          else if(desafioCumprido)desEl.innerHTML=desafioPrimeiraVez?('★ Desafio cumprido: '+desafio.nome+' — +'+desafio.xp+' XP'):('★ Desafio cumprido de novo: '+desafio.nome+' — o bônus de XP só vale na primeira vez.');
-          else desEl.innerHTML='Desafio '+desafio.nome+' não cumprido — sem bônus desta vez.';
+        var recompensasTodas=recompensasMissao.concat(recompensasConquista);
+        detalhe.recompensas=htmlRecompensas(recompensasTodas);
+        ultimoFim={vitoria:true, estilo:rank, loot:lootTotal, xp:xpGanho, tempo:elapsed, spots:spots};
+        if(desafioId!=='nenhum'){
+          if(desafioCumprido) detalhe.desafio=desafioPrimeiraVez?('★ Desafio cumprido: '+desafio.nome+' — +'+desafio.xp+' XP'):('★ Desafio cumprido de novo: '+desafio.nome+' — o bônus de XP só vale na primeira vez.');
+          else detalhe.desafio='Desafio '+desafio.nome+' não cumprido — sem bônus desta vez.';
         }
+        resumo='FUGA COMPLETA · '+rank+' · '+ALVO.alvo.nome+' · '+fmtR$(lootTotal);
+        toastTxt='Fuga completa! '+rank+' · '+ALVO.alvo.nome+' · Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP';
+        if(nivelDepois>nivelAntes) toastTxt+=' · NOVO NÍVEL! Nível '+nivelDepois;
+        recompensasTodas.forEach(function(f){ toastTxt+=' · '+(f.tipo==='missao'?'✓ Missão completa: ':'★ Conquista: ')+f.nome; });
+        if(desafioId!=='nenhum'&&desafioCumprido) toastTxt+=' · ★ Desafio cumprido: '+desafio.nome;
       } else {
         sfxCaught();
-        document.getElementById('endSub').textContent='FIM DO TESTE';
-        title.textContent='Pego em flagrante!';
-        txt.textContent=(reason||'O segurança te alcançou. Um ladrão fantasma não deixa rastro — tente de novo, mais quieto.')+' E o botim da noite se perdeu: nada foi guardado na carteira.';
-        document.getElementById('stRank').textContent='—';
-        list.innerHTML='';
+        var motivo=(reason||'O segurança te alcançou. Um ladrão fantasma não deixa rastro — tente de novo, mais quieto.');
         /* Derrota: conta como "pego" no save, mas o botim da noite se perde. */
         save.pegos++;
         /* Ciclo 23 — calor: ser pego esfria a polícia em 1 estrela. */
         var calorAntesD=save.calor;
         if(save.calor>0)save.calor--;
         salvarSave(); mostrarSave();
-        document.getElementById('endSave').textContent='';
-        var capElD=document.getElementById('endCapitulo'); if(capElD)capElD.textContent='';
-        var capsElD=document.getElementById('endCapitulos'); if(capsElD)capsElD.textContent='';
-        var calFimElD=document.getElementById('endCalor');
-        if(calFimElD)calFimElD.textContent=calorAntesD>0?('Ser pego esfriou a polícia: CALOR '+estrelasCalor()+'.'):'';
-        document.getElementById('endLevelUp').style.display='none';
-        mostrarRecompensasFim([]);
-        var desElD=document.getElementById('endDesafio');
-        if(desElD)desElD.innerHTML=desafioId==='nenhum'?'':'Desafio '+desafioPorId(desafioId).nome+' — não cumprido.';
+        ultimoFim={vitoria:false, estilo:null, loot:0, xp:0, tempo:elapsed, spots:spots};
+        if(calorAntesD>0) detalhe.calor='Ser pego esfriou a polícia: CALOR '+estrelasCalor()+'.';
+        if(desafioId!=='nenhum') detalhe.desafio='Desafio '+desafioPorId(desafioId).nome+' — não cumprido.';
+        resumo='PEGO · '+ALVO.nome+' · botim perdido';
+        toastTxt=motivo+' O botim da noite se perdeu: nada foi guardado na carteira.';
       }
-      document.getElementById('stTime').textContent=fmt(elapsed);
-      document.getElementById('stSpots').textContent=spots;
-      document.getElementById('stLoot').textContent=fmtR$(lootTotal);
+      registrarNoite(resumo,detalhe);
+      entrarModoLivre();
+      /* o toast do resultado vem DEPOIS do entrarModoLivre() de propósito:
+         ele mostra o próprio toast da rua, e a mensagem que fica é esta */
+      toast(toastTxt,5000);
     }
 
     function resetGame(){
@@ -4082,18 +4104,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       objEl.classList.remove('alarm');
       updateLootHUD(); timerEl.textContent='0:00';
       camera.position.set(P.x*0.9,8.6,P.z*0.9+7.0);
-      document.getElementById('endCard').style.display='none';
+      limparRegistroNoite(); /* ciclo 60 — item 55: noite nova, o registro da anterior some (chip apagado e detalhe escondido) */
       hudEl.style.display='block'; ctrlEl.style.display='flex';
     }
 
     document.getElementById('btnLivre').addEventListener('click',function(){ ac(); tone(520,.12,'triangle',.1,0); entrarModoLivre(); });
     document.getElementById('btnSairLivre').addEventListener('click',function(){ ac(); sairModoLivre(); });
-    document.getElementById('btnAgain').addEventListener('click',function(){ ac(); resetGame(); toast('Outra noite, outra chance. Vai com calma.',2000); });
-    /* Ciclo 48 — item 46, fatia 1: VOLTAR À RUA — depois de um roubo que
-       começou pela porta, o jogador volta à rua livre em (0, 12.5), com a
-       moto no lugar, sem tocar no save (o botim da vitória já foi guardado
-       e a derrota já contou o pego). */
-    document.getElementById('btnRua').addEventListener('click',function(){ ac(); document.getElementById('endCard').style.display='none'; entrarModoLivre(); });
     document.getElementById('btnMais').addEventListener('click',function(){ ac(); alternarMais(); });
     document.getElementById('btnComoJogar').addEventListener('click',function(){ ac(); alternarComoJogar(); });
     document.getElementById('btnShop').addEventListener('click',function(){ ac(); mostrarLoja(); });
@@ -4130,6 +4146,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
+      get ultimoFim(){ return ultimoFim; },
+      get chipNoite(){ var c=document.getElementById('chipNoite'); return c?{on:c.classList.contains('on'), texto:c.textContent}:null; },
+      get ultimaNoite(){ return save.ultimaNoite; },
       get xp(){return save.xp;}, get carteira(){return save.carteira;},
       get calor(){return save.calor;}, get custoSuborno(){return custoSuborno();},
       get reputacao(){return save.reputacao||0;},
