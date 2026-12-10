@@ -379,6 +379,7 @@
           <b>Praça do Relógio</b> — a rua continua para o leste até a praça: chafariz, torre do relógio com o mostrador à meia-noite, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Largo das Flores</b> — a rua continua para o oeste até o largo: coreto, árvores, canteiros de flores, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Mercado Noturno</b> — a rua continua para o leste até o mercado: barracas de feira com toldo listrado, caixas, banco e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
+          <b>Beco das Lanternas</b> — ao norte da rua, entre a casa e a relojoaria, um beco estreito com lanternas vermelhas, lampião de pedra e bancos. Só a pé — a moto e o carro não entram.<br />
           <b>Cais da Lua</b> — a rua continua para o oeste até o cais: rio, barco de madeira, bolardos, caixas e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>O Detetive Duarte</b> — com o calor em 2 estrelas ou mais, o detetive ronda a rua no modo livre, em frente à joalheria: se ele te vir, para e te observa (um "?" aparece acima dele e o chip acende). Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto de você.<br />
@@ -2050,7 +2051,70 @@
        exato do muro do mercado em x=68: a passagem para o cais é só
        pela faixa da rua, ao sul dele. */
     box(0.4,0.9,6.4,std(0x232838,1,0),-60,0.45,18.8,scene,false);
-    [[-16,20,7,14],[16,21,8,16],[0,26,12,18],[-17,8,6,10],[17,7,6,11],[52,26,10,13],[64,26,8,11],[99,20,6,12],[99,6.5,6,10],[48,-2,8,12],[62,-2,8,12],[80,26,10,13],[92,26,8,11],[-52,26,10,13],[-64,26,8,11],[-99,20,6,12],[-99,6.5,6,10],[-48,-2,8,12],[-62,-2,8,12]].forEach(function(b){
+    /* Ciclo 81 — item 57, fatia 6: o Beco das Lanternas, o bairro novo
+       ao NORTE da rua livre (x de 41 a 51, z de -13 a 5), entre a Casa
+       do Fantasma (que termina em x=40) e a Relojoaria do Tempo (porta
+       em x=54): piso de pedra escura e quente, quatro postes com
+       lanternas de papel vermelhas, um lampião de pedra (tōrō), dois
+       bancos de madeira, uma pilha de caixas e muros baixos ao redor,
+       com a passagem para a rua pelo vão x 43..49 em z=5. É o primeiro
+       bairro que só dá para visitar A PÉ — a moto e o carro param na
+       fachada, como no resto da rua. Só cenário e colisão do modo
+       livre — nenhuma regra, valor ou sistema muda, e nenhuma luz
+       nova. */
+    var BECO_OBST=[{x:43.5,z:-2,r:0.35},{x:48.5,z:-2,r:0.35},{x:43.5,z:-10,r:0.35},{x:48.5,z:-10,r:0.35},{x:46,z:-12,r:0.8},{x:42.3,z:-6,r:0.9},{x:49.7,z:-6,r:0.9},{x:42.5,z:-11.5,r:0.8}];
+    box(10,0.02,18,std(0x221a14,1,0),46,0.005,-4,scene,false); /* o piso de pedra escura e quente do beco */
+    /* Muros baixos ao redor do beco (0,9 de altura, o mesmo padrão dos
+       muros da praça, do largo, do mercado e do cais): oeste em x=41,
+       leste em x=51, norte em z=-13 e as duas bochechas da passagem
+       em z=5 (x 41..43 e x 49..51) — o vão livre é x 43..49. */
+    box(0.4,0.9,18,std(0x232838,1,0),41,0.45,-4,scene,false); /* o muro oeste do beco */
+    box(0.4,0.9,18,std(0x232838,1,0),51,0.45,-4,scene,false); /* o muro leste do beco */
+    box(10,0.9,0.4,std(0x232838,1,0),46,0.45,-13,scene,false); /* o muro norte do beco */
+    box(2,0.9,0.4,std(0x232838,1,0),42,0.45,5,scene,false); /* a bochecha oeste da passagem */
+    box(2,0.9,0.4,std(0x232838,1,0),50,0.45,5,scene,false); /* a bochecha leste da passagem */
+    /* Quatro postes com lanternas de papel vermelhas em (43.5, -2),
+       (48.5, -2), (43.5, -10) e (48.5, -10): poste escuro fino e a
+       lanterna vermelha em caixinha a 2,6 de altura, com poça de luz
+       quente no chão e halo — o mesmo jeito dos postes da rua (ciclo
+       61), reusando a textura radial brilhoTex: o total de poças e
+       halos vai de 24 para 28. */
+    [[43.5,-2],[48.5,-2],[43.5,-10],[48.5,-10]].forEach(function(p){
+      cyl(0.05,0.07,2.6,std(0x141824,0.6,0.5),p[0],1.3,p[1],scene,8);
+      box(0.5,0.7,0.5,std(0xc23a2e,0.8,0,0xc23a2e,0.55),p[0],2.6,p[1],scene); /* a lanterna de papel vermelha */
+      var pocoBeco=new THREE.Mesh(new THREE.CircleGeometry(2.3,24),new THREE.MeshBasicMaterial({map:brilhoTex,color:0xffc873,transparent:true,opacity:0.3,depthWrite:false,blending:THREE.AdditiveBlending}));
+      pocoBeco.rotation.x=-Math.PI/2; pocoBeco.position.set(p[0],0.03,p[1]); scene.add(pocoBeco); pocosRua.push(pocoBeco);
+      var haloBeco=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xffd9a0,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+      haloBeco.scale.set(1.7,1.7,1); haloBeco.position.set(p[0],2.6,p[1]); scene.add(haloBeco); halosPoste.push(haloBeco);
+    });
+    /* Lampião de pedra (tōrō) em (46, -12): base, pilar, caixinha de
+       luz em tom quente e telhado em cone de 4 lados, na pedra
+       0x3a3f4a do chafariz e dos bolardos. */
+    (function(){
+      var pedraToro=std(0x3a3f4a,0.8,0.1);
+      box(0.9,0.18,0.9,pedraToro,46,0.09,-12,scene); /* a base */
+      box(0.3,0.7,0.3,pedraToro,46,0.53,-12,scene); /* o pilar */
+      box(0.55,0.4,0.55,std(0xe8a33d,0.6,0.1,0xe8a33d,0.6),46,1.08,-12,scene); /* a caixinha de luz, em tom quente */
+      var telhadoToro=new THREE.Mesh(new THREE.ConeGeometry(0.55,0.35,4),pedraToro);
+      telhadoToro.position.set(46,1.45,-12); telhadoToro.castShadow=true; scene.add(telhadoToro); /* o telhado em cone de 4 lados */
+    })();
+    /* Bancos de madeira em (42.3, -6) e (49.7, -6) — o mesmo padrão
+       dos bancos da praça: assento, encosto e dois pés */
+    [42.3,49.7].forEach(function(bx){
+      var mad=std(0x6b4a2f,0.85,0);
+      box(1.6,0.12,0.5,mad,bx,0.45,-6,scene);
+      box(1.6,0.55,0.1,mad,bx,0.78,-5.78,scene);
+      box(0.12,0.45,0.45,mad,bx-0.6,0.22,-6,scene);
+      box(0.12,0.45,0.45,mad,bx+0.6,0.22,-6,scene);
+    });
+    /* Pilha de caixas de madeira em (42.5, -11.5) com 3 caixas — o
+       mesmo padrão das pilhas do mercado e do cais. */
+    (function(){
+      for(var ci4=0;ci4<3;ci4++){
+        box(0.8,0.55,0.8,std(0x6b4a2f,0.9,0),42.5+(ci4===2?0.15:0),0.28+ci4*0.55,-11.5,scene);
+      }
+    })();
+    [[-16,20,7,14],[16,21,8,16],[0,26,12,18],[-17,8,6,10],[17,7,6,11],[52,26,10,13],[64,26,8,11],[99,20,6,12],[99,6.5,6,10],[34,-2,8,12],[62,-2,8,12],[80,26,10,13],[92,26,8,11],[-52,26,10,13],[-64,26,8,11],[-99,20,6,12],[-99,6.5,6,10],[-48,-2,8,12],[-62,-2,8,12]].forEach(function(b){
       var bd=box(b[2],b[3],5,std(0x0a0e1e,1,0),b[0],b[3]/2,b[1],scene,false); bd.castShadow=false;
     });
     var moonMesh=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,16),new THREE.MeshBasicMaterial({color:0xe8eeff}));
@@ -3094,7 +3158,7 @@
        frente da joalheria continua sólida, mas a porta abre pela ação:
        chegue perto dela e toque no botão para entrar no roubo (ciclo 48). */
     var modoLivre=false, casaDaRua=false, livrePerto=null;
-    var OBJ_LIVRE='Modo livre — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar e entre para roubar aquela noite. A moto está na rua: pilote à vontade — e a rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e para o leste até o Mercado Noturno, com barracas de feira, e para o oeste até o Largo das Flores, com coreto e árvores e para o oeste até o Cais da Lua, com rio e barco. A porta da casa está aberta. Sair do modo livre quando quiser.';
+    var OBJ_LIVRE='Modo livre — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar e entre para roubar aquela noite. A moto está na rua: pilote à vontade — e a rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e para o leste até o Mercado Noturno, com barracas de feira, e para o oeste até o Largo das Flores, com coreto e árvores e para o oeste até o Cais da Lua, com rio e barco, e para o norte o Beco das Lanternas, com lanternas vermelhas. A porta da casa está aberta. Sair do modo livre quando quiser.';
     var CASA_PORTA_RUA={x:37.5,z:5.6};
     function pontoCasa(id){ for(var i=0;i<CASA_PONTOS.length;i++){ if(CASA_PONTOS[i].id===id) return CASA_PONTOS[i]; } return null; }
     /* Colisão do modo livre: o retângulo da rua (x de -28 a 40, z de
@@ -3110,7 +3174,20 @@
        da borda leste do cais em x=-60. */
     function collideLivre(x,z,r){
       if(x<-96)x=-96; if(x>96)x=96;
-      if(z<5.0)z=5.0; if(z>22)z=22;
+      /* Ciclo 81 — o Beco das Lanternas: só o beco (x de 41 a 51)
+         deixa passar de z=5 para o norte, até o muro norte em z=-13.
+         Os muros oeste (x=41) e leste (x=51) fecham os lados de quem
+         já está no beco, e as bochechas da passagem só deixam cruzar
+         z=5 pelo vão x 43..49. A moto e o carro não entram: os clamps
+         deles continuam parando em z=5.0, na fachada. As regras dos
+         muros laterais têm que rodar antes do clamp global, senão o
+         clamp põe z=5.0 e elas nunca disparam. */
+      if(z<5&&x<41&&P.z<5)x=41;
+      if(z<5&&x>51&&P.z<5)x=51;
+      if(z<5.0&&!(x>=41&&x<=51))z=5.0; if(z>22)z=22;
+      if(x>=41&&x<=51&&z<-13)z=-13;
+      if(x>41&&x<43&&(P.z>=5)!==(z>=5))z=5.0;
+      if(x>49&&x<51&&(P.z>=5)!==(z>=5))z=5.0;
       /* Ciclo 65 — a borda oeste da praça: quem vem da praça
          (P.x>=40.2) para em x=40.62, na frente do muro; quem vem da
          rua velha (P.x<40.2) para em z=15.6, no fim da rua — sem
@@ -3475,7 +3552,8 @@
       praca:'A Praça do Relógio! A rua continua para o leste — chafariz, torre do relógio com o mostrador à meia-noite e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
       largo:'O Largo das Flores! A rua continua para o oeste — coreto, árvores, canteiros de flores e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
       mercado:'O Mercado Noturno! A rua continua para o leste — barracas de feira, caixas e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
-      cais:'O Cais da Lua! A rua continua para o oeste — rio, barco, bolardos e bancos para descansar. Dá para chegar a pé, de moto ou de carro.'
+      cais:'O Cais da Lua! A rua continua para o oeste — rio, barco, bolardos e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
+      beco:'O Beco das Lanternas! Um beco estreito ao norte da rua, entre a casa e a relojoaria — lanternas vermelhas, um lampião de pedra e bancos para descansar. Só dá para entrar a pé: a moto e o carro ficam na rua.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -4118,6 +4196,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:81, data:'10/12', titulo:'Um beco ao norte da rua — o Beco das Lanternas (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o norte também: entre a casa e a relojoaria abriu o Beco das Lanternas, um beco estreito com lanternas de papel vermelhas, um lampião de pedra, bancos e uma pilha de caixas. É o primeiro lugar da cidade que só dá para visitar a pé — a moto e o carro ficam na rua. Para ver, saia à rua no menu e siga para o leste até quase a relojoaria, entrando pelo vão ao norte.'},
       {ciclo:80, data:'10/12', titulo:'A cidade cresceu para o oeste — o Cais da Lua (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o oeste até o Cais da Lua: rio com barco de madeira, bolardos de amarração, caixas, barris, banco e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o cais inteiro. Para ver, saia à rua no menu e siga para o oeste, passando do Largo das Flores.'},
       {ciclo:79, data:'10/12', titulo:'Oficina de Gadgets — melhore a Isca, a Visão e o Scanner (OPERAÇÃO LENDA, Etapa D)', texto:'A Casa do Fantasma ganhou uma Oficina: na bancada da parede leste você melhora os gadgets que já comprou — a Isca Reforçada dá 5 iscas por noite em vez de 3, a Visão Longa dura 9 s e recarrega em 9 s, e o Scanner Vivo faz o ponto do waypoint onde o segurança está agora pulsar no chão. Cada melhoria custa botim e vale uma só vez — e só aparece para quem já tem o gadget.'},
       {ciclo:78, data:'10/12', titulo:'A cidade cresceu para o leste — o Mercado Noturno (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o leste até o Mercado Noturno: três barracas de feira com toldo listrado, caixas, banco e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o mercado inteiro. Para ver, saia à rua no menu e siga para o leste, passando da Praça do Relógio.'},
@@ -5551,6 +5630,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get largo(){ return {limiteX:-60, limiteZ:22, poucos:pocosRua.length, halos:halosPoste.length, coreto:{x:-46,z:18.5,r:2.2}, arvores:2, obstaculos:LARGO_OBST.length}; },
       get mercado(){ return {limiteX:96, limiteZ:22, poucos:pocosRua.length, halos:halosPoste.length, barracas:3, obstaculos:MERCADO_OBST.length}; },
       get cais(){ return {limiteX:-96, limiteZ:22, poucos:pocosRua.length, halos:halosPoste.length, barco:{x:-80,z:1.5}, obstaculos:CAIS_OBST.length}; },
+      get beco(){ return {limiteZ:-13, poucos:pocosRua.length, halos:halosPoste.length, lampiao:{x:46,z:-12}, obstaculos:BECO_OBST.length}; },
       get tempoFuga(){return chaseTime;},
       get moto(){ return {montado:state==='moto', vel:motoVel, ang:motoAng, x:moto.position.x, z:moto.position.z, topo:velMotoMaxima(), arranque:motoArranque}; },
       get motoKmH(){ return Math.round(motoVel*10); },
@@ -5933,6 +6013,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          save quando o jogador passa de x=-64 no modo livre — a pé, de
          moto ou de carro. */
       if(modoLivre&&(state==='livre'||state==='moto'||state==='carro')&&P.x<-64) mostrarDica('cais');
+      /* Ciclo 81 — dica do Beco das Lanternas: dispara uma só vez por
+         save quando o jogador entra no beco (z<5, entre x=41 e x=51)
+         no modo livre — só a pé, porque a moto e o carro não entram. */
+      if(modoLivre&&state==='livre'&&P.z<5&&P.x>41&&P.x<51) mostrarDica('beco');
       /* Câmera de segurança (ciclo 17): a varredura é calculada no início
          do update para a detecção deste mesmo frame já usar o ângulo
          atual da câmera. */
@@ -6206,6 +6290,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         /* Ciclo 80: a pé no cais, bolardos, caixas, barris e banco
            também empurram o jogador para fora do círculo deles. */
         CAIS_OBST.forEach(function(obCa){ empurrarCirculoMoto(obCa.x,obCa.z,obCa.r); });
+        /* Ciclo 81: a pé no beco, lanternas, lampião, bancos e caixas
+           também empurram o jogador para fora do círculo deles. */
+        BECO_OBST.forEach(function(obBe){ empurrarCirculoMoto(obBe.x,obBe.z,obBe.r); });
         livrePerto=null;
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
         else if(Math.hypot(P.x-carroFuga.position.x,P.z-carroFuga.position.z)<1.9) livrePerto='carro'; /* ciclo 64: perto do carro de fuga (<1,9u), o botão vira ENTRAR NO CARRO */
