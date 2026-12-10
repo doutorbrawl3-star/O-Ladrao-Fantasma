@@ -43,6 +43,7 @@
       #timer.alarm{ color:var(--red); }
       #loot{ font-size:12px; color:var(--dim); text-align:center; }
       #loot b{ color:var(--txt); font-variant-numeric:tabular-nums; }
+      #loot.flash b{ color:#ffd23f; text-shadow:0 0 12px rgba(255,210,63,.9); }
       #stateChips{ display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
       .chip{ font-size:11px; letter-spacing:.08em; padding:5px 8px; border-radius:4px; border:1px solid var(--line);
         background:var(--panel); color:var(--dim); display:none; }
@@ -396,6 +397,7 @@
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Música</b> — a trilha reage ao jogo: calma no menu e na rua, mais rápida conforme a detecção sobe, e um pulso acelerado na fuga.<br />
           <b>Câmera lenta</b> — quando o alarme dispara, o tempo desacelera por um instante, com a tela em vermelho: é a hora de correr.<br />
+          <b>Efeito ao saquear</b> — cada joia que você pega explode em faíscas na cor da peça, no lugar da vitrine, e o número do botim pisca dourado no HUD — o alvo principal faz o mesmo, em câmera lenta, no instante do alarme<br />
           <b>Brilho</b> — o jogo ficou mais claro: a luz da rua e da loja subiu; atrás do MAIS, o botão BRILHO troca entre NOITE, CLARO e MUITO CLARO, e a escolha fica guardada — vale no roubo, na fuga, no modo livre e na casa. Os postes agora iluminam a rua com poças de luz quente no chão, para enxergar o caminho à noite.<br />
           <b>Carteira sempre visível</b> — a barra fixa no topo do menu mostra a carteira, o nível e a reputação o tempo todo, sem precisar descer a lista<br />
           <b>Mapa da Noite</b> — o mapa mostra os lugares da cidade e o que cada um paga; para roubar um lugar, ande até a porta dele na rua — a Casa do Fantasma é onde o botim fica guardado<br />
@@ -683,6 +685,46 @@
     var CAM_LENTA_DURACAO=1.2, CAM_LENTA_FATOR=0.35, slowMoT=0;
     function fatorCameraLenta(t){ return (typeof t==='number'&&isFinite(t)&&t>0)?CAM_LENTA_FATOR:1; }
     function opacVinhetaLenta(t){ if(typeof t!=='number'||!isFinite(t)||t<=0) return 0; return Math.min(0.6,t*1.5); }
+
+    /* ================= EFEITO AO SAQUEAR (ciclo 77) =================
+       Pegar uma joia ganha brilho de verdade: no instante do saque, uma
+       explosão de 12 partículas na cor da peça irrompe no lugar da vitrine
+       — sobem e se espalham por 0,9 s e somem — e o número do botim no HUD
+       pisca dourado por 0,5 s. Reutiliza a textura radial sparkTexture()
+       dos sparkles do colar e o padrão THREE.Points aditivo. Sem luz nova,
+       sem setInterval novo, sem campo novo no save: é só efeito visual. */
+    var SAQUE_DURACAO=0.9, SAQUE_PARTICULAS=12;
+    var saqueFxT=0, saqueFxPos={x:0,y:0,z:0}, saqueFxCor=0xffd23f, lootFlashT=0;
+    var saqueFx=null, saqueFxGeo=null;
+    function deslocParticulaSaquear(i,n){ return {ang:(i/n)*2*Math.PI+i*0.7, dy:(i%3)*0.12}; }
+    function raioSaquear(k){ return 0.85*k; }
+    function alturaSaquear(k){ return 1.5*k; }
+    function opacSaquear(k){ return Math.max(0,Math.min(1,1-k)); }
+    function dispararSaquearFx(x,y,z,cor){
+      saqueFxT=SAQUE_DURACAO; saqueFxPos={x:x,y:y,z:z}; saqueFxCor=cor; lootFlashT=0.5;
+      if(!saqueFx)return;
+      saqueFx.material.color.setHex(cor); saqueFx.visible=true;
+      var pos=saqueFxGeo.attributes.position.array;
+      for(var i=0;i<SAQUE_PARTICULAS;i++){ pos[i*3]=x; pos[i*3+1]=y; pos[i*3+2]=z; }
+      saqueFxGeo.attributes.position.needsUpdate=true;
+    }
+    function atualizarSaquearFx(dt){
+      if(saqueFxT<=0){ if(saqueFx)saqueFx.visible=false; return; }
+      saqueFxT=Math.max(0,saqueFxT-dt);
+      var k=1-saqueFxT/SAQUE_DURACAO, raio=raioSaquear(k);
+      if(saqueFx&&saqueFxGeo){
+        var pos=saqueFxGeo.attributes.position.array;
+        for(var i=0;i<SAQUE_PARTICULAS;i++){
+          var d=deslocParticulaSaquear(i,SAQUE_PARTICULAS);
+          pos[i*3]=saqueFxPos.x+Math.cos(d.ang)*raio;
+          pos[i*3+1]=saqueFxPos.y+alturaSaquear(k)+d.dy;
+          pos[i*3+2]=saqueFxPos.z+Math.sin(d.ang)*raio;
+        }
+        saqueFx.material.opacity=opacSaquear(k);
+        saqueFxGeo.attributes.position.needsUpdate=true;
+      }
+      if(saqueFxT<=0&&saqueFx)saqueFx.visible=false;
+    }
 
     /* ================= THREE SETUP ================= */
     var container=document.getElementById('game');
@@ -1745,6 +1787,16 @@
     sparkGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
     var sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({size:0.14,map:sparkTexture(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
     scene.add(sparks);
+    /* Ciclo 77 — burst de faíscas do saque: um único THREE.Points criado no
+       boot, com 12 vértices reutilizados a cada frame (sem alocação por
+       frame); nasce invisível e só aparece no instante de cada saque. */
+    var saqueSp=[];
+    for(var si=0;si<SAQUE_PARTICULAS;si++) saqueSp.push(0,0,0);
+    saqueFxGeo=new THREE.BufferGeometry();
+    saqueFxGeo.setAttribute('position',new THREE.Float32BufferAttribute(saqueSp,3));
+    saqueFx=new THREE.Points(saqueFxGeo,new THREE.PointsMaterial({size:0.22,map:sparkTexture(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+    saqueFx.visible=false;
+    scene.add(saqueFx);
     /* Cofre da Organização (ciclo 39): o Diamante Negro fica TRANCADO no
        cofre-forte — nada de pedra exposta no pedestal. Ele só "sai" quando
        o arrombamento completa (e aí já vai direto para a bolsa, com o
@@ -3821,6 +3873,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:77, data:'10/12', titulo:'Efeito ao saquear — cada joia agora explode em faíscas (OPERAÇÃO LENDA, Etapa F)', texto:'Pegar uma joia agora tem brilho de verdade: no instante do saque, uma explosão de faíscas douradas — na cor da peça — irrompe no lugar da vitrine e some em menos de um segundo, e o número do botim no HUD pisca dourado junto. O alvo principal faz o mesmo no instante em que o alarme dispara, em câmera lenta. É só efeito visual: nenhuma regra, valor, XP ou botim mudou — é a quinta fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:76, data:'10/12', titulo:'Câmera lenta no alarme — o momento do roubo em destaque (OPERAÇÃO LENDA, Etapa F)', texto:'Quando o alarme dispara, o tempo desacelera por um instante: tudo fica em câmera lenta por 1,2 segundo, com uma vinheta vermelha na borda da tela — o momento do roubo ganha o peso de cinema que faltava, junto com o pulso grave da trilha. Nada muda nas regras, nos valores, no XP ou no botim: a fuga continua do mesmo jeito, só o instante do alarme ficou mais dramático. É a quarta fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:75, data:'10/12', titulo:'Música dinâmica — a noite agora tem trilha (OPERAÇÃO LENDA, Etapa F)', texto:'A noite ganhou trilha sonora: no menu e na rua, um arpejo calmo; durante o roubo, as notas chegam mais rápido conforme o segurança desconfia de você; na fuga, um pulso grave e acelerado acompanha a corrida até a moto. É só som — nenhuma regra, valor, XP ou botim mudou: é a terceira fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:74, data:'10/12', titulo:'Briefing da Mara — antes do roubo, ela te passa o plano da noite (OPERAÇÃO LENDA, Etapa F)', texto:'Antes de cada roubo, a Mara, a Olheira, te passa o plano da noite: quem vigia o lugar, onde está a peça principal e o caminho mais seguro — ela passou a noite vigiando a ronda. Na primeira vez em cada lugar ela conta tudo; nas próximas vezes, só um lembrete curto. Um toque no botão e a cena de abertura começa. Nada muda nas regras, nos valores, no XP ou no botim: é só a voz que apresenta o trabalho, a segunda fatia da Etapa F da OPERAÇÃO LENDA.'},
@@ -4577,7 +4630,7 @@
       hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
       if(cofreWrap)cofreWrap.classList.remove('show');
       lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
-      sfxSteal(); toast('O COFRE ABRIU! O Diamante Negro é seu!',2200);
+      sfxSteal(); dispararSaquearFx(0, 1.6, -5.0, ALVO.alvo.luz||0xff2040); toast('O COFRE ABRIU! O Diamante Negro é seu!',2200);
       startAlarmPhase();
     }
     /* Ciclo 59 — item 54: a porta da frente como saída do roubo furtivo.
@@ -4640,10 +4693,10 @@
       if(t.kind==='necklace'){
         hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
         lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
-        sfxSteal(); startAlarmPhase();
+        sfxSteal(); dispararSaquearFx(0, 1.6, -6.2, ALVO.alvo.luz||0xff2040); startAlarmPhase();
       } else {
         t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({id:t.id,name:t.name,value:t.value}); updateLootHUD();
-        sfxGem(); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
+        sfxGem(); dispararSaquearFx(t.x, 1.3, t.z, t.cor); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
         if(joiasNaBolsa()===3)mostrarDica('peso'); /* ciclo 18: na 3ª joia, a bolsa começa a pesar de verdade */
         barulho(t.x,t.z); /* a vitrine estala: abaixado é silencioso; em pé, ele ouve e vem conferir */
         if(desafioId==='so-alvo'&&!desafioFalhou){ desafioFalhou=true; toast('Desafio perdido: você levou uma joia lateral. O roubo continua.',2600); }
@@ -5062,6 +5115,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
       batTimer=0; sireneFase=0; batimentos=0; sirenes=0; musicaTimer=0; musicaPasso=0; notasMusica=0; slowMoT=0; /* ciclo 75: a trilha recomeça do zero a cada noite */
+      saqueFxT=0; lootFlashT=0; if(saqueFx)saqueFx.visible=false; lootEl.classList.remove('flash'); /* ciclo 77: noite nova, burst do saque e flash do botim zerados */
       proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; aplicarBrilho(); iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       if(ALVO.entradaServico&&entradaId==='servico'){ P.x=-9.5; P.z=-6.5; P.rot=Math.PI/2; }
       else{ P.x=0; P.z=4.2; P.rot=Math.PI; }
@@ -5160,6 +5214,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
       get notasMusica(){return notasMusica;}, get musicaIntervalo(){return intervaloMusica(state, detection);}, get musicaNota(){return notaMusica(musicaPasso, state, detection);},
       get slowMo(){return {t:slowMoT, fator:fatorCameraLenta(slowMoT), vinheta:opacVinhetaLenta(slowMoT)};},
+      get saqueFx(){ return {t:saqueFxT, duracao:SAQUE_DURACAO, x:saqueFxPos.x, y:saqueFxPos.y, z:saqueFxPos.z, cor:saqueFxCor, flash:lootFlashT, visivel:!!(saqueFx&&saqueFx.visible)}; },
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get ultimoFim(){ return ultimoFim; },
@@ -5259,6 +5314,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
         fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta,
+        dispararSaquearFx:dispararSaquearFx, deslocParticulaSaquear:deslocParticulaSaquear, raioSaquear:raioSaquear, alturaSaquear:alturaSaquear, opacSaquear:opacSaquear, atualizarSaquearFx:atualizarSaquearFx,
         montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
         montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
@@ -5514,6 +5570,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       /* Ciclo 76 — câmera lenta no alarme: no instante do alarme o tempo do jogo cai para 35% por 1,2 s reais, com vinheta vermelha na borda da tela — tudo desacelera junto, sem mudar nenhuma regra. */
       if(slowMoT>0){ slowMoT=Math.max(0,slowMoT-dt); dt=dt*CAM_LENTA_FATOR; }
       if(slowmoVig) slowmoVig.style.opacity=opacVinhetaLenta(slowMoT);
+      /* Ciclo 77 — o burst do saque anda com o dt já escalado pela câmera
+         lenta: o burst do colar desacelera junto com o alarme. O flash
+         dourado do botim decai no mesmo passo. */
+      atualizarSaquearFx(dt);
+      lootFlashT=Math.max(0,lootFlashT-dt); lootEl.classList.toggle('flash', lootFlashT>0);
       /* Ciclo 49: as fachadas das portas da rua só existem no modo livre
          — a pé ou de moto; em qualquer outro estado, o grupo some. */
       if(grupoPortas)grupoPortas.visible=!!(modoLivre&&(state==='livre'||state==='moto'||state==='carro'));
