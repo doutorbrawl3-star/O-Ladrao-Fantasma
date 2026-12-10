@@ -414,6 +414,7 @@
           <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
           <b>Prêmio de nota S</b> — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo. A ficha do alvo no Mapa da Noite mostra se o prêmio já foi pago.<br />
           <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — cada uma pede um feito diferente no lugar dela — nota alta, noite limpa, levar tudo, ser rápido.<br />
+          <b>Segredos da rua</b> — a cidade também esconde lembranças fora dos roubos: no coreto do Largo das Flores há uma partitura escondida — encoste nela no modo livre para guardar R$ 75.000 e +200 XP, uma só vez. Outros bairros escondem outros segredos.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
@@ -514,6 +515,8 @@
         <div id="conquistaList"></div>
         <div class="save-head" style="margin-top:14px">MISSÕES SECRETAS — <span id="secretaResumo">0/10</span></div>
         <div id="secretaList"></div>
+        <div class="save-head" style="margin-top:14px">SEGREDOS DA RUA — <span id="segredoRuaResumo">0/1</span></div>
+        <div id="segredoRuaList"></div>
         <div class="save-head" style="margin-top:14px">CLIENTE MISTERIOSO</div>
         <div id="clienteRow" class="save-row"><span>Um cliente misterioso vai te procurar</span><b id="clienteTxt">🔒 Promissor</b></div>
         <button class="big-btn ghost" id="btnMissoesBack">VOLTAR</button>
@@ -2829,6 +2832,80 @@
         if(pp&&pp.distancia<1.2) coletarPista(pistaAtual);
       }
     }
+    /* ================= SEGREDO DA RUA NO CORETO (ciclo 84) =================
+       O primeiro Segredo da Rua fica no pé do coreto do Largo das
+       Flores, lado sul (de frente para a rua), em (-46, 16): o mesmo
+       envelope dourado fino com brilho e anel dourado no chão das
+       pistas — nenhuma luz nova, nenhuma textura nova (o brilho usa a
+       brilhoTex que já existe). O coreto é obstáculo de raio 2.2
+       centrado em (-46, 18.5) e o jogador chega a 2.2 do centro — a
+       partitura, a 2.5 do centro, fica ao alcance da coleta. A tabela
+       SEGREDOS_RUA fica junto das PISTAS/MISSOES_SECRETAS, mais
+       abaixo; o visual é montado por criarSegredoRuaVisual(), chamada
+       logo depois da tabela ser declarada. O segredo só aparece no
+       modo livre e some para sempre depois de coletado. */
+    var segredoRuaAtual=null;
+    var segredoRuaGrupo=null;
+    /* Segredo da rua mais próximo ainda não encontrado, com distância. */
+    function segredoRuaPerto(){
+      if(typeof SEGREDOS_RUA==='undefined') return null;
+      var best=null,bd=1e9;
+      for(var i=0;i<SEGREDOS_RUA.length;i++){
+        var s=SEGREDOS_RUA[i];
+        if(segredoRuaEncontrado(s.id)) continue;
+        var d=Math.hypot(P.x-s.x,P.z-s.z);
+        if(d<bd){bd=d;best=s;}
+      }
+      return best?{nome:best.nome,x:best.x,z:best.z,distancia:bd,segredo:best}:null;
+    }
+    function criarSegredoRuaVisual(){
+      segredoRuaAtual=null; segredoRuaGrupo=null;
+      if(typeof SEGREDOS_RUA==='undefined') return;
+      var sp=segredoRuaPerto();
+      segredoRuaAtual=sp?sp.segredo:null;
+      if(!segredoRuaAtual) return;
+      segredoRuaGrupo=new THREE.Group();
+      segredoRuaGrupo.position.set(segredoRuaAtual.x,0,segredoRuaAtual.z);
+      var envelopeS=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.03,0.35),std(0xd8b45a,0.35,0.9));
+      envelopeS.position.y=0.06; envelopeS.rotation.y=0.5; segredoRuaGrupo.add(envelopeS); /* envelope dourado fino, levemente girado */
+      var brilhoSegredo=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xd8b45a,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+      brilhoSegredo.scale.set(1.2,1.2,1); brilhoSegredo.position.y=0.55; segredoRuaGrupo.add(brilhoSegredo); /* brilho dourado */
+      var anelSegredo=new THREE.Mesh(new THREE.RingGeometry(0.55,0.65,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
+      anelSegredo.rotation.x=-Math.PI/2; anelSegredo.position.y=0.02; segredoRuaGrupo.add(anelSegredo); /* anel dourado fino no chão */
+      segredoRuaGrupo.visible=false;
+      scene.add(segredoRuaGrupo);
+    }
+    /* Coleta o segredo da rua: registra no save, paga R$ e XP uma só
+       vez, some com o visual, toca o som de joia, lê a lembrança no
+       toast e mostra a dica (uma vez por save). Devolve true só quando
+       coletou de verdade. */
+    function coletarSegredoRua(s){
+      if(!s||segredoRuaEncontrado(s.id)) return false;
+      var nivelAntes=nivelDe(save.xp);
+      save.segredosRua.push(s.id);
+      save.carteira+=s.recompensa; save.xp+=s.xp;
+      salvarSave();
+      if(segredoRuaGrupo)segredoRuaGrupo.visible=false;
+      sfxGem();
+      var nivelDepois=nivelDe(save.xp);
+      toast('🎵 SEGREDO DA RUA — '+s.nome+': '+s.texto+' +'+fmtR$(s.recompensa)+' · +'+s.xp+' XP'+(nivelDepois>nivelAntes?' · NOVO NÍVEL! Nível '+nivelDepois:''),4000);
+      mostrarDica('segredoRua');
+      mostrarSave();
+      return true;
+    }
+    /* O segredo da rua só existe no modo livre (a pé, de moto ou de
+       carro) e antes de ser coletado: escondido no menu, na casa, no
+       roubo, no alarme e na fuga. Encostar (menos de 1,2u) coleta na
+       hora. */
+    function atualizarSegredoRua(){
+      var sp=segredoRuaPerto();
+      segredoRuaAtual=sp?sp.segredo:null;
+      if(!segredoRuaGrupo) return;
+      if(segredoRuaAtual) segredoRuaGrupo.position.set(segredoRuaAtual.x,0,segredoRuaAtual.z);
+      var livreAtivo=modoLivre&&(state==='livre'||state==='moto'||state==='carro');
+      segredoRuaGrupo.visible=!!(livreAtivo&&segredoRuaAtual);
+      if(livreAtivo&&segredoRuaGrupo.visible&&sp&&sp.distancia<1.2) coletarSegredoRua(segredoRuaAtual);
+    }
     /* ================= CASA DO FANTASMA EM 3D (ciclo 41) =================
        Nova direção do Isaac: o jogo se joga em 3D, não em menus. A casa
        fica no mesmo cenário do jogo, à direita da rua, em x=34 (a loja vai
@@ -3628,6 +3705,7 @@
       moto:'Você está na moto! Empurre o joystick para frente para acelerar e vire com os lados — suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto.',
       esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
       pista:'Uma pista! Alguém deixou um bilhete escondido neste lugar — encoste para ler. Pistas revelam missões secretas no card de Missões.',
+      segredoRua:'Um segredo da rua! Alguém escondeu uma lembrança neste lugar — encoste para guardar. Segredos da rua valem R$ e XP, uma só vez.',
       multidao:'Na multidão! Perto de um convidado dançando, você some no meio da festa — a detecção do segurança e da câmera cai pela metade.',
       cofre:'O Diamante Negro está trancado no cofre-forte! Toque em ARROMBAR O COFRE e fique colado nele por 6 segundos — o disco da fechadura gira até abrir. Se afastar, o arrombamento para, mas o progresso fica.',
       isca:'A isca tilintou! O segurança vai conferir onde a moeda caiu — aproveite para passar pelo outro lado.',
@@ -3879,7 +3957,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],melhorias:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],melhorias:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],segredosRua:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -3976,6 +4054,13 @@
             if(typeof d.conquistas[l]==='string'&&cs.indexOf(d.conquistas[l])<0)cs.push(d.conquistas[l]);
           }
         }
+        /* Ciclo 84 — migração: o id da pista do Cofre da Organização era
+           'planta', que colidia em nome com a decoração Planta da Sorte;
+           a pista virou 'plantaCofre'. Quem já coletou a pista antiga
+           não perde nada: o id é trocado aqui, antes da validação. */
+        if(Array.isArray(d.pistas)){
+          for(var mig=0;mig<d.pistas.length;mig++){ if(d.pistas[mig]==='planta') d.pistas[mig]='plantaCofre'; }
+        }
         /* Campos `pistas` e `secretas` (ciclo 70 — ids das pistas
            encontradas e das missões secretas já feitas): save antigo sem
            os campos carrega com as listas vazias, sem perder nada. Como
@@ -4000,6 +4085,23 @@
         if(Array.isArray(d.secretas)){
           for(var p=0;p<d.secretas.length;p++){
             if(typeof d.secretas[p]==='string'&&secs.indexOf(d.secretas[p])<0)secs.push(d.secretas[p]);
+          }
+        }
+        /* Campo `segredosRua` (ciclo 84 — ids dos segredos da rua já
+           encontrados): save antigo sem o campo carrega com a lista
+           vazia, sem perder nada. Como nas pistas, só strings sem
+           duplicar — e só os ids que existem na tabela SEGREDOS_RUA
+           (ids desconhecidos são descartados). A tabela é declarada
+           mais abaixo no arquivo, depois do boot do save: a checagem
+           de existência só vale quando a tabela já foi carregada — o
+           mesmo cuidado das pistas. */
+        var sgs=[];
+        if(Array.isArray(d.segredosRua)){
+          for(var q=0;q<d.segredosRua.length;q++){
+            var idSeg=d.segredosRua[q];
+            if(typeof idSeg!=='string'||sgs.indexOf(idSeg)>=0)continue;
+            if(typeof SEGREDOS_RUA!=='undefined'&&!segredoRuaPorId(idSeg))continue;
+            sgs.push(idSeg);
           }
         }
         /* Campo `dicas` (ids das dicas do tutorial já vistas): save antigo sem
@@ -4080,7 +4182,7 @@
             brfs.push(idBrief);
           }
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,melhorias:mels,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,melhorias:mels,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,segredosRua:sgs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -4292,6 +4394,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:84, data:'10/12', titulo:'Um segredo no coreto do Largo — a rua também esconde lembranças (item 57)', texto:'O Largo das Flores agora tem um motivo para visitar: no pé do coreto, do lado da rua, está escondida a Partitura do Fantasma — um envelope dourado com brilho, como as pistas dos roubos, mas fora deles. Encoste nela no modo livre, a pé, de moto ou de carro, para guardar R$ 75.000 e +200 XP, uma só vez — e ver o segredo marcado como encontrado no card de Missões, na nova seção Segredos da Rua. É o primeiro segredo da rua: outros bairros escondem outros, um por vez. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:83, data:'10/12', titulo:'Pistas em todos os lugares — os 7 alvos restantes escondem bilhetes (OPERAÇÃO LENDA, Etapa E)', texto:'Só três lugares escondiam pistas — agora todos escondem: a Mansão do Colecionador guarda uma carta selada, o Cassino Fortuna uma ficha marcada, o Hotel Majestic a chave do quarto 13, o Expresso da Meia-Noite um bilhete de trem, a Gala de Máscaras uma máscara rasgada, o Cofre da Organização a planta do cofre e a Relojoaria do Tempo uma engrenagem dourada. Cada pista revela uma missão secreta no card de Missões, com recompensa em R$ e XP paga uma só vez — e cada uma pede um feito diferente no lugar dela. Antes de achar a pista, a missão aparece como "???" — procure nos cantos do fundo do salão, longe da patrulha. Nada muda nas regras, no XP ou no botim: as pistas só dão um motivo a mais para explorar cada lugar.'},
       {ciclo:82, data:'10/12', titulo:'Um jardim ao sul da rua — o Jardim da Lua (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o sul também: ao sul da rua abriu o Jardim da Lua, um jardim com lagoa e o reflexo da lua na água, um salgueiro-chorão, bancos virados para a lagoa, canteiros de flores e lanternas douradas. Dá para ir a pé, de moto ou de carro — entre pelo vão ao sul da rua, entre as sebes. Para ver, saia à rua no menu e siga para o sul.'},
       {ciclo:81, data:'10/12', titulo:'Um beco ao norte da rua — o Beco das Lanternas (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o norte também: entre a casa e a relojoaria abriu o Beco das Lanternas, um beco estreito com lanternas de papel vermelhas, um lampião de pedra, bancos e uma pilha de caixas. É o primeiro lugar da cidade que só dá para visitar a pé — a moto e o carro ficam na rua. Para ver, saia à rua no menu e siga para o leste até quase a relojoaria, entrando pelo vão ao norte.'},
@@ -4464,7 +4567,7 @@
       {id:'chave-quarto', nome:'Chave do quarto 13', alvo:'hotel', alvoNome:'Hotel Majestic', x:9, z:-6.8, texto:'"A duquesa nunca tranca o cofre. Ela tranca o quarto." — R.'},
       {id:'bilhete-trem', nome:'Bilhete de trem', alvo:'trem', alvoNome:'Expresso da Meia-Noite', x:-9, z:-6.8, texto:'"O trem não para para fantasmas. Nem para ladrões." — C.'},
       {id:'mascara', nome:'Máscara rasgada', alvo:'gala', alvoNome:'Gala de Máscaras', x:9, z:-6.8, texto:'"Na gala, todo mundo usa máscara. Use isso." — M.'},
-      {id:'planta', nome:'Planta do cofre', alvo:'cofre', alvoNome:'Cofre da Organização', x:-9, z:-6.8, texto:'"A Organização guarda tudo num só lugar. Que gentileza." — R.'},
+      {id:'plantaCofre', nome:'Planta do cofre', alvo:'cofre', alvoNome:'Cofre da Organização', x:-9, z:-6.8, texto:'"A Organização guarda tudo num só lugar. Que gentileza." — R.'},
       {id:'engrenagem', nome:'Engrenagem dourada', alvo:'relojoaria', alvoNome:'Relojoaria do Tempo', x:9, z:-6.8, texto:'"O tempo é o único guarda que não dorme." — C.'}
     ];
     var MISSOES_SECRETAS=[
@@ -4476,7 +4579,7 @@
       {id:'checkout-relampago', pista:'chave-quarto', nome:'Check-out Relâmpago', desc:'Vença no Hotel Majestic levando as 5 peças em vitrine em menos de 120 segundos.', recompensa:220000, xp:500},
       {id:'passageiro-primeira', pista:'bilhete-trem', nome:'Passageiro de Primeira', desc:'Vença no Expresso da Meia-Noite com nota A ou S.', recompensa:190000, xp:450},
       {id:'gala-impecavel', pista:'mascara', nome:'Gala Impecável', desc:'Vença na Gala de Máscaras levando as 5 peças em vitrine sem ser quase visto.', recompensa:200000, xp:475},
-      {id:'cofre-vazio', pista:'planta', nome:'O Cofre Vazio', desc:'Vença no Cofre da Organização levando as 5 peças em vitrine em menos de 180 segundos.', recompensa:240000, xp:525},
+      {id:'cofre-vazio', pista:'plantaCofre', nome:'O Cofre Vazio', desc:'Vença no Cofre da Organização levando as 5 peças em vitrine em menos de 180 segundos.', recompensa:240000, xp:525},
       {id:'contra-relogio', pista:'engrenagem', nome:'Contra o Relógio', desc:'Vença na Relojoaria do Tempo em menos de 90 segundos.', recompensa:250000, xp:550}
     ];
     function pistaPorId(id){ for(var i=0;i<PISTAS.length;i++) if(PISTAS[i].id===id) return PISTAS[i]; return null; }
@@ -4499,6 +4602,26 @@
        pista do alvo atual (a função mora junto dos esconderijos, onde
        a tabela ainda não existia neste arquivo). */
     criarPistaVisual();
+
+    /* ================= SEGREDOS DA RUA (ciclo 84) =================
+       Item 57, follow-up do ciclo 72: a cidade também esconde
+       lembranças FORA dos roubos, no modo livre — um segredo por
+       bairro, começando pelo Largo das Flores. O visual é o mesmo
+       envelope dourado das pistas, no pé do coreto, do lado da rua;
+       encostar nele (menos de 1,2u) no modo livre guarda a lembrança:
+       paga R$ e XP uma única vez (o id fica em save.segredosRua) e o
+       segredo aparece como encontrado no card de Missões. A tabela é
+       feita para crescer: um segredo por bairro, depois. As funções do
+       visual e da coleta moram junto das da pista, mais acima. */
+    var SEGREDOS_RUA=[
+      {id:'partitura', nome:'Partitura do Fantasma', lugar:'Largo das Flores', x:-46, z:16, recompensa:75000, xp:200, texto:'"A última valsa foi dela. Eu só guardei a partitura." — O Fantasma.'}
+    ];
+    function segredoRuaPorId(id){ for(var i=0;i<SEGREDOS_RUA.length;i++) if(SEGREDOS_RUA[i].id===id) return SEGREDOS_RUA[i]; return null; }
+    function segredoRuaEncontrado(id){ return Array.isArray(save.segredosRua)&&save.segredosRua.indexOf(id)>=0; }
+    /* Ciclo 84: com a tabela SEGREDOS_RUA já declarada, monta o visual
+       3D do segredo da rua (a função mora junto da pista, onde a tabela
+       ainda não existia neste arquivo). */
+    criarSegredoRuaVisual();
 
     /* ================= MISSÕES E CONQUISTAS =================
        Trabalho fixo do Fantasma: 13 missões em ordem (só a atual pode
@@ -4692,6 +4815,20 @@
         listaS.appendChild(rowS);
       });
       var secResumo=document.getElementById('secretaResumo'); if(secResumo)secResumo.textContent=save.secretas.length+'/10';
+      var listaSR=document.getElementById('segredoRuaList'); if(listaSR){ listaSR.innerHTML='';
+        SEGREDOS_RUA.forEach(function(sg){
+          var rowSR=document.createElement('div');
+          if(segredoRuaEncontrado(sg.id)){
+            rowSR.className='missao feita';
+            rowSR.innerHTML='<div class="g-info"><div class="g-name">'+sg.nome+'</div><div class="g-preco">No '+sg.lugar+' · Recompensa: '+fmtR$(sg.recompensa)+' · +'+sg.xp+' XP</div></div><div class="missao-tag">✓ ENCONTRADO</div>';
+          } else {
+            rowSR.className='missao travada';
+            rowSR.innerHTML='<div class="g-info"><div class="g-name">???</div><div class="g-efeito">Procure no '+sg.lugar+'</div></div><div class="missao-tag">🔒 ESCONDIDO</div>';
+          }
+          listaSR.appendChild(rowSR);
+        });
+      }
+      var srResumo=document.getElementById('segredoRuaResumo'); if(srResumo)srResumo.textContent=save.segredosRua.length+'/1';
       var cliTxt=document.getElementById('clienteTxt'); if(cliTxt)cliTxt.textContent=(save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído — o Sr. Corvo pagou o bônus':(contratoAtivo()?('✓ Contrato ativo: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' — o Colar de Rubi te espera'):(clienteDisponivel()?'✓ Disponível — um recado te espera na Casa do Fantasma':'🔒 Desbloqueia em Promissor ('+reputacaoAtual().pontos+'/3 pts)'));
       document.getElementById('startCard').style.display='none';
       document.getElementById('missoesCard').style.display='flex';
@@ -5720,6 +5857,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get pistas(){return save.pistas.slice();}, get secretas(){return save.secretas.slice();},
       get pistasLista(){return PISTAS;}, get secretasLista(){return MISSOES_SECRETAS;},
       get pista(){ var pp=pistaPerto(); return {atual:pistaAtual?pistaAtual.id:null, nome:pistaAtual?pistaAtual.nome:null, x:pistaAtual?pistaAtual.x:null, z:pistaAtual?pistaAtual.z:null, encontrada:pistaAtual?pistaEncontrada(pistaAtual.id):false, visivel:pistaGrupo?pistaGrupo.visible:false, dist:pp?pp.distancia:null}; }, pistaPerto:pistaPerto,
+      get segredosRua(){return save.segredosRua.slice();}, get segredosRuaLista(){return SEGREDOS_RUA;},
+      get segredoRua(){ var sp=segredoRuaPerto(); return {atual:segredoRuaAtual?segredoRuaAtual.id:null, nome:segredoRuaAtual?segredoRuaAtual.nome:null, x:segredoRuaAtual?segredoRuaAtual.x:null, z:segredoRuaAtual?segredoRuaAtual.z:null, encontrada:segredoRuaAtual?segredoRuaEncontrado(segredoRuaAtual.id):false, visivel:segredoRuaGrupo?segredoRuaGrupo.visible:false, dist:sp?sp.distancia:null}; }, segredoRuaPerto:segredoRuaPerto,
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
       get dicas(){return save.dicas.slice();},
@@ -5793,7 +5932,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
         entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, mostrarBriefing:mostrarBriefing, fecharBriefing:fecharBriefing, briefingDe:briefingDe, iniciarCinema:iniciarCinema, terminarCinema:terminarCinema, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
-        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
+        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, coletarSegredoRua:coletarSegredoRua, segredoRuaPorId:segredoRuaPorId, segredoRuaEncontrado:segredoRuaEncontrado, atualizarSegredoRua:atualizarSegredoRua, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
@@ -6492,6 +6631,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(state==='sneak'){ var ep0=esconderijoPerto(); if(ep0&&ep0.distancia<ESC_RAIO) escondido=true; }
       if(escondido&&!escAntes) mostrarDica('esconderijo');
       atualizarPista(); /* ciclo 70: a pista do salão só aparece no roubo furtivo e some ao ser coletada */
+      atualizarSegredoRua(); /* ciclo 84: o segredo da rua só aparece no modo livre e some ao ser coletado */
       /* apply player transform */
       player.group.position.set(P.x,0,P.z);
       player.group.rotation.y=P.rot;
