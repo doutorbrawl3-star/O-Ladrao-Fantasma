@@ -823,32 +823,48 @@
        pisca dourado por 0,5 s. Reutiliza a textura radial sparkTexture()
        dos sparkles do colar e o padrão THREE.Points aditivo. Sem luz nova,
        sem setInterval novo, sem campo novo no save: é só efeito visual. */
-    var SAQUE_DURACAO=0.9, SAQUE_PARTICULAS=12;
+    var SAQUE_DURACAO=0.9, SAQUE_PARTICULAS=12, SAQUE_MAX=40;
     var saqueFxT=0, saqueFxPos={x:0,y:0,z:0}, saqueFxCor=0xffd23f, lootFlashT=0;
+    var saqueFxN=SAQUE_PARTICULAS, saqueFxRaioMax=0.85, saqueFxAlturaMax=1.5;
     var saqueFx=null, saqueFxGeo=null;
+    /* Ciclo 95 — o burst cresce com o valor da peça: 4 faixas puras.
+       Valor inválido, ausente ou abaixo de R$ 100 mil devolve exatamente
+       o burst de sempre (12 partículas, raio 0,85, altura 1,5). */
+    function tamanhoBurst(valor){
+      if(typeof valor!=='number'||!isFinite(valor)||valor<100000) return {n:12, raio:0.85, altura:1.5, ponto:0.22, flash:0.5};
+      if(valor<400000) return {n:20, raio:1.1, altura:1.9, ponto:0.24, flash:0.6};
+      if(valor<1000000) return {n:28, raio:1.35, altura:2.3, ponto:0.27, flash:0.7};
+      return {n:40, raio:1.7, altura:2.8, ponto:0.30, flash:0.8};
+    }
     function deslocParticulaSaquear(i,n){ return {ang:(i/n)*2*Math.PI+i*0.7, dy:(i%3)*0.12}; }
-    function raioSaquear(k){ return 0.85*k; }
-    function alturaSaquear(k){ return 1.5*k; }
+    function raioSaquear(k,max){ return (typeof max==='number'&&isFinite(max)?max:0.85)*k; }
+    function alturaSaquear(k,max){ return (typeof max==='number'&&isFinite(max)?max:1.5)*k; }
     function opacSaquear(k){ return Math.max(0,Math.min(1,1-k)); }
-    function dispararSaquearFx(x,y,z,cor){
-      saqueFxT=SAQUE_DURACAO; saqueFxPos={x:x,y:y,z:z}; saqueFxCor=cor; lootFlashT=0.5;
+    function dispararSaquearFx(x,y,z,cor,valor){
+      var tier=tamanhoBurst(valor);
+      saqueFxT=SAQUE_DURACAO; saqueFxPos={x:x,y:y,z:z}; saqueFxCor=cor; lootFlashT=tier.flash;
+      saqueFxN=tier.n; saqueFxRaioMax=tier.raio; saqueFxAlturaMax=tier.altura;
       if(!saqueFx)return;
-      saqueFx.material.color.setHex(cor); saqueFx.visible=true;
+      saqueFx.material.color.setHex(cor); saqueFx.material.size=tier.ponto; saqueFx.visible=true;
       var pos=saqueFxGeo.attributes.position.array;
-      for(var i=0;i<SAQUE_PARTICULAS;i++){ pos[i*3]=x; pos[i*3+1]=y; pos[i*3+2]=z; }
+      for(var i=0;i<SAQUE_MAX;i++){ pos[i*3]=x; pos[i*3+1]=y; pos[i*3+2]=z; }
       saqueFxGeo.attributes.position.needsUpdate=true;
     }
     function atualizarSaquearFx(dt){
       if(saqueFxT<=0){ if(saqueFx)saqueFx.visible=false; return; }
       saqueFxT=Math.max(0,saqueFxT-dt);
-      var k=1-saqueFxT/SAQUE_DURACAO, raio=raioSaquear(k);
+      var k=1-saqueFxT/SAQUE_DURACAO, raio=raioSaquear(k,saqueFxRaioMax);
       if(saqueFx&&saqueFxGeo){
         var pos=saqueFxGeo.attributes.position.array;
-        for(var i=0;i<SAQUE_PARTICULAS;i++){
-          var d=deslocParticulaSaquear(i,SAQUE_PARTICULAS);
-          pos[i*3]=saqueFxPos.x+Math.cos(d.ang)*raio;
-          pos[i*3+1]=saqueFxPos.y+alturaSaquear(k)+d.dy;
-          pos[i*3+2]=saqueFxPos.z+Math.sin(d.ang)*raio;
+        for(var i=0;i<SAQUE_MAX;i++){
+          if(i<saqueFxN){
+            var d=deslocParticulaSaquear(i,saqueFxN);
+            pos[i*3]=saqueFxPos.x+Math.cos(d.ang)*raio;
+            pos[i*3+1]=saqueFxPos.y+alturaSaquear(k,saqueFxAlturaMax)+d.dy;
+            pos[i*3+2]=saqueFxPos.z+Math.sin(d.ang)*raio;
+          } else {
+            pos[i*3]=saqueFxPos.x; pos[i*3+1]=saqueFxPos.y-100; pos[i*3+2]=saqueFxPos.z;
+          }
         }
         saqueFx.material.opacity=opacSaquear(k);
         saqueFxGeo.attributes.position.needsUpdate=true;
@@ -1939,10 +1955,12 @@
     var sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({size:0.14,map:sparkTexture(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
     scene.add(sparks);
     /* Ciclo 77 — burst de faíscas do saque: um único THREE.Points criado no
-       boot, com 12 vértices reutilizados a cada frame (sem alocação por
-       frame); nasce invisível e só aparece no instante de cada saque. */
+       boot, com vértices reutilizados a cada frame (sem alocação por
+       frame); nasce invisível e só aparece no instante de cada saque.
+       Ciclo 95 — o buffer tem SAQUE_MAX (40) vértices: o burst usa só as
+       primeiras N do tier do valor da peça e estaciona as demais sob o piso. */
     var saqueSp=[];
-    for(var si=0;si<SAQUE_PARTICULAS;si++) saqueSp.push(0,0,0);
+    for(var si=0;si<SAQUE_MAX;si++) saqueSp.push(0,0,0);
     saqueFxGeo=new THREE.BufferGeometry();
     saqueFxGeo.setAttribute('position',new THREE.Float32BufferAttribute(saqueSp,3));
     saqueFx=new THREE.Points(saqueFxGeo,new THREE.PointsMaterial({size:0.22,map:sparkTexture(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
@@ -4591,6 +4609,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:95, data:'10/12', titulo:'O saque brilha pelo valor da peça (Etapa F)', texto:'O brilho do saque agora cresce com o valor da peça: as joias mais baratas continuam com a mesma explosão de sempre, o Colar de Rubi já explode maior, e as peças de R$ 1 milhão ou mais — o Diamante da Fortuna, a Tiara, o Cetro, a Diadema, o Diamante Negro e o Relógio Astronômico — fazem a maior explosão do jogo, com 40 faíscas se espalhando mais longe e mais alto, e o número do botim no HUD piscando dourado por mais tempo. O momento de pegar a peça principal finalmente pesa tanto quanto ela vale.'},
       {ciclo:94, data:'10/12', titulo:'Os rostos do Quadro de Investigação (Etapa F)', texto:'O Quadro de Investigação, na Casa do Fantasma, agora mostra o rosto de cada personagem: cada linha ganhou um medalhão circular desenhado só com CSS, na mesma linguagem do retrato da Mara no briefing. O Sr. Corvo aparece de capuz escuro e máscara de corvo com bico dourado sobre um fundo dourado-escuro; a Mara traz a boina roxa com broche dourado, o brinco e o lenço roxo; o Raposa veste a máscara laranja de raposa, de orelhas pontudas e focinho claro; e o Detetive Duarte usa a fedora cinza de faixa escura sobre o colarinho do sobretudo. Quem ainda está bloqueado — o nome aparece como "???" — não revela o rosto: o medalhão vira uma silhueta escura com um "?" dourado, e o mistério continua até a sua reputação liberar o personagem. Os textos, os papéis e os status do quadro não mudaram em nada.'},
       {ciclo:93, data:'10/12', titulo:'O retrato da Mara no briefing (Etapa F)', texto:'A Mara, a Olheira, ganhou um rosto: o card do briefing que aparece antes de cada roubo — o "PLANO DA NOITE" — agora abre com o retrato dela, um medalhão circular nas cores dela, roxo e dourado: cabelo escuro, boina roxa com broche dourado, brinco dourado e lenço roxo, sobre o céu roxo da noite. É o mesmo retrato em todos os alvos — é ela quem monta o plano, seja a joalheria, a mansão ou o cofre. O texto do briefing, o botão e o jeito de começar o roubo não mudaram em nada: fechar o card continua abrindo a cena de abertura, como sempre.'},
       {ciclo:92, data:'10/12', titulo:'O Feirante do Mercado vende dicas dos segredos (item 57)', texto:'O Mercado Noturno ganhou dono: o Seu Zé, atrás da barraca do meio, de boné e avental — chegue perto e toque em FALAR COM O FEIRANTE. Ele vende dicas dos Segredos da Rua: cada dica, R$ 50.000, diz onde procurar a próxima lembrança escondida da cidade — e a dica comprada fica guardada no card de Missões, na seção dos segredos. E tem o gancho da Moeda da Meia-Noite: se você já guardou a moeda da sorte dele, a saudação muda e a dica sai pela metade do preço, R$ 25.000. O mercado agora tem um motivo para visitar — e um destino novo para a carteira de quem já tem tudo.'},
@@ -5539,7 +5558,7 @@
       hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
       if(cofreWrap)cofreWrap.classList.remove('show');
       lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
-      sfxSteal(); dispararSaquearFx(0, 1.6, -5.0, ALVO.alvo.luz||0xff2040); toast('O COFRE ABRIU! O Diamante Negro é seu!',2200);
+      sfxSteal(); dispararSaquearFx(0, 1.6, -5.0, ALVO.alvo.luz||0xff2040, ALVO.alvo.valor); toast('O COFRE ABRIU! O Diamante Negro é seu!',2200);
       startAlarmPhase();
     }
     /* Ciclo 59 — item 54: a porta da frente como saída do roubo furtivo.
@@ -5602,10 +5621,10 @@
       if(t.kind==='necklace'){
         hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
         lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
-        sfxSteal(); dispararSaquearFx(0, 1.6, -6.2, ALVO.alvo.luz||0xff2040); startAlarmPhase();
+        sfxSteal(); dispararSaquearFx(0, 1.6, -6.2, ALVO.alvo.luz||0xff2040, ALVO.alvo.valor); startAlarmPhase();
       } else {
         t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({id:t.id,name:t.name,value:t.value}); updateLootHUD();
-        sfxGem(); dispararSaquearFx(t.x, 1.3, t.z, t.cor); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
+        sfxGem(); dispararSaquearFx(t.x, 1.3, t.z, t.cor, t.value); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
         if(joiasNaBolsa()===3)mostrarDica('peso'); /* ciclo 18: na 3ª joia, a bolsa começa a pesar de verdade */
         barulho(t.x,t.z); /* a vitrine estala: abaixado é silencioso; em pé, ele ouve e vem conferir */
         if(desafioId==='so-alvo'&&!desafioFalhou){ desafioFalhou=true; toast('Desafio perdido: você levou uma joia lateral. O roubo continua.',2600); }
@@ -6024,7 +6043,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
       batTimer=0; sireneFase=0; batimentos=0; sirenes=0; musicaTimer=0; musicaPasso=0; notasMusica=0; slowMoT=0; /* ciclo 75: a trilha recomeça do zero a cada noite */
-      saqueFxT=0; lootFlashT=0; if(saqueFx)saqueFx.visible=false; lootEl.classList.remove('flash'); /* ciclo 77: noite nova, burst do saque e flash do botim zerados */
+      saqueFxT=0; lootFlashT=0; saqueFxN=SAQUE_PARTICULAS; saqueFxRaioMax=0.85; saqueFxAlturaMax=1.5; if(saqueFx)saqueFx.visible=false; lootEl.classList.remove('flash'); /* ciclo 77: noite nova, burst do saque e flash do botim zerados — ciclo 95: o tier do burst volta ao padrão de 12 partículas */
       proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; aplicarBrilho(); iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       if(ALVO.entradaServico&&entradaId==='servico'){ P.x=-9.5; P.z=-6.5; P.rot=Math.PI/2; }
       else{ P.x=0; P.z=4.2; P.rot=Math.PI; }
@@ -6125,7 +6144,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
       get notasMusica(){return notasMusica;}, get musicaIntervalo(){return intervaloMusica(state, detection);}, get musicaNota(){return notaMusica(musicaPasso, state, detection);},
       get slowMo(){return {t:slowMoT, fator:fatorCameraLenta(slowMoT), vinheta:opacVinhetaLenta(slowMoT)};},
-      get saqueFx(){ return {t:saqueFxT, duracao:SAQUE_DURACAO, x:saqueFxPos.x, y:saqueFxPos.y, z:saqueFxPos.z, cor:saqueFxCor, flash:lootFlashT, visivel:!!(saqueFx&&saqueFx.visible)}; },
+      get saqueFx(){ return {t:saqueFxT, duracao:SAQUE_DURACAO, x:saqueFxPos.x, y:saqueFxPos.y, z:saqueFxPos.z, cor:saqueFxCor, flash:lootFlashT, n:saqueFxN, visivel:!!(saqueFx&&saqueFx.visible)}; },
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get ultimoFim(){ return ultimoFim; },
@@ -6234,7 +6253,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
         fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta,
-        dispararSaquearFx:dispararSaquearFx, deslocParticulaSaquear:deslocParticulaSaquear, raioSaquear:raioSaquear, alturaSaquear:alturaSaquear, opacSaquear:opacSaquear, atualizarSaquearFx:atualizarSaquearFx,
+        dispararSaquearFx:dispararSaquearFx, deslocParticulaSaquear:deslocParticulaSaquear, raioSaquear:raioSaquear, alturaSaquear:alturaSaquear, opacSaquear:opacSaquear, atualizarSaquearFx:atualizarSaquearFx, tamanhoBurst:tamanhoBurst,
         montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
         montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
