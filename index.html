@@ -111,6 +111,11 @@
       #controls.moto #btnDescer{ display:block; }
       #controls.moto .btn-row{ display:none; }
       #controls.moto #btnAction{ visibility:hidden; }
+      /* ---------- Carro de fuga dirigível (ciclo 64) ---------- */
+      #btnDescerCarro{ display:none; }
+      #controls.carro #btnDescerCarro{ display:block; }
+      #controls.carro .btn-row{ display:none; }
+      #controls.carro #btnAction{ visibility:hidden; }
       /* ---------- Modo livre (ciclo 43) ---------- */
       #btnSairLivre{ display:none; pointer-events:auto; cursor:pointer; font-family:inherit;
         font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--gold-bright); }
@@ -286,6 +291,7 @@
             <span class="chip" id="chipHid">ESCONDIDO</span>
             <span class="chip" id="chipMultidao">NA MULTIDÃO</span>
             <span class="chip" id="chipMoto">NA MOTO</span>
+            <span class="chip" id="chipCarro">NO CARRO</span>
             <span class="chip" id="chipDuarte">O DETETIVE ESTÁ TE OBSERVANDO</span>
             <span class="chip" id="chipMara">MARA · FRENTE LIVRE</span>
             <span class="chip" id="chipNoite">ÚLTIMA NOITE</span>
@@ -311,6 +317,7 @@
       <div id="btns">
         <button class="gbtn" id="btnAction">PEGAR<small>o colar</small></button>
         <button class="gbtn" id="btnDescer">DESCER DA MOTO<small>a moto fica parada aqui</small></button>
+        <button class="gbtn" id="btnDescerCarro">DESCER DO CARRO<small>o carro fica parado aqui</small></button>
         <div class="btn-row">
           <button class="gbtn" id="btnCrouch">ABAIXAR<small>anda quieto</small></button>
           <button class="gbtn" id="btnDisguise">DISFARCE<small id="btnDisguiseSub">vira funcionário</small></button>
@@ -343,6 +350,7 @@
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           <b>Moto</b> — Depois do alarme, chegue na moto e pilote de verdade: acelere com o joystick para frente, esterçe com os lados, freie com para trás. Suma no fim da rua — devagar, o segurança te alcança. A Moto Turbinada da loja deixa a fuga mais rápida.<br />
+          <b>Carro de fuga</b> — no modo livre, o seu carro preto de faixa dourada fica estacionado na rua, perto da casa: chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua. Ele é mais pesado que a moto, mas corre até 110 km/h — toque em DESCER DO CARRO para estacionar onde você parar. No roubo, a fuga continua sendo a moto.<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>O Detetive Duarte</b> — com o calor em 2 estrelas ou mais, o detetive ronda a rua no modo livre, em frente à joalheria: se ele te vir, para e te observa (um "?" aparece acima dele e o chip acende). Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto de você.<br />
           <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
@@ -1884,6 +1892,28 @@
       var frente=carro.dir*(alvoX-carro.grupo.position.x);
       return frente>0&&frente<4.5&&Math.abs(alvoZ-carro.faixa)<1.2;
     }
+    /* Ciclo 64 — fila no trânsito: o carro mais rápido da mesma faixa
+       freia atrás do mais lento em vez de atravessá-lo. liderFaixa
+       devolve o carro à frente na mesma faixa (o mais perto, até 6u;
+       carros esperando fora da rua não contam) e tetoTransito o teto
+       de velocidade de um carro: com o líder a menos de 5u, o teto é o
+       menor entre o cruzeiro e a velocidade do líder — líder parado
+       também segura quem vem atrás. */
+    function liderFaixa(carro){
+      var lider=null, melhorFrente=Infinity;
+      TRANSITO.forEach(function(outro){
+        if(outro===carro||outro.faixa!==carro.faixa||outro.espera>0||!outro.grupo.visible)return;
+        var frente=carro.dir*(outro.grupo.position.x-carro.grupo.position.x);
+        if(frente>0&&frente<=6&&frente<melhorFrente){ melhorFrente=frente; lider=outro; }
+      });
+      return lider;
+    }
+    function tetoTransito(carro){
+      var lider=liderFaixa(carro);
+      if(!lider)return carro.cruzeiro;
+      var frente=carro.dir*(lider.grupo.position.x-carro.grupo.position.x);
+      return frente<5?Math.min(carro.cruzeiro,lider.v):carro.cruzeiro;
+    }
     function passoTransito(dt){
       TRANSITO.forEach(function(carro){
         if(carro.buzinaCd>0)carro.buzinaCd-=dt;
@@ -1898,7 +1928,7 @@
           }
           return;
         }
-        if(modoLivre&&(state==='livre'||state==='moto')&&carroDeveFrear(carro,P.x,P.z)){
+        if(modoLivre&&(state==='livre'||state==='moto'||state==='carro')&&carroDeveFrear(carro,P.x,P.z)){
           carro.v=Math.max(0,carro.v-12*dt);
           if(carro.v<=0){
             carro.parado=true;
@@ -1910,7 +1940,12 @@
           }
         } else {
           carro.parado=false;
-          carro.v=Math.min(carro.cruzeiro,carro.v+4*dt);
+          /* Ciclo 64: atrás de um carro mais lento na mesma faixa, o
+             teto é a velocidade dele — freia a 12 u/s² se estiver mais
+             rápido, acelera a 4 u/s² se estiver mais devagar. */
+          var tetoT=tetoTransito(carro);
+          if(carro.v>tetoT)carro.v=Math.max(tetoT,carro.v-12*dt);
+          else carro.v=Math.min(tetoT,carro.v+4*dt);
         }
         carro.grupo.position.x+=carro.dir*carro.v*dt;
         if((carro.dir>0&&carro.grupo.position.x>44)||(carro.dir<0&&carro.grupo.position.x<-32)){
@@ -1927,6 +1962,49 @@
         carro.grupo.rotation.y=carro.dir>0?0:Math.PI;
         carro.grupo.visible=true; carro.v=carro.cruzeiro; carro.parado=false; carro.espera=0;
       });
+    }
+
+    /* Carro de fuga do Fantasma (ciclo 64 — item 56, fatia 3): o carro
+       próprio do ladrão — preto, com faixa dourada — estacionado na rua
+       perto da casa, em (33, 8.4), de frente para o oeste (faróis para
+       -x). Só existe no modo livre: dá para entrar nele e dirigir à
+       vontade pela rua (state 'carro'); no roubo, a fuga continua
+       sendo a moto. carroVel é a velocidade com sinal (ré até -2,5) e
+       carroAng o rumo (direção = (sin, cos) de carroAng, como o resto
+       do jogo) — nasce em -PI/2, apontando para o oeste. O anel
+       dourado pulsa sob o carro estacionado, como o da moto. */
+    var CARRO_CASA={x:33,z:8.4};
+    function criarCarroFuga(){
+      var carro=new THREE.Group();
+      var preto=std(0x0b0b10,0.3,0.7), ouroF=std(0xd8b45a,0.3,0.9,0x8a6d2f,0.4);
+      box(2.6,0.55,1.2, preto, 0,0.55,0, carro);
+      box(1.4,0.5,1.1, preto, -0.1,1.05,0, carro);
+      box(2.64,0.16,1.24, ouroF, 0,0.72,0, carro); /* a faixa dourada ao redor do casco */
+      var pneuF=std(0x0a0a0e,0.9,0);
+      [[0.85,0.62],[0.85,-0.62],[-0.85,0.62],[-0.85,-0.62]].forEach(function(p){
+        var rodaF=cyl(0.32,0.32,0.18, pneuF, p[0],0.32,p[1], carro, 12); rodaF.rotation.x=Math.PI/2;
+      });
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xfff2c0}), 1.32,0.6,0.4, carro);
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xfff2c0}), 1.32,0.6,-0.4, carro);
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xff2a2a}), -1.32,0.6,0.4, carro);
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xff2a2a}), -1.32,0.6,-0.4, carro);
+      return carro;
+    }
+    var carroFuga=criarCarroFuga();
+    carroFuga.position.set(CARRO_CASA.x,0,CARRO_CASA.z);
+    carroFuga.rotation.y=-Math.PI; /* faróis para -x: o oeste */
+    carroFuga.visible=false; scene.add(carroFuga);
+    var carroRing=new THREE.Mesh(new THREE.RingGeometry(1.7,2.0,40),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+    carroRing.rotation.x=-Math.PI/2; carroRing.position.set(CARRO_CASA.x,0.03,CARRO_CASA.z); scene.add(carroRing);
+    var carroVel=0, carroAng=-Math.PI/2;
+    function velCarroMaxima(){ return 11; } /* 11 u/s = 110 km/h no chip */
+    /* Devolve o carro ao lugar dele, perto da casa, de frente para o
+       oeste — ao entrar/sair do modo livre e ao começar um roubo. */
+    function resetarCarroFuga(){
+      carroVel=0; carroAng=-Math.PI/2;
+      carroFuga.position.set(CARRO_CASA.x,0,CARRO_CASA.z);
+      carroFuga.rotation.set(0,carroAng-Math.PI/2,0);
+      carroRing.position.set(CARRO_CASA.x,0.03,CARRO_CASA.z); carroRing.material.opacity=0;
     }
 
     /* ================= CHARACTERS ================= */
@@ -2447,6 +2525,7 @@
       motoVel=0; motoZona=false;
       moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
       motoRing.position.set(4.5,0.03,12.5); motoRing.material.opacity=0;
+      resetarCarroFuga(); /* ciclo 64: o carro de fuga espera perto da casa, no lugar dele */
       hudEl.classList.add('livre'); ctrlEl.classList.add('livre');
       hudEl.style.display='block'; ctrlEl.style.display='flex';
       objEl.classList.remove('alarm');
@@ -2464,9 +2543,11 @@
       if(grupoPortas)grupoPortas.visible=false; /* ciclo 49: as fachadas novas somem na hora, sem esperar o próximo frame */
       P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
       motoVel=0; moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
+      resetarCarroFuga(); player.group.visible=true; /* ciclo 64: sair da rua devolve o carro ao lugar dele — e o jogador para fora dele */
       hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre');
       hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa');
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on');
+      hudEl.classList.remove('carro'); ctrlEl.classList.remove('carro'); chipCarro.classList.remove('on');
       camera.fov=50; camera.updateProjectionMatrix();
       pararSomChuva();
       hudEl.style.display='none'; ctrlEl.style.display='none';
@@ -2485,6 +2566,34 @@
       chipMoto.classList.add('on'); chipMoto.textContent='NA MOTO · 0 km/h';
       sfxMoto();
       toast('Você está na moto! Pilote à vontade — esta noite a rua não tem fim.',2200);
+    }
+    /* Ciclo 64 — item 56, fatia 3: entrar no carro de fuga no modo
+       livre (state 'carro'). O jogador some dentro do carro (o grupo
+       fica invisível) e pilota com o mesmo joystick/WASD da moto, mas
+       mais pesado: acelera 5 u/s², vira 2,0 rad/s, teto de 11 u/s
+       (110 km/h) e sem inclinação nas curvas — a pilotagem mora no
+       update(). Descer volta a pé e o carro fica estacionado onde
+       parou, esperando a próxima volta. */
+    function montarCarroLivre(){
+      if(state!=='livre')return;
+      state='carro'; carroVel=0;
+      P.x=carroFuga.position.x; P.z=carroFuga.position.z; P.rot=carroAng; P.moving=false;
+      carroRing.material.opacity=0;
+      esconderAneisPorta(); /* dirigindo, os anéis das portas somem — eles só existem a pé, no modo livre */
+      player.group.visible=false; /* o Fantasma some dentro do carro */
+      hudEl.classList.add('carro'); ctrlEl.classList.add('carro');
+      chipCarro.classList.add('on'); chipCarro.textContent='NO CARRO · 0 km/h';
+      sfxMoto();
+      toast('Você está no carro de fuga! Pilote à vontade pela rua.',2200);
+    }
+    function descerCarro(){
+      if(state!=='carro')return;
+      state='livre'; carroVel=0;
+      player.group.visible=true; /* de volta a pé, na rua */
+      hudEl.classList.remove('carro'); ctrlEl.classList.remove('carro');
+      chipCarro.classList.remove('on');
+      camera.fov=50; camera.updateProjectionMatrix();
+      objEl.innerHTML=OBJ_LIVRE;
     }
     /* Entrar na casa pela porta da rua: a mesma casa 3D do ciclo 41,
        mas a saída (pela porta ou pelo botão SAIR DA CASA) volta para a
@@ -2539,6 +2648,7 @@
     function livreAcao(){
       if(state!=='livre')return;
       if(livrePerto==='moto'){ reachT=0.5; montarMotoLivre(); }
+      else if(livrePerto==='carro'){ reachT=0.5; montarCarroLivre(); } /* ciclo 64: o carro de fuga também monta pelo botão de ação */
       else if(livrePerto==='casa'){ reachT=0.5; entrarCasaDaRua(); }
       else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){ reachT=0.5; entrarRouboLivre(); } /* ciclo 49: cada porta da rua entra no roubo do seu alvo */
     }
@@ -2651,7 +2761,8 @@
       mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.',
       provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui sai com você para a rua — no roubo, o disfarce é sempre o do lugar.',
       roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.',
-      transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.'
+      transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.',
+      carro:'Seu carro de fuga! Preto, com faixa dourada, estacionado perto da casa. Toque em ENTRAR NO CARRO para dirigir pela rua — ele é mais pesado que a moto, mas corre até 110 km/h.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -2682,11 +2793,13 @@
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
     var chipM=document.getElementById('chipMultidao');
     var chipMoto=document.getElementById('chipMoto');
+    var chipCarro=document.getElementById('chipCarro');
     var chipDuarte=document.getElementById('chipDuarte');
     var chipMara=document.getElementById('chipMara');
     var maraJanelaOn=false; /* ciclo 51: borda de subida do aviso da Mara na noite */
     var btnAction=document.getElementById('btnAction'), btnCrouch=document.getElementById('btnCrouch'), btnDisguise=document.getElementById('btnDisguise'), btnIsca=document.getElementById('btnIsca'), btnVisao=document.getElementById('btnVisao');
     var btnDescer=document.getElementById('btnDescer');
+    var btnDescerCarro=document.getElementById('btnDescerCarro');
     var visaoVeil=document.getElementById('visaoVeil');
     /* o botão DISFARCE e o "Como jogar" mostram o disfarce deste alvo (vendedor, visitante ou guia), não um funcionário genérico */
     var btnDisguiseSub=document.getElementById('btnDisguiseSub'); if(btnDisguiseSub) btnDisguiseSub.textContent='vira '+ALVO.disfarce.rotulo; var howtoDisfarceNome=document.getElementById('howtoDisfarceNome'); if(howtoDisfarceNome) howtoDisfarceNome.textContent=ALVO.disfarce.rotulo;
@@ -3113,6 +3226,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:64, data:'10/12', titulo:'O carro de fuga — dirija pela rua (item 56)', texto:'Você pediu mais liberdade — e agora tem um carro: o carro de fuga do Fantasma, preto com faixa dourada, fica estacionado na rua perto da casa, no modo livre. Chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua, com o mesmo joystick da moto: ele é mais pesado, mas corre até 110 km/h. Toque em DESCER DO CARRO para estacionar onde você parar — e desça onde quiser, o carro fica lá esperando. No roubo, a fuga continua sendo a moto. E o trânsito ficou esperto: agora um carro freia atrás do outro na mesma faixa, em vez de atravessar. Para ver, saia à rua no menu.'},
       {ciclo:63, data:'10/12', titulo:'Carros na rua — o trânsito da noite (item 56)', texto:'Você pediu carros na cidade — e a rua ganhou trânsito: três carros passam pela rua à noite no modo livre, cada um na sua faixa e na sua velocidade, com farol aceso e lanterna vermelha atrás. Se você estiver andando (ou pilotando a moto) na frente de um deles, ele freia e buzina até você sair da pista — e não dá para atravessar um carro: contorne pela calçada. Durante o roubo a rua esvazia, para a fuga continuar do mesmo jeito. Para ver, saia à rua no menu.'},
       {ciclo:62, data:'10/12', titulo:'O disfarce sai da casa (item 56)', texto:'Você pediu para ser mais livre com as roupas — e agora o disfarce do provador sai da Casa com você: vista o Vendedor, o Guia, o Convidado ou qualquer um dos 9 disfarces no Guarda-Roupa e saia pela porta vestido dele, para andar pela rua e pilotar a moto daquele jeito. Na rua, o disfarce é só o visual; no roubo, continua valendo o disfarce do lugar. Para vestir, entre na Casa do Fantasma e encoste no Guarda-Roupa.'},
       {ciclo:61, data:'10/12', titulo:'A rua à noite ficou mais clara (item 58)', texto:'Você disse que a rua ainda estava um pouco escura — e ela clareou sem perder o clima de noite: cada poste agora ilumina o chão ao redor com uma poça de luz quente no asfalto, as lâmpadas ganharam um halo suave que dá para ver de longe e a lua brilha mais no céu. Dá para enxergar o caminho na rua inteira — e nenhuma luz de verdade foi adicionada, então o jogo continua leve no celular.'},
@@ -3622,6 +3736,7 @@
     bindBtn(btnVisao,function(){ ativarVisao(); });
     bindBtn(btnAction,function(){ if(state==='casa') casaAcao(); else if(state==='livre') livreAcao(); else doAction(); });
     bindBtn(btnDescer,function(){ descerMoto(); });
+    bindBtn(btnDescerCarro,function(){ descerCarro(); }); /* ciclo 64: descer do carro de fuga */
 
     function toggleCrouch(){
       if(state!=='sneak'&&state!=='alarm')return;
@@ -4043,6 +4158,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       detection=0; spotLatch=false; /* a barra de detecção não fica acesa na rua */
       stopAlarm(); pararSomChuva(); esconderDica();
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on'); /* ciclo 42: fim de noite sai do modo moto */
+      hudEl.classList.remove('carro'); ctrlEl.classList.remove('carro'); chipCarro.classList.remove('on'); player.group.visible=true; /* ciclo 64: fim de noite também sai do carro de fuga */
       camera.fov=50; camera.updateProjectionMatrix(); /* ciclo 42: o FOV da pilotagem volta ao normal */
       vig.style.opacity=0; detWrap.classList.remove('show');
       var detalhe={save:'',nivel:'',calor:'',reputacao:'',capitulo:'',capitulos:'',recompensas:'',desafio:''};
@@ -4212,6 +4328,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
       motoRing.position.set(4.5,0.03,12.5);
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on');
+      resetarCarroFuga(); player.group.visible=true; /* ciclo 64: noite nova — o carro de fuga volta para (33, 8.4) e some da rua do roubo */
+      hudEl.classList.remove('carro'); ctrlEl.classList.remove('carro'); chipCarro.classList.remove('on');
       camera.fov=50; camera.updateProjectionMatrix();
       var mMissao=missaoAtual();
       objEl.innerHTML=ALVO.objetivo+(mMissao?' <b style="color:var(--gold-bright)">Missão: '+mMissao.nome+'</b>':'')+((ALVO.id==='joalheria'&&contratoAtivo())?' <b style="color:var(--gold-bright)">Contrato: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' (+'+fmtR$(CONTRATOS_CAPITULO1[save.capitulo1.escolha].moedas)+')</b>':'');
@@ -4306,6 +4424,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get tempoFuga(){return chaseTime;},
       get moto(){ return {montado:state==='moto', vel:motoVel, ang:motoAng, x:moto.position.x, z:moto.position.z, topo:velMotoMaxima(), arranque:motoArranque}; },
       get motoKmH(){ return Math.round(motoVel*10); },
+      get carro(){ return {dirigindo:state==='carro', vel:carroVel, ang:carroAng, x:carroFuga.position.x, z:carroFuga.position.z, topo:velCarroMaxima(), jogadorVisivel:player.group.visible, anel:carroRing.material.opacity}; },
+      get carroKmH(){ return Math.round(carroVel*10); },
       get motoRodas(){ return rodaDianteira?rodaDianteira.rotation.z:0; },
       get roncos(){ return roncos; },
       get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
@@ -4346,6 +4466,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
+        montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
         reputacaoDe:reputacaoDe, reputacaoAtual:reputacaoAtual, pontosReputacaoPorEstilo:pontosReputacaoPorEstilo, clienteDisponivel:clienteDisponivel, textoReputacao:textoReputacao,
         cumprirContrato:cumprirContrato, bonusContrato:bonusContrato, contratoAtivo:contratoAtivo, escolherContrato:escolherContrato, mostrarCapitulo:mostrarCapitulo, fecharCapitulo:fecharCapitulo, quadroPersonagens:quadroPersonagens, mostrarQuadro:mostrarQuadro, fecharQuadro:fecharQuadro, textoContrato:textoContrato,
@@ -4356,7 +4477,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto, convidadoPerto:convidadoPerto, posicaoConvidado:posicaoConvidado,
         entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
         passoDuarte:passoDuarte, atualizarDuarte:atualizarDuarte, duarteVeJogador:duarteVeJogador, duarteAtivo:duarteAtivo, duarteVel:duarteVel,
-        carroDeveFrear:carroDeveFrear, passoTransito:passoTransito, transito:TRANSITO,
+        carroDeveFrear:carroDeveFrear, passoTransito:passoTransito, transito:TRANSITO, liderFaixa:liderFaixa, tetoTransito:tetoTransito,
         intelMara:intelMara, tempoVoltaPatrulha:tempoVoltaPatrulha, janelaMara:janelaMara,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -4548,7 +4669,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       return {speed:speed,targetRot:targetRot};
     }
     function atualizarDuarte(dt,t){
-      var vis=duarteAtivo()&&modoLivre&&(state==='livre'||state==='moto');
+      var vis=duarteAtivo()&&modoLivre&&(state==='livre'||state==='moto'||state==='carro'); /* ciclo 64: o detetive também ronda enquanto você dirige o carro de fuga */
       duarte.group.visible=vis;
       if(!vis){
         if(D.observando||D.marca){ D.observando=false; D.semVer=0; D.marca=''; drawMarkDuarte('','rgba(0,0,0,0)'); }
@@ -4598,8 +4719,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     function update(dt,t){
       /* Ciclo 49: as fachadas das portas da rua só existem no modo livre
          — a pé ou de moto; em qualquer outro estado, o grupo some. */
-      if(grupoPortas)grupoPortas.visible=!!(modoLivre&&(state==='livre'||state==='moto'));
-      if(modoLivre&&(state==='livre'||state==='moto')) passoTransito(dt); /* ciclo 63: o trânsito só anda no modo livre */
+      if(grupoPortas)grupoPortas.visible=!!(modoLivre&&(state==='livre'||state==='moto'||state==='carro'));
+      if(carroFuga)carroFuga.visible=!!(modoLivre&&(state==='livre'||state==='moto'||state==='carro')); /* ciclo 64: o carro de fuga só existe no modo livre */
+      if(state!=='livre')carroRing.material.opacity=0; /* ciclo 64: o anel do carro só pulsa a pé, na rua livre */
+      if(modoLivre&&(state==='livre'||state==='moto'||state==='carro')) passoTransito(dt); /* ciclo 63: o trânsito só anda no modo livre */
       /* Temporizadores de animação do ciclo 14: decaem no início do update. */
       if(reachT>0)reachT=Math.max(0,reachT-dt);
       if(flinchT>0)flinchT=Math.max(0,flinchT-dt);
@@ -4638,7 +4761,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       hemi.intensity=(1.05+intensidadeRelampago(flashT)*1.5)*brilhoMult();
       if(chuvaGanho){
         var alvoSomChuva=0;
-        if(state==='sneak'||state==='alarm'||state==='moto'||state==='livre') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
+        if(state==='sneak'||state==='alarm'||state==='moto'||state==='livre'||state==='carro') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
         chuvaGanho.gain.value+=(alvoSomChuva-chuvaGanho.gain.value)*Math.min(1,dt*3);
       }
       /* Câmera de segurança (ciclo 17): a varredura é calculada no início
@@ -4765,6 +4888,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
         if(viatura.visible) empurrarCirculoMoto(viatura.position.x,viatura.position.z,2.0);
         TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* ciclo 63: na moto, carro civil também é obstáculo */
+        if(modoLivre) empurrarCirculoMoto(carroFuga.position.x,carroFuga.position.z,2.0); /* ciclo 64: de moto, o carro de fuga estacionado também é obstáculo (raio 2.0) */
         P.rot=motoAng;
         P.moving=Math.abs(motoVel)>0.3;
         if(rodaDianteira){ rodaDianteira.rotation.z-=motoVel*dt/0.42; rodaTraseira.rotation.z-=motoVel*dt/0.42; }
@@ -4777,6 +4901,48 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
            Ciclo 43: no modo livre não há vitória — a rua só termina e
            o piloto volta quando quiser. */
         if(!modoLivre&&Math.abs(P.x)>=27){ endGame(true); return; }
+      }
+      /* --- Carro de fuga dirigível (ciclo 64): pilotar pela rua no
+         modo livre (state 'carro') — o mesmo joystick/WASD da moto,
+         mas mais pesado: acelera 5 u/s², esterça a 2,0 rad/s, teto de
+         11 u/s (110 km/h), ré até -2,5, freio 12 e sem inclinação nas
+         curvas. Os limites são os da rua livre da moto (x -28..40,
+         z 5.0..15.6, paredes da joalheria e da casa), com colisão nos
+         6 postes e nos carros do trânsito (raio 2.0). Sem vitória, sem
+         timer e sem perseguição: a rua é sua. --- */
+      if(state==='carro'){
+        var cmx=joyVec.x, cmz=joyVec.y;
+        if(keys['w']||keys['arrowup'])cmz-=1; if(keys['s']||keys['arrowdown'])cmz+=1;
+        if(keys['a']||keys['arrowleft'])cmx-=1; if(keys['d']||keys['arrowright'])cmx+=1;
+        var clen=Math.hypot(cmx,cmz); if(clen>1){ cmx/=clen; cmz/=clen; }
+        var topoC=velCarroMaxima();
+        var comandoC=-cmz; /* >0: acelerar (joystick para frente / W); <0: frear e dar ré (para trás / S) */
+        if(comandoC>0.1){ carroVel+=5*Math.min(1,comandoC)*dt; }
+        else if(comandoC<-0.1){ carroVel+=comandoC*12*dt; }
+        else { if(carroVel>0)carroVel=Math.max(0,carroVel-2*dt); else if(carroVel<0)carroVel=Math.min(0,carroVel+2*dt); } /* sem comando, o carro perde 2 u/s², como a moto */
+        carroVel=Math.max(-2.5,Math.min(topoC,carroVel));
+        var estC=-cmx; /* esquerda (A) positivo: o rumo gira para a esquerda */
+        var fatorEstC=Math.min(1,Math.max(0.3,Math.abs(carroVel)/4)); /* clamp(|vel|/4, 0,3, 1): parado, quase não vira — como a moto */
+        carroAng+=estC*2.0*fatorEstC*dt*(carroVel<0?-1:1);
+        P.x+=Math.sin(carroAng)*carroVel*dt;
+        P.z+=Math.cos(carroAng)*carroVel*dt;
+        if(P.x<-28)P.x=-28; if(P.x>40)P.x=40;
+        if(P.z<5.0)P.z=5.0; if(P.z>15.6)P.z=15.6;
+        if(Math.abs(P.x)<11.5&&P.z<7.0)P.z=7.0;
+        if(P.x>28.0&&P.x<40.0&&P.z<6.2)P.z=6.2;
+        empurrarCirculoMoto(-8,15,0.3); empurrarCirculoMoto(8,15,0.3);
+        empurrarCirculoMoto(-16,15,0.3); empurrarCirculoMoto(16,15,0.3);
+        empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
+        TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* dirigindo, carro civil também é obstáculo */
+        P.rot=carroAng;
+        P.moving=Math.abs(carroVel)>0.3;
+        carroFuga.position.set(P.x,0,P.z);
+        carroFuga.rotation.set(0,carroAng-Math.PI/2,0);
+        chipCarro.textContent='NO CARRO · '+Math.round(carroVel*10)+' km/h';
+        /* Ronco grave do motor: o mesmo padrão da moto (tons curtos de
+           serra, pitch subindo com a velocidade), com base em 36 Hz. */
+        roncoTimer-=dt;
+        if(roncoTimer<=0){ roncos++; tone(36+Math.abs(carroVel)*15,0.1,'sawtooth',0.045,0,30+Math.abs(carroVel)*9); roncoTimer=0.17-0.09*Math.min(1,Math.abs(carroVel)/topoC); }
       }
       /* --- Casa do Fantasma em 3D (ciclo 41): andar livre pela casa ---
          Mesmo joystick/WASD do roubo, a 3.5 u/s, com a colisão própria
@@ -4830,8 +4996,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
           var dxT=P.x-carroT.grupo.position.x, dzT=P.z-carroT.grupo.position.z, dT=Math.hypot(dxT,dzT);
           if(dT<1.6){ if(dT<0.001){ P.x=carroT.grupo.position.x+1.6; } else { P.x=carroT.grupo.position.x+dxT/dT*1.6; P.z=carroT.grupo.position.z+dzT/dT*1.6; } }
         });
+        /* Ciclo 64: a pé, o carro de fuga estacionado também é sólido
+           — empurra o jogador para fora do círculo de 1.6u. */
+        var dxF=P.x-carroFuga.position.x, dzF=P.z-carroFuga.position.z, dF=Math.hypot(dxF,dzF);
+        if(dF<1.6){ if(dF<0.001){ P.x=carroFuga.position.x+1.6; } else { P.x=carroFuga.position.x+dxF/dF*1.6; P.z=carroFuga.position.z+dzF/dF*1.6; } }
         livrePerto=null;
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
+        else if(Math.hypot(P.x-carroFuga.position.x,P.z-carroFuga.position.z)<1.9) livrePerto='carro'; /* ciclo 64: perto do carro de fuga (<1,9u), o botão vira ENTRAR NO CARRO */
         else if(Math.hypot(P.x-CASA_PORTA_RUA.x,P.z-CASA_PORTA_RUA.z)<1.9) livrePerto='casa';
         /* Ciclo 49 — item 46, fatia 2: as portas da rua são os outros
            pontos do modo livre (prioridade moto, casa, portas — os
@@ -4846,6 +5017,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
           if(melhorPorta)livrePerto=melhorPorta;
         }
         if(livrePerto==='moto'){ btnAction.classList.add('show'); btnAction.innerHTML='MONTAR NA MOTO<small>pilote à vontade</small>'; }
+        else if(livrePerto==='carro'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR NO CARRO<small>dirija pela rua</small>'; mostrarDica('carro'); }
         else if(livrePerto==='casa'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR NA CASA<small>sua base, em 3D</small>'; }
         else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){
           btnAction.classList.add('show');
@@ -4857,6 +5029,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         motoRing.position.set(moto.position.x,0.03,moto.position.z);
         motoRing.material.opacity=0.55+0.4*Math.sin(t*5);
         motoRing.scale.setScalar(1+0.06*Math.sin(t*5));
+        /* Ciclo 64: o anel dourado pulsa sob o carro de fuga estacionado, como o da moto */
+        carroRing.position.set(carroFuga.position.x,0.03,carroFuga.position.z);
+        carroRing.material.opacity=0.55+0.4*Math.sin(t*5);
+        carroRing.scale.setScalar(1+0.06*Math.sin(t*5));
         /* Ciclo 49: os anéis de todas as portas aparecem no chão da rua —
            visíveis SÓ aqui, a pé no modo livre (o resetGame, a saída do
            modo livre, a moto e a casa os escondem de novo). O do alvo
@@ -4940,7 +5116,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
       /* --- guard --- */
       var gSpeed=0, gTargetRot=G.rot, g2Speed=0, g2TargetRot=G2.rot;
-      if(state==='sneak'||state==='intro'||state==='livre'||(state==='moto'&&modoLivre)){ /* ciclo 43: no modo livre o segurança só patrulha — nunca persegue */
+      if(state==='sneak'||state==='intro'||state==='livre'||(state==='moto'&&modoLivre)||state==='carro'){ /* ciclo 43: no modo livre o segurança só patrulha — nunca persegue; ciclo 64: idem dirigindo o carro de fuga */
         var rp=passoPatrulha(G,WAYPOINTS,dt,t); gSpeed=rp.speed; gTargetRot=rp.targetRot;
         if(TEM2){ var rp2=passoPatrulha(G2,WAYPOINTS2,dt,t); g2Speed=rp2.speed; g2TargetRot=rp2.targetRot; }
       } else if(state==='alarm'||state==='moto'){
@@ -5087,6 +5263,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         camera.lookAt(P.x+Math.sin(motoAng)*4,1.0,P.z+Math.cos(motoAng)*4);
         var fovAlvoM=60+12*Math.min(1,Math.abs(motoVel)/velMotoMaxima());
         if(Math.abs(camera.fov-fovAlvoM)>0.05){ camera.fov+=(fovAlvoM-camera.fov)*Math.min(1,dt*5); camera.updateProjectionMatrix(); }
+      } else if(state==='carro'){
+        /* Ciclo 64 — câmera de perseguição atrás do carro de fuga,
+           igual à da moto; o FOV abre de 60 para 72 com a velocidade. */
+        camera.position.set(P.x-Math.sin(carroAng)*6.5,4.2,P.z-Math.cos(carroAng)*6.5);
+        camera.lookAt(P.x+Math.sin(carroAng)*4,1.0,P.z+Math.cos(carroAng)*4);
+        var fovAlvoC=60+12*Math.min(1,Math.abs(carroVel)/velCarroMaxima());
+        if(Math.abs(camera.fov-fovAlvoC)>0.05){ camera.fov+=(fovAlvoC-camera.fov)*Math.min(1,dt*5); camera.updateProjectionMatrix(); }
       } else {
         camTarget=new THREE.Vector3(P.x*0.9,8.6,P.z*0.9+7.0);
         camera.position.lerp(camTarget,Math.min(1,dt*4.5));
