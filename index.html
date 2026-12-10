@@ -413,7 +413,7 @@
           <b>Oficina</b> — na Casa do Fantasma, melhore os gadgets que você já comprou — Isca Reforçada, Visão Longa e Scanner Vivo.<br />
           <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
           <b>Prêmio de nota S</b> — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo. A ficha do alvo no Mapa da Noite mostra se o prêmio já foi pago.<br />
-          <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — uma pede nota S no roubo, outra vencer na galeria sem levar nada e sem ser quase visto, e a terceira levar as 5 peças do museu numa só noite.<br />
+          <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — cada uma pede um feito diferente no lugar dela — nota alta, noite limpa, levar tudo, ser rápido.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
@@ -512,7 +512,7 @@
         <div id="missaoList"></div>
         <div class="save-head" style="margin-top:14px">CONQUISTAS</div>
         <div id="conquistaList"></div>
-        <div class="save-head" style="margin-top:14px">MISSÕES SECRETAS — <span id="secretaResumo">0/3</span></div>
+        <div class="save-head" style="margin-top:14px">MISSÕES SECRETAS — <span id="secretaResumo">0/10</span></div>
         <div id="secretaList"></div>
         <div class="save-head" style="margin-top:14px">CLIENTE MISTERIOSO</div>
         <div id="clienteRow" class="save-row"><span>Um cliente misterioso vai te procurar</span><b id="clienteTxt">🔒 Promissor</b></div>
@@ -4292,6 +4292,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:83, data:'10/12', titulo:'Pistas em todos os lugares — os 7 alvos restantes escondem bilhetes (OPERAÇÃO LENDA, Etapa E)', texto:'Só três lugares escondiam pistas — agora todos escondem: a Mansão do Colecionador guarda uma carta selada, o Cassino Fortuna uma ficha marcada, o Hotel Majestic a chave do quarto 13, o Expresso da Meia-Noite um bilhete de trem, a Gala de Máscaras uma máscara rasgada, o Cofre da Organização a planta do cofre e a Relojoaria do Tempo uma engrenagem dourada. Cada pista revela uma missão secreta no card de Missões, com recompensa em R$ e XP paga uma só vez — e cada uma pede um feito diferente no lugar dela. Antes de achar a pista, a missão aparece como "???" — procure nos cantos do fundo do salão, longe da patrulha. Nada muda nas regras, no XP ou no botim: as pistas só dão um motivo a mais para explorar cada lugar.'},
       {ciclo:82, data:'10/12', titulo:'Um jardim ao sul da rua — o Jardim da Lua (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o sul também: ao sul da rua abriu o Jardim da Lua, um jardim com lagoa e o reflexo da lua na água, um salgueiro-chorão, bancos virados para a lagoa, canteiros de flores e lanternas douradas. Dá para ir a pé, de moto ou de carro — entre pelo vão ao sul da rua, entre as sebes. Para ver, saia à rua no menu e siga para o sul.'},
       {ciclo:81, data:'10/12', titulo:'Um beco ao norte da rua — o Beco das Lanternas (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o norte também: entre a casa e a relojoaria abriu o Beco das Lanternas, um beco estreito com lanternas de papel vermelhas, um lampião de pedra, bancos e uma pilha de caixas. É o primeiro lugar da cidade que só dá para visitar a pé — a moto e o carro ficam na rua. Para ver, saia à rua no menu e siga para o leste até quase a relojoaria, entrando pelo vão ao norte.'},
       {ciclo:80, data:'10/12', titulo:'A cidade cresceu para o oeste — o Cais da Lua (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o oeste até o Cais da Lua: rio com barco de madeira, bolardos de amarração, caixas, barris, banco e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o cais inteiro. Para ver, saia à rua no menu e siga para o oeste, passando do Largo das Flores.'},
@@ -4450,16 +4451,33 @@
        no card de Missões (antes disso, ela aparece como "???"). Cada
        missão secreta paga R$ e XP uma única vez, como as missões: o id
        feito fica no save e nunca é pago de novo. Nada aqui muda o
-       botim, o XP do roubo, os preços ou as regras de detecção e fuga. */
+       botim, o XP do roubo, os preços ou as regras de detecção e fuga.
+       Ciclo 83: o sistema foi estendido aos 7 alvos restantes (mansão,
+       cassino, hotel, trem, gala, cofre e relojoaria), totalizando
+       10 pistas e 10 missões secretas. */
     var PISTAS=[
       {id:'bilhete', nome:'Bilhete amassado', alvo:'joalheria', alvoNome:'Joalheria Luar', x:-9, z:-6.8, texto:'"Ele nunca olha para o canto do fundo." — C.'},
       {id:'convite', nome:'Convite rasgado', alvo:'galeria', alvoNome:'Galeria Aurora', x:9, z:-6.8, texto:'"Entre como convidado. Saia como fantasma." — M.'},
-      {id:'chave', nome:'Chave enferrujada', alvo:'museu', alvoNome:'Museu Noctis', x:-9, z:-6.8, texto:'"O zelador guarda a chave do cofre velho." — R.'}
+      {id:'chave', nome:'Chave enferrujada', alvo:'museu', alvoNome:'Museu Noctis', x:-9, z:-6.8, texto:'"O zelador guarda a chave do cofre velho." — R.'},
+      {id:'carta', nome:'Carta selada', alvo:'mansao', alvoNome:'Mansão do Colecionador', x:9, z:-6.8, texto:'"O colecionador conta as peças toda noite. Não deixe faltar nenhuma." — C.'},
+      {id:'ficha', nome:'Ficha marcada', alvo:'cassino', alvoNome:'Cassino Fortuna', x:-9, z:-6.8, texto:'"A casa sempre ganha. Menos hoje." — M.'},
+      {id:'chave-quarto', nome:'Chave do quarto 13', alvo:'hotel', alvoNome:'Hotel Majestic', x:9, z:-6.8, texto:'"A duquesa nunca tranca o cofre. Ela tranca o quarto." — R.'},
+      {id:'bilhete-trem', nome:'Bilhete de trem', alvo:'trem', alvoNome:'Expresso da Meia-Noite', x:-9, z:-6.8, texto:'"O trem não para para fantasmas. Nem para ladrões." — C.'},
+      {id:'mascara', nome:'Máscara rasgada', alvo:'gala', alvoNome:'Gala de Máscaras', x:9, z:-6.8, texto:'"Na gala, todo mundo usa máscara. Use isso." — M.'},
+      {id:'planta', nome:'Planta do cofre', alvo:'cofre', alvoNome:'Cofre da Organização', x:-9, z:-6.8, texto:'"A Organização guarda tudo num só lugar. Que gentileza." — R.'},
+      {id:'engrenagem', nome:'Engrenagem dourada', alvo:'relojoaria', alvoNome:'Relojoaria do Tempo', x:9, z:-6.8, texto:'"O tempo é o único guarda que não dorme." — C.'}
     ];
     var MISSOES_SECRETAS=[
       {id:'sem-rastros', pista:'bilhete', nome:'Sem Deixar Rastros', desc:'Vença um roubo com nota S — limpo, rápido e completo.', recompensa:100000, xp:250},
       {id:'convidado-perfeito', pista:'convite', nome:'O Convidado Perfeito', desc:'Vença na Galeria Aurora sem levar nenhuma peça lateral e sem ser quase visto.', recompensa:120000, xp:300},
-      {id:'cofre-do-zelador', pista:'chave', nome:'O Cofre do Zelador', desc:'Vença no Museu Noctis levando as 5 peças em vitrine numa só noite.', recompensa:150000, xp:350}
+      {id:'cofre-do-zelador', pista:'chave', nome:'O Cofre do Zelador', desc:'Vença no Museu Noctis levando as 5 peças em vitrine numa só noite.', recompensa:150000, xp:350},
+      {id:'inventario-colecionador', pista:'carta', nome:'O Inventário Completo', desc:'Vença na Mansão do Colecionador levando as 5 peças em vitrine numa só noite.', recompensa:170000, xp:400},
+      {id:'casa-perdeu', pista:'ficha', nome:'A Casa Perdeu', desc:'Vença no Cassino Fortuna sem ser quase visto nenhuma vez.', recompensa:180000, xp:425},
+      {id:'checkout-relampago', pista:'chave-quarto', nome:'Check-out Relâmpago', desc:'Vença no Hotel Majestic levando as 5 peças em vitrine em menos de 120 segundos.', recompensa:220000, xp:500},
+      {id:'passageiro-primeira', pista:'bilhete-trem', nome:'Passageiro de Primeira', desc:'Vença no Expresso da Meia-Noite com nota A ou S.', recompensa:190000, xp:450},
+      {id:'gala-impecavel', pista:'mascara', nome:'Gala Impecável', desc:'Vença na Gala de Máscaras levando as 5 peças em vitrine sem ser quase visto.', recompensa:200000, xp:475},
+      {id:'cofre-vazio', pista:'planta', nome:'O Cofre Vazio', desc:'Vença no Cofre da Organização levando as 5 peças em vitrine em menos de 180 segundos.', recompensa:240000, xp:525},
+      {id:'contra-relogio', pista:'engrenagem', nome:'Contra o Relógio', desc:'Vença na Relojoaria do Tempo em menos de 90 segundos.', recompensa:250000, xp:550}
     ];
     function pistaPorId(id){ for(var i=0;i<PISTAS.length;i++) if(PISTAS[i].id===id) return PISTAS[i]; return null; }
     function secretaPorId(id){ for(var i=0;i<MISSOES_SECRETAS.length;i++) if(MISSOES_SECRETAS[i].id===id) return MISSOES_SECRETAS[i]; return null; }
@@ -4468,6 +4486,13 @@
       if(id==='sem-rastros') return r.nota==='S';
       if(id==='convidado-perfeito') return r.alvo==='galeria'&&r.joias===0&&r.spots===0;
       if(id==='cofre-do-zelador') return r.alvo==='museu'&&r.joias>=5;
+      if(id==='inventario-colecionador') return r.alvo==='mansao'&&r.joias>=5;
+      if(id==='casa-perdeu') return r.alvo==='cassino'&&r.spots===0;
+      if(id==='checkout-relampago') return r.alvo==='hotel'&&r.tempo<120&&r.joias>=5;
+      if(id==='passageiro-primeira') return r.alvo==='trem'&&(r.nota==='S'||r.nota==='A');
+      if(id==='gala-impecavel') return r.alvo==='gala'&&r.joias>=5&&r.spots===0;
+      if(id==='cofre-vazio') return r.alvo==='cofre'&&r.joias>=5&&r.tempo<180;
+      if(id==='contra-relogio') return r.alvo==='relojoaria'&&r.tempo<90;
       return false;
     }
     /* Ciclo 70: com a tabela PISTAS já declarada, monta o visual 3D da
@@ -4666,7 +4691,7 @@
         }
         listaS.appendChild(rowS);
       });
-      var secResumo=document.getElementById('secretaResumo'); if(secResumo)secResumo.textContent=save.secretas.length+'/3';
+      var secResumo=document.getElementById('secretaResumo'); if(secResumo)secResumo.textContent=save.secretas.length+'/10';
       var cliTxt=document.getElementById('clienteTxt'); if(cliTxt)cliTxt.textContent=(save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído — o Sr. Corvo pagou o bônus':(contratoAtivo()?('✓ Contrato ativo: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' — o Colar de Rubi te espera'):(clienteDisponivel()?'✓ Disponível — um recado te espera na Casa do Fantasma':'🔒 Desbloqueia em Promissor ('+reputacaoAtual().pontos+'/3 pts)'));
       document.getElementById('startCard').style.display='none';
       document.getElementById('missoesCard').style.display='flex';
