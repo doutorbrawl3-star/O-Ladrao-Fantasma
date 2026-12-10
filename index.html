@@ -127,11 +127,19 @@
       /* ---------- Cards ---------- */
       .card-veil{ position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center;
         background:rgba(4,6,12,.55); padding:16px; }
-      .card{ width:min(430px,94vw); max-height:92vh; overflow:auto; background:linear-gradient(180deg,#12172a,#0a0d18);
+      .card{ width:min(430px,94vw); max-height:92vh; overflow-y:auto; overflow-x:hidden; background:linear-gradient(180deg,#12172a,#0a0d18);
         border:1px solid var(--gold); border-radius:10px; padding:22px 20px 18px; text-align:center;
         box-shadow:0 24px 60px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.6); }
       #menuTopo{ position:sticky; top:-22px; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:8px; margin:-22px -20px 10px; padding:11px 14px; background:#0d1224; border-bottom:1px solid var(--gold-dim); }
-      #menuTopo .topo-item{ font-size:13px; letter-spacing:.08em; color:var(--dim); white-space:nowrap; }
+      #menuTopo .topo-item{ font-size:13px; letter-spacing:.08em; color:var(--dim); white-space:nowrap; min-width:0; }
+      /* ---------- Menu sem rolagem lateral (ciclo 67 — item 59) ----------
+         A barra fixa tem 3 itens sem quebra; com a carteira grande a soma
+         podia passar da largura do card no celular e o card rolava para o
+         lado. Em telas estreitas tudo encolhe um pouco, e só a reputação
+         pode encurtar com reticências (a reputação completa continua na
+         linha do mapa, logo abaixo); carteira e nível nunca somem. */
+      #topoReputacao{ overflow:hidden; text-overflow:ellipsis; }
+      @media (max-width:380px){ #menuTopo{ gap:6px; padding:11px 10px; } #menuTopo .topo-item{ font-size:12px; } #menuTopo .topo-carteira{ font-size:14px; } }
       #menuTopo .topo-carteira{ color:var(--gold-bright); font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
       .card .rule{ height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px 0; }
       .card h1{ font-family:Georgia,"Times New Roman",serif; font-weight:400; margin:2px 0 0;
@@ -167,6 +175,15 @@
          Sem tela de fim de roubo: o resultado da noite mora no chip
          ÚLTIMA NOITE do HUD e neste bloco do painel de progresso. */
       #svUltimaNoiteRow b{ white-space:normal; text-align:right; }
+      /* ---------- Linha de reputação sem estourar (ciclo 67 — item 59) ----------
+         O <b> da reputação herdava .save-row b{ white-space:nowrap } e o
+         texto "DESCONHECIDO · 0 pts · faltam 3 para Promissor" estourava a
+         largura do card no celular, criando rolagem horizontal dentro do
+         card. Agora ele quebra em duas linhas — mesmo padrão do
+         #svUltimaNoiteRow b (ciclo 60). O texto continua o mesmo
+         (textoReputacao() intocado). */
+      #mapaReputacao{ flex-wrap:wrap; }
+      #mapaReputacao b{ white-space:normal; text-align:right; }
       .noite-linha{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
       .noite-linha:empty{ display:none; }
       #svNoiteSave{ font-size:14px; font-weight:700; }
@@ -3340,6 +3357,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:67, data:'10/12', titulo:'Menu sem rolagem lateral no celular (item 59)', texto:'O menu inicial não rola mais para o lado no celular: a linha de reputação do Mapa da Noite agora quebra em duas linhas em vez de estourar para fora do card, a barra fixa do topo encolhe em telas estreitas (só a reputação pode encurtar com reticências — a carteira e o nível ficam sempre visíveis) e todos os cards ganharam uma trava contra rolagem horizontal. Nada muda nas regras do jogo.'},
       {ciclo:66, data:'10/12', titulo:'A Relojoaria do Tempo — o 10º alvo, na Praça do Relógio (item 57)', texto:'Você disse que a cidade estava pequena — e agora a Praça do Relógio tem um lugar para entrar: a Relojoaria do Tempo, com a porta na praça, na frente do chafariz. Lá dentro está o Relógio Astronômico de R$ 2.400.000 — a maior peça única do jogo — com 5 peças em vitrine (Relógio de Bolso de Rubi, Cronômetro de Ouro, Pulseira de Platina, Ampulheta de Cristal e Caixa de Engrenagens de Ouro). Destrava no Nível 10 de ladrão. O roubo completo vale R$ 3.750.000, o novo maior botim do jogo. O disfarce lá dentro é de Relojoeiro, a 14ª missão é O Relógio Astronômico e o Capítulo 10 acompanha seus objetivos. O catálogo agora tem 60 peças. Para entrar, saia à rua no menu, siga para o leste até a praça e chegue perto da porta.'},
       {ciclo:65, data:'10/12', titulo:'A cidade cresceu — a Praça do Relógio (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o leste até a Praça do Relógio: chafariz no meio, torre do relógio com o mostrador à meia-noite, bancos e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre a praça inteira. Para ver, saia à rua no menu e siga para o leste.'},
       {ciclo:64, data:'10/12', titulo:'O carro de fuga — dirija pela rua (item 56)', texto:'Você pediu mais liberdade — e agora tem um carro: o carro de fuga do Fantasma, preto com faixa dourada, fica estacionado na rua perto da casa, no modo livre. Chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua, com o mesmo joystick da moto: ele é mais pesado, mas corre até 110 km/h. Toque em DESCER DO CARRO para estacionar onde você parar — e desça onde quiser, o carro fica lá esperando. No roubo, a fuga continua sendo a moto. E o trânsito ficou esperto: agora um carro freia atrás do outro na mesma faixa, em vez de atravessar. Para ver, saia à rua no menu.'},
