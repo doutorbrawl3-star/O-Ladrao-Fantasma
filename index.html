@@ -229,7 +229,11 @@
       .alvo.locked{ opacity:.6; cursor:default; }
       #mapaNoite{ position:relative; height:440px; border:1px solid var(--line); border-radius:8px; margin-top:8px; overflow:hidden; background: radial-gradient(circle at 88% 12%, rgba(230,230,240,.28) 0 14px, rgba(230,230,240,.07) 15px 30px, transparent 31px), linear-gradient(90deg, transparent 49%, rgba(216,180,90,.14) 49% 51%, transparent 51%), linear-gradient(0deg, transparent 36%, rgba(216,180,90,.14) 36% 38%, transparent 38%), linear-gradient(180deg,#0b1120,#0d1424 60%,#0a0f1c); }
       #alvoList{ position:absolute; inset:0; }
-      #mapaNoite .alvo{ position:absolute; flex-direction:column; align-items:center; gap:5px; width:124px; padding:7px 8px 9px; margin:0; transform:translate(-50%,0); background:rgba(8,12,24,.92); text-align:center; }
+      #mapaNoite .alvo{ position:absolute; flex-direction:column; align-items:center; gap:4px; width:76px; padding:6px 4px 7px; margin:0; transform:translate(-50%,0); background:rgba(8,12,24,.92); text-align:center; }
+      /* Ciclo 87 (item 60): o pino do mapa é compacto — marcador + nome curto;
+         a ficha completa do lugar mora no detalhe abaixo do mapa. */
+      #mapaNoite .alvo .mapa-nome{ font-size:11px; line-height:1.25; font-weight:700; color:var(--txt); }
+      #alvoDetalhe{ cursor:default; }
       #mapaNoite .alvo .g-info{ width:100%; }
       #mapaNoite .alvo.sel{ box-shadow:0 0 0 1px var(--gold-bright), 0 0 14px rgba(216,180,90,.35); }
       .mapa-marcador{ order:-1; flex:none; width:34px; height:34px; border-radius:50%; border:2px solid var(--gold-bright); background:#1a1405; color:var(--gold-bright); font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
@@ -427,7 +431,8 @@
           <div id="alvoList"></div>
           <button id="casaPin" type="button"><span class="casa-ico"></span><div class="g-name">Casa do Fantasma</div><div class="g-efeito" id="casaInfo">Seu esconderijo</div></button>
         </div>
-        <div id="mapaLegenda">A cidade à noite — para roubar um lugar, ande até a porta dele na rua. A Casa do Fantasma é onde o botim fica guardado — toque nela para entrar na casa em 3D: andar pela sala, ver os troféus, o quadro, o guarda-roupa e a mesa de planejamento.</div>
+        <div id="alvoDetalhe" class="alvo" style="margin-top:10px"></div>
+        <div id="mapaLegenda">A cidade à noite — toque num lugar para ver o que ele paga e o que ele pede. Para roubar um lugar, ande até a porta dele na rua. A Casa do Fantasma é onde o botim fica guardado — toque nela para entrar na casa em 3D: andar pela sala, ver os troféus, o quadro, o guarda-roupa e a mesa de planejamento.</div>
         <div id="mapaReputacao" class="save-row save-main" style="margin-top:8px"><span>👤 Reputação</span><b id="mapaReputacaoTxt">DESCONHECIDO · 0 pts</b></div>
         <div class="save-head" style="margin-top:14px">MODO DESAFIO</div>
         <div id="desafioList"></div>
@@ -915,7 +920,7 @@
       },
       mansao:{
         id:'mansao', nome:'Mansão do Colecionador', placa:'M A N S Ã O   D O   C O L E C I O N A D O R', placaFonte:40,
-        parede:0x2e1620, parede2:0x381c28, piso:'#191014', nivelMin:4, escondZ:-1.5, mapa:{x:82,y:35}, sigla:'C',
+        parede:0x2e1620, parede2:0x381c28, piso:'#191014', nivelMin:4, escondZ:-1.5, mapa:{x:82,y:27}, sigla:'C',
         /* Mordomo — engana de longe quase como o guia (0.05), mas de perto o mordomo de verdade é conhecido (0.42); parado, quase some (×0.8). */
         disfarce:{nome:'Mordomo', rotulo:'mordomo', terno:0x33302a, avental:false, gravata:true, longe:0.05, perto:0.42, pertoLuxo:0.16, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'ovo-faberge',nome:'Ovo Fabergé', valor:800000, tipo:'ovo', acao:'PEGAR O OVO', luz:0xffb347},
@@ -938,7 +943,7 @@
       },
       cassino:{
         id:'cassino', nome:'Cassino Fortuna', placa:'C A S S I N O   F O R T U N A', placaFonte:58,
-        parede:0x1e1428, parede2:0x2a1c38, piso:'#171022', nivelMin:5, escondZ:-1.5, mapa:{x:18,y:35}, sigla:'F',
+        parede:0x1e1428, parede2:0x2a1c38, piso:'#171022', nivelMin:5, escondZ:-1.5, mapa:{x:18,y:27}, sigla:'F',
         /* Croupier — de longe passa por funcionário da casa (0.06); de perto os seguranças conhecem os croupiers de verdade (0.45); parado, quase some (×0.8). */
         disfarce:{nome:'Croupier', rotulo:'croupier', terno:0x1a1a22, avental:false, gravata:true, longe:0.06, perto:0.45, pertoLuxo:0.18, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'diamante-fortuna',nome:'Diamante da Fortuna', valor:1000000, tipo:'diamante', acao:'PEGAR O DIAMANTE', luz:0xd8ecff},
@@ -961,7 +966,7 @@
       },
       hotel:{
         id:'hotel', nome:'Hotel Majestic', placa:'H O T E L   M A J E S T I C', placaFonte:58,
-        parede:0x2a1e14, parede2:0x38281a, piso:'#181209', nivelMin:6, escondZ:-1.5, mapa:{x:50,y:35}, sigla:'H',
+        parede:0x2a1e14, parede2:0x38281a, piso:'#181209', nivelMin:6, escondZ:-1.5, mapa:{x:50,y:27}, sigla:'H',
         entradaServico:true, portaServico:{x:-9.5,z:-6.5},
         /* Camareiro — de longe passa por funcionário do hotel (0.07); de perto os seguranças conhecem os camareiros de verdade (0.44); parado, quase some (×0.8). */
         disfarce:{nome:'Camareiro', rotulo:'camareiro', terno:0x2a3348, avental:true, gravata:false, longe:0.07, perto:0.44, pertoLuxo:0.17, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
@@ -985,7 +990,7 @@
       },
       trem:{
         id:'trem', nome:'Expresso da Meia-Noite', placa:'E X P R E S S O   D A   M E I A - N O I T E', placaFonte:40,
-        parede:0x1e2a24, parede2:0x26332b, piso:'#151b17', nivelMin:7, escondZ:-1.5, mapa:{x:82,y:68}, sigla:'T',
+        parede:0x1e2a24, parede2:0x26332b, piso:'#151b17', nivelMin:7, escondZ:-1.5, mapa:{x:82,y:52}, sigla:'T',
         corredor:true,
         /* Condutor — de longe passa por funcionário do trem (0.06); de perto os seguranças conhecem os condutores de verdade (0.43); parado, quase some (×0.8). */
         disfarce:{nome:'Condutor', rotulo:'condutor', terno:0x1f2a44, avental:false, gravata:true, longe:0.06, perto:0.43, pertoLuxo:0.16, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
@@ -1009,7 +1014,7 @@
       },
       gala:{
         id:'gala', nome:'Gala de Máscaras', placa:'G A L A   D E   M Á S C A R A S', placaFonte:58,
-        parede:0x121a30, parede2:0x182238, piso:'#0f141f', nivelMin:8, escondZ:-1.5, mapa:{x:18,y:68}, sigla:'B',
+        parede:0x121a30, parede2:0x182238, piso:'#0f141f', nivelMin:8, escondZ:-1.5, mapa:{x:18,y:52}, sigla:'B',
         convidados:[
           {x:-3.5,z:-4,cor:0xd8b45a,raio:1.0,vel:0.25,fase:0},
           {x:4,z:-4.5,cor:0x8a2f3d,raio:1.0,vel:0.3,fase:1.7},
@@ -1038,7 +1043,7 @@
       },
       cofre:{
         id:'cofre', nome:'Cofre da Organização', placa:'C O F R E   D A   O R G A N I Z A Ç Ã O', placaFonte:40,
-        parede:0x1a1d24, parede2:0x22262e, piso:'#101216', nivelMin:9, escondZ:-1.5, mapa:{x:50,y:68}, sigla:'O',
+        parede:0x1a1d24, parede2:0x22262e, piso:'#101216', nivelMin:9, escondZ:-1.5, mapa:{x:50,y:52}, sigla:'O',
         cofre:true,
         /* Funcionário — de longe passa por funcionário da Organização (0.05); de perto os seguranças conhecem os funcionários de verdade (0.42); parado, quase some (×0.8). */
         disfarce:{nome:'Funcionário', rotulo:'funcionário', terno:0x2a2a33, avental:false, gravata:true, longe:0.05, perto:0.42, pertoLuxo:0.15, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
@@ -1062,7 +1067,7 @@
       },
       relojoaria:{
         id:'relojoaria', nome:'Relojoaria do Tempo', placa:'R E L O J O A R I A   D O   T E M P O', placaFonte:40,
-        parede:0x241a10, parede2:0x2e2114, piso:'#14100a', nivelMin:10, escondZ:-1.5, mapa:{x:82,y:85}, sigla:'R',
+        parede:0x241a10, parede2:0x2e2114, piso:'#14100a', nivelMin:10, escondZ:-1.5, mapa:{x:82,y:77}, sigla:'R',
         /* Relojoeiro — de longe passa por relojoeiro da loja (0.05); de perto os seguranças desconfiam (0.41); o luxo de perto pesa menos (0.15); parado, quase some (×0.8). */
         disfarce:{nome:'Relojoeiro', rotulo:'relojoeiro', terno:0x3a2a1a, avental:true, gravata:false, longe:0.05, perto:0.41, pertoLuxo:0.15, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'relogio-astronomico',nome:'Relógio Astronômico', valor:2400000, tipo:'astronomico', acao:'PEGAR O RELÓGIO', luz:0xffd98a},
@@ -1125,6 +1130,28 @@
     var menuIntroEl=document.getElementById('menuIntro');
     if(menuIntroEl) menuIntroEl.innerHTML=ALVO.intro;
     function alvoDesbloqueado(id){ return !!ALVOS[id]&&nivelDe(save.xp)>=ALVOS[id].nivelMin; }
+    /* Ficha completa do lugar no detalhe abaixo do Mapa da Noite (ciclo 87 — item 60):
+       os pinos do mapa viraram compactos (marcador + nome curto) porque as fichas
+       inteiras se sobrepunham e eram cortadas no celular. Tocar num pino SÓ mostra
+       a ficha aqui: não grava nada em localStorage, não recarrega a página e não
+       muda o alvo selecionado — a escolha do roubo continua sendo na porta, na rua
+       (regra do ciclo 55, item 52). Id desconhecido ou inválido cai no alvo atual. */
+    var detalheAlvoId=null;
+    function mostrarAlvoDetalhe(id){
+      var det=document.getElementById('alvoDetalhe'); if(!det) return;
+      var valido=(typeof id==='string'&&!!ALVOS[id]);
+      var aid=valido?id:ALVO.id;
+      var a=ALVOS[aid];
+      var desbloq=alvoDesbloqueado(aid);
+      detalheAlvoId=aid;
+      det.innerHTML='';
+      det.className='alvo'+(!desbloq?' locked':'');
+      var info=document.createElement('div'); info.className='g-info';
+      var capFicha=capituloDe(aid);
+      info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div>'+(save.notas[aid]?'<div class="g-efeito">Melhor nota: '+save.notas[aid]+'</div>':'')+(save.premiosS&&save.premiosS.indexOf(aid)>=0?'<div class="g-efeito">★ Prêmio de nota S pago</div>':'<div class="g-efeito">Prêmio de nota S: '+fmtR$(PREMIO_NOTA_S.moedas)+' + '+PREMIO_NOTA_S.xp+' XP</div>')+'<div class="g-preco">'+(desbloq?'Entre pela porta na rua':'Nível '+a.nivelMin+' de ladrão')+'</div>';
+      det.appendChild(info);
+      var mk=document.createElement('div'); mk.className='mapa-marcador'; mk.textContent=a.sigla||a.nome.charAt(0); det.appendChild(mk);
+    }
     function mostrarAlvos(){
       var lista=document.getElementById('alvoList'); if(!lista) return; lista.innerHTML='';
       Object.keys(ALVOS).forEach(function(id){
@@ -1132,14 +1159,13 @@
         var desbloq=alvoDesbloqueado(id);
         var row=document.createElement('div'); row.className='alvo'+(!desbloq?' locked':'');
         if(a.mapa){ row.style.left=a.mapa.x+'%'; row.style.top=a.mapa.y+'%'; }
-        var info=document.createElement('div'); info.className='g-info';
-        var capFicha=capituloDe(id);
-        info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div>'+(save.notas[id]?'<div class="g-efeito">Melhor nota: '+save.notas[id]+'</div>':'')+(save.premiosS&&save.premiosS.indexOf(id)>=0?'<div class="g-efeito">★ Prêmio de nota S pago</div>':'<div class="g-efeito">Prêmio de nota S: '+fmtR$(PREMIO_NOTA_S.moedas)+' + '+PREMIO_NOTA_S.xp+' XP</div>')+'<div class="g-preco">'+(desbloq?'Entre pela porta na rua':'Nível '+a.nivelMin+' de ladrão')+'</div>';
-        row.appendChild(info);
         var mk=document.createElement('div'); mk.className='mapa-marcador'; mk.textContent=a.sigla||a.nome.charAt(0); row.appendChild(mk);
+        var nome=document.createElement('div'); nome.className='mapa-nome'; nome.textContent=a.nome; row.appendChild(nome);
+        row.addEventListener('click', function(){ mostrarAlvoDetalhe(id); });
         lista.appendChild(row);
       });
       var casaInfo=document.getElementById('casaInfo'); if(casaInfo) casaInfo.textContent=catalogoUnicos()+'/'+itensCatalogo().length+' peças guardadas · '+fmtR$(catalogoTotalRoubado());
+      mostrarAlvoDetalhe(detalheAlvoId || ALVO.id);
     }
     /* ================= PLANO DO ROUBO (ciclo 28) =================
        Função pura: devolve o plano do alvo selecionado em porcentagens
@@ -4395,6 +4421,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:87, data:'10/12', titulo:'Mapa da Noite sem corte — os lugares viraram pinos e a ficha aparece em detalhe (item 60)', texto:'No celular os cards do mapa se sobrepunham e o texto era cortado — agora o mapa mostra só um pino limpo por lugar, o círculo com a inicial e o nome curto, e a ficha completa — alvo, valor, capítulo, melhor nota, prêmio de nota S e o nível que destrava — aparece numa linha só abaixo do mapa, do lugar que você tocar. Tocar no pino não escolhe o roubo: a escolha continua na porta, na rua. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:86, data:'10/12', titulo:'Um terceiro segredo da rua — a lanterna só aparece depois do bilhete (item 57)', texto:'O Beco das Lanternas agora tem um motivo para visitar: diante do lampião de pedra, no fundo do beco, está escondida A Lanterna do Barqueiro — o terceiro Segredo da Rua, R$ 180.000 e +400 XP, uma só vez. Mas ela só aparece depois que você guardar O Bilhete do Barqueiro no Cais da Lua: enquanto o bilhete não for encontrado, a lanterna nem existe no beco — e o card de Missões só diz que há outro segredo para revelar. Depois do bilhete, o card aponta o Beco das Lanternas. O beco só dá para visitar a pé — deixe a moto e o carro na rua. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:85, data:'10/12', titulo:'Um segundo segredo da rua — o bilhete só aparece depois da partitura (item 57)', texto:'O Cais da Lua agora tem um motivo para visitar: encostado na mureta do rio, de frente para o barco de madeira, está escondido O Bilhete do Barqueiro — o segundo Segredo da Rua, R$ 120.000 e +300 XP, uma só vez. Mas ele só aparece depois que você guardar a Partitura do Fantasma no Largo das Flores: enquanto a partitura não for encontrada, o bilhete nem existe na rua — e o card de Missões só diz que há outro segredo para revelar. Depois da partitura, o card aponta o Cais da Lua. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:84, data:'10/12', titulo:'Um segredo no coreto do Largo — a rua também esconde lembranças (item 57)', texto:'O Largo das Flores agora tem um motivo para visitar: no pé do coreto, do lado da rua, está escondida a Partitura do Fantasma — um envelope dourado com brilho, como as pistas dos roubos, mas fora deles. Encoste nela no modo livre, a pé, de moto ou de carro, para guardar R$ 75.000 e +200 XP, uma só vez — e ver o segredo marcado como encontrado no card de Missões, na nova seção Segredos da Rua. É o primeiro segredo da rua: outros bairros escondem outros, um por vez. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
@@ -5942,7 +5969,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, mostrarBriefing:mostrarBriefing, fecharBriefing:fecharBriefing, briefingDe:briefingDe, iniciarCinema:iniciarCinema, terminarCinema:terminarCinema, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, coletarSegredoRua:coletarSegredoRua, segredoRuaPorId:segredoRuaPorId, segredoRuaEncontrado:segredoRuaEncontrado, atualizarSegredoRua:atualizarSegredoRua, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
-        alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
+        alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, mostrarAlvoDetalhe:mostrarAlvoDetalhe, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
