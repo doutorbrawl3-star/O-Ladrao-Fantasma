@@ -286,6 +286,90 @@
         box-shadow:inset 0 3px 4px rgba(243,217,139,.18); }
       .mara-lenco::after{ content:''; position:absolute; left:50%; top:2px; width:7px; height:7px; transform:translateX(-50%);
         border-radius:50%; background:var(--gold); }
+      /* Ciclo 94 (Etapa F): os rostos do Quadro de Investigação — cada
+         personagem ganha um medalhão circular de 56 px desenhado só com
+         CSS, à esquerda do texto da linha .missao, na mesma linguagem do
+         retrato da Mara do ciclo 93. Personagem bloqueado vira silhueta
+         escura com um '?' dourado — o mistério continua. */
+      .q-retrato{ position:relative; width:56px; height:56px; border-radius:50%;
+        border:2px solid var(--gold); overflow:hidden; flex:none;
+        box-shadow:0 3px 10px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.35); }
+      /* Sr. Corvo: fundo dourado-escuro, capuz escuro e máscara de corvo
+         com olhos e bico dourados. */
+      .q-corvo{ background:radial-gradient(circle at 50% 28%, #6b5518 0%, #3d2f0c 55%, #1c1504 100%); }
+      .q-corvo-capuz{ position:absolute; left:5px; right:5px; top:-7px; height:48px; border-radius:50% 50% 42% 42%;
+        background:linear-gradient(180deg,#262330,#0d0c12); }
+      .q-corvo-mascara{ position:absolute; left:50%; top:12px; width:30px; height:31px; transform:translateX(-50%);
+        border-radius:48% 48% 50% 50%; background:linear-gradient(180deg,#3b3646,#16141c); }
+      .q-corvo-mascara::before{ content:''; position:absolute; top:9px; left:6px; width:4px; height:5px; border-radius:50%;
+        background:var(--gold-bright); box-shadow:14px 0 0 var(--gold-bright), 0 0 4px rgba(243,217,139,.7); }
+      .q-corvo-bico{ position:absolute; left:50%; top:31px; width:0; height:0; transform:translateX(-50%);
+        border-left:6px solid transparent; border-right:6px solid transparent; border-top:14px solid var(--gold); }
+      /* Mara: versão compacta de 56 px do retrato do briefing (ciclo 93) —
+         boina roxa com broche dourado, cabelo escuro, rosto, brinco
+         dourado e lenço roxo. */
+      .q-mara{ background:radial-gradient(circle at 72% 20%, rgba(243,217,139,.35) 0 4px, transparent 5px), radial-gradient(circle at 30% 78%, #3a2566 0%, #241545 55%, #150c2e 100%); }
+      .q-mara-cabelo{ position:absolute; left:7px; right:7px; top:-6px; height:45px; border-radius:50% 50% 44% 44%;
+        background:linear-gradient(180deg,#2b1a33,#170d20); }
+      .q-mara-rosto{ position:absolute; left:50%; top:13px; width:27px; height:32px; transform:translateX(-50%);
+        border-radius:46% 46% 50% 50%; background:linear-gradient(180deg,#f0c49b,#e2a878); }
+      .q-mara-rosto::before{ content:''; position:absolute; top:12px; left:6px; width:3px; height:4px; border-radius:50%;
+        background:#2a1418; box-shadow:11px 0 0 #2a1418; }
+      .q-mara-rosto::after{ content:''; position:absolute; top:21px; left:50%; width:8px; height:4px; transform:translateX(-50%);
+        border-bottom:2px solid #9c4a52; border-radius:50%; }
+      .q-mara-boina{ position:absolute; left:50%; top:4px; width:36px; height:13px; transform:translateX(-54%) rotate(-9deg);
+        border-radius:50%; background:linear-gradient(180deg,#7d4bb5,#4c2a78);
+        box-shadow:inset 0 -2px 4px rgba(0,0,0,.35); }
+      .q-mara-boina::after{ content:''; position:absolute; right:5px; top:2px; width:5px; height:5px; border-radius:50%;
+        background:var(--gold-bright); box-shadow:0 0 3px rgba(243,217,139,.8); }
+      .q-mara-brinco{ position:absolute; right:10px; top:34px; width:4px; height:4px; border-radius:50%;
+        background:var(--gold-bright); box-shadow:0 0 4px rgba(243,217,139,.9); }
+      .q-mara-lenco{ position:absolute; left:50%; bottom:-5px; width:45px; height:17px; transform:translateX(-50%);
+        border-radius:50% 50% 0 0; background:linear-gradient(180deg,#5d3494,#3a1f61);
+        box-shadow:inset 0 2px 3px rgba(243,217,139,.18); }
+      .q-mara-lenco::after{ content:''; position:absolute; left:50%; top:1px; width:6px; height:6px; transform:translateX(-50%);
+        border-radius:50%; background:var(--gold); }
+      /* O Raposa: máscara laranja de raposa com orelhas pontudas, focinho
+         claro e nariz escuro. */
+      .q-raposa{ background:radial-gradient(circle at 50% 35%, #4a2c14 0%, #2a1808 60%, #140a02 100%); }
+      .q-raposa-orelha{ position:absolute; top:1px; width:0; height:0;
+        border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:17px solid #d97a2b; }
+      .q-raposa-orelha.e{ left:5px; transform:rotate(-15deg); }
+      .q-raposa-orelha.d{ right:5px; transform:rotate(15deg); }
+      .q-raposa-cara{ position:absolute; left:50%; top:13px; width:38px; height:37px; transform:translateX(-50%);
+        border-radius:48% 48% 52% 52%; background:linear-gradient(180deg,#e8862f,#c05f14); }
+      .q-raposa-cara::before{ content:''; position:absolute; top:11px; left:8px; width:4px; height:5px; border-radius:50%;
+        background:#241105; box-shadow:18px 0 0 #241105; }
+      .q-raposa-focinho{ position:absolute; left:50%; bottom:4px; width:22px; height:14px; transform:translateX(-50%);
+        border-radius:50%; background:#f6e3c8; }
+      .q-raposa-focinho::after{ content:''; position:absolute; left:50%; top:1px; width:8px; height:6px; transform:translateX(-50%);
+        border-radius:50%; background:#241105; }
+      /* Detetive Duarte: fedora cinza com faixa escura, rosto e colarinho
+         de sobretudo cinza. */
+      .q-duarte{ background:radial-gradient(circle at 50% 30%, #3c414d 0%, #23262e 60%, #121318 100%); }
+      .q-duarte-gola{ position:absolute; left:50%; bottom:-6px; width:46px; height:18px; transform:translateX(-50%);
+        border-radius:50% 50% 0 0; background:linear-gradient(180deg,#565b66,#33363e); }
+      .q-duarte-gola::after{ content:''; position:absolute; left:50%; top:2px; width:8px; height:8px; transform:translateX(-50%) rotate(45deg);
+        background:#20232a; }
+      .q-duarte-rosto{ position:absolute; left:50%; top:16px; width:27px; height:32px; transform:translateX(-50%);
+        border-radius:46% 46% 50% 50%; background:linear-gradient(180deg,#eec39c,#d99e6f); }
+      .q-duarte-rosto::before{ content:''; position:absolute; top:12px; left:6px; width:3px; height:4px; border-radius:50%;
+        background:#241a12; box-shadow:11px 0 0 #241a12; }
+      .q-duarte-rosto::after{ content:''; position:absolute; top:22px; left:50%; width:8px; height:3px; transform:translateX(-50%);
+        border-bottom:2px solid #8a5a3c; border-radius:50%; }
+      .q-duarte-aba{ position:absolute; left:50%; top:16px; width:46px; height:6px; transform:translateX(-50%);
+        border-radius:50%; background:#6d727f; }
+      .q-duarte-chapeu{ position:absolute; left:50%; top:5px; width:33px; height:13px; transform:translateX(-50%);
+        border-radius:50% 50% 0 0; background:linear-gradient(180deg,#8a8f9c,#5c606c); overflow:hidden; }
+      .q-duarte-chapeu::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:5px; background:#2c2f36; }
+      /* Bloqueado: silhueta escura (cabeça e ombros) com um '?' dourado —
+         o rosto não se revela. */
+      .q-bloqueado{ background:
+        radial-gradient(circle at 50% 33%, #050408 0 11px, transparent 12px),
+        radial-gradient(ellipse 72% 46% at 50% 90%, #050408 0 58%, transparent 60%),
+        radial-gradient(circle at 50% 38%, #26222e 0%, #14111c 60%, #0a0810 100%); }
+      .q-bloqueado::after{ content:'?'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+        font-size:30px; font-weight:700; color:var(--gold-bright); text-shadow:0 2px 6px rgba(0,0,0,.85); }
       #planoMapa{ position:relative; width:100%; aspect-ratio:24/26; max-width:320px; margin:8px auto 4px; background:#0d1020; border:1px solid var(--gold-dim); border-radius:8px; overflow:hidden; }
       .plano-sala{ position:absolute; border:1px solid #6b6f8f; background:#171b31; }
       .plano-rua{ position:absolute; background:#0a0d18; }
@@ -4507,6 +4591,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:94, data:'10/12', titulo:'Os rostos do Quadro de Investigação (Etapa F)', texto:'O Quadro de Investigação, na Casa do Fantasma, agora mostra o rosto de cada personagem: cada linha ganhou um medalhão circular desenhado só com CSS, na mesma linguagem do retrato da Mara no briefing. O Sr. Corvo aparece de capuz escuro e máscara de corvo com bico dourado sobre um fundo dourado-escuro; a Mara traz a boina roxa com broche dourado, o brinco e o lenço roxo; o Raposa veste a máscara laranja de raposa, de orelhas pontudas e focinho claro; e o Detetive Duarte usa a fedora cinza de faixa escura sobre o colarinho do sobretudo. Quem ainda está bloqueado — o nome aparece como "???" — não revela o rosto: o medalhão vira uma silhueta escura com um "?" dourado, e o mistério continua até a sua reputação liberar o personagem. Os textos, os papéis e os status do quadro não mudaram em nada.'},
       {ciclo:93, data:'10/12', titulo:'O retrato da Mara no briefing (Etapa F)', texto:'A Mara, a Olheira, ganhou um rosto: o card do briefing que aparece antes de cada roubo — o "PLANO DA NOITE" — agora abre com o retrato dela, um medalhão circular nas cores dela, roxo e dourado: cabelo escuro, boina roxa com broche dourado, brinco dourado e lenço roxo, sobre o céu roxo da noite. É o mesmo retrato em todos os alvos — é ela quem monta o plano, seja a joalheria, a mansão ou o cofre. O texto do briefing, o botão e o jeito de começar o roubo não mudaram em nada: fechar o card continua abrindo a cena de abertura, como sempre.'},
       {ciclo:92, data:'10/12', titulo:'O Feirante do Mercado vende dicas dos segredos (item 57)', texto:'O Mercado Noturno ganhou dono: o Seu Zé, atrás da barraca do meio, de boné e avental — chegue perto e toque em FALAR COM O FEIRANTE. Ele vende dicas dos Segredos da Rua: cada dica, R$ 50.000, diz onde procurar a próxima lembrança escondida da cidade — e a dica comprada fica guardada no card de Missões, na seção dos segredos. E tem o gancho da Moeda da Meia-Noite: se você já guardou a moeda da sorte dele, a saudação muda e a dica sai pela metade do preço, R$ 25.000. O mercado agora tem um motivo para visitar — e um destino novo para a carteira de quem já tem tudo.'},
       {ciclo:91, data:'10/12', titulo:'Um sexto segredo da rua — o ponteiro só aparece depois da moeda (item 57)', texto:'A Praça do Relógio agora tem um motivo para visitar: ao pé da torre do relógio está escondido O Ponteiro da Meia-Noite — o sexto Segredo da Rua, R$ 360.000 e +700 XP, uma só vez. Mas ele só aparece depois que você guardar A Moeda da Meia-Noite no Mercado Noturno: enquanto a moeda não for encontrada, o ponteiro nem existe na praça — e o card de Missões só diz que há outro segredo para revelar. Depois da moeda, o card aponta a Praça do Relógio. E desta vez o segredo tem visual próprio: um ponteiro dourado apontando para as doze, no lugar do envelope. A praça dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
@@ -5116,7 +5201,17 @@
         lista.innerHTML='';
         quadroPersonagens(save).forEach(function(p){
           var row=document.createElement('div'); row.className='missao'+(p.bloqueado?' travada':'');
-          row.innerHTML='<div class="g-info"><div class="g-name">'+p.nome+'</div><div class="g-efeito">'+p.desc+'</div><div class="g-efeito">'+p.status+'</div></div><div class="missao-tag">'+p.papel+'</div>';
+          /* Ciclo 94 (Etapa F): o medalhão de retrato CSS de 56 px à
+             esquerda do texto — um por personagem; bloqueado vira
+             silhueta com '?', sem revelar o rosto. */
+          var retrato;
+          if(p.bloqueado) retrato='<div class="q-retrato q-bloqueado" aria-hidden="true"></div>';
+          else if(p.id==='corvo') retrato='<div class="q-retrato q-corvo" aria-hidden="true"><div class="q-corvo-capuz"></div><div class="q-corvo-mascara"></div><div class="q-corvo-bico"></div></div>';
+          else if(p.id==='mara') retrato='<div class="q-retrato q-mara" aria-hidden="true"><div class="q-mara-cabelo"></div><div class="q-mara-rosto"></div><div class="q-mara-boina"></div><span class="q-mara-brinco"></span><div class="q-mara-lenco"></div></div>';
+          else if(p.id==='raposa') retrato='<div class="q-retrato q-raposa" aria-hidden="true"><div class="q-raposa-orelha e"></div><div class="q-raposa-orelha d"></div><div class="q-raposa-cara"><div class="q-raposa-focinho"></div></div></div>';
+          else if(p.id==='duarte') retrato='<div class="q-retrato q-duarte" aria-hidden="true"><div class="q-duarte-gola"></div><div class="q-duarte-rosto"></div><div class="q-duarte-aba"></div><div class="q-duarte-chapeu"></div></div>';
+          else retrato='';
+          row.innerHTML=retrato+'<div class="g-info"><div class="g-name">'+p.nome+'</div><div class="g-efeito">'+p.desc+'</div><div class="g-efeito">'+p.status+'</div></div><div class="missao-tag">'+p.papel+'</div>';
           lista.appendChild(row);
         });
       }
