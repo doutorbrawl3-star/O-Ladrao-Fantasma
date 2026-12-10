@@ -554,7 +554,7 @@
           <b>Arrombamento</b> — no Cofre da Organização, fique 6 s colado no cofre para abrir; se afastar, o arrombamento para mas o progresso fica.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Música</b> — a trilha reage ao jogo: calma no menu e na rua, mais rápida conforme a detecção sobe, e um pulso acelerado na fuga.<br />
-          <b>Câmera lenta</b> — quando o alarme dispara, o tempo desacelera por um instante, com a tela em vermelho: é a hora de correr.<br />
+          <b>Câmera lenta</b> — quando o alarme dispara, o tempo desacelera por um instante, com a tela em vermelho — e quanto maior o valor da peça principal, mais longa e mais lenta é a pausa: é a hora de correr.<br />
           <b>Efeito ao saquear</b> — cada joia que você pega explode em faíscas na cor da peça, no lugar da vitrine, e o número do botim pisca dourado no HUD — o alvo principal faz o mesmo, em câmera lenta, no instante do alarme<br />
           <b>Som do saque</b> — o som do saque cresce com o valor da peça: joia barata faz o "plin-plin" curto de sempre, peça cara faz um arpejo mais longo e mais alto — até 5 notas nas peças de R$ 1 milhão ou mais<br />
           <b>Brilho</b> — a rua clareou de verdade: o céu ficou menos preto, o asfalto mais claro e as poças de luz nos postes maiores e mais fortes, com a lua mais brilhante — sem luz nova, é a mesma noite, só que dá para enxergar. Atrás do MAIS, o botão BRILHO troca entre NOITE, CLARO e MUITO CLARO, e a escolha fica guardada — vale no roubo, na fuga, no modo livre e na casa.<br />
@@ -873,10 +873,15 @@
        ganha o peso de cinema que a Etapa F pede. Tudo desacelera junto
        (jogador, guardas, graça do alarme, viatura, chuva e trilha), então
        nenhuma regra muda: é só o instante ficando mais dramático. Sem luz
-       nova, sem mesh nova, sem setInterval, sem campo novo no save. */
-    var CAM_LENTA_DURACAO=1.2, CAM_LENTA_FATOR=0.35, slowMoT=0;
-    function fatorCameraLenta(t){ return (typeof t==='number'&&isFinite(t)&&t>0)?CAM_LENTA_FATOR:1; }
+       nova, sem mesh nova, sem setInterval, sem campo novo no save.
+       Ciclo 98: a duração e o fator da pausa agora vêm do tier por valor
+       da peça principal (cameraLentaAlarme) — nas mesmas 4 faixas do
+       tamanhoBurst (ciclo 95) e do tomSaque (ciclo 97): quanto maior o
+       golpe, mais longa e mais lenta é a câmera lenta do alarme. */
+    var CAM_LENTA_DURACAO=1.2, CAM_LENTA_FATOR=0.35, slowMoT=0, slowMoFator=CAM_LENTA_FATOR;
+    function fatorCameraLenta(t){ return (typeof t==='number'&&isFinite(t)&&t>0)?slowMoFator:1; }
     function opacVinhetaLenta(t){ if(typeof t!=='number'||!isFinite(t)||t<=0) return 0; return Math.min(0.6,t*1.5); }
+    function cameraLentaAlarme(valor){ if(typeof valor!=='number'||!isFinite(valor)||valor<100000) return {duracao:CAM_LENTA_DURACAO,fator:CAM_LENTA_FATOR}; if(valor<400000) return {duracao:1.5,fator:0.32}; if(valor<1000000) return {duracao:1.8,fator:0.30}; return {duracao:2.2,fator:0.28}; }
 
     /* ================= EFEITO AO SAQUEAR (ciclo 77) =================
        Pegar uma joia ganha brilho de verdade: no instante do saque, uma
@@ -4671,6 +4676,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:98, data:'10/12', titulo:'A câmera lenta do alarme cresce com o valor da peça (Etapa F)', texto:'Quando o alarme dispara, a câmera lenta agora cresce com o valor da peça principal: o Colar de Rubi desacelera o tempo por 1,5 segundo, a Coroa Imperial por 1,8 e o Relógio Astronômico de R$ 2,4 milhões por 2,2 segundos, cada vez mais devagar — o golpe maior ganha a pausa maior. É só efeito: nenhuma regra, valor, XP ou botim mudou — é um follow-up do ciclo 95, que fez o brilho do saque crescer com o valor, e do ciclo 97, que fez o som crescer junto.'},
       {ciclo:97, data:'10/12', titulo:'O som do saque cresce com o valor da peça (Etapa F)', texto:'Pegar uma joia agora soa diferente conforme o valor: a joia barata faz o "plin-plin" de sempre, e a peça cara ganha notas a mais no arpejo — até 5 notas, mais alto e mais longo. O Colar de Rubi continua com o mesmo som de sempre, e o Relógio Astronômico de R$ 2,4 milhões faz o arpejo mais longo do jogo. É só som: nenhuma regra, valor, XP ou botim mudou — é um follow-up do ciclo 95, que fez o brilho do saque crescer com o valor.'},
       {ciclo:96, data:'10/12', titulo:'O rosto do Seu Zé na Barraca do Mercado (Etapa F)', texto:'O Seu Zé, o feirante do Mercado Noturno, ganhou um rosto: o card da Barraca do Mercado agora abre com o retrato dele, um medalhão circular desenhado só com CSS — boné dourado, bigode grisalho e avental branco, as mesmas cores do Seu Zé que fica atrás da barraca do meio. É ele quem vende as dicas dos Segredos da Rua, e agora dá para ver quem está vendendo. Os preços, as saudações e o jeito de comprar a dica não mudaram em nada.'},
       {ciclo:95, data:'10/12', titulo:'O saque brilha pelo valor da peça (Etapa F)', texto:'O brilho do saque agora cresce com o valor da peça: as joias mais baratas continuam com a mesma explosão de sempre, o Colar de Rubi já explode maior, e as peças de R$ 1 milhão ou mais — o Diamante da Fortuna, a Tiara, o Cetro, a Diadema, o Diamante Negro e o Relógio Astronômico — fazem a maior explosão do jogo, com 40 faíscas se espalhando mais longe e mais alto, e o número do botim no HUD piscando dourado por mais tempo. O momento de pegar a peça principal finalmente pesa tanto quanto ela vale.'},
@@ -5623,7 +5629,7 @@
       if(cofreWrap)cofreWrap.classList.remove('show');
       lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
       sfxSteal(ALVO.alvo.valor); dispararSaquearFx(0, 1.6, -5.0, ALVO.alvo.luz||0xff2040, ALVO.alvo.valor); toast('O COFRE ABRIU! O Diamante Negro é seu!',2200);
-      startAlarmPhase();
+      startAlarmPhase(ALVO.alvo.valor);
     }
     /* Ciclo 59 — item 54: a porta da frente como saída do roubo furtivo.
        sairDisponivel() é pura: só vale em 'sneak' (antes do alarme) e com
@@ -5685,7 +5691,7 @@
       if(t.kind==='necklace'){
         hasNecklace=true; necklace.visible=false; sparks.visible=false; neckLight.intensity=0;
         lootTotal+=ALVO.alvo.valor; lootItems.push({id:ALVO.alvo.id,name:ALVO.alvo.nome,value:ALVO.alvo.valor}); updateLootHUD();
-        sfxSteal(ALVO.alvo.valor); dispararSaquearFx(0, 1.6, -6.2, ALVO.alvo.luz||0xff2040, ALVO.alvo.valor); startAlarmPhase();
+        sfxSteal(ALVO.alvo.valor); dispararSaquearFx(0, 1.6, -6.2, ALVO.alvo.luz||0xff2040, ALVO.alvo.valor); startAlarmPhase(ALVO.alvo.valor);
       } else {
         t.taken=true; t.gem.visible=false; lootTotal+=t.value; lootItems.push({id:t.id,name:t.name,value:t.value}); updateLootHUD();
         sfxGem(t.value); dispararSaquearFx(t.x, 1.3, t.z, t.cor, t.value); toast(t.name+' na bolsa. +'+fmtR$(t.value),1600);
@@ -5892,9 +5898,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(d<r){ if(d<0.001){ P.x=cx+r; } else { P.x=cx+dx/d*r; P.z=cz+dz/d*r; } }
     }
 
-    function startAlarmPhase(){
+    function startAlarmPhase(valor){
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
-      state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0; musicaTimer=0; slowMoT=CAM_LENTA_DURACAO;
+      var tier=cameraLentaAlarme(valor); slowMoT=tier.duracao; slowMoFator=tier.fator; /* ciclo 98: a pausa do alarme cresce com o valor da peça principal */
+      state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0; musicaTimer=0;
       visaoT=0; esconderMarcadoresVisao(); /* ciclo 45: o alarme apaga a visão — na fuga, corra */
       G.mode='patrol'; G.invScan=false; zerarSuspeita(G); if(TEM2){ G2.mode='patrol'; G2.invScan=false; zerarSuspeita(G2); } /* o alarme vence o barulho: ele persegue, não investiga; ciclo 47: o alarme também zera a suspeita — na fuga só existe a perseguição */
       objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
@@ -6106,7 +6113,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
-      batTimer=0; sireneFase=0; batimentos=0; sirenes=0; musicaTimer=0; musicaPasso=0; notasMusica=0; slowMoT=0; /* ciclo 75: a trilha recomeça do zero a cada noite */
+      batTimer=0; sireneFase=0; batimentos=0; sirenes=0; musicaTimer=0; musicaPasso=0; notasMusica=0; slowMoT=0; slowMoFator=CAM_LENTA_FATOR; /* ciclo 75: a trilha recomeça do zero a cada noite — ciclo 98: o fator da câmera lenta volta ao padrão junto */
       saqueFxT=0; lootFlashT=0; saqueFxN=SAQUE_PARTICULAS; saqueSomT=null; saqueFxRaioMax=0.85; saqueFxAlturaMax=1.5; if(saqueFx)saqueFx.visible=false; lootEl.classList.remove('flash'); /* ciclo 77: noite nova, burst do saque e flash do botim zerados — ciclo 95: o tier do burst volta ao padrão de 12 partículas — ciclo 97: o tier do som do saque volta a null junto */
       proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; aplicarBrilho(); iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       if(ALVO.entradaServico&&entradaId==='servico'){ P.x=-9.5; P.z=-6.5; P.rot=Math.PI/2; }
@@ -6317,7 +6324,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
-        fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta,
+        fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta, cameraLentaAlarme:cameraLentaAlarme,
         dispararSaquearFx:dispararSaquearFx, deslocParticulaSaquear:deslocParticulaSaquear, raioSaquear:raioSaquear, alturaSaquear:alturaSaquear, opacSaquear:opacSaquear, atualizarSaquearFx:atualizarSaquearFx, tamanhoBurst:tamanhoBurst, tomSaque:tomSaque, sfxGem:sfxGem, sfxSteal:sfxSteal,
         montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
         montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
@@ -6572,7 +6579,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     var introAngle=0;
     function update(dt,t){
       /* Ciclo 76 — câmera lenta no alarme: no instante do alarme o tempo do jogo cai para 35% por 1,2 s reais, com vinheta vermelha na borda da tela — tudo desacelera junto, sem mudar nenhuma regra. */
-      if(slowMoT>0){ slowMoT=Math.max(0,slowMoT-dt); dt=dt*CAM_LENTA_FATOR; }
+      if(slowMoT>0){ slowMoT=Math.max(0,slowMoT-dt); dt=dt*slowMoFator; }
       if(slowmoVig) slowmoVig.style.opacity=opacVinhetaLenta(slowMoT);
       /* Ciclo 77 — o burst do saque anda com o dt já escalado pela câmera
          lenta: o burst do colar desacelera junto com o alarme. O flash
