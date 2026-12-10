@@ -214,6 +214,10 @@ Veredito de playtest do Isaac: às vezes ele não pegava a peça principal e ia 
 
 Veredito de playtest do Isaac: a tela de fim de roubo com **JOGAR DE NOVO / VOLTAR À RUA** não devia aparecer. Agora ela não existe mais: quando a noite termina — na vitória ou na derrota — você já está de volta à rua livre, andando, sem tocar em nada. O resultado aparece no **toast** (estilo, peça principal, botim guardado e XP), no chip **ÚLTIMA NOITE** do HUD e no bloco **Última noite** do painel de progresso, com o detalhe peça por peça — botim, nível, calor, reputação, capítulo e recompensas; o detalhe completo continua no Catálogo, nas Missões e nos Capítulos. Sair sem o Colar pela porta também registra a noite no chip. Nada mudou em valores, preços, XP, guardas, patrulhas, detecção, disfarces, alarme, fuga, moto, missões, conquistas, capítulos, catálogo, loja, calor, reputação ou no formato do save — só ganhou um campo novo, a última noite, para lembrar o resultado no menu.
 
+## A rua à noite ficou mais clara (item 58)
+
+Veredito de playtest do Isaac: mesmo com o brilho em 3 níveis, a rua à noite ainda estava um pouco escura. Agora cada um dos 8 postes ilumina o chão ao redor com uma **poça de luz quente** no asfalto, as lâmpadas ganharam um **halo suave** que dá para ver de longe e a **lua brilha mais** no céu — dá para enxergar o caminho na rua inteira sem perder o clima de noite. Nenhuma luz de verdade foi adicionada e nenhuma intensidade mudou, então o jogo continua leve no celular. Nada mudou em valores, preços, XP, guardas, patrulhas, detecção, disfarces, alarme, fuga, moto, missões, conquistas, capítulos, catálogo, loja, calor, reputação ou no formato do save.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** (atrás do MAIS) mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão MAIS mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some. O painel fecha pelo botão **FECHAR (✕)** no canto superior direito — sem precisar descer até o fim da lista — ou pelo **VOLTAR** no fim dela, que faz a mesma coisa.
