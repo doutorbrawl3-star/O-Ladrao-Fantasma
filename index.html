@@ -360,7 +360,7 @@
           <b>Cofre da Organização</b> — a sexta grande operação: dois seguranças em patrulhas cruzadas e o Diamante Negro de R$ 2.000.000 trancado no cofre-forte, com o disfarce de Funcionário. Destrava no Nível 9 de ladrão — o maior botim do jogo, R$ 3.200.000 no roubo completo.<br />
           <b>Arrombamento</b> — no Cofre da Organização, fique 6 s colado no cofre para abrir; se afastar, o arrombamento para mas o progresso fica.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
-          <b>Brilho</b> — o jogo ficou mais claro: a luz da rua e da loja subiu; atrás do MAIS, o botão BRILHO troca entre NOITE, CLARO e MUITO CLARO, e a escolha fica guardada — vale no roubo, na fuga, no modo livre e na casa.<br />
+          <b>Brilho</b> — o jogo ficou mais claro: a luz da rua e da loja subiu; atrás do MAIS, o botão BRILHO troca entre NOITE, CLARO e MUITO CLARO, e a escolha fica guardada — vale no roubo, na fuga, no modo livre e na casa. Os postes agora iluminam a rua com poças de luz quente no chão, para enxergar o caminho à noite.<br />
           <b>Carteira sempre visível</b> — a barra fixa no topo do menu mostra a carteira, o nível e a reputação o tempo todo, sem precisar descer a lista<br />
           <b>Mapa da Noite</b> — o mapa mostra os lugares da cidade e o que cada um paga; para roubar um lugar, ande até a porta dele na rua — a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
@@ -1579,16 +1579,30 @@
     if(ALVO.cofre){ necklace.visible=false; sparks.visible=false; }
 
     /* Street lamps + buildings silhouettes + moon */
+    /* Ciclo 61 — a rua à noite ficou mais clara (item 58) SEM luz nova:
+       cada poste ganha uma poça de luz quente no chão (disco plano com a
+       textura radial das joias, aditivo — mesmo jeito das poças d'água) e
+       um halo suave na lâmpada (sprite aditivo). Só visual: nenhuma
+       intensidade de luz, nível de brilho ou regra muda. */
+    var pocosRua=[], halosPoste=[];
     [[-8,10.5],[8,10.5],[-8,15],[8,15],[-16,15],[16,15],[-24,15],[24,15]].forEach(function(p){
       cyl(0.06,0.08,3.4,std(0x141824,0.6,0.5),p[0],1.7,p[1],scene,8);
       var b=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10),new THREE.MeshBasicMaterial({color:0xcfe2ff}));
       b.position.set(p[0],3.5,p[1]); scene.add(b);
+      var pocoLuz=new THREE.Mesh(new THREE.CircleGeometry(2.3,24),new THREE.MeshBasicMaterial({map:brilhoTex,color:0xffc873,transparent:true,opacity:0.3,depthWrite:false,blending:THREE.AdditiveBlending}));
+      pocoLuz.rotation.x=-Math.PI/2; pocoLuz.position.set(p[0],0.03,p[1]); scene.add(pocoLuz); pocosRua.push(pocoLuz);
+      var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xffd9a0,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+      halo.scale.set(1.7,1.7,1); halo.position.set(p[0],3.5,p[1]); scene.add(halo); halosPoste.push(halo);
     });
     [[-16,20,7,14],[16,21,8,16],[0,26,12,18],[-17,8,6,10],[17,7,6,11]].forEach(function(b){
       var bd=box(b[2],b[3],5,std(0x0a0e1e,1,0),b[0],b[3]/2,b[1],scene,false); bd.castShadow=false;
     });
     var moonMesh=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,16),new THREE.MeshBasicMaterial({color:0xe8eeff}));
     moonMesh.position.set(-14,15,30); scene.add(moonMesh);
+    /* Ciclo 61 — brilho suave azulado atrás da lua (sprite aditivo com a
+       mesma textura radial): o céu ganha luz sem perder o clima de noite. */
+    var luaBrilho=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0x9db8ff,transparent:true,opacity:0.35,depthWrite:false,blending:THREE.AdditiveBlending}));
+    luaBrilho.scale.set(10,10,1); luaBrilho.position.set(-14,15,30); scene.add(luaBrilho);
     /* Stars */
     var starGeo=new THREE.BufferGeometry(); var stp=[];
     for(var s2=0;s2<300;s2++){ var a=Math.random()*Math.PI*2,r=30+Math.random()*25; stp.push(Math.cos(a)*r,14+Math.random()*22,Math.sin(a)*r+8); }
@@ -3003,6 +3017,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:61, data:'10/12', titulo:'A rua à noite ficou mais clara (item 58)', texto:'Você disse que a rua ainda estava um pouco escura — e ela clareou sem perder o clima de noite: cada poste agora ilumina o chão ao redor com uma poça de luz quente no asfalto, as lâmpadas ganharam um halo suave que dá para ver de longe e a lua brilha mais no céu. Dá para enxergar o caminho na rua inteira — e nenhuma luz de verdade foi adicionada, então o jogo continua leve no celular.'},
       {ciclo: 60, data: '09/12', titulo: 'Fim do roubo sem tela — você continua livre na rua (item 55)', texto: 'Acabou a tela de fim de roubo: nada de JOGAR DE NOVO nem VOLTAR À RUA. Quando a noite termina — na vitória ou na derrota — você já está de volta à rua livre, andando, sem tocar em nada. O resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso; o detalhe (peça por peça, missões, capítulos) continua no Catálogo, nas Missões e nos Capítulos. Sair sem o Colar pela porta também registra a noite no chip.'},
       {ciclo:59, data:'09/12', titulo:'Sair do roubo sem o Colar — a porta agora é saída (item 54)', texto:'Você pediu e agora dá: no meio do roubo, dá para sair pela porta da frente sem pegar a peça principal. Perto da porta, o botão vira SAIR SEM O COLAR — ou é só atravessar a porta. Você abandona a noite e volta livre para a rua, e fica com as joias laterais que já pegou (vão para a carteira e para o catálogo). Sem XP, sem calor e sem marcar missão: o prêmio grande continua sendo o Colar com a fuga de moto.'},
       {ciclo:58, data:'09/12', titulo:'Prateleira de Troféus completa — o botim inteiro aparece na Casa (OPERAÇÃO LENDA, Etapa D)', texto:'A Prateleira de Troféus da Casa do Fantasma agora mostra o botim inteiro: cada um dos 9 nichos ganhou, abaixo da gema grande da peça principal, uma fileira com 5 geminhas — uma para cada peça lateral daquele alvo. Cada geminha acende na cor da peça quando ela é roubada, do mesmo jeito que a gema grande; peça que ainda falta continua cinza e apagada. As 9 gemas grandes continuam exatamente como antes. Para ver, toque na casa no Mapa da Noite e ande até a Prateleira de Troféus.'},
@@ -4188,6 +4203,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get brilho(){ return {nivel:brilhoNivel, nome:BRILHO_NIVEIS[brilhoNivel].nome, mult:brilhoMult(), niveis:BRILHO_NIVEIS.map(function(n){ return {id:n.id,nome:n.nome,mult:n.mult}; }), hemi:hemi.intensity, lua:moon.intensity, spot:keySpot.intensity, ouro:goldPt.intensity, alvoLuz:neckLight.intensity, lanterna:flash.intensity, casa:casaLuz.intensity}; },
       get somChuva(){ return {tocando:!!chuvaSom, ganho:chuvaGanho?chuvaGanho.gain.value:0}; },
       get ruaMolhada(){ return {rugosidade:street.material.roughness, metal:street.material.metalness}; }, get pocas(){ return pocas.length; },
+      get luzRua(){ return {pocos:pocosRua.length, halos:halosPoste.length, lua:!!luaBrilho}; },
       get tempoFuga(){return chaseTime;},
       get moto(){ return {montado:state==='moto', vel:motoVel, ang:motoAng, x:moto.position.x, z:moto.position.z, topo:velMotoMaxima(), arranque:motoArranque}; },
       get motoKmH(){ return Math.round(motoVel*10); },
