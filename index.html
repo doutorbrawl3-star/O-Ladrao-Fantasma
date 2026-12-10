@@ -368,6 +368,7 @@
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
+          <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
           <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite não há tela nenhuma: na vitória ou na derrota, você já está de volta à rua livre, andando, sem tocar em nada — o resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso do menu<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
           No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão
@@ -1843,6 +1844,91 @@
     box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xfff2c0}), 1.32,0.6,-0.4, viatura);
     viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.visible=false; scene.add(viatura);
 
+    /* Carros civis (ciclo 63 — item 56, fatia 2): o trânsito da rua no
+       modo livre. Mesmo casco da viatura, mas sem giroflex: faróis
+       acesos na frente e lanternas vermelhas atrás. Nenhuma luz nova —
+       só materiais básicos. */
+    function criarCarroCivil(cor){
+      var carro=new THREE.Group();
+      box(2.6,0.55,1.2, std(cor,0.35,0.6), 0,0.55,0, carro);
+      box(1.4,0.5,1.1, std(cor,0.3,0.6), -0.1,1.05,0, carro);
+      box(2.62,0.18,1.22, std(0xe8e8e8,0.5,0.1), 0,0.62,0, carro);
+      var pneuC=std(0x0a0a0e,0.9,0);
+      [[0.85,0.62],[0.85,-0.62],[-0.85,0.62],[-0.85,-0.62]].forEach(function(p){
+        var rodaC=cyl(0.32,0.32,0.18, pneuC, p[0],0.32,p[1], carro, 12); rodaC.rotation.x=Math.PI/2;
+      });
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xfff2c0}), 1.32,0.6,0.4, carro);
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xfff2c0}), 1.32,0.6,-0.4, carro);
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xff2a2a}), -1.32,0.6,0.4, carro);
+      box(0.06,0.1,0.18, new THREE.MeshBasicMaterial({color:0xff2a2a}), -1.32,0.6,-0.4, carro);
+      return carro;
+    }
+    /* Trânsito: 3 carros, cada um na sua faixa e na sua velocidade.
+       Faixa z=10 anda para leste (dir +1); faixa z=13.5, para oeste
+       (dir -1). Começam invisíveis — só aparecem no modo livre. */
+    var buzinas=0;
+    var TRANSITO=[
+      {cor:0x3a3f4a, dir:1, faixa:10, cruzeiro:4.5, x0:-20},
+      {cor:0x5a2a2a, dir:-1, faixa:13.5, cruzeiro:5.5, x0:30},
+      {cor:0x2a3a2e, dir:1, faixa:10, cruzeiro:6.5, x0:8}
+    ].map(function(cfgT){
+      var grupoT=criarCarroCivil(cfgT.cor);
+      grupoT.position.set(cfgT.x0,0,cfgT.faixa);
+      grupoT.rotation.y=cfgT.dir>0?0:Math.PI;
+      grupoT.visible=false; scene.add(grupoT);
+      return {grupo:grupoT, cor:cfgT.cor, dir:cfgT.dir, faixa:cfgT.faixa, cruzeiro:cfgT.cruzeiro, x0:cfgT.x0, v:cfgT.cruzeiro, parado:false, espera:0, buzinaCd:0};
+    });
+    /* O carro freia quando o alvo está à frente dele, no sentido da
+       faixa, a menos de 4.5u — e na mesma faixa (|dz| < 1.2). */
+    function carroDeveFrear(carro, alvoX, alvoZ){
+      var frente=carro.dir*(alvoX-carro.grupo.position.x);
+      return frente>0&&frente<4.5&&Math.abs(alvoZ-carro.faixa)<1.2;
+    }
+    function passoTransito(dt){
+      TRANSITO.forEach(function(carro){
+        if(carro.buzinaCd>0)carro.buzinaCd-=dt;
+        if(carro.espera>0){
+          carro.espera-=dt;
+          if(carro.espera<=0){
+            carro.espera=0;
+            carro.grupo.position.x=carro.dir>0?-32:44;
+            carro.grupo.position.z=carro.faixa;
+            carro.grupo.visible=true;
+            carro.v=carro.cruzeiro;
+          }
+          return;
+        }
+        if(modoLivre&&(state==='livre'||state==='moto')&&carroDeveFrear(carro,P.x,P.z)){
+          carro.v=Math.max(0,carro.v-12*dt);
+          if(carro.v<=0){
+            carro.parado=true;
+            if(carro.buzinaCd<=0){
+              tone(320,.12,'square',.09,0); tone(320,.12,'square',.09,.18);
+              buzinas++; carro.buzinaCd=2.5;
+              mostrarDica('transito');
+            }
+          }
+        } else {
+          carro.parado=false;
+          carro.v=Math.min(carro.cruzeiro,carro.v+4*dt);
+        }
+        carro.grupo.position.x+=carro.dir*carro.v*dt;
+        if((carro.dir>0&&carro.grupo.position.x>44)||(carro.dir<0&&carro.grupo.position.x<-32)){
+          carro.grupo.visible=false; carro.espera=3+Math.random()*5; carro.v=carro.cruzeiro; carro.parado=false;
+        }
+      });
+    }
+    function esconderTransito(){
+      TRANSITO.forEach(function(carro){ carro.grupo.visible=false; carro.v=carro.cruzeiro; carro.parado=false; carro.espera=0; });
+    }
+    function mostrarTransito(){
+      TRANSITO.forEach(function(carro){
+        carro.grupo.position.set(carro.x0,0,carro.faixa);
+        carro.grupo.rotation.y=carro.dir>0?0:Math.PI;
+        carro.grupo.visible=true; carro.v=carro.cruzeiro; carro.parado=false; carro.espera=0;
+      });
+    }
+
     /* ================= CHARACTERS ================= */
     function humanoid(opts){
       var g=new THREE.Group();
@@ -2367,12 +2453,14 @@
       objEl.innerHTML=OBJ_LIVRE;
       camera.position.set(0,8.6,19.5);
       iniciarSomChuva();
+      mostrarTransito(); /* ciclo 63: entrar na rua liga o trânsito */
       toast('Modo livre — a rua é sua esta noite.',2200);
     }
     function sairModoLivre(){
       modoLivre=false; casaDaRua=false; livrePerto=null; dentroCasa=false; casaPerto=null; state='intro';
       disfarceTeste=null; aplicarVisualDisfarce(); /* ciclo 62: voltar ao menu é sempre de terno de gala */
       esconderAneisPorta(); /* ciclo 49: fora do modo livre, todos os anéis das portas somem na hora */
+      esconderTransito(); /* ciclo 63: sair da rua desliga o trânsito */
       if(grupoPortas)grupoPortas.visible=false; /* ciclo 49: as fachadas novas somem na hora, sem esperar o próximo frame */
       P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
       motoVel=0; moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
@@ -2562,7 +2650,8 @@
       duarte:'O Detetive Duarte está te observando. Fora de um roubo ele não pode te prender — mas ele está te marcando. Cuidado com o calor.',
       mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.',
       provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui sai com você para a rua — no roubo, o disfarce é sempre o do lugar.',
-      roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.'
+      roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.',
+      transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -3024,6 +3113,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:63, data:'10/12', titulo:'Carros na rua — o trânsito da noite (item 56)', texto:'Você pediu carros na cidade — e a rua ganhou trânsito: três carros passam pela rua à noite no modo livre, cada um na sua faixa e na sua velocidade, com farol aceso e lanterna vermelha atrás. Se você estiver andando (ou pilotando a moto) na frente de um deles, ele freia e buzina até você sair da pista — e não dá para atravessar um carro: contorne pela calçada. Durante o roubo a rua esvazia, para a fuga continuar do mesmo jeito. Para ver, saia à rua no menu.'},
       {ciclo:62, data:'10/12', titulo:'O disfarce sai da casa (item 56)', texto:'Você pediu para ser mais livre com as roupas — e agora o disfarce do provador sai da Casa com você: vista o Vendedor, o Guia, o Convidado ou qualquer um dos 9 disfarces no Guarda-Roupa e saia pela porta vestido dele, para andar pela rua e pilotar a moto daquele jeito. Na rua, o disfarce é só o visual; no roubo, continua valendo o disfarce do lugar. Para vestir, entre na Casa do Fantasma e encoste no Guarda-Roupa.'},
       {ciclo:61, data:'10/12', titulo:'A rua à noite ficou mais clara (item 58)', texto:'Você disse que a rua ainda estava um pouco escura — e ela clareou sem perder o clima de noite: cada poste agora ilumina o chão ao redor com uma poça de luz quente no asfalto, as lâmpadas ganharam um halo suave que dá para ver de longe e a lua brilha mais no céu. Dá para enxergar o caminho na rua inteira — e nenhuma luz de verdade foi adicionada, então o jogo continua leve no celular.'},
       {ciclo: 60, data: '09/12', titulo: 'Fim do roubo sem tela — você continua livre na rua (item 55)', texto: 'Acabou a tela de fim de roubo: nada de JOGAR DE NOVO nem VOLTAR À RUA. Quando a noite termina — na vitória ou na derrota — você já está de volta à rua livre, andando, sem tocar em nada. O resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso; o detalhe (peça por peça, missões, capítulos) continua no Catálogo, nas Missões e nos Capítulos. Sair sem o Colar pela porta também registra a noite no chip.'},
@@ -4116,6 +4206,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       keySpot.color.set(0xffd98a); goldPt.color.set(0xffc766);
       motoRing.material.opacity=0;
       esconderAneisPorta(); /* ciclo 49: todos os anéis das portas somem ao entrar no roubo */
+      esconderTransito(); /* ciclo 63: roubo novo, a rua esvazia — o trânsito é só do modo livre */
       if(grupoPortas)grupoPortas.visible=false; /* ciclo 49: as fachadas novas somem na hora ao entrar no roubo */
       motoVel=0; motoAng=Math.PI/2; motoLean=0; motoZona=false; roncoTimer=0; roncos=0; motoArranque=0; /* ciclo 42: noite nova, moto parada no lugar de sempre */
       moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
@@ -4218,6 +4309,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get motoRodas(){ return rodaDianteira?rodaDianteira.rotation.z:0; },
       get roncos(){ return roncos; },
       get viatura(){ return {ativa:viaAtiva,chegou:viaChegou,visivel:viatura.visible,x:viatura.position.x,z:viatura.position.z}; },
+      get transito(){ return TRANSITO.map(function(carro){ return {x:carro.grupo.position.x, z:carro.grupo.position.z, dir:carro.dir, faixa:carro.faixa, vel:carro.v, cruzeiro:carro.cruzeiro, parado:carro.parado, visivel:carro.grupo.visible, espera:carro.espera, cor:carro.cor}; }); },
+      get buzinas(){ return buzinas; },
       get viaChegaEm(){return VIA_CHEGA_EM;}, get viaVel(){return VIA_VEL;},
       get alvo(){ return ALVO.id; }, get alvoNome(){ return ALVO.nome; },
       get entrada(){return entradaId;}, get entradaServico(){return ALVO.entradaServico===true;}, get corredor(){return ALVO.corredor===true;}, get portaServico(){return ALVO.portaServico?{x:ALVO.portaServico.x,z:ALVO.portaServico.z}:null;}, get chipEntrada(){var e=document.getElementById('chipEntrada'); return e?e.classList.contains('on'):false;},
@@ -4263,6 +4356,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         passoPatrulha:passoPatrulha, passoPerseguicao:passoPerseguicao, alvoPerseguicao:alvoPerseguicao, taxaVisao:taxaVisao, taxaCamera:taxaCamera, collide:collide, barulho:barulho, waypointMaisProximoDe:waypointMaisProximoDe, waypointMaisProximo:waypointMaisProximo, esconderijoPerto:esconderijoPerto, convidadoPerto:convidadoPerto, posicaoConvidado:posicaoConvidado,
         entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
         passoDuarte:passoDuarte, atualizarDuarte:atualizarDuarte, duarteVeJogador:duarteVeJogador, duarteAtivo:duarteAtivo, duarteVel:duarteVel,
+        carroDeveFrear:carroDeveFrear, passoTransito:passoTransito, transito:TRANSITO,
         intelMara:intelMara, tempoVoltaPatrulha:tempoVoltaPatrulha, janelaMara:janelaMara,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -4505,6 +4599,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       /* Ciclo 49: as fachadas das portas da rua só existem no modo livre
          — a pé ou de moto; em qualquer outro estado, o grupo some. */
       if(grupoPortas)grupoPortas.visible=!!(modoLivre&&(state==='livre'||state==='moto'));
+      if(modoLivre&&(state==='livre'||state==='moto')) passoTransito(dt); /* ciclo 63: o trânsito só anda no modo livre */
       /* Temporizadores de animação do ciclo 14: decaem no início do update. */
       if(reachT>0)reachT=Math.max(0,reachT-dt);
       if(flinchT>0)flinchT=Math.max(0,flinchT-dt);
@@ -4669,6 +4764,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         empurrarCirculoMoto(-16,15,0.3); empurrarCirculoMoto(16,15,0.3);
         empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
         if(viatura.visible) empurrarCirculoMoto(viatura.position.x,viatura.position.z,2.0);
+        TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* ciclo 63: na moto, carro civil também é obstáculo */
         P.rot=motoAng;
         P.moving=Math.abs(motoVel)>0.3;
         if(rodaDianteira){ rodaDianteira.rotation.z-=motoVel*dt/0.42; rodaTraseira.rotation.z-=motoVel*dt/0.42; }
@@ -4727,6 +4823,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
           P.rot+=angDiff(alvoRotL,P.rot)*Math.min(1,dt*12);
           P.walkPhase+=dt*3.5*2.4;
         }
+        /* Ciclo 63: a pé, carro civil é obstáculo — empurra o jogador
+           para fora do círculo de 1.6u, como a moto faz com os postes. */
+        TRANSITO.forEach(function(carroT){
+          if(!carroT.grupo.visible)return;
+          var dxT=P.x-carroT.grupo.position.x, dzT=P.z-carroT.grupo.position.z, dT=Math.hypot(dxT,dzT);
+          if(dT<1.6){ if(dT<0.001){ P.x=carroT.grupo.position.x+1.6; } else { P.x=carroT.grupo.position.x+dxT/dT*1.6; P.z=carroT.grupo.position.z+dzT/dT*1.6; } }
+        });
         livrePerto=null;
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
         else if(Math.hypot(P.x-CASA_PORTA_RUA.x,P.z-CASA_PORTA_RUA.z)<1.9) livrePerto='casa';
