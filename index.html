@@ -418,7 +418,7 @@
           <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
           <b>Prêmio de nota S</b> — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo. A ficha do alvo no Mapa da Noite mostra se o prêmio já foi pago.<br />
           <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — cada uma pede um feito diferente no lugar dela — nota alta, noite limpa, levar tudo, ser rápido.<br />
-          <b>Segredos da rua</b> — a cidade também esconde lembranças fora dos roubos: no coreto do Largo das Flores há uma partitura escondida — encoste nela no modo livre para guardar R$ 75.000 e +200 XP, uma só vez. Quem guardar a partitura revela um segundo segredo no Cais da Lua — o bilhete só aparece depois dela. E quem guardar o bilhete revela um terceiro segredo no Beco das Lanternas, diante do lampião de pedra. E quem guardar a lanterna revela um quarto segredo no Jardim da Lua, ao lado do canteiro de flores. E quem guardar a flor revela um quinto segredo no Mercado Noturno, entre as barracas de feira. Outros bairros escondem outros segredos.<br />
+          <b>Segredos da rua</b> — a cidade também esconde lembranças fora dos roubos: no coreto do Largo das Flores há uma partitura escondida — encoste nela no modo livre para guardar R$ 75.000 e +200 XP, uma só vez. Quem guardar a partitura revela um segundo segredo no Cais da Lua — o bilhete só aparece depois dela. E quem guardar o bilhete revela um terceiro segredo no Beco das Lanternas, diante do lampião de pedra. E quem guardar a lanterna revela um quarto segredo no Jardim da Lua, ao lado do canteiro de flores. E quem guardar a flor revela um quinto segredo no Mercado Noturno, entre as barracas de feira. E quem guardar a moeda revela um sexto segredo na Praça do Relógio, ao pé da torre do relógio. A corrente fecha na praça — todos os bairros grandes escondem um segredo.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre. A rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e até o Mercado Noturno, com barracas de feira; para o oeste até o Largo das Flores, com coreto e árvores, e até o Cais da Lua, com rio e barco; ao norte o Beco das Lanternas, com lanternas vermelhas; e ao sul o Jardim da Lua, com lagoa, salgueiro e bancos. A porta da casa está aberta — saia do modo livre quando quiser.<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
@@ -520,7 +520,7 @@
         <div id="conquistaList"></div>
         <div class="save-head" style="margin-top:14px">MISSÕES SECRETAS — <span id="secretaResumo">0/10</span></div>
         <div id="secretaList"></div>
-        <div class="save-head" style="margin-top:14px">SEGREDOS DA RUA — <span id="segredoRuaResumo">0/5</span></div>
+        <div class="save-head" style="margin-top:14px">SEGREDOS DA RUA — <span id="segredoRuaResumo">0/6</span></div>
         <div id="segredoRuaList"></div>
         <div class="save-head" style="margin-top:14px">CLIENTE MISTERIOSO</div>
         <div id="clienteRow" class="save-row"><span>Um cliente misterioso vai te procurar</span><b id="clienteTxt">🔒 Promissor</b></div>
@@ -2872,6 +2872,8 @@
        modo livre e some para sempre depois de coletado. */
     var segredoRuaAtual=null;
     var segredoRuaGrupo=null;
+    var segredoRuaEnvelope=null;
+    var segredoRuaPonteiro=null;
     /* Segredo da rua mais próximo ainda não encontrado, com distância. */
     function segredoRuaPerto(){
       if(typeof SEGREDOS_RUA==='undefined') return null;
@@ -2894,7 +2896,14 @@
       segredoRuaGrupo=new THREE.Group();
       segredoRuaGrupo.position.set(segredoRuaAtual.x,0,segredoRuaAtual.z);
       var envelopeS=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.03,0.35),std(0xd8b45a,0.35,0.9));
-      envelopeS.position.y=0.06; envelopeS.rotation.y=0.5; segredoRuaGrupo.add(envelopeS); /* envelope dourado fino, levemente girado */
+      envelopeS.position.y=0.06; envelopeS.rotation.y=0.5; segredoRuaGrupo.add(envelopeS); segredoRuaEnvelope=envelopeS; /* envelope dourado fino, levemente girado */
+      segredoRuaPonteiro=new THREE.Group();
+      var ponteiroMao=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.9,0.02),std(0xd8b45a,0.35,0.9));
+      ponteiroMao.position.y=0.5; segredoRuaPonteiro.add(ponteiroMao); /* ponteiro de relógio apontando para as doze */
+      var ponteiroBase=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),std(0xd8b45a,0.35,0.9));
+      ponteiroBase.position.y=0.08; segredoRuaPonteiro.add(ponteiroBase); /* base dourada do ponteiro */
+      segredoRuaPonteiro.visible=false;
+      segredoRuaGrupo.add(segredoRuaPonteiro);
       var brilhoSegredo=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xd8b45a,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
       brilhoSegredo.scale.set(1.2,1.2,1); brilhoSegredo.position.y=0.55; segredoRuaGrupo.add(brilhoSegredo); /* brilho dourado */
       var anelSegredo=new THREE.Mesh(new THREE.RingGeometry(0.55,0.65,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
@@ -2927,6 +2936,8 @@
     function atualizarSegredoRua(){
       var sp=segredoRuaPerto();
       segredoRuaAtual=sp?sp.segredo:null;
+      if(segredoRuaEnvelope) segredoRuaEnvelope.visible=!!(segredoRuaAtual&&segredoRuaAtual.id!=='ponteiro');
+      if(segredoRuaPonteiro) segredoRuaPonteiro.visible=!!(segredoRuaAtual&&segredoRuaAtual.id==='ponteiro');
       if(!segredoRuaGrupo) return;
       if(segredoRuaAtual) segredoRuaGrupo.position.set(segredoRuaAtual.x,0,segredoRuaAtual.z);
       var livreAtivo=modoLivre&&(state==='livre'||state==='moto'||state==='carro');
@@ -4421,6 +4432,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:91, data:'10/12', titulo:'Um sexto segredo da rua — o ponteiro só aparece depois da moeda (item 57)', texto:'A Praça do Relógio agora tem um motivo para visitar: ao pé da torre do relógio está escondido O Ponteiro da Meia-Noite — o sexto Segredo da Rua, R$ 360.000 e +700 XP, uma só vez. Mas ele só aparece depois que você guardar A Moeda da Meia-Noite no Mercado Noturno: enquanto a moeda não for encontrada, o ponteiro nem existe na praça — e o card de Missões só diz que há outro segredo para revelar. Depois da moeda, o card aponta a Praça do Relógio. E desta vez o segredo tem visual próprio: um ponteiro dourado apontando para as doze, no lugar do envelope. A praça dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:90, data:'10/12', titulo:'Um quinto segredo da rua — a moeda só aparece depois da flor (item 57)', texto:'O Mercado Noturno agora tem um motivo para visitar: entre as barracas de feira está escondida A Moeda da Meia-Noite — o quinto Segredo da Rua, R$ 300.000 e +600 XP, uma só vez. Mas ela só aparece depois que você guardar A Flor da Meia-Noite no Jardim da Lua: enquanto a flor não for encontrada, a moeda nem existe no mercado — e o card de Missões só diz que há outro segredo para revelar. Depois da flor, o card aponta o Mercado Noturno. O mercado dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:89, data:'10/12', titulo:'Um quarto segredo da rua — a flor só aparece depois da lanterna (item 57)', texto:'O Jardim da Lua agora tem um motivo para visitar: ao lado do canteiro de flores do oeste está escondida A Flor da Meia-Noite — o quarto Segredo da Rua, R$ 240.000 e +500 XP, uma só vez. Mas ela só aparece depois que você guardar A Lanterna do Barqueiro no Beco das Lanternas: enquanto a lanterna não for encontrada, a flor nem existe no jardim — e o card de Missões só diz que há outro segredo para revelar. Depois da lanterna, o card aponta o Jardim da Lua. O jardim dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:88, data:'10/12', titulo:'A rua ficou mais clara de verdade — e o modo livre sem paredão (item 61)', texto:'Você mostrou no celular que a rua continuava quase toda preta — agora ela clareou de verdade: o céu e a neblina ficaram menos pretos, a luz base da noite subiu, o asfalto ficou mais claro, as poças de luz dos postes ficaram maiores e mais fortes, os halos das lâmpadas cresceram e a lua brilha mais — sem nenhuma luz nova, são as mesmas luzes de sempre, só mais fortes. E o texto de abertura do modo livre, que cobria metade da tela, virou uma linha só: a descrição completa dos bairros — Praça do Relógio, Mercado Noturno, Largo das Flores, Cais da Lua, Beco das Lanternas e Jardim da Lua — agora mora no COMO JOGAR, na linha do Modo livre. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
@@ -4651,7 +4663,8 @@
       {id:'bilhete', nome:'O Bilhete do Barqueiro', lugar:'Cais da Lua', x:-80, z:5.6, recompensa:120000, xp:300, requer:'partitura', texto:'"A valsa era só o começo — o barqueiro guarda a travessia." — O Fantasma.'},
       {id:'lanterna', nome:'A Lanterna do Barqueiro', lugar:'Beco das Lanternas', x:46, z:-10.2, recompensa:180000, xp:400, requer:'bilhete', texto:'"Quem atravessa o rio deixa uma luz acesa no beco." — O Barqueiro.'},
       {id:'flor', nome:'A Flor da Meia-Noite', lugar:'Jardim da Lua', x:13, z:36, recompensa:240000, xp:500, requer:'lanterna', texto:'"Quem segue a luz do beco encontra a flor que só abre à meia-noite." — O Barqueiro.'},
-      {id:'moeda', nome:'A Moeda da Meia-Noite', lugar:'Mercado Noturno', x:80, z:17, recompensa:300000, xp:600, requer:'flor', texto:'"A flor abriu à meia-noite — e a moeda que a comprou ainda espera entre as barracas." — O Barqueiro.'}
+      {id:'moeda', nome:'A Moeda da Meia-Noite', lugar:'Mercado Noturno', x:80, z:17, recompensa:300000, xp:600, requer:'flor', texto:'"A flor abriu à meia-noite — e a moeda que a comprou ainda espera entre as barracas." — O Barqueiro.'},
+      {id:'ponteiro', nome:'O Ponteiro da Meia-Noite', lugar:'Praça do Relógio', x:62.4, z:19.5, recompensa:360000, xp:700, requer:'moeda', texto:'"A moeda pagou a travessia — e o tempo parou na praça, à meia-noite." — O Barqueiro.'}
     ];
     function segredoRuaPorId(id){ for(var i=0;i<SEGREDOS_RUA.length;i++) if(SEGREDOS_RUA[i].id===id) return SEGREDOS_RUA[i]; return null; }
     function segredoRuaEncontrado(id){ return Array.isArray(save.segredosRua)&&save.segredosRua.indexOf(id)>=0; }
@@ -4868,7 +4881,7 @@
           listaSR.appendChild(rowSR);
         });
       }
-      var srResumo=document.getElementById('segredoRuaResumo'); if(srResumo)srResumo.textContent=save.segredosRua.length+'/5';
+      var srResumo=document.getElementById('segredoRuaResumo'); if(srResumo)srResumo.textContent=save.segredosRua.length+'/6';
       var cliTxt=document.getElementById('clienteTxt'); if(cliTxt)cliTxt.textContent=(save.capitulo1&&save.capitulo1.feito)?'✓ Capítulo 1 concluído — o Sr. Corvo pagou o bônus':(contratoAtivo()?('✓ Contrato ativo: '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' — o Colar de Rubi te espera'):(clienteDisponivel()?'✓ Disponível — um recado te espera na Casa do Fantasma':'🔒 Desbloqueia em Promissor ('+reputacaoAtual().pontos+'/3 pts)'));
       document.getElementById('startCard').style.display='none';
       document.getElementById('missoesCard').style.display='flex';
@@ -5898,7 +5911,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get pistasLista(){return PISTAS;}, get secretasLista(){return MISSOES_SECRETAS;},
       get pista(){ var pp=pistaPerto(); return {atual:pistaAtual?pistaAtual.id:null, nome:pistaAtual?pistaAtual.nome:null, x:pistaAtual?pistaAtual.x:null, z:pistaAtual?pistaAtual.z:null, encontrada:pistaAtual?pistaEncontrada(pistaAtual.id):false, visivel:pistaGrupo?pistaGrupo.visible:false, dist:pp?pp.distancia:null}; }, pistaPerto:pistaPerto,
       get segredosRua(){return save.segredosRua.slice();}, get segredosRuaLista(){return SEGREDOS_RUA;},
-      get segredoRua(){ var sp=segredoRuaPerto(); return {atual:segredoRuaAtual?segredoRuaAtual.id:null, nome:segredoRuaAtual?segredoRuaAtual.nome:null, x:segredoRuaAtual?segredoRuaAtual.x:null, z:segredoRuaAtual?segredoRuaAtual.z:null, encontrada:segredoRuaAtual?segredoRuaEncontrado(segredoRuaAtual.id):false, visivel:segredoRuaGrupo?segredoRuaGrupo.visible:false, dist:sp?sp.distancia:null}; }, segredoRuaPerto:segredoRuaPerto,
+      get segredoRua(){ var sp=segredoRuaPerto(); return {atual:segredoRuaAtual?segredoRuaAtual.id:null, nome:segredoRuaAtual?segredoRuaAtual.nome:null, x:segredoRuaAtual?segredoRuaAtual.x:null, z:segredoRuaAtual?segredoRuaAtual.z:null, encontrada:segredoRuaAtual?segredoRuaEncontrado(segredoRuaAtual.id):false, visivel:segredoRuaGrupo?segredoRuaGrupo.visible:false, ponteiro:segredoRuaPonteiro?segredoRuaPonteiro.visible:false, dist:sp?sp.distancia:null}; }, segredoRuaPerto:segredoRuaPerto,
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
       get dicas(){return save.dicas.slice();},
