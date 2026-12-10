@@ -392,6 +392,7 @@
           <b>Relojoaria do Tempo</b> — a sétima grande operação: dois seguranças em patrulhas cruzadas e o Relógio Astronômico de R$ 2.400.000, na Praça do Relógio. Destrava no Nível 10 de ladrão — o maior botim do jogo, R$ 3.750.000 no roubo completo.<br />
           <b>Arrombamento</b> — no Cofre da Organização, fique 6 s colado no cofre para abrir; se afastar, o arrombamento para mas o progresso fica.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
+          <b>Música</b> — a trilha reage ao jogo: calma no menu e na rua, mais rápida conforme a detecção sobe, e um pulso acelerado na fuga.<br />
           <b>Brilho</b> — o jogo ficou mais claro: a luz da rua e da loja subiu; atrás do MAIS, o botão BRILHO troca entre NOITE, CLARO e MUITO CLARO, e a escolha fica guardada — vale no roubo, na fuga, no modo livre e na casa. Os postes agora iluminam a rua com poças de luz quente no chão, para enxergar o caminho à noite.<br />
           <b>Carteira sempre visível</b> — a barra fixa no topo do menu mostra a carteira, o nível e a reputação o tempo todo, sem precisar descer a lista<br />
           <b>Mapa da Noite</b> — o mapa mostra os lugares da cidade e o que cada um paga; para roubar um lugar, ande até a porta dele na rua — a Casa do Fantasma é onde o botim fica guardado<br />
@@ -593,6 +594,7 @@
        param sozinhos na vitória, na captura e no reinício. Sem setInterval
        novo e sem alocação por frame: só números e tone() reutilizado. */
     var batTimer=0, batimentos=0, sireneFase=0, sirenes=0;
+    var musicaTimer=0, musicaPasso=0, notasMusica=0; /* ciclo 75: temporizador, passo e contador da trilha dinâmica */
     /* Intervalo entre batimentos (s) para uma detecção: 0 = sem batimento;
        ~1.15 s com detecção baixa e ~0.38 s com detecção perto de 100. */
     function intervaloBatimento(det){
@@ -615,6 +617,57 @@
     function sfxSirene(){
       sirenes++;
       tone(tomSirene(chaseTime),.7,'sine',.035,0);
+    }
+
+    /* ================= MÚSICA DINÂMICA (ciclo 75) =================
+       Trilha sonora que reage ao jogo — uma camada a mais por cima do
+       áudio que já existe: o batimento do coração e a sirene distante
+       do ciclo 12 continuam exatamente como estão, com os timers deles
+       intocados. Três climas:
+       - menu, rua e casa: arpejo calmo a cada 1,6 s;
+       - roubo furtivo: as notas aceleram conforme a detecção sobe
+         (1,25 s calmo → 0,5 s com a detecção perto de 100);
+       - fuga: pulso grave e rápido (0,32 s), alternando duas notas.
+       Sem setInterval novo e sem alocação por frame: só números e
+       tone() reutilizado, com ganhos baixos (0,025–0,05) para nunca
+       cobrir os efeitos. A música só começa depois que o AudioContext
+       existe — o gancho no update() é protegido por if(AC), então o
+       contexto nunca é criado no boot só por causa da trilha. */
+    var MUSICA_ESCALA=[110, 130.81, 146.83, 164.81, 196, 220, 261.63, 329.63]; /* Lá menor: A2 C3 D3 E3 G3 A3 C4 E4 */
+    var MUSICA_CALMA=[110, 130.81, 164.81, 220]; /* arpejo do menu, da rua e da casa */
+    /* Intervalo entre notas (s) da trilha para um estado: 0 = sem música.
+       Fuga = alarme, ou moto fora do modo livre (a fuga do roubo). */
+    function intervaloMusica(estado, det){
+      if(estado==='alarm'||(estado==='moto'&&!modoLivre)) return 0.32;
+      if(estado==='sneak'){
+        var k=Math.min(1,Math.max(0,(det-8)/92));
+        return 1.25-0.75*k;
+      }
+      if(estado==='intro'||estado==='livre'||estado==='moto'||estado==='carro'||estado==='casa') return 1.6;
+      return 0;
+    }
+    /* Nota da trilha no passo dado, conforme o clima do estado. */
+    function notaMusica(passo, estado, det){
+      if(estado==='alarm'||(estado==='moto'&&!modoLivre)) return passo%2===0 ? 110 : 164.81;
+      if(estado==='sneak') return MUSICA_ESCALA[passo%8];
+      if(estado==='intro'||estado==='livre'||estado==='moto'||estado==='carro'||estado==='casa') return MUSICA_CALMA[passo%4];
+      return 110;
+    }
+    /* Ganho da trilha para um estado: baixo, para nunca cobrir os efeitos. */
+    function volumeMusica(estado, det){
+      if(estado==='alarm'||(estado==='moto'&&!modoLivre)) return 0.05;
+      if(estado==='sneak'){
+        var k=Math.min(1,Math.max(0,(det-8)/92));
+        return 0.03+0.02*k;
+      }
+      if(estado==='intro'||estado==='livre'||estado==='moto'||estado==='carro'||estado==='casa') return 0.025;
+      return 0;
+    }
+    /* Toca a nota atual da trilha e avança o passo. */
+    function sfxMusica(){
+      tone(notaMusica(musicaPasso, state, detection), 0.9, 'triangle', volumeMusica(state, detection), 0);
+      notasMusica++;
+      musicaPasso++;
     }
 
     /* ================= THREE SETUP ================= */
@@ -3754,6 +3807,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:75, data:'10/12', titulo:'Música dinâmica — a noite agora tem trilha (OPERAÇÃO LENDA, Etapa F)', texto:'A noite ganhou trilha sonora: no menu e na rua, um arpejo calmo; durante o roubo, as notas chegam mais rápido conforme o segurança desconfia de você; na fuga, um pulso grave e acelerado acompanha a corrida até a moto. É só som — nenhuma regra, valor, XP ou botim mudou: é a terceira fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:74, data:'10/12', titulo:'Briefing da Mara — antes do roubo, ela te passa o plano da noite (OPERAÇÃO LENDA, Etapa F)', texto:'Antes de cada roubo, a Mara, a Olheira, te passa o plano da noite: quem vigia o lugar, onde está a peça principal e o caminho mais seguro — ela passou a noite vigiando a ronda. Na primeira vez em cada lugar ela conta tudo; nas próximas vezes, só um lembrete curto. Um toque no botão e a cena de abertura começa. Nada muda nas regras, nos valores, no XP ou no botim: é só a voz que apresenta o trabalho, a segunda fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:73, data:'10/12', titulo:'Abertura cinematográfica — cada roubo começa com uma cena (OPERAÇÃO LENDA, Etapa F)', texto:'Cada noite agora começa com uma cena curta: ao entrar no roubo, a câmera varre o salão até a peça principal, com o nome do lugar e o valor dela na tela. A cena dura 3,5 segundos — e dá para pular com um toque na tela (ou qualquer tecla) e começar a roubar na hora. Durante a cena você não anda, ninguém te detecta e o relógio da noite não corre; os seguranças seguem a patrulha normalmente. Nada muda nas regras, nos valores, no XP ou no botim: é só a apresentação da noite, a primeira fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:72, data:'10/12', titulo:'A cidade cresceu para o oeste — o Largo das Flores (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o oeste até o Largo das Flores: coreto no meio, árvores, canteiros de flores, bancos e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o largo inteiro. Para ver, saia à rua no menu e siga para o oeste.'},
@@ -4780,7 +4834,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
     function startAlarmPhase(){
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
-      state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0;
+      state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0; musicaTimer=0;
       visaoT=0; esconderMarcadoresVisao(); /* ciclo 45: o alarme apaga a visão — na fuga, corra */
       G.mode='patrol'; G.invScan=false; zerarSuspeita(G); if(TEM2){ G2.mode='patrol'; G2.invScan=false; zerarSuspeita(G2); } /* o alarme vence o barulho: ele persegue, não investiga; ciclo 47: o alarme também zera a suspeita — na fuga só existe a perseguição */
       objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
@@ -4992,7 +5046,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
-      batTimer=0; sireneFase=0; batimentos=0; sirenes=0;
+      batTimer=0; sireneFase=0; batimentos=0; sirenes=0; musicaTimer=0; musicaPasso=0; notasMusica=0; /* ciclo 75: a trilha recomeça do zero a cada noite */
       proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; aplicarBrilho(); iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       if(ALVO.entradaServico&&entradaId==='servico'){ P.x=-9.5; P.z=-6.5; P.rot=Math.PI/2; }
       else{ P.x=0; P.z=4.2; P.rot=Math.PI; }
@@ -5089,6 +5143,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get jogador(){return player;}, get guarda(){return guard;}, get guardaDois(){return guard2;},
       get alcance(){return reachT;}, get susto(){return flinchT;}, get olhar(){return snapT;},
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
+      get notasMusica(){return notasMusica;}, get musicaIntervalo(){return intervaloMusica(state, detection);}, get musicaNota(){return notaMusica(musicaPasso, state, detection);},
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get ultimoFim(){ return ultimoFim; },
@@ -5186,6 +5241,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
+        intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
         montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
         montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
@@ -5484,6 +5540,17 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var alvoSomChuva=0;
         if(state==='sneak'||state==='alarm'||state==='moto'||state==='livre'||state==='carro') alvoSomChuva = P.z>6 ? 0.03 : 0.012;
         chuvaGanho.gain.value+=(alvoSomChuva-chuvaGanho.gain.value)*Math.min(1,dt*3);
+      }
+      /* Música dinâmica (ciclo 75): a trilha anda aqui, num trecho que
+         roda em TODOS os estados — mas só depois que o AudioContext já
+         existe (o jogador tocou em algo); o contexto nunca é criado no
+         boot por causa da música. Estado sem música (intervalo 0) não
+         toca nada e deixa o timer zerado. */
+      if(AC){
+        if(intervaloMusica(state,detection)>0){
+          musicaTimer-=dt;
+          if(musicaTimer<=0){ sfxMusica(); musicaTimer=intervaloMusica(state,detection); }
+        } else musicaTimer=0;
       }
       /* Ciclo 65 — dica da Praça do Relógio: dispara uma só vez por
          save quando o jogador passa de x=44 no modo livre — a pé, de
