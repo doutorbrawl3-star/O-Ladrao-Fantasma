@@ -365,7 +365,7 @@
           <b>Mapa da Noite</b> — o mapa mostra os lugares da cidade e o que cada um paga; para roubar um lugar, ande até a porta dele na rua — a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Prateleira de Troféus</b> — na Casa do Fantasma, ela mostra as 54 peças do jogo (9 principais + 45 laterais): cada gema acende na cor da peça quando ela é roubada<br />
-          <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O teste não muda o roubo: lá dentro, o disfarce é sempre o do lugar<br />
+          <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
           <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. No fim da noite não há tela nenhuma: na vitória ou na derrota, você já está de volta à rua livre, andando, sem tocar em nada — o resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso do menu<br />
@@ -506,7 +506,7 @@
 
     <div class="card-veil" id="quadroCard"><div class="card"><div class="sub">OPERAÇÃO LENDA · QUEM É QUEM NA CIDADE</div><h2>Quadro de Investigação</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Quem conhece o Fantasma — e o que cada um sabe de você. O quadro muda conforme você rouba.</p><div id="quadroLista"></div><button class="big-btn ghost" id="btnQuadroBack">VOLTAR</button></div></div>
 
-    <div class="card-veil" id="provadorCard"><div class="card"><div class="sub">GUARDA-ROUPA · PROVE ANTES DE SAIR</div><h2>Provador de Disfarces</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Toque num disfarce para vestir. O ladrão na sala muda de roupa na hora — feche e olhe para ele. O que você veste aqui é só um teste: no roubo, o disfarce é sempre o do lugar.</p><div id="provadorLista"></div><div class="save-head" style="margin-top:14px">COMO ELE ENGANA</div><div id="provadorDetalhe"></div><button class="big-btn ghost" id="btnProvadorGala">TERNO DE GALA</button><button class="big-btn ghost" id="btnProvadorBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="provadorCard"><div class="card"><div class="sub">GUARDA-ROUPA · PROVE ANTES DE SAIR</div><h2>Provador de Disfarces</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Toque num disfarce para vestir. O ladrão na sala muda de roupa na hora — feche e olhe para ele. O que você veste aqui sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.</p><div id="provadorLista"></div><div class="save-head" style="margin-top:14px">COMO ELE ENGANA</div><div id="provadorDetalhe"></div><button class="big-btn ghost" id="btnProvadorGala">TERNO DE GALA</button><button class="big-btn ghost" id="btnProvadorBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -2260,7 +2260,7 @@
       document.getElementById('startCard').style.display='none';
       document.getElementById('casaCard').style.display='none';
       P.x=37.5; P.z=4.2; P.rot=Math.PI; P.moving=false; P.crouch=false; P.disguise=false;
-      disfarceTeste=null; /* ciclo 52: entrar na casa sempre de terno de gala — o provador não vaza de uma visita para outra */
+      if(!casaDaRua) disfarceTeste=null; /* ciclo 62: entrar na casa pelo menu volta de terno de gala; entrar pela porta da rua mantém o disfarce vestido */
       aplicarVisualDisfarce();
       camera.position.set(37.5,7.8,4.2);
       hudEl.classList.add('casa'); ctrlEl.classList.add('casa');
@@ -2277,13 +2277,18 @@
         /* Ciclo 43: a casa aberta pela porta da rua devolve o ladrão à
            rua livre, em (37.5, 5.6) olhando para a rua — não ao menu. */
         casaDaRua=false; dentroCasa=false; state='livre';
-        disfarceTeste=null; aplicarVisualDisfarce(); /* ciclo 52: o disfarce de teste fica dentro da casa */
+        aplicarVisualDisfarce(); /* ciclo 62: o disfarce provado sai da casa com o jogador — na rua, ele é só o visual */
         P.x=37.5; P.z=5.6; P.rot=0; P.moving=false; casaPerto=null; livrePerto=null;
         hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa');
         objEl.innerHTML=OBJ_LIVRE;
         btnAction.classList.remove('show');
         camera.position.set(37.5,8.6,12.6);
-        toast('De volta à rua.',1500);
+        if(disfarceTeste&&ALVOS[disfarceTeste]){
+          toast('De volta à rua, de '+ALVOS[disfarceTeste].disfarce.nome+'.',2200);
+          mostrarDica('roupaRua');
+        } else {
+          toast('De volta à rua.',1500);
+        }
         return;
       }
       dentroCasa=false; state='intro';
@@ -2366,6 +2371,7 @@
     }
     function sairModoLivre(){
       modoLivre=false; casaDaRua=false; livrePerto=null; dentroCasa=false; casaPerto=null; state='intro';
+      disfarceTeste=null; aplicarVisualDisfarce(); /* ciclo 62: voltar ao menu é sempre de terno de gala */
       esconderAneisPorta(); /* ciclo 49: fora do modo livre, todos os anéis das portas somem na hora */
       if(grupoPortas)grupoPortas.visible=false; /* ciclo 49: as fachadas novas somem na hora, sem esperar o próximo frame */
       P.x=0; P.z=4.2; P.rot=Math.PI; P.moving=false;
@@ -2555,7 +2561,8 @@
       sair:'Perto da porta! Toque em SAIR SEM O COLAR para abandonar a noite — você fica com as joias que já pegou.',
       duarte:'O Detetive Duarte está te observando. Fora de um roubo ele não pode te prender — mas ele está te marcando. Cuidado com o calor.',
       mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.',
-      provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui é só um teste — no roubo, o disfarce é sempre o do lugar.'
+      provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui sai com você para a rua — no roubo, o disfarce é sempre o do lugar.',
+      roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -3017,6 +3024,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:62, data:'10/12', titulo:'O disfarce sai da casa (item 56)', texto:'Você pediu para ser mais livre com as roupas — e agora o disfarce do provador sai da Casa com você: vista o Vendedor, o Guia, o Convidado ou qualquer um dos 9 disfarces no Guarda-Roupa e saia pela porta vestido dele, para andar pela rua e pilotar a moto daquele jeito. Na rua, o disfarce é só o visual; no roubo, continua valendo o disfarce do lugar. Para vestir, entre na Casa do Fantasma e encoste no Guarda-Roupa.'},
       {ciclo:61, data:'10/12', titulo:'A rua à noite ficou mais clara (item 58)', texto:'Você disse que a rua ainda estava um pouco escura — e ela clareou sem perder o clima de noite: cada poste agora ilumina o chão ao redor com uma poça de luz quente no asfalto, as lâmpadas ganharam um halo suave que dá para ver de longe e a lua brilha mais no céu. Dá para enxergar o caminho na rua inteira — e nenhuma luz de verdade foi adicionada, então o jogo continua leve no celular.'},
       {ciclo: 60, data: '09/12', titulo: 'Fim do roubo sem tela — você continua livre na rua (item 55)', texto: 'Acabou a tela de fim de roubo: nada de JOGAR DE NOVO nem VOLTAR À RUA. Quando a noite termina — na vitória ou na derrota — você já está de volta à rua livre, andando, sem tocar em nada. O resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso; o detalhe (peça por peça, missões, capítulos) continua no Catálogo, nas Missões e nos Capítulos. Sair sem o Colar pela porta também registra a noite no chip.'},
       {ciclo:59, data:'09/12', titulo:'Sair do roubo sem o Colar — a porta agora é saída (item 54)', texto:'Você pediu e agora dá: no meio do roubo, dá para sair pela porta da frente sem pegar a peça principal. Perto da porta, o botão vira SAIR SEM O COLAR — ou é só atravessar a porta. Você abandona a noite e volta livre para a rua, e fica com as joias laterais que já pegou (vão para a carteira e para o catálogo). Sem XP, sem calor e sem marcar missão: o prêmio grande continua sendo o Colar com a fuga de moto.'},
@@ -3543,8 +3551,7 @@
        Fantasma vira um provador — vestir os disfarces dos 9 alvos dentro
        da casa, ver o ladrão vestido na sala em 3D e ler como cada disfarce
        engana (de longe, de perto e parado). NENHUMA regra nova no roubo:
-       o provador é só um teste dentro da casa — no roubo, o disfarce
-       continua sendo sempre o do lugar. */
+       o provador veste o ladrão na casa e na rua — no roubo, o disfarce continua sendo sempre o do lugar. Ciclo 62: o disfarce provado sai da casa para a rua (item 56, fatia 1). */
     /* Avaliação pura de um disfarce: lê o perfil ALVOS[id].disfarce e o
        Disfarce de Luxo comprado e devolve os números + as linhas de texto
        do card. Não muda estado nenhum. */
@@ -3605,6 +3612,7 @@
         if(av2){
           var html='';
           av2.linhas.forEach(function(l){ html+='<div style="text-align:left;font-size:13px;color:var(--dim);margin-top:6px"><b style="color:var(--txt)">'+l.rotulo+':</b> '+l.texto+'</div>'; });
+          html+='<div style="text-align:left;font-size:13px;color:var(--dim);margin-top:6px">Ele sai com você para a rua — na rua, é só o visual; no roubo, vale o disfarce do lugar.</div>';
           det.innerHTML=html;
         } else {
           det.innerHTML='<div style="text-align:left;font-size:13px;color:var(--dim);margin-top:6px">Terno de gala — cartola, máscara e cachecol. É assim que o Fantasma entra em cena; o disfarce só existe dentro do lugar.</div>';
@@ -3619,7 +3627,7 @@
     /* o visual do disfarce é o do alvo — vendedor: terno vinho, avental branco e gravata; visitante: terno marrom, sem avental nem gravata; guia: terno verde-escuro, sem avental nem gravata; sem o disfarce, volta o terno de gala com cartola, máscara, cachecol e gravata. Ciclo 52: dentro da casa, o disfarce de teste do provador veste o ladrão com o perfil do alvo provado — fora da casa, só P.disguise com o perfil do alvo da noite, como sempre. */
     function aplicarVisualDisfarce(){
       var d=ALVO.disfarce;
-      var provando=(state==='casa'&&disfarceTeste&&ALVOS[disfarceTeste]);
+      var provando=((state==='casa'||state==='livre'||state==='moto')&&disfarceTeste&&ALVOS[disfarceTeste]); /* ciclo 62: o disfarce provado vale também na rua livre e na moto — no roubo (sneak/alarm) ele é sempre null, porque o resetGame zera */
       if(provando) d=ALVOS[disfarceTeste].disfarce;
       if(P.disguise||provando){
         player.suitMat.color.set(d.terno);
