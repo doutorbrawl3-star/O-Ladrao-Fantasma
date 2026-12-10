@@ -131,16 +131,11 @@
         border:1px solid var(--gold); border-radius:10px; padding:22px 20px 18px; text-align:center;
         box-shadow:0 24px 60px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.6); }
       #menuTopo{ position:sticky; top:-22px; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:8px; margin:-22px -20px 10px; padding:11px 14px; background:#0d1224; border-bottom:1px solid var(--gold-dim); }
-      #menuTopo .topo-item{ font-size:13px; letter-spacing:.08em; color:var(--dim); white-space:nowrap; min-width:0; }
-      /* ---------- Menu sem rolagem lateral (ciclo 67 — item 59) ----------
-         A barra fixa tem 3 itens sem quebra; com a carteira grande a soma
-         podia passar da largura do card no celular e o card rolava para o
-         lado. Em telas estreitas tudo encolhe um pouco, e só a reputação
-         pode encurtar com reticências (a reputação completa continua na
-         linha do mapa, logo abaixo); carteira e nível nunca somem. */
+      #menuTopo .topo-item{ font-size:13px; letter-spacing:.08em; color:var(--dim); white-space:nowrap; }
+      #menuTopo .topo-carteira{ color:var(--gold-bright); font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
+      #menuTopo .topo-item{ min-width:0; }
       #topoReputacao{ overflow:hidden; text-overflow:ellipsis; }
       @media (max-width:380px){ #menuTopo{ gap:6px; padding:11px 10px; } #menuTopo .topo-item{ font-size:12px; } #menuTopo .topo-carteira{ font-size:14px; } }
-      #menuTopo .topo-carteira{ color:var(--gold-bright); font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
       .card .rule{ height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px 0; }
       .card h1{ font-family:Georgia,"Times New Roman",serif; font-weight:400; margin:2px 0 0;
         font-size:clamp(26px,7vw,34px); letter-spacing:.06em; color:var(--gold-bright); }
@@ -175,13 +170,8 @@
          Sem tela de fim de roubo: o resultado da noite mora no chip
          ÚLTIMA NOITE do HUD e neste bloco do painel de progresso. */
       #svUltimaNoiteRow b{ white-space:normal; text-align:right; }
-      /* ---------- Linha de reputação sem estourar (ciclo 67 — item 59) ----------
-         O <b> da reputação herdava .save-row b{ white-space:nowrap } e o
-         texto "DESCONHECIDO · 0 pts · faltam 3 para Promissor" estourava a
-         largura do card no celular, criando rolagem horizontal dentro do
-         card. Agora ele quebra em duas linhas — mesmo padrão do
-         #svUltimaNoiteRow b (ciclo 60). O texto continua o mesmo
-         (textoReputacao() intocado). */
+      /* ---------- Reputação no Mapa da Noite (ciclo 67 — item 59) ----------
+         A linha quebra em duas linhas no celular em vez de estourar o card. */
       #mapaReputacao{ flex-wrap:wrap; }
       #mapaReputacao b{ white-space:normal; text-align:right; }
       .noite-linha{ margin-top:8px; font-size:13px; color:var(--gold-bright); line-height:1.5; }
@@ -246,6 +236,7 @@
       #casaCard{ display:none; }
       #quadroCard{ display:none; }
       #provadorCard{ display:none; }
+      #decoracaoCard{ display:none; }
       .provador-cor{ flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--gold-bright); }
       .gadget.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       #capituloCard{ display:none; }
@@ -393,6 +384,7 @@
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Prateleira de Troféus</b> — na Casa do Fantasma, ela mostra as 60 peças do jogo (10 principais + 50 laterais): cada gema acende na cor da peça quando ela é roubada<br />
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
+          <b>Decore a Casa</b> — na Casa do Fantasma, encoste no ponto DECORAR e compre decorações com o botim: planta, quadro, tapete, poltrona e cofre aparecem na sala e ficam lá. É o seu esconderijo evoluindo — nada muda no roubo.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
@@ -535,6 +527,8 @@
     <div class="card-veil" id="quadroCard"><div class="card"><div class="sub">OPERAÇÃO LENDA · QUEM É QUEM NA CIDADE</div><h2>Quadro de Investigação</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Quem conhece o Fantasma — e o que cada um sabe de você. O quadro muda conforme você rouba.</p><div id="quadroLista"></div><button class="big-btn ghost" id="btnQuadroBack">VOLTAR</button></div></div>
 
     <div class="card-veil" id="provadorCard"><div class="card"><div class="sub">GUARDA-ROUPA · PROVE ANTES DE SAIR</div><h2>Provador de Disfarces</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Toque num disfarce para vestir. O ladrão na sala muda de roupa na hora — feche e olhe para ele. O que você veste aqui sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.</p><div id="provadorLista"></div><div class="save-head" style="margin-top:14px">COMO ELE ENGANA</div><div id="provadorDetalhe"></div><button class="big-btn ghost" id="btnProvadorGala">TERNO DE GALA</button><button class="big-btn ghost" id="btnProvadorBack">VOLTAR</button></div></div>
+
+    <div class="card-veil" id="decoracaoCard"><div class="card"><div class="sub">CASA DO FANTASMA · DECORAÇÕES</div><h2>Decore a Casa</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Gaste o botim para deixar o esconderijo com a sua cara: cada decoração comprada aparece na sala na hora — e fica lá para sempre.</p><div class="save-row save-main"><span>Carteira</span><b id="decoracaoCarteira">R$ 0</b></div><div class="save-row"><span>Na sala</span><b id="decoracaoResumo">Você tem 0/5 decorações.</b></div><div id="decoracaoLista"></div><button class="big-btn ghost" id="btnDecoracaoBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -705,9 +699,9 @@
        com corredor escondido. A gala destrava no Nível 8 e o roubo
        completo dela vale R$ 2.600.000. O cofre destrava no Nível 9 e o
        roubo completo dele vale R$ 3.200.000 — e é o único alvo com
-       arrombamento (o Diamante Negro fica trancado no cofre-forte). A
-       relojoaria destrava no Nível 10 e paga o maior botim do jogo: o
-       roubo completo dela vale R$ 3.750.000.
+       arrombamento (o Diamante Negro fica trancado no cofre-forte).
+       A relojoaria destrava no Nível 10 e paga o maior botim do jogo:
+       R$ 3.750.000 no roubo completo.
        O alvo escolhido fica na chave ladraoFantasmaAlvo e o mundo é montado
        a partir dele no boot — trocar de alvo recarrega a página.
        Ciclo 27: cada alvo tem mapa:{x,y} (posição em % no Mapa da Noite do menu); a Casa do Fantasma aparece no mapa como base — tocar nela abre o catálogo (o botim guardado em casa). */
@@ -929,7 +923,7 @@
       relojoaria:{
         id:'relojoaria', nome:'Relojoaria do Tempo', placa:'R E L O J O A R I A   D O   T E M P O', placaFonte:40,
         parede:0x241a10, parede2:0x2e2114, piso:'#14100a', nivelMin:10, escondZ:-1.5, mapa:{x:82,y:85}, sigla:'R',
-        /* Relojoeiro — de longe passa por funcionário da relojoaria (0.05); de perto os seguranças conhecem os relojoeiros de verdade (0.41); parado, quase some (×0.8). */
+        /* Relojoeiro — de longe passa por relojoeiro da loja (0.05); de perto os seguranças desconfiam (0.41); o luxo de perto pesa menos (0.15); parado, quase some (×0.8). */
         disfarce:{nome:'Relojoeiro', rotulo:'relojoeiro', terno:0x3a2a1a, avental:true, gravata:false, longe:0.05, perto:0.41, pertoLuxo:0.15, parado:0.8, textoParado:' Parado, ninguém desconfia de você.'},
         alvo:{id:'relogio-astronomico',nome:'Relógio Astronômico', valor:2400000, tipo:'astronomico', acao:'PEGAR O RELÓGIO', luz:0xffd98a},
         objetivo:'Entre, pegue o <b>Relógio Astronômico</b> e suma sem ser visto.',
@@ -1604,21 +1598,19 @@
         lascaDn.position.set(Math.sin(angDn)*0.3,0,Math.cos(angDn)*0.3); necklace.add(lascaDn);
       }
     } else if(ALVO.alvo.tipo==='astronomico'){
-      /* Ciclo 66: o Relógio Astronômico — aro dourado, mostrador creme com
-         as 12 marcas de hora e os dois ponteiros para as 12 (meia-noite,
-         igual ao mostrador da torre da praça); o rubi do centro gira. */
-      var ouroA=std(0xd8b45a,0.25,1);
-      var aroA=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.03,12,40),ouroA); aroA.castShadow=true; necklace.add(aroA);
-      var faceA=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.03,32),std(0xf2e8cf,0.6,0.1)); faceA.rotation.x=Math.PI/2; faceA.castShadow=true; necklace.add(faceA);
-      for(var hi=0;hi<12;hi++){ /* 12 marcas de hora ao redor do mostrador */
-        var angH=hi/12*Math.PI*2;
-        var marcaA=new THREE.Mesh(new THREE.OctahedronGeometry(0.028),ouroA);
-        marcaA.position.set(Math.sin(angH)*0.27,Math.cos(angH)*0.27,0.02); necklace.add(marcaA);
+      var ouroAs=std(0xd8b45a,0.25,1);
+      var aroAs=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.03,10,40),ouroAs); aroAs.castShadow=true; necklace.add(aroAs);
+      var mostradorAs=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.05,28),std(0xf2e8cf,0.6,0.1));
+      mostradorAs.rotation.x=Math.PI/2; necklace.add(mostradorAs); /* o mostrador creme, virado para a frente */
+      for(var ai=0;ai<12;ai++){ /* 12 marcas de hora douradas ao redor do mostrador */
+        var angAs=ai/12*Math.PI*2;
+        var marcaAs=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.07,0.02),ouroAs);
+        marcaAs.position.set(Math.sin(angAs)*0.25,Math.cos(angAs)*0.25,0.04); marcaAs.rotation.z=-angAs; necklace.add(marcaAs);
       }
-      var ponteiroH=box(0.03,0.17,0.02,std(0x232838,0.5,0.2),0,0.085,0.03,necklace,false); /* ponteiro das horas: para as 12 */
-      var ponteiroM=box(0.02,0.25,0.02,std(0x232838,0.5,0.2),0,0.125,0.03,necklace,false); /* ponteiro dos minutos: para as 12 */
+      var pontH=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.17,0.02),ouroAs); pontH.position.set(0,0.07,0.05); necklace.add(pontH); /* ponteiro das horas: para as 12 */
+      var pontM=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.25,0.02),ouroAs); pontM.position.set(0,0.11,0.05); necklace.add(pontM); /* ponteiro dos minutos: para as 12 — meia-noite, como o mostrador da torre da praça */
       ruby=new THREE.Mesh(new THREE.OctahedronGeometry(0.07),std(0xff2040,0.1,0.2,0xff2040,1.4));
-      ruby.position.set(0,0,0.04); necklace.add(ruby);
+      ruby.position.set(0,0,0.06); necklace.add(ruby);
     } else {
       var chain=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.045,12,40),std(0xd8b45a,0.22,1));
       necklace.add(chain);
@@ -1670,10 +1662,6 @@
        valor ou sistema muda, e nenhuma luz nova. */
     var PRACA_OBST=[{x:54,z:18.5,r:2.2},{x:65.5,z:19.5,r:2.0},{x:47,z:20.3,r:0.9},{x:61,z:20.3,r:0.9}];
     box(27.6,0.02,17,std(0x141824,1,0),54.2,0.005,13.5,scene,false); /* o piso de pedra da praça */
-    /* Ciclo 66: calçadinha da porta da Relojoaria do Tempo (x=54) — na
-       mesma cor e altura das outras calçadas, para o anel da porta não
-       flutuar sobre o piso da praça. */
-    var sidewalkRelojoaria=box(4.5,0.14,1.6,std(0x232838,0.9,0),54,0.07,6.9,scene,false); sidewalkRelojoaria.receiveShadow=true;
     /* Chafariz em (54, 18.5): bacia, disco de água, coluna e bola dourada */
     cyl(2.2,2.4,0.5,std(0x3a3f4a,0.8,0.1),54,0.25,18.5,scene);
     var aguaChaf=new THREE.Mesh(new THREE.CircleGeometry(2.0,28),std(0x2a4a6e,0.35,0.15));
@@ -1925,6 +1913,12 @@
       var placaFac=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.55),new THREE.MeshBasicMaterial({map:placaPortaTexture(aFac.nome)}));
       placaFac.position.set(fx,3.0,6.35); grupoPortas.add(placaFac);
     });
+    /* Ciclo 66 — item 57, fatia 2: a calçadinha da Relojoaria do Tempo.
+       A porta dela (x=54) fica sobre o piso da praça (y≈0,015), que não
+       tem calçada — sem isto o anel (y=0,16) flutuaria sobre o piso.
+       Mesmo material e altura das outras calçadas, sob a fachada e o
+       anel. */
+    var sidewalkRelojoaria=box(5.6,0.14,1.6,std(0x232838,0.9,0),54,0.07,6.9,scene,false); sidewalkRelojoaria.receiveShadow=true;
 
     /* Isca Sonora (ciclo 44 — OPERAÇÃO LENDA, Etapa C): a moeda dourada que
        cai tilintando e o anel que se expande no chão. Nenhuma luz nova —
@@ -2460,6 +2454,61 @@
     cyl(0.035,0.035,1.65,std(0x14141c,0.5,0.4),38.9,0.9,-3.9,scene,8);
     cyl(0.24,0.36,0.34,std(0xd8b45a,0.6,0.1,0xffc98a,0.7),38.9,1.85,-3.9,scene,16);
     var casaLuz=new THREE.PointLight(0xffc98a,1.5,16,0.8); casaLuz.position.set(34,3.1,0); scene.add(casaLuz);
+    /* Ciclo 68 — OPERAÇÃO LENDA, Etapa D, fatia 2: as 5 decorações
+       compráveis da Casa do Fantasma (tabela DECORACOES, mais abaixo).
+       Cada uma é um grupo de primitivas com cores — sem luz nova e sem
+       textura nova, no padrão dos móveis atuais — e nasce invisível:
+       quem mostra/esconde é atualizarCasa(), conforme o save. */
+    var decoracoesCasa={};
+    (function(){
+      var ouroDec=std(0xd8b45a,0.35,0.6), escuroDec=std(0x14141c,0.6,0.2), vinhoDec=std(0x6e1423,0.95,0);
+      /* Planta da Sorte em (38.9, 3.9), no canto sul: vaso cilíndrico
+         marrom com 3 esferas verdes de folhagem. */
+      var gPlanta=new THREE.Group(); gPlanta.position.set(38.9,0,3.9); gPlanta.visible=false; scene.add(gPlanta);
+      cyl(0.2,0.15,0.42, std(0x6b4a2f,0.85,0), 0,0.21,0, gPlanta, 14);
+      var folhagemDec=std(0x2e6b34,0.9,0);
+      [[0,0.72,0,0.3],[0.18,0.58,0.08,0.22],[-0.17,0.6,-0.07,0.24]].forEach(function(f){
+        var esf=new THREE.Mesh(new THREE.SphereGeometry(f[3],12,10),folhagemDec);
+        esf.position.set(f[0],f[1],f[2]); esf.castShadow=true; gPlanta.add(esf);
+      });
+      decoracoesCasa.planta=gPlanta;
+      /* Quadro do Fantasma em (34.5, -4.55), na parede norte: moldura
+         dourada, tela escura e a silhueta dourada da cartola no centro
+         (um cilindro achatado com uma aba fina). */
+      var gQuadro=new THREE.Group(); gQuadro.position.set(34.5,2.2,-4.55); gQuadro.visible=false; scene.add(gQuadro);
+      box(1.4,1.0,0.08, ouroDec, 0,0,0, gQuadro, false);
+      box(1.2,0.82,0.09, escuroDec, 0,0,0.005, gQuadro, false);
+      var cartolaDec=cyl(0.11,0.11,0.2, ouroDec, 0,0.06,0.06, gQuadro, 14);
+      var abaDec=cyl(0.21,0.21,0.03, ouroDec, 0,-0.05,0.06, gQuadro, 18);
+      decoracoesCasa.quadro=gQuadro;
+      /* Tapete Persa em (30.8, 2.9): caixa fina vermelho-escura com 4
+         filetes dourados nas bordas — é piso, anda-se por cima dele. */
+      var gTapete=new THREE.Group(); gTapete.position.set(30.8,0,2.9); gTapete.visible=false; scene.add(gTapete);
+      box(2.4,0.04,1.6, vinhoDec, 0,0.06,0, gTapete, false);
+      box(2.2,0.05,0.07, ouroDec, 0,0.065,0.68, gTapete, false);
+      box(2.2,0.05,0.07, ouroDec, 0,0.065,-0.68, gTapete, false);
+      box(0.07,0.05,1.3, ouroDec, 1.08,0.065,0, gTapete, false);
+      box(0.07,0.05,1.3, ouroDec, -1.08,0.065,0, gTapete, false);
+      decoracoesCasa.tapete=gTapete;
+      /* Poltrona de Veludo em (31, 4.0), na parede sul, de frente para
+         a sala: base, encosto alto e 2 braços em veludo vinho, com
+         filete dourado no topo do encosto. */
+      var gPoltrona=new THREE.Group(); gPoltrona.position.set(31,0,4.0); gPoltrona.visible=false; scene.add(gPoltrona);
+      box(0.95,0.32,0.8, vinhoDec, 0,0.28,0, gPoltrona, false);
+      box(0.95,0.95,0.18, vinhoDec, 0,0.85,0.33, gPoltrona, false);
+      box(0.99,0.07,0.22, ouroDec, 0,1.34,0.33, gPoltrona, false);
+      box(0.16,0.3,0.72, vinhoDec, 0.48,0.58,0, gPoltrona, false);
+      box(0.16,0.3,0.72, vinhoDec, -0.48,0.58,0, gPoltrona, false);
+      decoracoesCasa.poltrona=gPoltrona;
+      /* Cofre Dourado em (28.7, -3.5), encostado na parede oeste: corpo
+         dourado com a porta escura virada para a sala (+x) e um disco
+         dourado pequeno no centro da porta. */
+      var gCofre=new THREE.Group(); gCofre.position.set(28.7,0,-3.5); gCofre.visible=false; scene.add(gCofre);
+      box(0.9,1.1,0.6, ouroDec, 0,0.55,0, gCofre, false);
+      box(0.06,0.9,0.46, escuroDec, 0.46,0.55,0, gCofre, false);
+      var discoDec=cyl(0.1,0.1,0.05, ouroDec, 0.51,0.55,0, gCofre, 16); discoDec.rotation.z=Math.PI/2;
+      decoracoesCasa.cofre=gCofre;
+    })();
     /* Ciclo 51 — item 48, fatia 2: a Mara, a Olheira, vira pessoa na
        Casa do Fantasma. Terno roxo, detalhe lilás e cabelo escuro, ao
        lado da Mesa de Planejamento (35.3, 1.5), olhando para a mesa.
@@ -2468,11 +2517,12 @@
     var mara=humanoid({suit:0x4a2a6e,pants:0x241a30,accent:0xb18cff,hair:0x2a1a2e});
     mara.group.position.set(35.3,0,1.5);
     mara.group.rotation.y=-Math.PI/2;
-    /* Os 6 pontos de interação da casa (raio 1.9) e os móveis que
+    /* Os 7 pontos de interação da casa (raio 1.9) e os móveis que
        bloqueiam a passagem (guarda-roupa, mesa e luminária). */
     var CASA_PONTOS=[
       {id:'trofeus', x:31.7, z:-4.2, rotulo:'TROFÉUS', sub:'o que você já roubou'},
       {id:'quadro', x:37.5, z:-4.2, rotulo:'INVESTIGAÇÃO', sub:'quem conhece o Fantasma'},
+      {id:'decorar', x:34.5, z:-4.2, rotulo:'DECORAR', sub:'deixe a casa com a sua cara'},
       {id:'roupa', x:29.2, z:0, rotulo:'GUARDA-ROUPA', sub:'prove os disfarces'},
       {id:'mesa', x:33, z:1.5, rotulo:'PLANO DO ROUBO', sub:'o alvo da noite'},
       {id:'mara', x:35.3, z:1.5, rotulo:'MARA, A OLHEIRA', sub:'planejar o roubo'},
@@ -2481,7 +2531,10 @@
     var CASA_OBS=[
       {minX:28.45,maxX:29.95,minZ:-1.65,maxZ:1.65},   /* guarda-roupa */
       {minX:31.65,maxX:34.35,minZ:0.65,maxZ:2.35},    /* mesa */
-      {minX:38.58,maxX:39.22,minZ:-4.22,maxZ:-3.58}   /* luminária */
+      {minX:38.58,maxX:39.22,minZ:-4.22,maxZ:-3.58},  /* luminária */
+      {minX:30.2,maxX:31.8,minZ:3.6,maxZ:4.4},        /* poltrona de veludo (decoração, ciclo 68) */
+      {minX:38.58,maxX:39.22,minZ:3.58,maxZ:4.22},    /* planta da sorte (decoração, ciclo 68) — o retângulo da luminária espelhado no canto sul */
+      {minX:28.45,maxX:29.3,minZ:-3.9,maxZ:-3.1}      /* cofre dourado (decoração, ciclo 68), encostado na parede oeste */
     ];
     /* Colisão da casa: o ladrão não sai do retângulo interno e não
        atravessa os móveis. Separada do collide() da loja de propósito —
@@ -2535,6 +2588,15 @@
       quadroPersonagens(save).forEach(function(p){
         var pin=pinosCasa[p.id];
         if(pin) pin.visible=!p.bloqueado;
+      });
+      /* Ciclo 68: as decorações compradas aparecem na sala — cada mesh
+         de decoracoesCasa só fica visível se o id está no save. A lista
+         de ids vem dos próprios meshes (que espelham a tabela
+         DECORACOES), porque no boot o mostrarSave roda antes de a
+         tabela existir no arquivo. */
+      Object.keys(decoracoesCasa).forEach(function(idDec){
+        var meshDec=decoracoesCasa[idDec];
+        if(meshDec) meshDec.visible=temDecoracao(idDec);
       });
     }
     /* Entrar na casa: o ladrão nasce na porta (37.5,4.2) olhando para
@@ -2600,6 +2662,7 @@
         tone(520,.1,'triangle',.09,0);
       }
       else if(p.id==='mesa'){ mostrarCasa(); }
+      else if(p.id==='decorar'){ mostrarDecoracao(); } /* ciclo 68: o ponto DECORAR abre a loja de decorações da casa */
       else if(p.id==='mara'){ mostrarCasa(); } /* ciclo 51: a Mara abre o mesmo Plano do Roubo da mesa */
       else if(p.id==='porta'){ sairCasa(); }
     }
@@ -2889,6 +2952,7 @@
       duarte:'O Detetive Duarte está te observando. Fora de um roubo ele não pode te prender — mas ele está te marcando. Cuidado com o calor.',
       mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.',
       provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui sai com você para a rua — no roubo, o disfarce é sempre o do lugar.',
+      decorar:'A Casa do Fantasma é sua: compre decorações com o botim e elas aparecem na sala — o esconderijo fica com a sua cara.',
       roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.',
       transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.',
       carro:'Seu carro de fuga! Preto, com faixa dourada, estacionado perto da casa. Toque em ENTRAR NO CARRO para dirigir pela rua — ele é mais pesado que a moto, mas corre até 110 km/h.',
@@ -3122,7 +3186,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -3166,6 +3230,25 @@
         if(Array.isArray(d.gadgets)){
           for(var j=0;j<d.gadgets.length;j++){
             if(typeof d.gadgets[j]==='string'&&gads.indexOf(d.gadgets[j])<0)gads.push(d.gadgets[j]);
+          }
+        }
+        /* Campo `decoracoes` (ciclo 68 — ids das decorações da Casa
+           compradas): save antigo sem o campo carrega com a lista
+           vazia, sem perder nada. Como nos gadgets, só strings sem
+           duplicar — e, diferente deles, só os ids que existem na
+           tabela DECORACOES (ids desconhecidos são descartados). A
+           tabela é declarada mais abaixo no arquivo, depois do boot do
+           save: no boot ela ainda não existe, então a checagem de
+           existência só vale quando a tabela já foi carregada — sem
+           isso, um save com decorações seria esvaziado a cada abertura
+           do jogo. */
+        var decs=[];
+        if(Array.isArray(d.decoracoes)){
+          for(var q=0;q<d.decoracoes.length;q++){
+            var idDec=d.decoracoes[q];
+            if(typeof idDec!=='string'||decs.indexOf(idDec)>=0)continue;
+            if(typeof DECORACOES!=='undefined'&&!decoracaoPorId(idDec))continue;
+            decs.push(idDec);
           }
         }
         /* Campos `missoes` e `conquistas` (ids já feitos): save antigo sem
@@ -3218,7 +3301,7 @@
            Save antigo sem o campo carrega vazio; valor que não é string
            (corrompido) vira '' sem perder o resto do save. */
         var un=(typeof d.ultimaNoite==='string')?d.ultimaNoite:'';
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,ultimaNoite:un};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -3231,7 +3314,7 @@
     }
     /* Preenche o painel de progresso do menu inicial com o save atual. */
     function mostrarSave(){
-      var vazio=(save.carteira===0&&save.xp===0&&save.roubos===0&&save.pegos===0&&save.gadgets.length===0);
+      var vazio=(save.carteira===0&&save.xp===0&&save.roubos===0&&save.pegos===0&&save.gadgets.length===0&&save.decoracoes.length===0);
       var vazioEl=document.getElementById('svEmpty'), gridEl=document.getElementById('svGrid');
       if(vazioEl)vazioEl.style.display=vazio?'block':'none';
       if(gridEl)gridEl.style.display=vazio?'none':'block';
@@ -3289,6 +3372,38 @@
       {id:'moto',        nome:'Moto Turbinada',   preco:150000, efeito:'Na fuga, você corre mais rápido e o segurança persegue mais devagar.'},
       {id:'visao', nome:'Visão de Fantasma', preco:160000, efeito:'Toque no OLHO (ou na tecla V) para enxergar os seguranças e o botim através das paredes por 6 s — depois, 12 s de recarga.'}
     ];
+    /* ================= DECORAÇÕES DA CASA (ciclo 68) =================
+       OPERAÇÃO LENDA, Etapa D, fatia 2: o esconderijo evolui. Cinco
+       decorações compráveis com o botim, no mesmo padrão da tabela
+       GADGETS — mas elas não mudam regra nenhuma do roubo: cada uma
+       comprada só aparece como móvel 3D na sala da Casa do Fantasma
+       (quem mostra é atualizarCasa, via decoracoesCasa) e fica lá
+       para sempre. Comprar desconta da carteira e salva na hora, como
+       os gadgets — mas NÃO dispara verificação de conquista: a
+       conquista Bem Equipado conta só gadgets. */
+    var DECORACOES=[
+      {id:'planta',   nome:'Planta da Sorte',    preco:20000,  efeito:'Um vaso com uma planta verde no canto da sala — sorte de ladrão.'},
+      {id:'quadro',   nome:'Quadro do Fantasma', preco:50000,  efeito:'Um retrato emoldurado em dourado na parede norte — o Fantasma de cartola.'},
+      {id:'tapete',   nome:'Tapete Persa',       preco:80000,  efeito:'Um tapete vermelho e dourado no chão da sala — o esconderijo fica com cara de casa de verdade.'},
+      {id:'poltrona', nome:'Poltrona de Veludo', preco:120000, efeito:'Uma poltrona de veludo vinho na parede sul — para planejar o próximo roubo sentado.'},
+      {id:'cofre',    nome:'Cofre Dourado',      preco:200000, efeito:'Um cofre dourado no canto da sala — o botim guardado à vista.'}
+    ];
+    function temDecoracao(id){ return save.decoracoes.indexOf(id)>=0; }
+    function decoracaoPorId(id){ for(var i=0;i<DECORACOES.length;i++) if(DECORACOES[i].id===id) return DECORACOES[i]; return null; }
+    /* Compra uma decoração: false se não existe, se já foi comprada ou
+       se a carteira não cobre. Sucesso: desconta, salva imediatamente
+       (mostrarSave chama atualizarCasa, que faz o móvel aparecer na
+       sala na hora), toca o som de joia e confirma no toast. */
+    function comprarDecoracao(id){
+      var dc=decoracaoPorId(id); if(!dc) return false;
+      if(temDecoracao(id)) return false; /* já comprada: impossível comprar duas vezes */
+      if(save.carteira<dc.preco) return false;
+      save.carteira-=dc.preco; save.decoracoes.push(id);
+      salvarSave(); mostrarSave();
+      sfxGem();
+      toast(dc.nome+' comprado! Já está na Casa.',2200);
+      return true;
+    }
     function temGadget(id){ return save.gadgets.indexOf(id)>=0; }
     function gadgetPorId(id){ for(var i=0;i<GADGETS.length;i++) if(GADGETS[i].id===id) return GADGETS[i]; return null; }
     /* Compra um gadget: false se não existe, se já foi comprado ou se a
@@ -3357,7 +3472,8 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
-      {ciclo:67, data:'10/12', titulo:'Menu sem rolagem lateral no celular (item 59)', texto:'O menu inicial não rola mais para o lado no celular: a linha de reputação do Mapa da Noite agora quebra em duas linhas em vez de estourar para fora do card, a barra fixa do topo encolhe em telas estreitas (só a reputação pode encurtar com reticências — a carteira e o nível ficam sempre visíveis) e todos os cards ganharam uma trava contra rolagem horizontal. Nada muda nas regras do jogo.'},
+      {ciclo:68, data:'10/12', titulo:'Decore a Casa do Fantasma — o esconderijo evolui (OPERAÇÃO LENDA, Etapa D)', texto:'A Casa do Fantasma agora é sua de verdade: encoste no novo ponto DECORAR, na parede norte da sala, e gaste o botim em 5 decorações — Planta da Sorte (R$ 20.000), Quadro do Fantasma (R$ 50.000), Tapete Persa (R$ 80.000), Poltrona de Veludo (R$ 120.000) e Cofre Dourado (R$ 200.000). Cada uma comprada aparece na sala na hora e fica lá para sempre — a casa muda conforme o seu progresso. Nada muda no roubo: as decorações são só o seu esconderijo ficando com a sua cara.'},
+      {ciclo:67, data:'10/12', titulo:'Menu sem rolagem lateral no celular (item 59)', texto:'A linha de reputação do Mapa da Noite agora quebra em duas linhas no celular e o card do menu não rola mais para o lado — nada muda nas regras do jogo.'},
       {ciclo:66, data:'10/12', titulo:'A Relojoaria do Tempo — o 10º alvo, na Praça do Relógio (item 57)', texto:'Você disse que a cidade estava pequena — e agora a Praça do Relógio tem um lugar para entrar: a Relojoaria do Tempo, com a porta na praça, na frente do chafariz. Lá dentro está o Relógio Astronômico de R$ 2.400.000 — a maior peça única do jogo — com 5 peças em vitrine (Relógio de Bolso de Rubi, Cronômetro de Ouro, Pulseira de Platina, Ampulheta de Cristal e Caixa de Engrenagens de Ouro). Destrava no Nível 10 de ladrão. O roubo completo vale R$ 3.750.000, o novo maior botim do jogo. O disfarce lá dentro é de Relojoeiro, a 14ª missão é O Relógio Astronômico e o Capítulo 10 acompanha seus objetivos. O catálogo agora tem 60 peças. Para entrar, saia à rua no menu, siga para o leste até a praça e chegue perto da porta.'},
       {ciclo:65, data:'10/12', titulo:'A cidade cresceu — a Praça do Relógio (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o leste até a Praça do Relógio: chafariz no meio, torre do relógio com o mostrador à meia-noite, bancos e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre a praça inteira. Para ver, saia à rua no menu e siga para o leste.'},
       {ciclo:64, data:'10/12', titulo:'O carro de fuga — dirija pela rua (item 56)', texto:'Você pediu mais liberdade — e agora tem um carro: o carro de fuga do Fantasma, preto com faixa dourada, fica estacionado na rua perto da casa, no modo livre. Chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua, com o mesmo joystick da moto: ele é mais pesado, mas corre até 110 km/h. Toque em DESCER DO CARRO para estacionar onde você parar — e desça onde quiser, o carro fica lá esperando. No roubo, a fuga continua sendo a moto. E o trânsito ficou esperto: agora um carro freia atrás do outro na mesma faixa, em vez de atravessar. Para ver, saia à rua no menu.'},
@@ -3966,6 +4082,36 @@
     /* Fechar o provador só esconde o card: o jogador continua dentro da
        casa, vestido com o que provou, sem mostrar o menu. */
     function fecharProvador(){ document.getElementById('provadorCard').style.display='none'; }
+    /* Ciclo 68 — a loja de decorações da Casa do Fantasma, no padrão de
+       mostrarLoja/mostrarProvador: carteira e resumo no topo e uma
+       linha por decoração no estilo .gadget (nome, efeito, preço e o
+       botão COMPRAR / FALTA R$ / ✓ COMPRADO). Comprar re-renderiza o
+       card — e o móvel já apareceu na sala, via mostrarSave. */
+    function mostrarDecoracao(){
+      document.getElementById('decoracaoCarteira').textContent=fmtR$(save.carteira);
+      document.getElementById('decoracaoResumo').textContent='Você tem '+save.decoracoes.length+'/5 decorações.';
+      var lista=document.getElementById('decoracaoLista'); lista.innerHTML='';
+      DECORACOES.forEach(function(dc){
+        var row=document.createElement('div'); row.className='gadget';
+        var info=document.createElement('div'); info.className='g-info';
+        info.innerHTML='<div class="g-name">'+dc.nome+'</div><div class="g-efeito">'+dc.efeito+'</div><div class="g-preco">'+fmtR$(dc.preco)+'</div>';
+        row.appendChild(info);
+        var btn=document.createElement('button'); btn.className='g-buy';
+        if(temDecoracao(dc.id)){ btn.textContent='✓ COMPRADO'; btn.disabled=true; btn.classList.add('owned'); }
+        else if(save.carteira<dc.preco){ btn.textContent='FALTA '+fmtR$(dc.preco-save.carteira); btn.disabled=true; }
+        else{
+          btn.textContent='COMPRAR';
+          btn.addEventListener('click',function(){ if(comprarDecoracao(dc.id)) mostrarDecoracao(); });
+        }
+        row.appendChild(btn);
+        lista.appendChild(row);
+      });
+      mostrarDica('decorar');
+      document.getElementById('decoracaoCard').style.display='flex';
+    }
+    /* Fechar as decorações só esconde o card: o jogador continua dentro
+       da casa, sem mostrar o menu — como no provador. */
+    function fecharDecoracao(){ document.getElementById('decoracaoCard').style.display='none'; }
     /* o visual do disfarce é o do alvo — vendedor: terno vinho, avental branco e gravata; visitante: terno marrom, sem avental nem gravata; guia: terno verde-escuro, sem avental nem gravata; sem o disfarce, volta o terno de gala com cartola, máscara, cachecol e gravata. Ciclo 52: dentro da casa, o disfarce de teste do provador veste o ladrão com o perfil do alvo provado — fora da casa, só P.disguise com o perfil do alvo da noite, como sempre. */
     function aplicarVisualDisfarce(){
       var d=ALVO.disfarce;
@@ -4500,6 +4646,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnCasaQuadro').addEventListener('click',function(){ ac(); mostrarQuadro(); });
     document.getElementById('btnQuadroBack').addEventListener('click',function(){ ac(); fecharQuadro(); });
     document.getElementById('btnProvadorBack').addEventListener('click',function(){ ac(); fecharProvador(); });
+    document.getElementById('btnDecoracaoBack').addEventListener('click',function(){ ac(); fecharDecoracao(); });
     document.getElementById('btnProvadorGala').addEventListener('click',function(){ ac(); tirarDisfarceTeste(); mostrarProvador(); });
     document.getElementById('btnRecado').addEventListener('click',function(){ ac(); mostrarCapitulo(); });
     document.getElementById('btnCapituloBack').addEventListener('click',function(){ ac(); fecharCapitulo(); });
@@ -4525,6 +4672,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get capitulos(){return save.capitulos;}, get capitulosLista(){return CAPITULOS;}, get capitulosTotal(){return capitulosTotal();},
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
+      get decoracoes(){return save.decoracoes;},
       get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
       get suspeita(){ return (TEM2?[G,G2]:[G]).map(function(st){ return {modo:st.mode, suspeita:st.susp, tempo:st.suspT, alvo:{x:st.alX,z:st.alZ}, varredura:st.alScan, marca:st.marca}; }); },
       get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false}; },
@@ -4546,7 +4694,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get portasRua(){return PORTAS_RUA;},
       get aneisPorta(){return Object.keys(aneisPorta).map(function(idAn){ var aAn=aneisPorta[idAn]; return {id:idAn,x:aAn.position.x,y:aAn.position.y,z:aAn.position.z,visivel:aAn.visible,opacidade:aAn.material.opacity,cor:aAn.material.color.getHex()}; });},
       get fachadasPorta(){ if(!grupoPortas)return []; var listaFac=grupoPortas.children.map(function(filhoFac){ return {x:filhoFac.position.x,y:filhoFac.position.y,z:filhoFac.position.z}; }); listaFac.visivel=grupoPortas.visible; listaFac.total=grupoPortas.children.length; return listaFac; },
-      get casaEstado(){ return {trofeus:Object.keys(trofeusGemas).map(function(id){return {id:id,brilha:!!trofeusGemas[id].userData.brilha};}), laterais:Object.keys(trofeusLaterais).map(function(id){return {id:id,brilha:!!trofeusLaterais[id].userData.brilha};}), pinos:Object.keys(pinosCasa).map(function(id){return {id:id,visivel:pinosCasa[id].visible};}), ternos:Object.keys(ternosCasa).map(function(id){return {id:id,visivel:ternosCasa[id].visible};})}; },
+      get casaEstado(){ return {trofeus:Object.keys(trofeusGemas).map(function(id){return {id:id,brilha:!!trofeusGemas[id].userData.brilha};}), laterais:Object.keys(trofeusLaterais).map(function(id){return {id:id,brilha:!!trofeusLaterais[id].userData.brilha};}), pinos:Object.keys(pinosCasa).map(function(id){return {id:id,visivel:pinosCasa[id].visible};}), ternos:Object.keys(ternosCasa).map(function(id){return {id:id,visivel:ternosCasa[id].visible};}), decoracoes:Object.keys(decoracoesCasa).map(function(id){return {id:id,visivel:decoracoesCasa[id].visible};})}; },
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
@@ -4590,7 +4738,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, get sairDisponivel(){return sairDisponivel();}, abandonarRoubo:abandonarRoubo, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
-        temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
+        temGadget:temGadget, comprarGadget:comprarGadget, DECORACOES:DECORACOES, temDecoracao:temDecoracao, comprarDecoracao:comprarDecoracao, decoracaoPorId:decoracaoPorId, mostrarDecoracao:mostrarDecoracao, fecharDecoracao:fecharDecoracao, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
         ativarVisao:ativarVisao, atualizarBotaoVisao:atualizarBotaoVisao,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
@@ -5104,7 +5252,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          parado atrás do card. */
       if(state==='casa'){
         var cardAbertoCasa=false;
-        ['casaCard','catalogoCard','quadroCard','capituloCard','provadorCard'].forEach(function(idC){ var elC=document.getElementById(idC); if(elC&&elC.style.display==='flex') cardAbertoCasa=true; });
+        ['casaCard','catalogoCard','quadroCard','capituloCard','provadorCard','decoracaoCard'].forEach(function(idC){ var elC=document.getElementById(idC); if(elC&&elC.style.display==='flex') cardAbertoCasa=true; });
         var hmx=cardAbertoCasa?0:joyVec.x, hmz=cardAbertoCasa?0:joyVec.y;
         if(!cardAbertoCasa){
           if(keys['w']||keys['arrowup'])hmz-=1; if(keys['s']||keys['arrowdown'])hmz+=1;
