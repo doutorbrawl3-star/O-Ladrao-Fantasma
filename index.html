@@ -125,6 +125,9 @@
       .card{ width:min(430px,94vw); max-height:92vh; overflow:auto; background:linear-gradient(180deg,#12172a,#0a0d18);
         border:1px solid var(--gold); border-radius:10px; padding:22px 20px 18px; text-align:center;
         box-shadow:0 24px 60px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.6); }
+      #menuTopo{ position:sticky; top:-22px; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:8px; margin:-22px -20px 10px; padding:11px 14px; background:#0d1224; border-bottom:1px solid var(--gold-dim); }
+      #menuTopo .topo-item{ font-size:13px; letter-spacing:.08em; color:var(--dim); white-space:nowrap; }
+      #menuTopo .topo-carteira{ color:var(--gold-bright); font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
       .card .rule{ height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px 0; }
       .card h1{ font-family:Georgia,"Times New Roman",serif; font-weight:400; margin:2px 0 0;
         font-size:clamp(26px,7vw,34px); letter-spacing:.06em; color:var(--gold-bright); }
@@ -328,6 +331,7 @@
 
     <div class="card-veil" id="startCard">
       <div class="card">
+        <div id="menuTopo"><span class="topo-item topo-carteira" id="topoCarteira">💰 R$ 0</span><span class="topo-item" id="topoNivel">NÍVEL 1</span><span class="topo-item" id="topoReputacao">DESCONHECIDO</span></div>
         <div class="sub">TESTE JOGÁVEL · 2 MINUTOS</div>
         <h1>O Ladrão Fantasma</h1>
         <div class="rule"></div>
@@ -365,6 +369,7 @@
           <b>Arrombamento</b> — no Cofre da Organização, fique 6 s colado no cofre para abrir; se afastar, o arrombamento para mas o progresso fica.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Brilho</b> — o jogo ficou mais claro: a luz da rua e da loja subiu; atrás do MAIS, o botão BRILHO troca entre NOITE, CLARO e MUITO CLARO, e a escolha fica guardada — vale no roubo, na fuga, no modo livre e na casa.<br />
+          <b>Carteira sempre visível</b> — a barra fixa no topo do menu mostra a carteira, o nível e a reputação o tempo todo, sem precisar descer a lista<br />
           <b>Mapa da Noite</b> — o mapa mostra os lugares da cidade e o que cada um paga; para roubar um lugar, ande até a porta dele na rua — a Casa do Fantasma é onde o botim fica guardado<br />
           <b>Casa do Fantasma</b> — toque na casa no mapa para entrar nela em 3D: ande pela casa, veja os troféus, o quadro de investigação, o guarda-roupa e a mesa de planejamento (que abre o plano do roubo) — e saia pela porta<br />
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O teste não muda o roubo: lá dentro, o disfarce é sempre o do lugar<br />
@@ -2882,6 +2887,9 @@
       var dEl=document.getElementById('svDesafios'); if(dEl)dEl.textContent=(save.desafios||[]).length+'/3';
       var calEl=document.getElementById('svCalor'); if(calEl)calEl.textContent=estrelasCalor();
       var repEl2=document.getElementById('svReputacao'); if(repEl2)repEl2.textContent=reputacaoAtual().nome.toUpperCase();
+      var tc=document.getElementById('topoCarteira'); if(tc)tc.textContent='💰 '+fmtR$(save.carteira);
+      var tn=document.getElementById('topoNivel'); if(tn)tn.textContent='NÍVEL '+nv;
+      var tr=document.getElementById('topoReputacao'); if(tr)tr.textContent=reputacaoAtual().nome.toUpperCase();
       var mapaRep=document.getElementById('mapaReputacaoTxt'); if(mapaRep)mapaRep.textContent=textoReputacao();
       var subEl=document.getElementById('btnSuborno');
       if(subEl)subEl.textContent=save.calor>0?('PAGAR SUBORNO · '+fmtR$(custoSuborno())+' (−1 ★)'):'SEM CALOR — NADA A PAGAR';
@@ -2978,6 +2986,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:57, data:'09/12', titulo:'Menu moderno: a carteira sempre à vista (item 53)', texto:'Você disse que as moedas ficavam escondidas lá embaixo, com rolagem — agora não: o menu ganhou uma barra fixa no topo, sempre visível, com a carteira, o nível de ladrão e a reputação. Role o menu à vontade que a barra fica — e os números dela são os mesmos do painel de progresso.'},
       {ciclo:56, data:'09/12', titulo:'O jogo ficou mais claro — brilho em 3 níveis (item 47)', texto:'Você disse que estava escuro demais para enxergar — e a noite clareou: a luz da rua e da loja subiu, e o salão, as vitrines e a rua ficam mais visíveis no celular, sem perder o clima de noite. E tem mais: atrás do botão MAIS, o novo BRILHO troca entre NOITE (como era antes), CLARO (o padrão novo) e MUITO CLARO — a escolha fica guardada e vale em todo lugar: no roubo, na fuga, no modo livre e na Casa do Fantasma. Se ainda estiver escuro no seu celular, toque no BRILHO até MUITO CLARO.'},
       {ciclo:55, data:'09/12', titulo:'O modo livre virou o jogo — acabou o modo normal (item 52)', texto:'Acabou o modo normal: o botão COMEÇAR O ROUBO saiu do menu — agora a única forma de roubar é sair à rua e entrar pela porta do lugar que você quer roubar, na hora que quiser. O botão principal do menu virou SAIR À RUA, e no fim da noite o botão é sempre VOLTAR À RUA. O Mapa da Noite não escolhe mais o alvo: ele mostra o que cada lugar paga — a escolha é feita andando até a porta. E a entrada do Hotel Majestic (frente ou serviço) agora pode ser escolhida no menu sempre que o hotel estiver desbloqueado.'},
       {ciclo:54, data:'09/12', titulo:'Botão VOLTAR no fim do roubo (item 51)', texto:'No fim de um roubo que começou pelo menu, agora aparece o botão VOLTAR AO MENU — um toque volta ao menu inicial, sem precisar recarregar a página nem jogar de novo na hora. O JOGAR DE NOVO continua lá, para outra noite no mesmo lugar. Quem veio da rua livre continua vendo o VOLTAR À RUA no lugar dele.'},
