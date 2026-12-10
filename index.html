@@ -387,6 +387,7 @@
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
           <b>Decore a Casa</b> — na Casa do Fantasma, encoste no ponto DECORAR e compre decorações com o botim: planta, quadro, tapete, poltrona e cofre aparecem na sala e ficam lá. É o seu esconderijo evoluindo — nada muda no roubo.<br />
           <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
+          <b>Prêmio de nota S</b> — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo. A ficha do alvo no Mapa da Noite mostra se o prêmio já foi pago.<br />
           <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — uma pede nota S no roubo, outra vencer na galeria sem levar nada e sem ser quase visto, e a terceira levar as 5 peças do museu numa só noite.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
@@ -950,6 +951,8 @@
         ]
       }
     };
+    /* Prêmio da primeira nota S por alvo — declarado aqui, antes de qualquer montagem do mapa, porque mostrarAlvos() lê esta constante já no boot. */
+    var PREMIO_NOTA_S={moedas:150000, xp:300};
     var ALVO_KEY='ladraoFantasmaAlvo';
     function xpSalvo(){
       try{ var d=JSON.parse(localStorage.getItem(SAVE_KEY)); return (d&&typeof d.xp==='number'&&isFinite(d.xp))?d.xp:0; }
@@ -975,7 +978,7 @@
         if(a.mapa){ row.style.left=a.mapa.x+'%'; row.style.top=a.mapa.y+'%'; }
         var info=document.createElement('div'); info.className='g-info';
         var capFicha=capituloDe(id);
-        info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div>'+(save.notas[id]?'<div class="g-efeito">Melhor nota: '+save.notas[id]+'</div>':'')+'<div class="g-preco">'+(desbloq?'Entre pela porta na rua':'Nível '+a.nivelMin+' de ladrão')+'</div>';
+        info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div>'+(save.notas[id]?'<div class="g-efeito">Melhor nota: '+save.notas[id]+'</div>':'')+(save.premiosS&&save.premiosS.indexOf(id)>=0?'<div class="g-efeito">★ Prêmio de nota S pago</div>':'<div class="g-efeito">Prêmio de nota S: '+fmtR$(PREMIO_NOTA_S.moedas)+' + '+PREMIO_NOTA_S.xp+' XP</div>')+'<div class="g-preco">'+(desbloq?'Entre pela porta na rua':'Nível '+a.nivelMin+' de ladrão')+'</div>';
         row.appendChild(info);
         var mk=document.createElement('div'); mk.className='mapa-marcador'; mk.textContent=a.sigla||a.nome.charAt(0); row.appendChild(mk);
         lista.appendChild(row);
@@ -3254,7 +3257,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],pistas:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],pistas:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -3406,7 +3409,22 @@
             if(typeof chave==='string'&&(v==='S'||v==='A'||v==='B'||v==='C'))nts[chave]=v;
           });
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,ultimaNoite:un};
+        /* Campo `premiosS` (ciclo 71 — ids dos alvos cujo prêmio de nota S
+           já foi pago): save antigo sem o campo carrega com [], sem perder
+           nada. Como nas pistas/secretas, só strings sem duplicar — e só
+           os ids que existem na tabela ALVOS (ids desconhecidos são
+           descartados). A tabela é declarada mais acima no arquivo; a
+           checagem de existência só vale quando ela já foi carregada. */
+        var prs=[];
+        if(Array.isArray(d.premiosS)){
+          for(var r=0;r<d.premiosS.length;r++){
+            var idPremio=d.premiosS[r];
+            if(typeof idPremio!=='string'||prs.indexOf(idPremio)>=0)continue;
+            if(typeof ALVOS!=='undefined'&&!ALVOS[idPremio])continue;
+            prs.push(idPremio);
+          }
+        }
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -3577,6 +3595,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:71, data:'10/12', titulo:'Prêmio de nota S — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP (OPERAÇÃO LENDA, Etapa E)', texto:'A nota S agora vale prêmio de verdade: a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo — são 10 alvos, até R$ 1.500.000 + 3.000 XP para quem roubar limpo em todos. O prêmio aparece no toast da vitória, no detalhe da nota no bloco Última noite e na ficha do alvo no Mapa da Noite, que mostra se ele já foi pago. O save antigo carrega com a lista de prêmios vazia, sem perder nada — quem já tem nota S num alvo precisa tirar S de novo para receber. Na derrota e no abandono não há prêmio. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: o prêmio só dá um motivo a mais para voltar e tentar o roubo perfeito.'},
       {ciclo:70, data:'10/12', titulo:'Pistas e missões secretas — explore o salão e revele missões escondidas (OPERAÇÃO LENDA, Etapa E)', texto:'Cada lugar esconde uma pista fora do caminho principal: um bilhete amassado na Joalheria Luar, um convite rasgado na Galeria Aurora e uma chave enferrujada no Museu Noctis. Encoste na pista para ler o bilhete — ela revela uma missão secreta no card de Missões, com recompensa em R$ e XP paga uma só vez. Uma delas pede nota S no roubo; outra, vencer na galeria sem levar nada e sem ser quase visto; a terceira, levar as 5 peças do museu numa só noite. Antes de achar a pista, a missão aparece como "???" — procure nos cantos do fundo do salão, longe da patrulha. Nada muda nas regras, no XP ou no botim: as pistas só dão um motivo a mais para explorar cada lugar.'},
       {ciclo:69, data:'10/12', titulo:'Classificação do roubo — nota S, A, B ou C por noite (OPERAÇÃO LENDA, Etapa E)', texto:'Cada roubo vencido agora ganha uma nota, de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A nota aparece no chip ÚLTIMA NOITE, no bloco Última noite do menu e a melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — dá para voltar e tentar melhorar. Nada muda nas regras, no XP ou no botim: a nota só mede o quanto o roubo foi limpo.'},
       {ciclo:68, data:'10/12', titulo:'Decore a Casa do Fantasma — o esconderijo evolui (OPERAÇÃO LENDA, Etapa D)', texto:'A Casa do Fantasma agora é sua de verdade: encoste no novo ponto DECORAR, na parede norte da sala, e gaste o botim em 5 decorações — Planta da Sorte (R$ 20.000), Quadro do Fantasma (R$ 50.000), Tapete Persa (R$ 80.000), Poltrona de Veludo (R$ 120.000) e Cofre Dourado (R$ 200.000). Cada uma comprada aparece na sala na hora e fica lá para sempre — a casa muda conforme o seu progresso. Nada muda no roubo: as decorações são só o seu esconderijo ficando com a sua cara.'},
@@ -4639,6 +4658,19 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(va===0&&vb===0)return null;
       return va>=vb?a:b;
     }
+    /* Ciclo 71 — OPERAÇÃO LENDA, Etapa E, fatia 3: prêmio de nota S.
+       A PRIMEIRA nota S em cada alvo paga PREMIO_NOTA_S (moedas + XP),
+       uma só vez por alvo. Função pura: devolve o prêmio quando a nota
+       é 'S' e o alvo ainda não está na lista de prêmios pagos; devolve
+       null em qualquer outro caso (nota diferente, id inválido ou
+       prêmio já pago). Lista que não é array vale como lista vazia. */
+    function premioNotaS(alvoId, nota, premios){
+      if(typeof alvoId!=='string'||!alvoId)return null;
+      if(nota!=='S')return null;
+      var lista=Array.isArray(premios)?premios:[];
+      if(lista.indexOf(alvoId)>=0)return null;
+      return {moedas:PREMIO_NOTA_S.moedas, xp:PREMIO_NOTA_S.xp};
+    }
     var ultimoFim=null;
     function endGame(win,reason){
       detection=0; spotLatch=false; /* a barra de detecção não fica acesa na rua */
@@ -4721,6 +4753,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var notaAntes=save.notas[ALVO.id]||null;
         var novaMelhor=!notaAntes||(notaMelhor(notaNoite.nota,notaAntes)===notaNoite.nota&&notaNoite.nota!==notaAntes);
         if(novaMelhor)save.notas[ALVO.id]=notaNoite.nota;
+        /* Ciclo 71 — Etapa E, fatia 3: a primeira nota S neste alvo paga
+           o prêmio (moedas + XP) uma só vez; entra na carteira e no XP
+           da noite antes do salvarSave(), então o detalhe da Última
+           noite já mostra o XP com o prêmio. */
+        var premioS=premioNotaS(ALVO.id, notaNoite.nota, save.premiosS);
+        if(premioS){ save.premiosS.push(ALVO.id); save.carteira+=premioS.moedas; save.xp+=premioS.xp; xpGanho+=premioS.xp; }
         salvarSave(); mostrarSave();
         var nivelDepois=nivelDe(save.xp);
         detalhe.save='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
@@ -4735,14 +4773,15 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var recompensasSecretas=verificarSecretas({joias:joiasDaNoite, spots:spots, tempo:elapsed, alvo:ALVO.id, nota:notaNoite.nota});
         var recompensasTodas=recompensasMissao.concat(recompensasConquista).concat(recompensasSecretas);
         detalhe.recompensas=htmlRecompensas(recompensasTodas);
-        ultimoFim={vitoria:true, estilo:rank, loot:lootTotal, xp:xpGanho, tempo:elapsed, spots:spots, nota:notaNoite.nota, notaPontos:notaNoite.pontos, notaPartes:notaNoite.partes};
+        ultimoFim={vitoria:true, estilo:rank, loot:lootTotal, xp:xpGanho, tempo:elapsed, spots:spots, nota:notaNoite.nota, notaPontos:notaNoite.pontos, notaPartes:notaNoite.partes, premioS:premioS?{moedas:premioS.moedas,xp:premioS.xp}:null};
         if(desafioId!=='nenhum'){
           if(desafioCumprido) detalhe.desafio=desafioPrimeiraVez?('★ Desafio cumprido: '+desafio.nome+' — +'+desafio.xp+' XP'):('★ Desafio cumprido de novo: '+desafio.nome+' — o bônus de XP só vale na primeira vez.');
           else detalhe.desafio='Desafio '+desafio.nome+' não cumprido — sem bônus desta vez.';
         }
-        detalhe.nota='NOTA '+notaNoite.nota+' — '+notaNoite.pontos+' pts · Discrição '+notaNoite.partes.discricao+' · Tempo '+notaNoite.partes.tempo+' · Laterais '+notaNoite.partes.laterais+' · Desafio '+notaNoite.partes.desafio+(novaMelhor?' · ★ NOVA MELHOR NOTA neste alvo!':(notaAntes?' · Melhor neste alvo: '+notaAntes:''));
+        detalhe.nota='NOTA '+notaNoite.nota+' — '+notaNoite.pontos+' pts · Discrição '+notaNoite.partes.discricao+' · Tempo '+notaNoite.partes.tempo+' · Laterais '+notaNoite.partes.laterais+' · Desafio '+notaNoite.partes.desafio+(novaMelhor?' · ★ NOVA MELHOR NOTA neste alvo!':(notaAntes?' · Melhor neste alvo: '+notaAntes:''))+(premioS?' · ★ PRÊMIO DE NOTA S: +'+fmtR$(premioS.moedas)+' · +'+premioS.xp+' XP':'');
         resumo='FUGA COMPLETA · '+notaNoite.nota+' · '+rank+' · '+ALVO.alvo.nome+' · '+fmtR$(lootTotal);
         toastTxt='Fuga completa! '+rank+' · '+ALVO.alvo.nome+' · Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP'+' · Nota '+notaNoite.nota+' ('+notaNoite.pontos+' pts)';
+        if(premioS) toastTxt+=' · ★ Prêmio de nota S: +'+fmtR$(premioS.moedas)+' · +'+premioS.xp+' XP';
         if(nivelDepois>nivelAntes) toastTxt+=' · NOVO NÍVEL! Nível '+nivelDepois;
         recompensasTodas.forEach(function(f){ toastTxt+=' · '+(f.tipo==='missao'?'✓ Missão completa: ':f.tipo==='secreta'?'🔍 Missão secreta: ':'★ Conquista: ')+f.nome; });
         if(desafioId!=='nenhum'&&desafioCumprido) toastTxt+=' · ★ Desafio cumprido: '+desafio.nome;
@@ -4888,6 +4927,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get gadgets(){return save.gadgets;},
       get decoracoes(){return save.decoracoes;},
       get notas(){return save.notas;},
+      get premiosS(){return save.premiosS;},
       get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
       get suspeita(){ return (TEM2?[G,G2]:[G]).map(function(st){ return {modo:st.mode, suspeita:st.susp, tempo:st.suspT, alvo:{x:st.alX,z:st.alZ}, varredura:st.alScan, marca:st.marca}; }); },
       get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false}; },
@@ -4955,7 +4995,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get mara(){ return {confia:(save.roubos||0)>=5, janela:janelaMara(), chip:chipMara?chipMara.classList.contains('on'):false, terno:mara?mara.suitMat.color.getHex():null, x:mara?mara.group.position.x:null, z:mara?mara.group.position.z:null, visivel:mara?mara.group.visible:null, rot:mara?mara.group.rotation.y:null, intel:intelMara()}; },
       get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, get sairDisponivel(){return sairDisponivel();}, abandonarRoubo:abandonarRoubo, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
-        carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave, notaRoubo:notaRoubo, notaMelhor:notaMelhor,
+        carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave, notaRoubo:notaRoubo, notaMelhor:notaMelhor, premioNotaS:premioNotaS,
         temGadget:temGadget, comprarGadget:comprarGadget, DECORACOES:DECORACOES, temDecoracao:temDecoracao, comprarDecoracao:comprarDecoracao, decoracaoPorId:decoracaoPorId, mostrarDecoracao:mostrarDecoracao, fecharDecoracao:fecharDecoracao, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
         ativarVisao:ativarVisao, atualizarBotaoVisao:atualizarBotaoVisao,
