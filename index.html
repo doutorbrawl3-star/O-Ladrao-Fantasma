@@ -248,6 +248,7 @@
       #quadroCard{ display:none; }
       #provadorCard{ display:none; }
       #decoracaoCard{ display:none; }
+      #oficinaCard{ display:none; }
       .provador-cor{ flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--gold-bright); }
       .gadget.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       #capituloCard{ display:none; }
@@ -406,6 +407,7 @@
           <b>Prateleira de Troféus</b> — na Casa do Fantasma, ela mostra as 60 peças do jogo (10 principais + 50 laterais): cada gema acende na cor da peça quando ela é roubada<br />
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
           <b>Decore a Casa</b> — na Casa do Fantasma, encoste no ponto DECORAR e compre decorações com o botim: planta, quadro, tapete, poltrona e cofre aparecem na sala e ficam lá. É o seu esconderijo evoluindo — nada muda no roubo.<br />
+          <b>Oficina</b> — na Casa do Fantasma, melhore os gadgets que você já comprou — Isca Reforçada, Visão Longa e Scanner Vivo.<br />
           <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
           <b>Prêmio de nota S</b> — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo. A ficha do alvo no Mapa da Noite mostra se o prêmio já foi pago.<br />
           <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — uma pede nota S no roubo, outra vencer na galeria sem levar nada e sem ser quase visto, e a terceira levar as 5 peças do museu numa só noite.<br />
@@ -557,6 +559,7 @@
     <div class="card-veil" id="provadorCard"><div class="card"><div class="sub">GUARDA-ROUPA · PROVE ANTES DE SAIR</div><h2>Provador de Disfarces</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Toque num disfarce para vestir. O ladrão na sala muda de roupa na hora — feche e olhe para ele. O que você veste aqui sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.</p><div id="provadorLista"></div><div class="save-head" style="margin-top:14px">COMO ELE ENGANA</div><div id="provadorDetalhe"></div><button class="big-btn ghost" id="btnProvadorGala">TERNO DE GALA</button><button class="big-btn ghost" id="btnProvadorBack">VOLTAR</button></div></div>
 
     <div class="card-veil" id="decoracaoCard"><div class="card"><div class="sub">CASA DO FANTASMA · DECORAÇÕES</div><h2>Decore a Casa</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Gaste o botim para deixar o esconderijo com a sua cara: cada decoração comprada aparece na sala na hora — e fica lá para sempre.</p><div class="save-row save-main"><span>Carteira</span><b id="decoracaoCarteira">R$ 0</b></div><div class="save-row"><span>Na sala</span><b id="decoracaoResumo">Você tem 0/5 decorações.</b></div><div id="decoracaoLista"></div><button class="big-btn ghost" id="btnDecoracaoBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="oficinaCard"><div class="card"><div class="sub">CASA DO FANTASMA · OFICINA</div><h2>Oficina de Gadgets</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Melhore os gadgets que você já comprou: cada melhoria vale uma só vez e já vale no próximo roubo. Sem o gadget, não dá para melhorar.</p><div class="save-row save-main"><span>Carteira</span><b id="oficinaCarteira">R$ 0</b></div><div class="save-row"><span>Na bancada</span><b id="oficinaResumo">Você tem 0/3 melhorias.</b></div><div id="oficinaLista"></div><button class="big-btn ghost" id="btnOficinaBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -2845,6 +2848,20 @@
       var discoDec=cyl(0.1,0.1,0.05, ouroDec, 0.51,0.55,0, gCofre, 16); discoDec.rotation.z=Math.PI/2;
       decoracoesCasa.cofre=gCofre;
     })();
+    /* Ciclo 79 — OPERAÇÃO LENDA, Etapa D: a bancada da Oficina na
+       parede leste em (39.0, 0): tampo de madeira escura sobre duas
+       pernas, 2 caixinhas de ferramentas e 1 cilindro pequeno dourado
+       em cima — primitivas com cores, no padrão dos móveis da casa,
+       sem luz nova e sem textura nova. Encostar nela abre a Oficina
+       de Gadgets (mostrarOficina), onde as melhorias são compradas. */
+    (function(){
+      box(0.8,0.08,1.8,casaMadeiraMat,39.15,0.86,0,scene,false);
+      box(0.7,0.82,0.1,casaMadeiraMat,39.15,0.41,-0.8,scene,false);
+      box(0.7,0.82,0.1,casaMadeiraMat,39.15,0.41,0.8,scene,false);
+      box(0.34,0.2,0.3,std(0x6e1423,0.8,0.1),39.15,1.0,-0.5,scene,false);
+      box(0.3,0.16,0.26,std(0x23232e,0.6,0.3),39.15,0.98,0.42,scene,false);
+      cyl(0.055,0.055,0.24,brassMat,39.15,1.02,0.02,scene,12);
+    })();
     /* Ciclo 51 — item 48, fatia 2: a Mara, a Olheira, vira pessoa na
        Casa do Fantasma. Terno roxo, detalhe lilás e cabelo escuro, ao
        lado da Mesa de Planejamento (35.3, 1.5), olhando para a mesa.
@@ -2853,7 +2870,7 @@
     var mara=humanoid({suit:0x4a2a6e,pants:0x241a30,accent:0xb18cff,hair:0x2a1a2e});
     mara.group.position.set(35.3,0,1.5);
     mara.group.rotation.y=-Math.PI/2;
-    /* Os 7 pontos de interação da casa (raio 1.9) e os móveis que
+    /* Os 8 pontos de interação da casa (raio 1.9) e os móveis que
        bloqueiam a passagem (guarda-roupa, mesa e luminária). */
     var CASA_PONTOS=[
       {id:'trofeus', x:31.7, z:-4.2, rotulo:'TROFÉUS', sub:'o que você já roubou'},
@@ -2862,7 +2879,8 @@
       {id:'roupa', x:29.2, z:0, rotulo:'GUARDA-ROUPA', sub:'prove os disfarces'},
       {id:'mesa', x:33, z:1.5, rotulo:'PLANO DO ROUBO', sub:'o alvo da noite'},
       {id:'mara', x:35.3, z:1.5, rotulo:'MARA, A OLHEIRA', sub:'planejar o roubo'},
-      {id:'porta', x:37.5, z:4.2, rotulo:'SAÍDA', sub:'voltar ao menu'}
+      {id:'porta', x:37.5, z:4.2, rotulo:'SAÍDA', sub:'voltar ao menu'},
+      {id:'oficina', x:38.6, z:0, rotulo:'OFICINA', sub:'melhore os seus gadgets'}
     ];
     var CASA_OBS=[
       {minX:28.45,maxX:29.95,minZ:-1.65,maxZ:1.65},   /* guarda-roupa */
@@ -2870,19 +2888,20 @@
       {minX:38.58,maxX:39.22,minZ:-4.22,maxZ:-3.58},  /* luminária */
       {minX:30.2,maxX:31.8,minZ:3.6,maxZ:4.4},        /* poltrona de veludo (decoração, ciclo 68) */
       {minX:38.58,maxX:39.22,minZ:3.58,maxZ:4.22},    /* planta da sorte (decoração, ciclo 68) — o retângulo da luminária espelhado no canto sul */
-      {minX:28.45,maxX:29.3,minZ:-3.9,maxZ:-3.1}      /* cofre dourado (decoração, ciclo 68), encostado na parede oeste */
+      {minX:28.45,maxX:29.3,minZ:-3.9,maxZ:-3.1},     /* cofre dourado (decoração, ciclo 68), encostado na parede oeste */
+      {minX:38.7,maxX:39.6,minZ:-0.9,maxZ:0.9}       /* bancada da Oficina (ciclo 79), encostada na parede leste */
     ];
     /* Colisão da casa: o ladrão não sai do retângulo interno e não
        atravessa os móveis. Separada do collide() da loja de propósito —
        o roubo não muda em nada. */
     function collideCasa(x,z,r){
-      if(x<CASA_X0+r)x=CASA_X0+r; if(x>CASA_X1-r)x=CASA_X1-r;
-      if(z<CASA_Z0+r)z=CASA_Z0+r; if(z>CASA_Z1-r)z=CASA_Z1-r;
       for(var i=0;i<CASA_OBS.length;i++){ var o=CASA_OBS[i];
         var nx=Math.max(o.minX,Math.min(x,o.maxX)), nz=Math.max(o.minZ,Math.min(z,o.maxZ));
         var dx=x-nx, dz=z-nz, d2=dx*dx+dz*dz;
         if(d2<r*r){ if(d2<0.0001){ x=o.maxX+r; } else { var d=Math.sqrt(d2); x=nx+dx/d*r; z=nz+dz/d*r; } }
       }
+      if(x<CASA_X0+r)x=CASA_X0+r; if(x>CASA_X1-r)x=CASA_X1-r;
+      if(z<CASA_Z0+r)z=CASA_Z0+r; if(z>CASA_Z1-r)z=CASA_Z1-r;
       return {x:x,z:z};
     }
     function casaPontoPerto(){
@@ -2999,6 +3018,7 @@
       }
       else if(p.id==='mesa'){ mostrarCasa(); }
       else if(p.id==='decorar'){ mostrarDecoracao(); } /* ciclo 68: o ponto DECORAR abre a loja de decorações da casa */
+      else if(p.id==='oficina'){ mostrarOficina(); } /* ciclo 79: o ponto OFICINA abre a bancada de melhorias de gadgets */
       else if(p.id==='mara'){ mostrarCasa(); } /* ciclo 51: a Mara abre o mesmo Plano do Roubo da mesa */
       else if(p.id==='porta'){ sairCasa(); }
     }
@@ -3290,14 +3310,43 @@
     }
     criarRotaScanner(WAYPOINTS,0xd4af37,0.05);
     if(TEM2) criarRotaScanner(WAYPOINTS2,0xe07b39,0.08);
+    /* Scanner Vivo (ciclo 79 — melhoria da Oficina): dois octaedros
+       pequenos, um na cor de cada guarda, criados uma vez no boot
+       junto das rotas e começando invisíveis. Com a melhoria comprada
+       e as rotas visíveis, cada um fica no waypoint mais próximo do
+       seu guarda, a 0,12 de altura, pulsando — você vê o timing da
+       ronda, não só o caminho. Sem a melhoria, ou com as rotas
+       escondidas, os dois ficam invisíveis. Nenhuma luz nova, nenhum
+       mesh novo por frame. */
+    var scannerVivo1=new THREE.Mesh(new THREE.OctahedronGeometry(0.16),std(0xd4af37,0.3,0.4,0xd4af37,0.7));
+    scannerVivo1.position.set(0,0.12,0); scannerVivo1.visible=false; scene.add(scannerVivo1);
+    var scannerVivo2=new THREE.Mesh(new THREE.OctahedronGeometry(0.16),std(0xe07b39,0.3,0.4,0xe07b39,0.7));
+    scannerVivo2.position.set(0,0.12,0); scannerVivo2.visible=false; scene.add(scannerVivo2);
     /* Visibilidade do Scanner: as rotas só aparecem com o gadget comprado e
        enquanto o segurança está em patrulha — roubo furtivo (sneak), modo
        livre (livre) e a abertura (intro). Escondidas no alarme, na moto, na
        casa e nas telas de fim. */
-    function atualizarScanner(){
+    function atualizarScanner(dt,t){
       var mostrar=temGadget('scanner')&&(state==='sneak'||state==='livre'||state==='intro');
       for(var i=0;i<scannerLinhas.length;i++) scannerLinhas[i].visible=mostrar;
       for(var j=0;j<scannerPontos.length;j++) scannerPontos[j].visible=mostrar;
+      /* Ciclo 79 — Scanner Vivo: com a melhoria e as rotas visíveis, o
+         marcador de cada guarda senta no waypoint mais próximo dele e
+         pulsa (escala 1+0,3·sen(t·6)); fora disso, os dois somem. */
+      var vivo=mostrar&&temMelhoria('scannerVivo');
+      if(vivo){
+        var pulsoVivo=1+0.3*Math.sin(t*6);
+        var wpV1=WAYPOINTS[waypointMaisProximoDe(G,WAYPOINTS)];
+        if(wpV1){ scannerVivo1.position.set(wpV1[0],0.12,wpV1[1]); scannerVivo1.scale.set(pulsoVivo,pulsoVivo,pulsoVivo); scannerVivo1.visible=true; }
+        else scannerVivo1.visible=false;
+        if(TEM2){
+          var wpV2=WAYPOINTS2[waypointMaisProximoDe(G2,WAYPOINTS2)];
+          if(wpV2){ scannerVivo2.position.set(wpV2[0],0.12,wpV2[1]); scannerVivo2.scale.set(pulsoVivo,pulsoVivo,pulsoVivo); scannerVivo2.visible=true; }
+          else scannerVivo2.visible=false;
+        } else scannerVivo2.visible=false;
+      } else {
+        scannerVivo1.visible=false; scannerVivo2.visible=false;
+      }
     }
     var detection=0, spots=0, spotLatch=false, elapsed=0, lootTotal=0, lootItems=[], hasNecklace=false, alarmGrace=0, chaseTime=0;
     /* Ciclo 39 — arrombamento do Cofre da Organização: progresso de 0 a 1
@@ -3351,6 +3400,7 @@
       mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.',
       provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui sai com você para a rua — no roubo, o disfarce é sempre o do lugar.',
       decorar:'A Casa do Fantasma é sua: compre decorações com o botim e elas aparecem na sala — o esconderijo fica com a sua cara.',
+      oficina:'A Oficina! Aqui você melhora os gadgets que já comprou — mais iscas por noite, visão mais longa e o scanner mostrando onde o segurança está agora. Cada melhoria é comprada uma só vez.',
       roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.',
       transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.',
       carro:'Seu carro de fuga! Preto, com faixa dourada, estacionado perto da casa. Toque em ENTRAR NO CARRO para dirigir pela rua — ele é mais pesado que a moto, mas corre até 110 km/h.',
@@ -3586,7 +3636,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],melhorias:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -3649,6 +3699,24 @@
             if(typeof idDec!=='string'||decs.indexOf(idDec)>=0)continue;
             if(typeof DECORACOES!=='undefined'&&!decoracaoPorId(idDec))continue;
             decs.push(idDec);
+          }
+        }
+        /* Campo `melhorias` (ciclo 79 — ids das melhorias de gadget da
+           Oficina compradas): save antigo sem o campo carrega com a
+           lista vazia, sem perder nada. Como nas decorações, só strings
+           sem duplicar e só os ids que existem na tabela MELHORIAS
+           (ids desconhecidos são descartados). A tabela é declarada
+           mais abaixo no arquivo, depois do boot do save: no boot ela
+           ainda não existe, então a checagem de existência só vale
+           quando a tabela já foi carregada — o mesmo cuidado do
+           ciclo 68 com DECORACOES. */
+        var mels=[];
+        if(Array.isArray(d.melhorias)){
+          for(var q2=0;q2<d.melhorias.length;q2++){
+            var idMel=d.melhorias[q2];
+            if(typeof idMel!=='string'||mels.indexOf(idMel)>=0)continue;
+            if(typeof MELHORIAS!=='undefined'&&!melhoriaPorId(idMel))continue;
+            mels.push(idMel);
           }
         }
         /* Campos `missoes` e `conquistas` (ids já feitos): save antigo sem
@@ -3769,7 +3837,7 @@
             brfs.push(idBrief);
           }
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,melhorias:mels,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -3840,6 +3908,21 @@
       {id:'moto',        nome:'Moto Turbinada',   preco:150000, efeito:'Na fuga, você corre mais rápido e o segurança persegue mais devagar.'},
       {id:'visao', nome:'Visão de Fantasma', preco:160000, efeito:'Toque no OLHO (ou na tecla V) para enxergar os seguranças e o botim através das paredes por 6 s — depois, 12 s de recarga.'}
     ];
+    /* ================= MELHORIAS DE GADGETS (ciclo 79) =================
+       OPERAÇÃO LENDA, Etapa D: a Oficina da Casa do Fantasma. Três
+       melhorias compráveis com o botim, no mesmo padrão da tabela
+       GADGETS — mas cada uma exige o gadget-base já comprado (campo
+       gadget) e só reforça a regra que ele já criou: mais iscas por
+       noite, visão mais longa e o scanner mostrando onde o segurança
+       está agora. Comprar desconta da carteira e salva na hora, como
+       os gadgets — mas NÃO dispara verificação de conquista: a
+       conquista Bem Equipado conta só gadgets, como nas decorações. */
+    var MELHORIAS=[
+      {id:'iscaMais', gadget:'isca', nome:'Isca Reforçada', preco:80000, efeito:'Mais 2 iscas por noite: 5 em vez de 3. A moeda tilinta do mesmo jeito — só tem mais dela.'},
+      {id:'visaoLonga', gadget:'visao', nome:'Visão Longa', preco:100000, efeito:'A Visão de Fantasma dura 9 s em vez de 6 s e recarrega em 9 s em vez de 12 s.'},
+      {id:'scannerVivo', gadget:'scanner', nome:'Scanner Vivo', preco:90000, efeito:'O ponto do waypoint onde cada segurança está agora pulsa no chão — você vê o timing da ronda, não só o caminho.'}
+    ];
+    function melhoriaPorId(id){ for(var i=0;i<MELHORIAS.length;i++) if(MELHORIAS[i].id===id) return MELHORIAS[i]; return null; }
     /* ================= DECORAÇÕES DA CASA (ciclo 68) =================
        OPERAÇÃO LENDA, Etapa D, fatia 2: o esconderijo evolui. Cinco
        decorações compráveis com o botim, no mesmo padrão da tabela
@@ -3872,6 +3955,32 @@
       toast(dc.nome+' comprado! Já está na Casa.',2200);
       return true;
     }
+    function temMelhoria(id){ return save.melhorias.indexOf(id)>=0; }
+    /* Compra uma melhoria da Oficina: false se não existe, se já foi
+       comprada, se o gadget-base ainda não foi comprado ou se a
+       carteira não cobre. Sucesso: desconta, salva imediatamente, toca
+       o som de joia e confirma no toast. Como nas decorações, NÃO
+       dispara verificação de conquista — a Bem Equipado conta só
+       gadgets. */
+    function comprarMelhoria(id){
+      var ml=melhoriaPorId(id); if(!ml) return false;
+      if(temMelhoria(id)) return false; /* já melhorado: impossível melhorar duas vezes */
+      if(!temGadget(ml.gadget)) return false; /* sem o gadget-base, não dá para melhorar */
+      if(save.carteira<ml.preco) return false;
+      save.carteira-=ml.preco; save.melhorias.push(id);
+      salvarSave(); mostrarSave();
+      sfxGem();
+      toast(ml.nome+' melhorado! Já vale no próximo roubo.',2200);
+      return true;
+    }
+    /* Regras de efeito das melhorias: a Isca Reforçada sobe o teto de
+       iscas da noite de 3 para 5; a Visão Longa estica a duração da
+       Visão de Fantasma de 6 s para 9 s e corta a recarga de 12 s
+       para 9 s. As constantes VISAO_DURACAO/VISAO_RECARGA continuam
+       sendo a base de quem não melhorou. */
+    function maxIscas(){ return temMelhoria('iscaMais') ? 5 : 3; }
+    function duracaoVisao(){ return temMelhoria('visaoLonga') ? 9 : VISAO_DURACAO; }
+    function recargaVisao(){ return temMelhoria('visaoLonga') ? 9 : VISAO_RECARGA; }
     function temGadget(id){ return save.gadgets.indexOf(id)>=0; }
     function gadgetPorId(id){ for(var i=0;i<GADGETS.length;i++) if(GADGETS[i].id===id) return GADGETS[i]; return null; }
     /* Compra um gadget: false se não existe, se já foi comprado ou se a
@@ -3940,6 +4049,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:79, data:'10/12', titulo:'Oficina de Gadgets — melhore a Isca, a Visão e o Scanner (OPERAÇÃO LENDA, Etapa D)', texto:'A Casa do Fantasma ganhou uma Oficina: na bancada da parede leste você melhora os gadgets que já comprou — a Isca Reforçada dá 5 iscas por noite em vez de 3, a Visão Longa dura 9 s e recarrega em 9 s, e o Scanner Vivo faz o ponto do waypoint onde o segurança está agora pulsar no chão. Cada melhoria custa botim e vale uma só vez — e só aparece para quem já tem o gadget.'},
       {ciclo:78, data:'10/12', titulo:'A cidade cresceu para o leste — o Mercado Noturno (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o leste até o Mercado Noturno: três barracas de feira com toldo listrado, caixas, banco e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o mercado inteiro. Para ver, saia à rua no menu e siga para o leste, passando da Praça do Relógio.'},
       {ciclo:77, data:'10/12', titulo:'Efeito ao saquear — cada joia agora explode em faíscas (OPERAÇÃO LENDA, Etapa F)', texto:'Pegar uma joia agora tem brilho de verdade: no instante do saque, uma explosão de faíscas douradas — na cor da peça — irrompe no lugar da vitrine e some em menos de um segundo, e o número do botim no HUD pisca dourado junto. O alvo principal faz o mesmo no instante em que o alarme dispara, em câmera lenta. É só efeito visual: nenhuma regra, valor, XP ou botim mudou — é a quinta fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:76, data:'10/12', titulo:'Câmera lenta no alarme — o momento do roubo em destaque (OPERAÇÃO LENDA, Etapa F)', texto:'Quando o alarme dispara, o tempo desacelera por um instante: tudo fica em câmera lenta por 1,2 segundo, com uma vinheta vermelha na borda da tela — o momento do roubo ganha o peso de cinema que faltava, junto com o pulso grave da trilha. Nada muda nas regras, nos valores, no XP ou no botim: a fuga continua do mesmo jeito, só o instante do alarme ficou mais dramático. É a quarta fatia da Etapa F da OPERAÇÃO LENDA.'},
@@ -4662,6 +4772,37 @@
     /* Fechar as decorações só esconde o card: o jogador continua dentro
        da casa, sem mostrar o menu — como no provador. */
     function fecharDecoracao(){ document.getElementById('decoracaoCard').style.display='none'; }
+    /* Ciclo 79 — a Oficina de Gadgets da Casa do Fantasma, no padrão de
+       mostrarDecoracao: carteira e resumo no topo e uma linha por
+       melhoria no estilo .gadget (nome, efeito, preço e o botão
+       MELHORAR / FALTA R$ / PRECISA DO GADGET / ✓ MELHORADO). Melhorar
+       re-renderiza o card — e a melhoria já vale no próximo roubo. */
+    function mostrarOficina(){
+      document.getElementById('oficinaCarteira').textContent=fmtR$(save.carteira);
+      document.getElementById('oficinaResumo').textContent='Você tem '+save.melhorias.length+'/3 melhorias.';
+      var lista=document.getElementById('oficinaLista'); lista.innerHTML='';
+      MELHORIAS.forEach(function(ml){
+        var row=document.createElement('div'); row.className='gadget';
+        var info=document.createElement('div'); info.className='g-info';
+        info.innerHTML='<div class="g-name">'+ml.nome+'</div><div class="g-efeito">'+ml.efeito+'</div><div class="g-preco">'+fmtR$(ml.preco)+'</div>';
+        row.appendChild(info);
+        var btn=document.createElement('button'); btn.className='g-buy';
+        if(temMelhoria(ml.id)){ btn.textContent='✓ MELHORADO'; btn.disabled=true; btn.classList.add('owned'); }
+        else if(!temGadget(ml.gadget)){ btn.textContent='PRECISA DO GADGET'; btn.disabled=true; btn.classList.add('locked'); }
+        else if(save.carteira<ml.preco){ btn.textContent='FALTA '+fmtR$(ml.preco-save.carteira); btn.disabled=true; }
+        else{
+          btn.textContent='MELHORAR';
+          btn.addEventListener('click',function(){ if(comprarMelhoria(ml.id)) mostrarOficina(); });
+        }
+        row.appendChild(btn);
+        lista.appendChild(row);
+      });
+      mostrarDica('oficina');
+      document.getElementById('oficinaCard').style.display='flex';
+    }
+    /* Fechar a Oficina só esconde o card: o jogador continua dentro da
+       casa, sem mostrar o menu — como nas decorações. */
+    function fecharOficina(){ document.getElementById('oficinaCard').style.display='none'; }
     /* o visual do disfarce é o do alvo — vendedor: terno vinho, avental branco e gravata; visitante: terno marrom, sem avental nem gravata; guia: terno verde-escuro, sem avental nem gravata; sem o disfarce, volta o terno de gala com cartola, máscara, cachecol e gravata. Ciclo 52: dentro da casa, o disfarce de teste do provador veste o ladrão com o perfil do alvo provado — fora da casa, só P.disguise com o perfil do alvo da noite, como sempre. */
     function aplicarVisualDisfarce(){
       var d=ALVO.disfarce;
@@ -4848,7 +4989,7 @@ function barulho(x,z){
 function jogarIsca(){
   if(state!=='sneak') return false;
   if(!temGadget('isca')) return false;
-  if(iscasRestantes<=0){ toast('Sem iscas nesta noite — só 3 por noite.',2200); return false; }
+  if(iscasRestantes<=0){ toast('Sem iscas nesta noite — só '+maxIscas()+' por noite.',2200); return false; }
   iscasRestantes--;
   var tx=P.x+Math.sin(P.rot)*3, tz=P.z+Math.cos(P.rot)*3;
   var res=collide(tx,tz,0.2,P.z);
@@ -4891,7 +5032,7 @@ function ativarVisao(){
   if(!temGadget('visao'))return false;
   if(visaoT>0)return false;
   if(visaoCd>0){ toast('A visão ainda está recarregando — espere '+Math.ceil(visaoCd)+' s.',1800); return false; }
-  visaoT=VISAO_DURACAO;
+  visaoT=duracaoVisao();
   mostrarDica('visao');
   atualizarBotaoVisao();
   return true;
@@ -5177,7 +5318,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(cofreDisco)cofreDisco.rotation.z=0;
       if(cofreWrap)cofreWrap.classList.remove('show');
       reachT=0; flinchT=0; snapT=0; /* ciclo 14: zera os temporizadores de animação */
-      iscasRestantes=3; iscaT=0; iscaMoeda.visible=false; iscaAnel.visible=false; atualizarBotaoIsca(); /* ciclo 44: noite nova, 3 iscas de volta e moeda escondida */
+      iscasRestantes=maxIscas(); iscaT=0; iscaMoeda.visible=false; iscaAnel.visible=false; atualizarBotaoIsca(); /* ciclo 44: noite nova, iscas de volta e moeda escondida — ciclo 79: o teto é maxIscas(), 5 com a Isca Reforçada */
       visaoT=0; visaoCd=0; esconderMarcadoresVisao(); atualizarBotaoVisao(); /* ciclo 45: noite nova, visão zerada e marcadores escondidos */
       desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
@@ -5261,6 +5402,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnQuadroBack').addEventListener('click',function(){ ac(); fecharQuadro(); });
     document.getElementById('btnProvadorBack').addEventListener('click',function(){ ac(); fecharProvador(); });
     document.getElementById('btnDecoracaoBack').addEventListener('click',function(){ ac(); fecharDecoracao(); });
+    document.getElementById('btnOficinaBack').addEventListener('click',function(){ ac(); fecharOficina(); });
     document.getElementById('btnProvadorGala').addEventListener('click',function(){ ac(); tirarDisfarceTeste(); mostrarProvador(); });
     document.getElementById('btnRecado').addEventListener('click',function(){ ac(); mostrarCapitulo(); });
     document.getElementById('btnCapituloBack').addEventListener('click',function(){ ac(); fecharCapitulo(); });
@@ -5296,11 +5438,12 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
       get decoracoes(){return save.decoracoes;},
+      get melhorias(){return save.melhorias;},
       get notas(){return save.notas;},
       get premiosS(){return save.premiosS;},
       get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
       get suspeita(){ return (TEM2?[G,G2]:[G]).map(function(st){ return {modo:st.mode, suspeita:st.susp, tempo:st.suspT, alvo:{x:st.alX,z:st.alZ}, varredura:st.alScan, marca:st.marca}; }); },
-      get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false}; },
+      get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false, vivo:{ativo:temMelhoria('scannerVivo'), guarda1:{x:scannerVivo1.position.x, z:scannerVivo1.position.z, visivel:scannerVivo1.visible, escala:scannerVivo1.scale.x}, guarda2:{x:scannerVivo2.position.x, z:scannerVivo2.position.z, visivel:scannerVivo2.visible, escala:scannerVivo2.scale.x}}}; },
       get visao(){ return {ativa:visaoT>0, restante:visaoT, recarga:visaoCd, marcadores:visaoMarcadores.filter(function(m){return m.visible;}).length, totalMarcadores:visaoMarcadores.length, veu:visaoVeil?visaoVeil.classList.contains('on'):false, profundidade:visaoMatGuarda?visaoMatGuarda.depthTest:null, guarda1:{x:visaoMarcGuarda1.position.x,z:visaoMarcGuarda1.position.z,visivel:visaoMarcGuarda1.visible}, alvo:{x:visaoMarcAlvo.position.x,z:visaoMarcAlvo.position.z,visivel:visaoMarcAlvo.visible}}; },
       get missoes(){return save.missoes.slice();}, get conquistas(){return save.conquistas.slice();},
       get pistas(){return save.pistas.slice();}, get secretas(){return save.secretas.slice();},
@@ -5368,7 +5511,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, get sairDisponivel(){return sairDisponivel();}, abandonarRoubo:abandonarRoubo, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave, notaRoubo:notaRoubo, notaMelhor:notaMelhor, premioNotaS:premioNotaS,
-        temGadget:temGadget, comprarGadget:comprarGadget, DECORACOES:DECORACOES, temDecoracao:temDecoracao, comprarDecoracao:comprarDecoracao, decoracaoPorId:decoracaoPorId, mostrarDecoracao:mostrarDecoracao, fecharDecoracao:fecharDecoracao, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
+        temGadget:temGadget, comprarGadget:comprarGadget, DECORACOES:DECORACOES, temDecoracao:temDecoracao, comprarDecoracao:comprarDecoracao, decoracaoPorId:decoracaoPorId, mostrarDecoracao:mostrarDecoracao, fecharDecoracao:fecharDecoracao, MELHORIAS:MELHORIAS, temMelhoria:temMelhoria, comprarMelhoria:comprarMelhoria, mostrarOficina:mostrarOficina, fecharOficina:fecharOficina, maxIscas:maxIscas, duracaoVisao:duracaoVisao, recargaVisao:recargaVisao, melhoriaPorId:melhoriaPorId, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
         ativarVisao:ativarVisao, atualizarBotaoVisao:atualizarBotaoVisao,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
@@ -5672,12 +5815,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(visaoCd>0)visaoCd=Math.max(0,visaoCd-dt);
       if(visaoT>0){
         visaoT=Math.max(0,visaoT-dt);
-        if(visaoT<=0){ visaoCd=VISAO_RECARGA; esconderMarcadoresVisao(); }
+        if(visaoT<=0){ visaoCd=recargaVisao(); esconderMarcadoresVisao(); }
       }
       atualizarMarcadoresVisao(dt,t);
       /* Scanner de Rondas (ciclo 46): as rotas no chão ligam/desligam todo
-         frame conforme o gadget e o estado — só o flag visible. */
-      atualizarScanner();
+         frame conforme o gadget e o estado — só o flag visible. Ciclo 79:
+         com o Scanner Vivo, os marcadores dos guardas pulsam junto. */
+      atualizarScanner(dt,t);
       /* Chuva e relâmpago (ciclo 25): caem em todo estado — menu, roubo,
          fuga e fim de roubo. O clarão soma na luz hemisférica existente;
          o som da chuva fica mais alto na rua e abafado dentro da loja. */
@@ -5923,7 +6067,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          parado atrás do card. */
       if(state==='casa'){
         var cardAbertoCasa=false;
-        ['casaCard','catalogoCard','quadroCard','capituloCard','provadorCard','decoracaoCard'].forEach(function(idC){ var elC=document.getElementById(idC); if(elC&&elC.style.display==='flex') cardAbertoCasa=true; });
+        ['casaCard','catalogoCard','quadroCard','capituloCard','provadorCard','decoracaoCard','oficinaCard'].forEach(function(idC){ var elC=document.getElementById(idC); if(elC&&elC.style.display==='flex') cardAbertoCasa=true; });
         var hmx=cardAbertoCasa?0:joyVec.x, hmz=cardAbertoCasa?0:joyVec.y;
         if(!cardAbertoCasa){
           if(keys['w']||keys['arrowup'])hmz-=1; if(keys['s']||keys['arrowdown'])hmz+=1;
