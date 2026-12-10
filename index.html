@@ -181,6 +181,7 @@
         background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1405;
         font-family:Georgia,serif; font-size:18px; font-weight:700; letter-spacing:.08em; }
       #svNoiteRecompensas, #svNoiteDesafio{ line-height:1.6; }
+      #svNoiteNota{ font-size:15px; font-weight:700; }
       /* ---------- Loja de Gadgets ---------- */
       #shopCard{ display:none; }
       /* ---------- Painel de Novidades ---------- */
@@ -385,6 +386,7 @@
           <b>Prateleira de Troféus</b> — na Casa do Fantasma, ela mostra as 60 peças do jogo (10 principais + 50 laterais): cada gema acende na cor da peça quando ela é roubada<br />
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
           <b>Decore a Casa</b> — na Casa do Fantasma, encoste no ponto DECORAR e compre decorações com o botim: planta, quadro, tapete, poltrona e cofre aparecem na sala e ficam lá. É o seu esconderijo evoluindo — nada muda no roubo.<br />
+          <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
           <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
@@ -445,6 +447,7 @@
             <div class="noite-linha" id="svNoiteCapitulos"></div>
             <div class="noite-linha" id="svNoiteRecompensas"></div>
             <div class="noite-linha" id="svNoiteDesafio"></div>
+            <div class="noite-linha" id="svNoiteNota"></div>
           </div>
         </div>
         <p class="dim">Se ele te vir por completo, acabou. Elegância é não ser visto.</p>
@@ -969,7 +972,7 @@
         if(a.mapa){ row.style.left=a.mapa.x+'%'; row.style.top=a.mapa.y+'%'; }
         var info=document.createElement('div'); info.className='g-info';
         var capFicha=capituloDe(id);
-        info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div><div class="g-preco">'+(desbloq?'Entre pela porta na rua':'Nível '+a.nivelMin+' de ladrão')+'</div>';
+        info.innerHTML='<div class="g-name">'+a.nome+'</div>'+(capFicha?'<div class="g-efeito">Capítulo '+capFicha.n+' · '+capFicha.titulo+'</div>':'')+'<div class="g-efeito">Alvo: '+a.alvo.nome+' · '+fmtR$(a.alvo.valor)+(a.guarda2?' · 2 seguranças':'')+'</div>'+(save.notas[id]?'<div class="g-efeito">Melhor nota: '+save.notas[id]+'</div>':'')+'<div class="g-preco">'+(desbloq?'Entre pela porta na rua':'Nível '+a.nivelMin+' de ladrão')+'</div>';
         row.appendChild(info);
         var mk=document.createElement('div'); mk.className='mapa-marcador'; mk.textContent=a.sigla||a.nome.charAt(0); row.appendChild(mk);
         lista.appendChild(row);
@@ -3186,7 +3189,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -3301,7 +3304,18 @@
            Save antigo sem o campo carrega vazio; valor que não é string
            (corrompido) vira '' sem perder o resto do save. */
         var un=(typeof d.ultimaNoite==='string')?d.ultimaNoite:'';
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,ultimaNoite:un};
+        /* Campo `notas` (ciclo 69 — melhor nota por alvo, S a C): save
+           antigo sem o campo carrega com {}, sem perder nada. Só entram
+           entradas com chave string e valor em ['S','A','B','C']; o
+           resto é descartado sem perder o resto do save. */
+        var nts={};
+        if(d.notas&&typeof d.notas==='object'&&!Array.isArray(d.notas)){
+          Object.keys(d.notas).forEach(function(chave){
+            var v=d.notas[chave];
+            if(typeof chave==='string'&&(v==='S'||v==='A'||v==='B'||v==='C'))nts[chave]=v;
+          });
+        }
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -3472,6 +3486,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:69, data:'10/12', titulo:'Classificação do roubo — nota S, A, B ou C por noite (OPERAÇÃO LENDA, Etapa E)', texto:'Cada roubo vencido agora ganha uma nota, de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A nota aparece no chip ÚLTIMA NOITE, no bloco Última noite do menu e a melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — dá para voltar e tentar melhorar. Nada muda nas regras, no XP ou no botim: a nota só mede o quanto o roubo foi limpo.'},
       {ciclo:68, data:'10/12', titulo:'Decore a Casa do Fantasma — o esconderijo evolui (OPERAÇÃO LENDA, Etapa D)', texto:'A Casa do Fantasma agora é sua de verdade: encoste no novo ponto DECORAR, na parede norte da sala, e gaste o botim em 5 decorações — Planta da Sorte (R$ 20.000), Quadro do Fantasma (R$ 50.000), Tapete Persa (R$ 80.000), Poltrona de Veludo (R$ 120.000) e Cofre Dourado (R$ 200.000). Cada uma comprada aparece na sala na hora e fica lá para sempre — a casa muda conforme o seu progresso. Nada muda no roubo: as decorações são só o seu esconderijo ficando com a sua cara.'},
       {ciclo:67, data:'10/12', titulo:'Menu sem rolagem lateral no celular (item 59)', texto:'A linha de reputação do Mapa da Noite agora quebra em duas linhas no celular e o card do menu não rola mais para o lado — nada muda nas regras do jogo.'},
       {ciclo:66, data:'10/12', titulo:'A Relojoaria do Tempo — o 10º alvo, na Praça do Relógio (item 57)', texto:'Você disse que a cidade estava pequena — e agora a Praça do Relógio tem um lugar para entrar: a Relojoaria do Tempo, com a porta na praça, na frente do chafariz. Lá dentro está o Relógio Astronômico de R$ 2.400.000 — a maior peça única do jogo — com 5 peças em vitrine (Relógio de Bolso de Rubi, Cronômetro de Ouro, Pulseira de Platina, Ampulheta de Cristal e Caixa de Engrenagens de Ouro). Destrava no Nível 10 de ladrão. O roubo completo vale R$ 3.750.000, o novo maior botim do jogo. O disfarce lá dentro é de Relojoeiro, a 14ª missão é O Relógio Astronômico e o Capítulo 10 acompanha seus objetivos. O catálogo agora tem 60 peças. Para entrar, saia à rua no menu, siga para o leste até a praça e chegue perto da porta.'},
@@ -3722,7 +3737,7 @@
       salvarSave();
       var chip=document.getElementById('chipNoite');
       if(chip){ chip.textContent='ÚLTIMA NOITE · '+resumo; chip.classList.add('on'); }
-      var linhas={svNoiteSave:'save',svNoiteNivel:'nivel',svNoiteCalor:'calor',svNoiteReputacao:'reputacao',svNoiteCapitulo:'capitulo',svNoiteCapitulos:'capitulos',svNoiteRecompensas:'recompensas',svNoiteDesafio:'desafio'};
+      var linhas={svNoiteSave:'save',svNoiteNivel:'nivel',svNoiteCalor:'calor',svNoiteReputacao:'reputacao',svNoiteCapitulo:'capitulo',svNoiteCapitulos:'capitulos',svNoiteRecompensas:'recompensas',svNoiteDesafio:'desafio',svNoiteNota:'nota'};
       Object.keys(linhas).forEach(function(id){
         var el=document.getElementById(id); if(!el) return;
         var v=detalhe[linhas[id]]||'';
@@ -3740,7 +3755,7 @@
       if(chip){ chip.textContent='ÚLTIMA NOITE'; chip.classList.remove('on'); }
       var det=document.getElementById('svUltimaDetalhe');
       if(det) det.style.display='none';
-      ['svNoiteSave','svNoiteNivel','svNoiteCalor','svNoiteReputacao','svNoiteCapitulo','svNoiteCapitulos','svNoiteRecompensas','svNoiteDesafio'].forEach(function(id){
+      ['svNoiteSave','svNoiteNivel','svNoiteCalor','svNoiteReputacao','svNoiteCapitulo','svNoiteCapitulos','svNoiteRecompensas','svNoiteDesafio','svNoiteNota'].forEach(function(id){
         var el=document.getElementById(id); if(el){ el.textContent=''; el.innerHTML=''; }
       });
     }
@@ -4436,6 +4451,35 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
        VOLTAR À RUA, o jogador volta direto para a rua livre com
        entrarModoLivre() e o resultado aparece no toast (5 s), no chip
        ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso. */
+    /* Ciclo 69 — OPERAÇÃO LENDA, Etapa E, fatia 1: classificação do roubo.
+       Funções puras (não leem nem mudam estado): notaRoubo calcula a nota
+       da noite a partir dos dados do roubo vencido; notaMelhor devolve a
+       melhor de duas notas. Entradas inválidas ou ausentes caem no pior
+       caso de cada critério. */
+    function notaRoubo(d){
+      d=d||{};
+      var spots=(typeof d.spots==='number'&&isFinite(d.spots))?d.spots:99;
+      var discricao=spots<=0?40:(spots<=2?30:(spots<=5?20:10));
+      var tempoPts=5;
+      if(typeof d.tempo==='number'&&isFinite(d.tempo)){
+        tempoPts=d.tempo<90?25:(d.tempo<150?18:(d.tempo<240?10:5));
+      }
+      var totalLaterais=(typeof d.totalLaterais==='number'&&isFinite(d.totalLaterais)&&d.totalLaterais>0)?d.totalLaterais:5;
+      var laterais=(typeof d.laterais==='number'&&isFinite(d.laterais))?d.laterais:0;
+      laterais=Math.max(0,Math.min(totalLaterais,laterais));
+      var lateraisPts=Math.round(25*laterais/totalLaterais);
+      var desafio=(d.desafio==='cumprido'||d.desafio==='falhou'||d.desafio==='nenhum')?d.desafio:'nenhum';
+      var desafioPts=desafio==='cumprido'?10:(desafio==='nenhum'?5:0);
+      var pontos=discricao+tempoPts+lateraisPts+desafioPts;
+      var nota=pontos>=90?'S':(pontos>=75?'A':(pontos>=55?'B':'C'));
+      return {nota:nota, pontos:pontos, partes:{discricao:discricao, tempo:tempoPts, laterais:lateraisPts, desafio:desafioPts}};
+    }
+    function notaMelhor(a,b){
+      var ordem={S:4,A:3,B:2,C:1};
+      var va=ordem[a]||0, vb=ordem[b]||0;
+      if(va===0&&vb===0)return null;
+      return va>=vb?a:b;
+    }
     var ultimoFim=null;
     function endGame(win,reason){
       detection=0; spotLatch=false; /* a barra de detecção não fica acesa na rua */
@@ -4509,6 +4553,15 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
           if(lateraisNoite>=5)cpNoite.limpa=true;
           if(elapsed<90)cpNoite.relampago=true;
         }
+        /* Ciclo 69 — OPERAÇÃO LENDA, Etapa E, fatia 1: a nota da noite
+           (S a C) mede o quanto o roubo foi limpo — discrição, tempo,
+           laterais e desafio — e a melhor nota do alvo fica guardada no
+           save, para o jogador voltar e tentar melhorar. */
+        var desafioEstado=(desafioId==='nenhum')?'nenhum':(desafioFalhou?'falhou':'cumprido');
+        var notaNoite=notaRoubo({spots:spots, tempo:elapsed, laterais:joiasDaNoite, totalLaterais:ALVO.itens.length, desafio:desafioEstado});
+        var notaAntes=save.notas[ALVO.id]||null;
+        var novaMelhor=!notaAntes||(notaMelhor(notaNoite.nota,notaAntes)===notaNoite.nota&&notaNoite.nota!==notaAntes);
+        if(novaMelhor)save.notas[ALVO.id]=notaNoite.nota;
         salvarSave(); mostrarSave();
         var nivelDepois=nivelDe(save.xp);
         detalhe.save='Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP · Nível '+nivelDepois;
@@ -4522,13 +4575,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var recompensasConquista=verificarConquistas();
         var recompensasTodas=recompensasMissao.concat(recompensasConquista);
         detalhe.recompensas=htmlRecompensas(recompensasTodas);
-        ultimoFim={vitoria:true, estilo:rank, loot:lootTotal, xp:xpGanho, tempo:elapsed, spots:spots};
+        ultimoFim={vitoria:true, estilo:rank, loot:lootTotal, xp:xpGanho, tempo:elapsed, spots:spots, nota:notaNoite.nota, notaPontos:notaNoite.pontos, notaPartes:notaNoite.partes};
         if(desafioId!=='nenhum'){
           if(desafioCumprido) detalhe.desafio=desafioPrimeiraVez?('★ Desafio cumprido: '+desafio.nome+' — +'+desafio.xp+' XP'):('★ Desafio cumprido de novo: '+desafio.nome+' — o bônus de XP só vale na primeira vez.');
           else detalhe.desafio='Desafio '+desafio.nome+' não cumprido — sem bônus desta vez.';
         }
-        resumo='FUGA COMPLETA · '+rank+' · '+ALVO.alvo.nome+' · '+fmtR$(lootTotal);
-        toastTxt='Fuga completa! '+rank+' · '+ALVO.alvo.nome+' · Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP';
+        detalhe.nota='NOTA '+notaNoite.nota+' — '+notaNoite.pontos+' pts · Discrição '+notaNoite.partes.discricao+' · Tempo '+notaNoite.partes.tempo+' · Laterais '+notaNoite.partes.laterais+' · Desafio '+notaNoite.partes.desafio+(novaMelhor?' · ★ NOVA MELHOR NOTA neste alvo!':(notaAntes?' · Melhor neste alvo: '+notaAntes:''));
+        resumo='FUGA COMPLETA · '+notaNoite.nota+' · '+rank+' · '+ALVO.alvo.nome+' · '+fmtR$(lootTotal);
+        toastTxt='Fuga completa! '+rank+' · '+ALVO.alvo.nome+' · Guardado na carteira: '+fmtR$(lootTotal)+' · +'+xpGanho+' XP'+' · Nota '+notaNoite.nota+' ('+notaNoite.pontos+' pts)';
         if(nivelDepois>nivelAntes) toastTxt+=' · NOVO NÍVEL! Nível '+nivelDepois;
         recompensasTodas.forEach(function(f){ toastTxt+=' · '+(f.tipo==='missao'?'✓ Missão completa: ':'★ Conquista: ')+f.nome; });
         if(desafioId!=='nenhum'&&desafioCumprido) toastTxt+=' · ★ Desafio cumprido: '+desafio.nome;
@@ -4673,6 +4727,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get quadro(){return quadroPersonagens(save);},
       get gadgets(){return save.gadgets;},
       get decoracoes(){return save.decoracoes;},
+      get notas(){return save.notas;},
       get isca(){ return {restantes:iscasRestantes, x:iscaX, z:iscaZ, ativa:iscaT>0, moedaVisivel:iscaMoeda.visible, anelVisivel:iscaAnel.visible, anelOpacidade:iscaAnel.material.opacity}; },
       get suspeita(){ return (TEM2?[G,G2]:[G]).map(function(st){ return {modo:st.mode, suspeita:st.susp, tempo:st.suspT, alvo:{x:st.alX,z:st.alZ}, varredura:st.alScan, marca:st.marca}; }); },
       get scanner(){ return {comprado:temGadget('scanner'), linhas:scannerLinhas.map(function(l){return {visivel:l.visible, cor:l.material.color.getHex(), pontos:l.geometry.attributes.position.array.length/3};}), pontos:scannerPontos.map(function(p){return {visivel:p.visible, n:p.geometry.attributes.position.array.length/3};}), visivel:scannerLinhas.length?scannerLinhas[0].visible:false}; },
@@ -4737,7 +4792,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get mara(){ return {confia:(save.roubos||0)>=5, janela:janelaMara(), chip:chipMara?chipMara.classList.contains('on'):false, terno:mara?mara.suitMat.color.getHex():null, x:mara?mara.group.position.x:null, z:mara?mara.group.position.z:null, visivel:mara?mara.group.visible:null, rot:mara?mara.group.rotation.y:null, intel:intelMara()}; },
       get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, get sairDisponivel(){return sairDisponivel();}, abandonarRoubo:abandonarRoubo, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
-        carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
+        carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave, notaRoubo:notaRoubo, notaMelhor:notaMelhor,
         temGadget:temGadget, comprarGadget:comprarGadget, DECORACOES:DECORACOES, temDecoracao:temDecoracao, comprarDecoracao:comprarDecoracao, decoracaoPorId:decoracaoPorId, mostrarDecoracao:mostrarDecoracao, fecharDecoracao:fecharDecoracao, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
         ativarVisao:ativarVisao, atualizarBotaoVisao:atualizarBotaoVisao,
