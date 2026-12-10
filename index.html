@@ -377,6 +377,7 @@
           <b>Carro de fuga</b> — no modo livre, o seu carro preto de faixa dourada fica estacionado na rua, perto da casa: chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua. Ele é mais pesado que a moto, mas corre até 110 km/h — toque em DESCER DO CARRO para estacionar onde você parar. No roubo, a fuga continua sendo a moto.<br />
           <b>Praça do Relógio</b> — a rua continua para o leste até a praça: chafariz, torre do relógio com o mostrador à meia-noite, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Largo das Flores</b> — a rua continua para o oeste até o largo: coreto, árvores, canteiros de flores, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
+          <b>Mercado Noturno</b> — a rua continua para o leste até o mercado: barracas de feira com toldo listrado, caixas, banco e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Calor</b> — cada roubo vencido deixa a polícia mais atenta: os seguranças patrulham mais rápido e te veem mais rápido. Ser pego esfria um pouco, e um suborno no menu baixa o calor.<br />
           <b>O Detetive Duarte</b> — com o calor em 2 estrelas ou mais, o detetive ronda a rua no modo livre, em frente à joalheria: se ele te vir, para e te observa (um "?" aparece acima dele e o chip acende). Fora de um roubo ele não pode te prender — mas é o sinal de que a polícia está perto de você.<br />
           <b>Reputação</b> — roube com estilo para ganhar fama: Fantasma +3, Elegante +2, Quase Lá +1. Suba de Desconhecido a Lendário — clientes misteriosos vão te procurar.<br />
@@ -1810,7 +1811,7 @@
        um halo suave na lâmpada (sprite aditivo). Só visual: nenhuma
        intensidade de luz, nível de brilho ou regra muda. */
     var pocosRua=[], halosPoste=[];
-    [[-8,10.5],[8,10.5],[-8,15],[8,15],[-16,15],[16,15],[-24,15],[24,15],[44,8],[60,8],[44,16.5],[62,16.5],[-38,8],[-54,8],[-38,16.5],[-54,16.5]].forEach(function(p){
+    [[-8,10.5],[8,10.5],[-8,15],[8,15],[-16,15],[16,15],[-24,15],[24,15],[44,8],[60,8],[44,16.5],[62,16.5],[-38,8],[-54,8],[-38,16.5],[-54,16.5],[74,8],[88,8],[74,16.5],[90,16.5]].forEach(function(p){
       cyl(0.06,0.08,3.4,std(0x141824,0.6,0.5),p[0],1.7,p[1],scene,8);
       var b=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10),new THREE.MeshBasicMaterial({color:0xcfe2ff}));
       b.position.set(p[0],3.5,p[1]); scene.add(b);
@@ -1929,7 +1930,65 @@
        exato do muro da praça em x=40: a passagem para o largo é só
        pela faixa da rua, ao sul dele. */
     box(0.4,0.9,6.4,std(0x232838,1,0),-28,0.45,18.8,scene,false);
-    [[-16,20,7,14],[16,21,8,16],[0,26,12,18],[-17,8,6,10],[17,7,6,11],[52,26,10,13],[64,26,8,11],[71,20,6,12],[71,6.5,6,10],[48,-2,8,12],[62,-2,8,12],[-52,26,10,13],[-64,26,8,11],[-71,20,6,12],[-71,6.5,6,10],[-48,-2,8,12],[-62,-2,8,12]].forEach(function(b){
+    /* Ciclo 78 — item 57, fatia 4: o Mercado Noturno, o quarteirão novo
+       a leste da Praça do Relógio (x de 68.4 a 96, z de 5 a 22): piso de
+       paralelepípedo quente, três barracas de feira com toldo listrado,
+       duas pilhas de caixas, um banco de madeira e um muro baixo na
+       borda oeste. É o mesmo padrão da Praça do Relógio (ciclo 65) e do
+       Largo das Flores (ciclo 72). Só cenário e colisão da rua livre —
+       nenhuma regra, valor ou sistema muda, e nenhuma luz nova. */
+    var MERCADO_OBST=[{x:76,z:19,r:1.6},{x:84.5,z:19,r:1.6},{x:93,z:19,r:1.6},{x:71,z:19,r:0.8},{x:94,z:16.5,r:0.8},{x:80,z:21,r:0.9}];
+    box(27.6,0.02,17,std(0x1e1a16,1,0),82.2,0.005,13.5,scene,false); /* o piso de paralelepípedo quente do mercado */
+    /* Muro baixo na borda oeste do mercado (z de 15.6 a 22) — espelho
+       exato do muro da praça em x=40: a passagem para o mercado é só
+       pela faixa da rua, ao sul dele. */
+    box(0.4,0.9,6.4,std(0x232838,1,0),68,0.45,18.8,scene,false);
+    /* Toldo listrado das barracas: textura de canvas com listras
+       vinho e creme, no mesmo padrão da textura do relógio da torre
+       (só fillRect, nada de save/restore/rotate/translate). */
+    function toldoTexture(){
+      var c=document.createElement('canvas'); c.width=256; c.height=128; var g=c.getContext('2d');
+      for(var li=0;li<8;li++){ g.fillStyle=(li%2===0)?'#7a2a3a':'#f2e8cf'; g.fillRect(li*32,0,32,128); }
+      return new THREE.CanvasTexture(c);
+    }
+    var toldoMat=new THREE.MeshStandardMaterial({map:toldoTexture(),roughness:0.85,metalness:0});
+    var CORES_MERCADO=[0xff4040,0xffd23f,0x9b59d0,0xff7fb0,0x7fd069];
+    /* Barracas de feira em (76, 19), (84.5, 19) e (93, 19): balcão de
+       madeira, 4 postes finos, toldo listrado por cima e mercadorias
+       no balcão (esferinhas coloridas e potes). */
+    [76,84.5,93].forEach(function(bx,bi){
+      var madB=std(0x6b4a2f,0.85,0);
+      box(2.6,0.9,1.2,madB,bx,0.45,19,scene); /* o balcão de madeira */
+      [[-1.2,-0.55],[1.2,-0.55],[-1.2,0.55],[1.2,0.55]].forEach(function(dp){
+        cyl(0.05,0.05,2.2,std(0x4a3220,0.9,0),bx+dp[0],1.1,19+dp[1],scene,8); /* os 4 postes finos */
+      });
+      var toldo=new THREE.Mesh(new THREE.BoxGeometry(2.9,0.08,1.7),toldoMat);
+      toldo.position.set(bx,2.25,19); toldo.castShadow=true; scene.add(toldo); /* o toldo listrado */
+      for(var mi2=0;mi2<4;mi2++){ /* as mercadorias: esferinhas coloridas sobre o balcão */
+        var merc=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8),std(CORES_MERCADO[(bi+mi2)%CORES_MERCADO.length],0.55,0));
+        merc.position.set(bx-0.9+mi2*0.45,1.0,18.8); merc.castShadow=true; scene.add(merc);
+      }
+      for(var pi2=0;pi2<2;pi2++){ /* os potes sobre o balcão */
+        cyl(0.09,0.11,0.28,std(0xb08954,0.6,0.2),bx+0.55+pi2*0.45,1.04,19.25,scene,10);
+      }
+    });
+    /* Pilhas de caixas de madeira em (71, 19) e (94, 16.5): 2-3 caixas
+       empilhadas por pilha. */
+    [[71,19,3],[94,16.5,2]].forEach(function(pc){
+      for(var ci2=0;ci2<pc[2];ci2++){
+        box(0.8,0.55,0.8,std(0x6b4a2f,0.9,0),pc[0]+(ci2===2?0.15:0),0.28+ci2*0.55,pc[1],scene);
+      }
+    });
+    /* Banco de madeira em (80, 21) — o mesmo padrão dos bancos da
+       praça e do largo: assento, encosto e dois pés */
+    (function(){
+      var mad=std(0x6b4a2f,0.85,0);
+      box(1.6,0.12,0.5,mad,80,0.45,21,scene);
+      box(1.6,0.55,0.1,mad,80,0.78,21.22,scene);
+      box(0.12,0.45,0.45,mad,79.4,0.22,21,scene);
+      box(0.12,0.45,0.45,mad,80.6,0.22,21,scene);
+    })();
+    [[-16,20,7,14],[16,21,8,16],[0,26,12,18],[-17,8,6,10],[17,7,6,11],[52,26,10,13],[64,26,8,11],[99,20,6,12],[99,6.5,6,10],[48,-2,8,12],[62,-2,8,12],[80,26,10,13],[92,26,8,11],[-52,26,10,13],[-64,26,8,11],[-71,20,6,12],[-71,6.5,6,10],[-48,-2,8,12],[-62,-2,8,12]].forEach(function(b){
       var bd=box(b[2],b[3],5,std(0x0a0e1e,1,0),b[0],b[3]/2,b[1],scene,false); bd.castShadow=false;
     });
     var moonMesh=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,16),new THREE.MeshBasicMaterial({color:0xe8eeff}));
@@ -1961,7 +2020,7 @@
     })();
     var chuvaPos=new Float32Array(CHUVA_N*3);
     for(var ci=0;ci<CHUVA_N;ci++){
-      chuvaPos[ci*3]=-62+Math.random()*134;  /* x: -62 a 72 (ciclo 65: cobre a rua e a Praça do Relógio; ciclo 72: cobre também o Largo das Flores) */
+      chuvaPos[ci*3]=-62+Math.random()*162;  /* x: -62 a 100 (ciclo 65: cobre a rua e a Praça do Relógio; ciclo 72: cobre também o Largo das Flores; ciclo 78: cobre também o Mercado Noturno) */
       chuvaPos[ci*3+1]=Math.random()*9;      /* y: 0 a 9 */
       chuvaPos[ci*3+2]=5+Math.random()*17;   /* z: 5 a 22 (sobre a rua e a praça) */
     }
@@ -1978,10 +2037,10 @@
         chuvaPos[j]+=CHUVA_VENTO*dt;
         if(chuvaPos[j+1]<0){
           chuvaPos[j+1]=9+Math.random()*2;
-          chuvaPos[j]=-62+Math.random()*134;
+          chuvaPos[j]=-62+Math.random()*162;
           chuvaPos[j+2]=5+Math.random()*17;
         }
-        if(chuvaPos[j]<-62) chuvaPos[j]+=134;
+        if(chuvaPos[j]<-62) chuvaPos[j]+=162;
       }
       chuvaGeo.attributes.position.needsUpdate=true;
     }
@@ -2253,7 +2312,7 @@
           carro.espera-=dt;
           if(carro.espera<=0){
             carro.espera=0;
-            carro.grupo.position.x=carro.dir>0?-62:72;
+            carro.grupo.position.x=carro.dir>0?-62:100;
             carro.grupo.position.z=carro.faixa;
             carro.grupo.visible=true;
             carro.v=carro.cruzeiro;
@@ -2280,7 +2339,7 @@
           else carro.v=Math.min(tetoT,carro.v+4*dt);
         }
         carro.grupo.position.x+=carro.dir*carro.v*dt;
-        if((carro.dir>0&&carro.grupo.position.x>72)||(carro.dir<0&&carro.grupo.position.x<-62)){
+        if((carro.dir>0&&carro.grupo.position.x>100)||(carro.dir<0&&carro.grupo.position.x<-62)){
           carro.grupo.visible=false; carro.espera=3+Math.random()*5; carro.v=carro.cruzeiro; carro.parado=false;
         }
       });
@@ -2956,7 +3015,7 @@
        frente da joalheria continua sólida, mas a porta abre pela ação:
        chegue perto dela e toque no botão para entrar no roubo (ciclo 48). */
     var modoLivre=false, casaDaRua=false, livrePerto=null;
-    var OBJ_LIVRE='Modo livre — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar e entre para roubar aquela noite. A moto está na rua: pilote à vontade — e a rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e para o oeste até o Largo das Flores, com coreto e árvores. A porta da casa está aberta. Sair do modo livre quando quiser.';
+    var OBJ_LIVRE='Modo livre — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar e entre para roubar aquela noite. A moto está na rua: pilote à vontade — e a rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e para o leste até o Mercado Noturno, com barracas de feira, e para o oeste até o Largo das Flores, com coreto e árvores. A porta da casa está aberta. Sair do modo livre quando quiser.';
     var CASA_PORTA_RUA={x:37.5,z:5.6};
     function pontoCasa(id){ for(var i=0;i<CASA_PONTOS.length;i++){ if(CASA_PONTOS[i].id===id) return CASA_PONTOS[i]; } return null; }
     /* Colisão do modo livre: o retângulo da rua (x de -28 a 40, z de
@@ -2969,7 +3028,7 @@
        o Largo das Flores estende o retângulo para x até -60, com o
        muro espelhado da borda leste do largo em x=-28. */
     function collideLivre(x,z,r){
-      if(x<-60)x=-60; if(x>68)x=68;
+      if(x<-60)x=-60; if(x>96)x=96;
       if(z<5.0)z=5.0; if(z>22)z=22;
       /* Ciclo 65 — a borda oeste da praça: quem vem da praça
          (P.x>=40.2) para em x=40.62, na frente do muro; quem vem da
@@ -2980,6 +3039,13 @@
          vem do largo (P.x<=-28.2) para em x=-28.62, na frente do muro;
          quem vem da rua velha (P.x>-28.2) para em z=15.6. */
       if(x>-28.62&&x<40.62&&z>15.6&&P.x<40.2){ if(P.x<=-28.2)x=-28.62; else z=15.6; }
+      /* Ciclo 78 — a borda oeste do mercado, espelho da da praça: a
+         regra só dispara na faixa do muro (x entre 67.38 e 68.62) com
+         z>15.6; quem vem do mercado (P.x>=68.2) para em x=68.62, na
+         frente do muro; quem vem da praça (P.x<=67.8) para em x=67.38;
+         quem já estava dentro da faixa, vindo pela rua, para em
+         z=15.6 — sem teleporte. */
+      if(x>67.38&&x<68.62&&z>15.6){ if(P.x>=68.2)x=68.62; else if(P.x<=67.8)x=67.38; else z=15.6; }
       if(x>-11.5&&x<11.5&&z<6+r)z=6+r;
       if(x>28.0&&x<40.0&&z<5.0+r)z=5.0+r;
       /* Ciclo 49: as fachadas das novas portas são sólidas — cada uma para
@@ -3289,7 +3355,8 @@
       transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.',
       carro:'Seu carro de fuga! Preto, com faixa dourada, estacionado perto da casa. Toque em ENTRAR NO CARRO para dirigir pela rua — ele é mais pesado que a moto, mas corre até 110 km/h.',
       praca:'A Praça do Relógio! A rua continua para o leste — chafariz, torre do relógio com o mostrador à meia-noite e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
-      largo:'O Largo das Flores! A rua continua para o oeste — coreto, árvores, canteiros de flores e bancos para descansar. Dá para chegar a pé, de moto ou de carro.'
+      largo:'O Largo das Flores! A rua continua para o oeste — coreto, árvores, canteiros de flores e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
+      mercado:'O Mercado Noturno! A rua continua para o leste — barracas de feira, caixas e bancos para descansar. Dá para chegar a pé, de moto ou de carro.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -3873,6 +3940,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:78, data:'10/12', titulo:'A cidade cresceu para o leste — o Mercado Noturno (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o leste até o Mercado Noturno: três barracas de feira com toldo listrado, caixas, banco e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o mercado inteiro. Para ver, saia à rua no menu e siga para o leste, passando da Praça do Relógio.'},
       {ciclo:77, data:'10/12', titulo:'Efeito ao saquear — cada joia agora explode em faíscas (OPERAÇÃO LENDA, Etapa F)', texto:'Pegar uma joia agora tem brilho de verdade: no instante do saque, uma explosão de faíscas douradas — na cor da peça — irrompe no lugar da vitrine e some em menos de um segundo, e o número do botim no HUD pisca dourado junto. O alvo principal faz o mesmo no instante em que o alarme dispara, em câmera lenta. É só efeito visual: nenhuma regra, valor, XP ou botim mudou — é a quinta fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:76, data:'10/12', titulo:'Câmera lenta no alarme — o momento do roubo em destaque (OPERAÇÃO LENDA, Etapa F)', texto:'Quando o alarme dispara, o tempo desacelera por um instante: tudo fica em câmera lenta por 1,2 segundo, com uma vinheta vermelha na borda da tela — o momento do roubo ganha o peso de cinema que faltava, junto com o pulso grave da trilha. Nada muda nas regras, nos valores, no XP ou no botim: a fuga continua do mesmo jeito, só o instante do alarme ficou mais dramático. É a quarta fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:75, data:'10/12', titulo:'Música dinâmica — a noite agora tem trilha (OPERAÇÃO LENDA, Etapa F)', texto:'A noite ganhou trilha sonora: no menu e na rua, um arpejo calmo; durante o roubo, as notas chegam mais rápido conforme o segurança desconfia de você; na fuga, um pulso grave e acelerado acompanha a corrida até a moto. É só som — nenhuma regra, valor, XP ou botim mudou: é a terceira fatia da Etapa F da OPERAÇÃO LENDA.'},
@@ -5268,6 +5336,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get luzRua(){ return {pocos:pocosRua.length, halos:halosPoste.length, lua:!!luaBrilho}; },
       get praca(){ return {limiteX:68, limiteZ:22, poucos:pocosRua.length, halos:halosPoste.length, chafariz:{x:54,z:18.5,r:2.2}, torre:{x:65.5,z:19.5,r:2.0}, obstaculos:PRACA_OBST.length}; },
       get largo(){ return {limiteX:-60, limiteZ:22, poucos:pocosRua.length, halos:halosPoste.length, coreto:{x:-46,z:18.5,r:2.2}, arvores:2, obstaculos:LARGO_OBST.length}; },
+      get mercado(){ return {limiteX:96, limiteZ:22, poucos:pocosRua.length, halos:halosPoste.length, barracas:3, obstaculos:MERCADO_OBST.length}; },
       get tempoFuga(){return chaseTime;},
       get moto(){ return {montado:state==='moto', vel:motoVel, ang:motoAng, x:moto.position.x, z:moto.position.z, topo:velMotoMaxima(), arranque:motoArranque}; },
       get motoKmH(){ return Math.round(motoVel*10); },
@@ -5641,6 +5710,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          save quando o jogador passa de x=-32 no modo livre — a pé, de
          moto ou de carro. */
       if(modoLivre&&(state==='livre'||state==='moto'||state==='carro')&&P.x<-32) mostrarDica('largo');
+      /* Ciclo 78 — dica do Mercado Noturno: dispara uma só vez por
+         save quando o jogador passa de x=72 no modo livre — a pé, de
+         moto ou de carro. */
+      if(modoLivre&&(state==='livre'||state==='moto'||state==='carro')&&P.x>72) mostrarDica('mercado');
       /* Câmera de segurança (ciclo 17): a varredura é calculada no início
          do update para a detecção deste mesmo frame já usar o ângulo
          atual da câmera. */
@@ -5759,10 +5832,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
              Praça do Relógio (x até 68, z até 22), com o muro da borda
              oeste em x=40 — ao norte da rua, só passa quem já está na
              praça; quem vem da rua velha para em z=15.6. */
-          if(P.x<-60)P.x=-60; if(P.x>68)P.x=68;
+          if(P.x<-60)P.x=-60; if(P.x>96)P.x=96;
           if(P.z<5.0)P.z=5.0; if(P.z>22)P.z=22;
           if(P.x<40.2&&P.x>-28.2&&P.z>15.6&&pxM>-28.2){ if(pxM>=40.2)P.x=40.2; else P.z=15.6; }
           if(P.x>-28.2&&P.x<40.2&&P.z>15.6&&pxM<40.2){ if(pxM<=-28.2)P.x=-28.2; else P.z=15.6; } /* ciclo 72: o muro da borda leste do Largo das Flores, espelho do da praça */
+          if(P.x>67.8&&P.x<68.2&&P.z>15.6){ if(pxM>=68.2)P.x=68.2; else if(pxM<=67.8)P.x=67.8; else P.z=15.6; } /* ciclo 78: o muro da borda oeste do Mercado Noturno, espelho do da praça */
           if(Math.abs(P.x)<11.5&&P.z<7.0)P.z=7.0;
           if(P.x>28.0&&P.x<40.0&&P.z<6.2)P.z=6.2;
         } else {
@@ -5777,6 +5851,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(modoLivre) empurrarCirculoMoto(carroFuga.position.x,carroFuga.position.z,2.0); /* ciclo 64: de moto, o carro de fuga estacionado também é obstáculo (raio 2.0) */
         if(modoLivre) PRACA_OBST.forEach(function(obM){ empurrarCirculoMoto(obM.x,obM.z,obM.r); }); /* ciclo 65: de moto na praça, chafariz, torre e bancos também são obstáculo */
         if(modoLivre) LARGO_OBST.forEach(function(obL){ empurrarCirculoMoto(obL.x,obL.z,obL.r); }); /* ciclo 72: de moto no largo, coreto, árvores, bancos e canteiros também são obstáculo */
+        if(modoLivre) MERCADO_OBST.forEach(function(obMe){ empurrarCirculoMoto(obMe.x,obMe.z,obMe.r); }); /* ciclo 78: de moto no mercado, barracas, caixas e banco também são obstáculo */
         P.rot=motoAng;
         P.moving=Math.abs(motoVel)>0.3;
         if(rodaDianteira){ rodaDianteira.rotation.z-=motoVel*dt/0.42; rodaTraseira.rotation.z-=motoVel*dt/0.42; }
@@ -5816,10 +5891,11 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var pxC=P.x; /* ciclo 65: a posição antes do movimento — é ela que decide a borda oeste da praça */
         P.x+=Math.sin(carroAng)*carroVel*dt;
         P.z+=Math.cos(carroAng)*carroVel*dt;
-        if(P.x<-60)P.x=-60; if(P.x>68)P.x=68;
+        if(P.x<-60)P.x=-60; if(P.x>96)P.x=96;
         if(P.z<5.0)P.z=5.0; if(P.z>22)P.z=22;
         if(P.x<40.2&&P.x>-28.2&&P.z>15.6&&pxC>-28.2){ if(pxC>=40.2)P.x=40.2; else P.z=15.6; } /* ciclo 65: o muro da borda oeste da praça, como na moto */
         if(P.x>-28.2&&P.x<40.2&&P.z>15.6&&pxC<40.2){ if(pxC<=-28.2)P.x=-28.2; else P.z=15.6; } /* ciclo 72: o muro da borda leste do Largo das Flores, espelho do da praça */
+        if(P.x>67.8&&P.x<68.2&&P.z>15.6){ if(pxC>=68.2)P.x=68.2; else if(pxC<=67.8)P.x=67.8; else P.z=15.6; } /* ciclo 78: o muro da borda oeste do Mercado Noturno, espelho do da praça */
         if(Math.abs(P.x)<11.5&&P.z<7.0)P.z=7.0;
         if(P.x>28.0&&P.x<40.0&&P.z<6.2)P.z=6.2;
         empurrarCirculoMoto(-8,15,0.3); empurrarCirculoMoto(8,15,0.3);
@@ -5828,6 +5904,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* dirigindo, carro civil também é obstáculo */
         PRACA_OBST.forEach(function(obC){ empurrarCirculoMoto(obC.x,obC.z,obC.r); }); /* ciclo 65: dirigindo na praça, chafariz, torre e bancos também são obstáculo */
         LARGO_OBST.forEach(function(obL){ empurrarCirculoMoto(obL.x,obL.z,obL.r); }); /* ciclo 72: dirigindo no largo, coreto, árvores, bancos e canteiros também são obstáculo */
+        MERCADO_OBST.forEach(function(obMe){ empurrarCirculoMoto(obMe.x,obMe.z,obMe.r); }); /* ciclo 78: dirigindo no mercado, barracas, caixas e banco também são obstáculo */
         P.rot=carroAng;
         P.moving=Math.abs(carroVel)>0.3;
         carroFuga.position.set(P.x,0,P.z);
@@ -5900,6 +5977,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         /* Ciclo 72: a pé no largo, coreto, árvores, bancos e canteiros
            também empurram o jogador para fora do círculo deles. */
         LARGO_OBST.forEach(function(obL){ empurrarCirculoMoto(obL.x,obL.z,obL.r); });
+        /* Ciclo 78: a pé no mercado, barracas, caixas e banco também
+           empurram o jogador para fora do círculo deles. */
+        MERCADO_OBST.forEach(function(obMe){ empurrarCirculoMoto(obMe.x,obMe.z,obMe.r); });
         livrePerto=null;
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
         else if(Math.hypot(P.x-carroFuga.position.x,P.z-carroFuga.position.z)<1.9) livrePerto='carro'; /* ciclo 64: perto do carro de fuga (<1,9u), o botão vira ENTRAR NO CARRO */
