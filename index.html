@@ -258,6 +258,34 @@
       .gadget.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       #capituloCard{ display:none; }
       #briefingCard{ display:none; }
+      /* Ciclo 93 (Etapa F): o retrato da Mara, a Olheira — medalhão circular
+         desenhado só com CSS, no topo do card do briefing. O mesmo rosto em
+         todos os alvos: fundo roxo-noturno, cabelo escuro, boina roxa com
+         broche dourado, brinco dourado e lenço roxo. */
+      .mara-retrato{ position:relative; width:72px; height:72px; margin:0 auto 10px; border-radius:50%;
+        border:2px solid var(--gold); overflow:hidden; flex:none;
+        background:radial-gradient(circle at 72% 20%, rgba(243,217,139,.35) 0 5px, transparent 6px), radial-gradient(circle at 30% 78%, #3a2566 0%, #241545 55%, #150c2e 100%);
+        box-shadow:0 4px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.35); }
+      .mara-cabelo{ position:absolute; left:9px; right:9px; top:-8px; height:58px; border-radius:50% 50% 44% 44%;
+        background:linear-gradient(180deg,#2b1a33,#170d20); }
+      .mara-rosto{ position:absolute; left:50%; top:17px; width:34px; height:41px; transform:translateX(-50%);
+        border-radius:46% 46% 50% 50%; background:linear-gradient(180deg,#f0c49b,#e2a878); }
+      .mara-rosto::before{ content:''; position:absolute; top:16px; left:8px; width:4px; height:5px; border-radius:50%;
+        background:#2a1418; box-shadow:14px 0 0 #2a1418; }
+      .mara-rosto::after{ content:''; position:absolute; top:27px; left:50%; width:10px; height:5px; transform:translateX(-50%);
+        border-bottom:2px solid #9c4a52; border-radius:50%; }
+      .mara-boina{ position:absolute; left:50%; top:5px; width:46px; height:17px; transform:translateX(-54%) rotate(-9deg);
+        border-radius:50%; background:linear-gradient(180deg,#7d4bb5,#4c2a78);
+        box-shadow:inset 0 -3px 5px rgba(0,0,0,.35); }
+      .mara-boina::after{ content:''; position:absolute; right:7px; top:3px; width:6px; height:6px; border-radius:50%;
+        background:var(--gold-bright); box-shadow:0 0 4px rgba(243,217,139,.8); }
+      .mara-brinco{ position:absolute; right:13px; top:44px; width:5px; height:5px; border-radius:50%;
+        background:var(--gold-bright); box-shadow:0 0 5px rgba(243,217,139,.9); }
+      .mara-lenco{ position:absolute; left:50%; bottom:-6px; width:58px; height:22px; transform:translateX(-50%);
+        border-radius:50% 50% 0 0; background:linear-gradient(180deg,#5d3494,#3a1f61);
+        box-shadow:inset 0 3px 4px rgba(243,217,139,.18); }
+      .mara-lenco::after{ content:''; position:absolute; left:50%; top:2px; width:7px; height:7px; transform:translateX(-50%);
+        border-radius:50%; background:var(--gold); }
       #planoMapa{ position:relative; width:100%; aspect-ratio:24/26; max-width:320px; margin:8px auto 4px; background:#0d1020; border:1px solid var(--gold-dim); border-radius:8px; overflow:hidden; }
       .plano-sala{ position:absolute; border:1px solid #6b6f8f; background:#171b31; }
       .plano-rua{ position:absolute; background:#0a0d18; }
@@ -555,7 +583,7 @@
     </div>
 
     <div class="card-veil" id="capituloCard"><div class="card"><div class="sub">OPERAÇÃO LENDA · CAPÍTULO 1</div><h2>O Recado do Sr. Corvo</h2><div class="rule"></div><p id="cartaTexto">Fantasma,<br><br>Ouvi falar de você nas ruas — e nas delegacias. Quero o <b>Colar de Rubi</b> da Joalheria Luar. Mas quero do MEU jeito. Escolha:</p><div id="contratoOpcoes"><button class="big-btn" id="btnContratoDiscreto">DISCRETO — só o Colar · +R$ 75.000 · +150 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve SÓ o Colar de Rubi. Nenhuma outra joia. Um fantasma não deixa rastro — nem no cofre.</div><button class="big-btn" id="btnContratoOusado">OUSADO — Colar + 3 joias · +R$ 50.000 · +100 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve o Colar e pelo menos TRÊS joias laterais. Quero ver a vitrine vazia.</div></div><div id="contratoAtivoTxt" style="display:none"></div><p style="font-size:13px;color:var(--dim)">Escolha com cuidado: depois de aceitar, o contrato só se cumpre do jeito combinado. — Sr. Corvo</p><button class="big-btn ghost" id="btnCapituloBack">VOLTAR</button></div></div>
-    <div class="card-veil" id="briefingCard"><div class="card"><div class="sub">MARA, A OLHEIRA · PLANO DA NOITE</div><h2 id="briefingLugar"></h2><div class="rule"></div><p id="briefingPeca"></p><p id="briefingTexto"></p><button class="big-btn" id="btnBriefingIr">ENTENDIDO — VAMOS LÁ</button></div></div>
+    <div class="card-veil" id="briefingCard"><div class="card"><div class="mara-retrato" aria-hidden="true"><div class="mara-cabelo"></div><div class="mara-rosto"></div><div class="mara-boina"></div><span class="mara-brinco"></span><div class="mara-lenco"></div></div><div class="sub">MARA, A OLHEIRA · PLANO DA NOITE</div><h2 id="briefingLugar"></h2><div class="rule"></div><p id="briefingPeca"></p><p id="briefingTexto"></p><button class="big-btn" id="btnBriefingIr">ENTENDIDO — VAMOS LÁ</button></div></div>
 
     <div class="card-veil" id="capitulosCard">
       <div class="card">
@@ -4479,6 +4507,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:93, data:'10/12', titulo:'O retrato da Mara no briefing (Etapa F)', texto:'A Mara, a Olheira, ganhou um rosto: o card do briefing que aparece antes de cada roubo — o "PLANO DA NOITE" — agora abre com o retrato dela, um medalhão circular nas cores dela, roxo e dourado: cabelo escuro, boina roxa com broche dourado, brinco dourado e lenço roxo, sobre o céu roxo da noite. É o mesmo retrato em todos os alvos — é ela quem monta o plano, seja a joalheria, a mansão ou o cofre. O texto do briefing, o botão e o jeito de começar o roubo não mudaram em nada: fechar o card continua abrindo a cena de abertura, como sempre.'},
       {ciclo:92, data:'10/12', titulo:'O Feirante do Mercado vende dicas dos segredos (item 57)', texto:'O Mercado Noturno ganhou dono: o Seu Zé, atrás da barraca do meio, de boné e avental — chegue perto e toque em FALAR COM O FEIRANTE. Ele vende dicas dos Segredos da Rua: cada dica, R$ 50.000, diz onde procurar a próxima lembrança escondida da cidade — e a dica comprada fica guardada no card de Missões, na seção dos segredos. E tem o gancho da Moeda da Meia-Noite: se você já guardou a moeda da sorte dele, a saudação muda e a dica sai pela metade do preço, R$ 25.000. O mercado agora tem um motivo para visitar — e um destino novo para a carteira de quem já tem tudo.'},
       {ciclo:91, data:'10/12', titulo:'Um sexto segredo da rua — o ponteiro só aparece depois da moeda (item 57)', texto:'A Praça do Relógio agora tem um motivo para visitar: ao pé da torre do relógio está escondido O Ponteiro da Meia-Noite — o sexto Segredo da Rua, R$ 360.000 e +700 XP, uma só vez. Mas ele só aparece depois que você guardar A Moeda da Meia-Noite no Mercado Noturno: enquanto a moeda não for encontrada, o ponteiro nem existe na praça — e o card de Missões só diz que há outro segredo para revelar. Depois da moeda, o card aponta a Praça do Relógio. E desta vez o segredo tem visual próprio: um ponteiro dourado apontando para as doze, no lugar do envelope. A praça dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:90, data:'10/12', titulo:'Um quinto segredo da rua — a moeda só aparece depois da flor (item 57)', texto:'O Mercado Noturno agora tem um motivo para visitar: entre as barracas de feira está escondida A Moeda da Meia-Noite — o quinto Segredo da Rua, R$ 300.000 e +600 XP, uma só vez. Mas ela só aparece depois que você guardar A Flor da Meia-Noite no Jardim da Lua: enquanto a flor não for encontrada, a moeda nem existe no mercado — e o card de Missões só diz que há outro segredo para revelar. Depois da flor, o card aponta o Mercado Noturno. O mercado dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
