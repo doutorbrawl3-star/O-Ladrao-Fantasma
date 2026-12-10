@@ -253,6 +253,7 @@
       #provadorCard{ display:none; }
       #decoracaoCard{ display:none; }
       #oficinaCard{ display:none; }
+      #feiranteCard{ display:none; }
       .provador-cor{ flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--gold-bright); }
       .gadget.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       #capituloCard{ display:none; }
@@ -383,6 +384,7 @@
           <b>Praça do Relógio</b> — a rua continua para o leste até a praça: chafariz, torre do relógio com o mostrador à meia-noite, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Largo das Flores</b> — a rua continua para o oeste até o largo: coreto, árvores, canteiros de flores, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Mercado Noturno</b> — a rua continua para o leste até o mercado: barracas de feira com toldo listrado, caixas, banco e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
+          <b>O Feirante do Mercado</b> — o Seu Zé, na barraca do meio do Mercado Noturno, vende dicas dos Segredos da Rua: R$ 50.000 por dica (R$ 25.000 se você já achou a Moeda da Meia-Noite dele). A dica comprada aparece no card de Missões, na seção dos segredos.<br />
           <b>Beco das Lanternas</b> — ao norte da rua, entre a casa e a relojoaria, um beco estreito com lanternas vermelhas, lampião de pedra e bancos. Só a pé — a moto e o carro não entram.<br />
           <b>Cais da Lua</b> — a rua continua para o oeste até o cais: rio, barco de madeira, bolardos, caixas e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Jardim da Lua</b> — ao sul da rua, entrando pelo vão entre as sebes, um jardim com lagoa e o reflexo da lua na água, salgueiro-chorão, bancos, canteiros de flores e lanternas douradas. Dá para ir a pé, de moto ou de carro.<br />
@@ -571,6 +573,7 @@
 
     <div class="card-veil" id="decoracaoCard"><div class="card"><div class="sub">CASA DO FANTASMA · DECORAÇÕES</div><h2>Decore a Casa</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Gaste o botim para deixar o esconderijo com a sua cara: cada decoração comprada aparece na sala na hora — e fica lá para sempre.</p><div class="save-row save-main"><span>Carteira</span><b id="decoracaoCarteira">R$ 0</b></div><div class="save-row"><span>Na sala</span><b id="decoracaoResumo">Você tem 0/5 decorações.</b></div><div id="decoracaoLista"></div><button class="big-btn ghost" id="btnDecoracaoBack">VOLTAR</button></div></div>
     <div class="card-veil" id="oficinaCard"><div class="card"><div class="sub">CASA DO FANTASMA · OFICINA</div><h2>Oficina de Gadgets</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Melhore os gadgets que você já comprou: cada melhoria vale uma só vez e já vale no próximo roubo. Sem o gadget, não dá para melhorar.</p><div class="save-row save-main"><span>Carteira</span><b id="oficinaCarteira">R$ 0</b></div><div class="save-row"><span>Na bancada</span><b id="oficinaResumo">Você tem 0/3 melhorias.</b></div><div id="oficinaLista"></div><button class="big-btn ghost" id="btnOficinaBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="feiranteCard"><div class="card"><div class="sub">MERCADO NOTURNO · BARRACA DO MEIO</div><h2>Barraca do Seu Zé</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O Seu Zé vende de tudo na feira — e sabe de tudo que a cidade esconde. Ele vende dicas dos Segredos da Rua: cada dica diz onde procurar a próxima lembrança, uma só vez.</p><div class="save-row save-main"><span>Carteira</span><b id="feiranteCarteira">R$ 0</b></div><div class="save-row"><span>Dicas</span><b id="feiranteResumo">Você tem 0/6 dicas.</b></div><div id="feiranteSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="feiranteDicaBox"></div><button class="big-btn ghost" id="btnFeiranteBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -2710,6 +2713,22 @@
     duarte.group.visible=false;
     var coneDuarteMat=new THREE.MeshBasicMaterial({color:0x6fb3ff,transparent:true,opacity:0.12,depthWrite:false,side:THREE.DoubleSide});
     var coneDuarte=new THREE.Mesh(coneFan(DUARTE_DIST,DUARTE_HALF),coneDuarteMat); coneDuarte.position.set(0,0.12,0); coneDuarte.renderOrder=5; duarte.group.add(coneDuarte);
+    /* Ciclo 92 — item 57, fatia 13: o Seu Zé, o feirante do Mercado
+       Noturno, atrás da barraca do meio (84.5, 19), em (84.5, 18.2),
+       virado para a rua (sul, rotation.y=0). Terno marrom de feira,
+       calça escura, boné dourado e o avental branco na frente do tronco
+       — o mesmo padrão do playerApron. O anel dourado fino no chão em
+       (84.5, 20.6) marca a barraca, no mesmo padrão dos anéis da moto e
+       das portas. Nasce escondido: quem liga e desliga é
+       atualizarFeirante(), só no modo livre. Nenhuma luz nova, nenhuma
+       textura nova. */
+    var feirante=humanoid({suit:0x6b4a2f,pants:0x2a241e,accent:0xd8b45a,hat:'cap'});
+    feirante.group.position.set(84.5,0,18.2);
+    feirante.group.rotation.y=0;
+    box(0.44,0.5,0.02,std(0xe8e2d2,0.8,0),0,0.92,0.17,feirante.group,false); /* o avental branco do Seu Zé */
+    feirante.group.visible=false;
+    var anelFeirante=new THREE.Mesh(new THREE.RingGeometry(0.55,0.65,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
+    anelFeirante.rotation.x=-Math.PI/2; anelFeirante.position.set(84.5,0.03,20.6); anelFeirante.visible=false; scene.add(anelFeirante);
     /* Ciclo 17 — câmera de segurança na parede do fundo (z=-7.9, altura
        3,4): ela varre o salão virando de um lado para o outro, com cone
        amarelo, e vê o ladrão do mesmo jeito que o segurança — alimenta o
@@ -2943,6 +2962,18 @@
       var livreAtivo=modoLivre&&(state==='livre'||state==='moto'||state==='carro');
       segredoRuaGrupo.visible=!!(livreAtivo&&segredoRuaAtual);
       if(livreAtivo&&segredoRuaGrupo.visible&&sp&&sp.distancia<1.2) coletarSegredoRua(segredoRuaAtual);
+    }
+    /* Ciclo 92: o Seu Zé e o anel dourado dele só existem no modo livre
+       (a pé, de moto ou de carro) — escondidos no menu, na casa, no
+       roubo, no alarme e na fuga, como o grupo do segredo da rua. O anel
+       pulsa no mesmo ritmo dos anéis da moto e das portas. */
+    function atualizarFeirante(t){
+      var livreAtivo=modoLivre&&(state==='livre'||state==='moto'||state==='carro');
+      if(feirante)feirante.group.visible=!!livreAtivo;
+      if(anelFeirante){
+        anelFeirante.visible=!!livreAtivo;
+        if(livreAtivo)anelFeirante.material.opacity=0.55+0.4*Math.sin(t*5);
+      }
     }
     /* ================= CASA DO FANTASMA EM 3D (ciclo 41) =================
        Nova direção do Isaac: o jogo se joga em 3D, não em menus. A casa
@@ -3606,6 +3637,7 @@
       if(livrePerto==='moto'){ reachT=0.5; montarMotoLivre(); }
       else if(livrePerto==='carro'){ reachT=0.5; montarCarroLivre(); } /* ciclo 64: o carro de fuga também monta pelo botão de ação */
       else if(livrePerto==='casa'){ reachT=0.5; entrarCasaDaRua(); }
+      else if(livrePerto==='feirante'){ reachT=0.5; mostrarFeirante(); } /* ciclo 92: falar com o Seu Zé abre a Barraca do Mercado */
       else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){ reachT=0.5; entrarRouboLivre(); } /* ciclo 49: cada porta da rua entra no roubo do seu alvo */
     }
 
@@ -3765,7 +3797,8 @@
       mercado:'O Mercado Noturno! A rua continua para o leste — barracas de feira, caixas e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
       cais:'O Cais da Lua! A rua continua para o oeste — rio, barco, bolardos e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
       beco:'O Beco das Lanternas! Um beco estreito ao norte da rua, entre a casa e a relojoaria — lanternas vermelhas, um lampião de pedra e bancos para descansar. Só dá para entrar a pé: a moto e o carro ficam na rua.',
-      jardim:'O Jardim da Lua! Um jardim ao sul da rua — lagoa com o reflexo da lua na água, um salgueiro-chorão, bancos, canteiros de flores e lanternas douradas. Dá para chegar a pé, de moto ou de carro.'
+      jardim:'O Jardim da Lua! Um jardim ao sul da rua — lagoa com o reflexo da lua na água, um salgueiro-chorão, bancos, canteiros de flores e lanternas douradas. Dá para chegar a pé, de moto ou de carro.',
+      feirante:'O Feirante do Mercado! O Seu Zé vende dicas das lembranças escondidas da cidade — cada dica revela onde procurar o próximo segredo da rua. Se você já achou a Moeda da Meia-Noite dele, a dica sai pela metade do preço.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -3995,7 +4028,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],melhorias:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],segredosRua:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],melhorias:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],segredosRua:[],dicasSegredos:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -4142,6 +4175,20 @@
             sgs.push(idSeg);
           }
         }
+        /* Campo `dicasSegredos` (ciclo 92 — ids dos segredos da rua cuja
+           dica do Seu Zé já foi comprada): save antigo sem o campo
+           carrega com a lista vazia, sem perder nada. Higienizado como
+           `segredosRua`: só strings sem duplicar — e só os ids que
+           existem na tabela SEGREDOS_RUA, com a mesma guarda. */
+        var dsg=[];
+        if(Array.isArray(d.dicasSegredos)){
+          for(var q3=0;q3<d.dicasSegredos.length;q3++){
+            var idDica=d.dicasSegredos[q3];
+            if(typeof idDica!=='string'||dsg.indexOf(idDica)>=0)continue;
+            if(typeof SEGREDOS_RUA!=='undefined'&&!segredoRuaPorId(idDica))continue;
+            dsg.push(idDica);
+          }
+        }
         /* Campo `dicas` (ids das dicas do tutorial já vistas): save antigo sem
            o campo carrega com a lista vazia — todas as dicas aparecem uma vez. */
         var ds=[];
@@ -4220,7 +4267,7 @@
             brfs.push(idBrief);
           }
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,melhorias:mels,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,segredosRua:sgs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,melhorias:mels,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,segredosRua:sgs,dicasSegredos:dsg,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -4432,6 +4479,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:92, data:'10/12', titulo:'O Feirante do Mercado vende dicas dos segredos (item 57)', texto:'O Mercado Noturno ganhou dono: o Seu Zé, atrás da barraca do meio, de boné e avental — chegue perto e toque em FALAR COM O FEIRANTE. Ele vende dicas dos Segredos da Rua: cada dica, R$ 50.000, diz onde procurar a próxima lembrança escondida da cidade — e a dica comprada fica guardada no card de Missões, na seção dos segredos. E tem o gancho da Moeda da Meia-Noite: se você já guardou a moeda da sorte dele, a saudação muda e a dica sai pela metade do preço, R$ 25.000. O mercado agora tem um motivo para visitar — e um destino novo para a carteira de quem já tem tudo.'},
       {ciclo:91, data:'10/12', titulo:'Um sexto segredo da rua — o ponteiro só aparece depois da moeda (item 57)', texto:'A Praça do Relógio agora tem um motivo para visitar: ao pé da torre do relógio está escondido O Ponteiro da Meia-Noite — o sexto Segredo da Rua, R$ 360.000 e +700 XP, uma só vez. Mas ele só aparece depois que você guardar A Moeda da Meia-Noite no Mercado Noturno: enquanto a moeda não for encontrada, o ponteiro nem existe na praça — e o card de Missões só diz que há outro segredo para revelar. Depois da moeda, o card aponta a Praça do Relógio. E desta vez o segredo tem visual próprio: um ponteiro dourado apontando para as doze, no lugar do envelope. A praça dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:90, data:'10/12', titulo:'Um quinto segredo da rua — a moeda só aparece depois da flor (item 57)', texto:'O Mercado Noturno agora tem um motivo para visitar: entre as barracas de feira está escondida A Moeda da Meia-Noite — o quinto Segredo da Rua, R$ 300.000 e +600 XP, uma só vez. Mas ela só aparece depois que você guardar A Flor da Meia-Noite no Jardim da Lua: enquanto a flor não for encontrada, a moeda nem existe no mercado — e o card de Missões só diz que há outro segredo para revelar. Depois da flor, o card aponta o Mercado Noturno. O mercado dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:89, data:'10/12', titulo:'Um quarto segredo da rua — a flor só aparece depois da lanterna (item 57)', texto:'O Jardim da Lua agora tem um motivo para visitar: ao lado do canteiro de flores do oeste está escondida A Flor da Meia-Noite — o quarto Segredo da Rua, R$ 240.000 e +500 XP, uma só vez. Mas ela só aparece depois que você guardar A Lanterna do Barqueiro no Beco das Lanternas: enquanto a lanterna não for encontrada, a flor nem existe no jardim — e o card de Missões só diz que há outro segredo para revelar. Depois da lanterna, o card aponta o Jardim da Lua. O jardim dá para visitar a pé, de moto ou de carro. Nada muda nas regras, nos valores, no XP dos roubos, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
@@ -4659,12 +4707,12 @@
        feita para crescer: um segredo por bairro, depois. As funções do
        visual e da coleta moram junto das da pista, mais acima. */
     var SEGREDOS_RUA=[
-      {id:'partitura', nome:'Partitura do Fantasma', lugar:'Largo das Flores', x:-46, z:16, recompensa:75000, xp:200, texto:'"A última valsa foi dela. Eu só guardei a partitura." — O Fantasma.'},
-      {id:'bilhete', nome:'O Bilhete do Barqueiro', lugar:'Cais da Lua', x:-80, z:5.6, recompensa:120000, xp:300, requer:'partitura', texto:'"A valsa era só o começo — o barqueiro guarda a travessia." — O Fantasma.'},
-      {id:'lanterna', nome:'A Lanterna do Barqueiro', lugar:'Beco das Lanternas', x:46, z:-10.2, recompensa:180000, xp:400, requer:'bilhete', texto:'"Quem atravessa o rio deixa uma luz acesa no beco." — O Barqueiro.'},
-      {id:'flor', nome:'A Flor da Meia-Noite', lugar:'Jardim da Lua', x:13, z:36, recompensa:240000, xp:500, requer:'lanterna', texto:'"Quem segue a luz do beco encontra a flor que só abre à meia-noite." — O Barqueiro.'},
-      {id:'moeda', nome:'A Moeda da Meia-Noite', lugar:'Mercado Noturno', x:80, z:17, recompensa:300000, xp:600, requer:'flor', texto:'"A flor abriu à meia-noite — e a moeda que a comprou ainda espera entre as barracas." — O Barqueiro.'},
-      {id:'ponteiro', nome:'O Ponteiro da Meia-Noite', lugar:'Praça do Relógio', x:62.4, z:19.5, recompensa:360000, xp:700, requer:'moeda', texto:'"A moeda pagou a travessia — e o tempo parou na praça, à meia-noite." — O Barqueiro.'}
+      {id:'partitura', nome:'Partitura do Fantasma', lugar:'Largo das Flores', x:-46, z:16, recompensa:75000, xp:200, dica:'No coreto do Largo das Flores, no pé do coreto, do lado da rua — onde a música parou.', texto:'"A última valsa foi dela. Eu só guardei a partitura." — O Fantasma.'},
+      {id:'bilhete', nome:'O Bilhete do Barqueiro', lugar:'Cais da Lua', x:-80, z:5.6, recompensa:120000, xp:300, requer:'partitura', dica:'No Cais da Lua, na beira do rio, perto do barco — o barqueiro deixou um bilhete lá.', texto:'"A valsa era só o começo — o barqueiro guarda a travessia." — O Fantasma.'},
+      {id:'lanterna', nome:'A Lanterna do Barqueiro', lugar:'Beco das Lanternas', x:46, z:-10.2, recompensa:180000, xp:400, requer:'bilhete', dica:'No Beco das Lanternas, diante do lampião de pedra — uma luz que não se apaga.', texto:'"Quem atravessa o rio deixa uma luz acesa no beco." — O Barqueiro.'},
+      {id:'flor', nome:'A Flor da Meia-Noite', lugar:'Jardim da Lua', x:13, z:36, recompensa:240000, xp:500, requer:'lanterna', dica:'No Jardim da Lua, ao lado do canteiro de flores do oeste — uma flor que só abre à meia-noite.', texto:'"Quem segue a luz do beco encontra a flor que só abre à meia-noite." — O Barqueiro.'},
+      {id:'moeda', nome:'A Moeda da Meia-Noite', lugar:'Mercado Noturno', x:80, z:17, recompensa:300000, xp:600, requer:'flor', dica:'Entre as barracas daqui do mercado — bem debaixo do meu nariz, a moeda da sorte.', texto:'"A flor abriu à meia-noite — e a moeda que a comprou ainda espera entre as barracas." — O Barqueiro.'},
+      {id:'ponteiro', nome:'O Ponteiro da Meia-Noite', lugar:'Praça do Relógio', x:62.4, z:19.5, recompensa:360000, xp:700, requer:'moeda', dica:'Na Praça do Relógio, ao pé da torre — onde o tempo parou à meia-noite.', texto:'"A moeda pagou a travessia — e o tempo parou na praça, à meia-noite." — O Barqueiro.'}
     ];
     function segredoRuaPorId(id){ for(var i=0;i<SEGREDOS_RUA.length;i++) if(SEGREDOS_RUA[i].id===id) return SEGREDOS_RUA[i]; return null; }
     function segredoRuaEncontrado(id){ return Array.isArray(save.segredosRua)&&save.segredosRua.indexOf(id)>=0; }
@@ -4876,7 +4924,7 @@
             rowSR.innerHTML='<div class="g-info"><div class="g-name">???</div><div class="g-efeito">Encontre outro segredo para revelar</div></div><div class="missao-tag">🔒 ESCONDIDO</div>';
           } else {
             rowSR.className='missao travada';
-            rowSR.innerHTML='<div class="g-info"><div class="g-name">???</div><div class="g-efeito">Procure no '+sg.lugar+'</div></div><div class="missao-tag">🔒 ESCONDIDO</div>';
+            rowSR.innerHTML='<div class="g-info"><div class="g-name">???</div><div class="g-efeito">Procure no '+sg.lugar+'</div>'+(dicaSegredoComprada(sg.id)?'<div class="g-efeito">💡 Dica do Seu Zé: '+sg.dica+'</div>':'')+'</div><div class="missao-tag">🔒 ESCONDIDO</div>';
           }
           listaSR.appendChild(rowSR);
         });
@@ -5264,6 +5312,73 @@
     /* Fechar a Oficina só esconde o card: o jogador continua dentro da
        casa, sem mostrar o menu — como nas decorações. */
     function fecharOficina(){ document.getElementById('oficinaCard').style.display='none'; }
+    /* Ciclo 92 — item 57, fatia 13: a Barraca do Seu Zé, o feirante do
+       Mercado Noturno. Ele vende a dica do PRÓXIMO segredo da rua, uma
+       só vez por segredo: R$ 50.000 — ou R$ 25.000, preço de amigo,
+       para quem já guardou a Moeda da Meia-Noite dele. A dica comprada
+       fica em save.dicasSegredos e aparece no card de Missões, na seção
+       dos segredos. Comprar dica não dispara conquista nem missão.
+       Enquanto o card está aberto (feiranteAberto), o jogador não anda
+       no modo livre — o botão de ação some atrás do card. */
+    var feiranteAberto=false;
+    /* O próximo segredo disponível na corrente (o mesmo que o visual
+       do segredo da rua mostra), ou null quando todos foram achados. */
+    function proximoSegredoDica(){ var sp=segredoRuaPerto(); return sp?sp.segredo:null; }
+    function dicaSegredoComprada(id){ return Array.isArray(save.dicasSegredos)&&save.dicasSegredos.indexOf(id)>=0; }
+    function precoDica(){ return segredoRuaEncontrado('moeda')?25000:50000; }
+    /* Compra a dica do próximo segredo, uma só vez, com dinheiro
+       suficiente: desconta o preço, guarda o id, salva e lê a dica no
+       toast. Sem próximo segredo, com a dica já comprada ou sem
+       dinheiro, devolve false sem tocar em nada. */
+    function comprarDica(){
+      var s=proximoSegredoDica();
+      if(!s||dicaSegredoComprada(s.id)) return false;
+      var preco=precoDica();
+      if(save.carteira<preco) return false;
+      save.carteira-=preco;
+      save.dicasSegredos.push(s.id);
+      salvarSave();
+      toast('💡 Dica do Seu Zé: '+s.dica,4000);
+      mostrarSave();
+      return true;
+    }
+    function mostrarFeirante(){
+      document.getElementById('feiranteCarteira').textContent=fmtR$(save.carteira);
+      document.getElementById('feiranteResumo').textContent='Você tem '+save.dicasSegredos.length+'/6 dicas.';
+      document.getElementById('feiranteSaudacao').textContent=segredoRuaEncontrado('moeda')
+        ?'Você achou minha Moeda da Meia-Noite! Era a moeda da sorte da minha barraca — e olha que ela te levou até a praça, onde o tempo parou à meia-noite. Para você, preço de amigo: R$ 25.000 a dica.'
+        :'Sei onde a cidade esconde as lembranças dela... cada dica, R$ 50.000 — e eu só vendo a próxima, uma de cada vez.';
+      var boxD=document.getElementById('feiranteDicaBox'); boxD.innerHTML='';
+      var s=proximoSegredoDica();
+      if(!s){
+        var pF=document.createElement('p'); pF.style.cssText='font-size:13px;color:var(--dim)';
+        pF.textContent='Você achou todas as lembranças da cidade! Até a minha moeda da sorte voltou para casa.';
+        boxD.appendChild(pF);
+      } else {
+        var row=document.createElement('div'); row.className='gadget';
+        var info=document.createElement('div'); info.className='g-info';
+        var btn=document.createElement('button'); btn.className='g-buy';
+        if(dicaSegredoComprada(s.id)){
+          info.innerHTML='<div class="g-name">'+s.nome+'</div><div class="g-efeito">💡 '+s.dica+'</div>';
+          btn.textContent='✓ DICA COMPRADA'; btn.disabled=true; btn.classList.add('owned');
+        } else {
+          var preco=precoDica();
+          info.innerHTML='<div class="g-name">'+s.nome+'</div><div class="g-efeito">Próxima lembrança: '+s.lugar+'</div><div class="g-preco">'+fmtR$(preco)+'</div>';
+          if(save.carteira<preco){ btn.textContent='FALTA '+fmtR$(preco-save.carteira); btn.disabled=true; }
+          else{
+            btn.textContent='COMPRAR DICA '+fmtR$(preco);
+            btn.addEventListener('click',function(){ if(comprarDica()) mostrarFeirante(); });
+          }
+        }
+        row.appendChild(info); row.appendChild(btn); boxD.appendChild(row);
+      }
+      mostrarDica('feirante');
+      feiranteAberto=true;
+      document.getElementById('feiranteCard').style.display='flex';
+    }
+    /* Fechar a Barraca só esconde o card e limpa a flag: o jogador
+       continua no modo livre, na frente do Seu Zé. */
+    function fecharFeirante(){ document.getElementById('feiranteCard').style.display='none'; feiranteAberto=false; }
     /* o visual do disfarce é o do alvo — vendedor: terno vinho, avental branco e gravata; visitante: terno marrom, sem avental nem gravata; guia: terno verde-escuro, sem avental nem gravata; sem o disfarce, volta o terno de gala com cartola, máscara, cachecol e gravata. Ciclo 52: dentro da casa, o disfarce de teste do provador veste o ladrão com o perfil do alvo provado — fora da casa, só P.disguise com o perfil do alvo da noite, como sempre. */
     function aplicarVisualDisfarce(){
       var d=ALVO.disfarce;
@@ -5864,6 +5979,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnProvadorBack').addEventListener('click',function(){ ac(); fecharProvador(); });
     document.getElementById('btnDecoracaoBack').addEventListener('click',function(){ ac(); fecharDecoracao(); });
     document.getElementById('btnOficinaBack').addEventListener('click',function(){ ac(); fecharOficina(); });
+    document.getElementById('btnFeiranteBack').addEventListener('click',function(){ ac(); fecharFeirante(); });
     document.getElementById('btnProvadorGala').addEventListener('click',function(){ ac(); tirarDisfarceTeste(); mostrarProvador(); });
     document.getElementById('btnRecado').addEventListener('click',function(){ ac(); mostrarCapitulo(); });
     document.getElementById('btnCapituloBack').addEventListener('click',function(){ ac(); fecharCapitulo(); });
@@ -5912,6 +6028,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get pista(){ var pp=pistaPerto(); return {atual:pistaAtual?pistaAtual.id:null, nome:pistaAtual?pistaAtual.nome:null, x:pistaAtual?pistaAtual.x:null, z:pistaAtual?pistaAtual.z:null, encontrada:pistaAtual?pistaEncontrada(pistaAtual.id):false, visivel:pistaGrupo?pistaGrupo.visible:false, dist:pp?pp.distancia:null}; }, pistaPerto:pistaPerto,
       get segredosRua(){return save.segredosRua.slice();}, get segredosRuaLista(){return SEGREDOS_RUA;},
       get segredoRua(){ var sp=segredoRuaPerto(); return {atual:segredoRuaAtual?segredoRuaAtual.id:null, nome:segredoRuaAtual?segredoRuaAtual.nome:null, x:segredoRuaAtual?segredoRuaAtual.x:null, z:segredoRuaAtual?segredoRuaAtual.z:null, encontrada:segredoRuaAtual?segredoRuaEncontrado(segredoRuaAtual.id):false, visivel:segredoRuaGrupo?segredoRuaGrupo.visible:false, ponteiro:segredoRuaPonteiro?segredoRuaPonteiro.visible:false, dist:sp?sp.distancia:null}; }, segredoRuaPerto:segredoRuaPerto,
+      get feirante(){ return {visivel: feirante.group.visible, x: 84.5, z: 18.2, perto: livrePerto==='feirante', aberto: feiranteAberto, preco: precoDica(), proximo: proximoSegredoDica()?proximoSegredoDica().id:null, dicaComprada: proximoSegredoDica()?dicaSegredoComprada(proximoSegredoDica().id):false, anel: anelFeirante?anelFeirante.visible:false}; },
+      get dicasSegredos(){return save.dicasSegredos.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
       get dicas(){return save.dicas.slice();},
@@ -5985,7 +6103,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
         entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, mostrarBriefing:mostrarBriefing, fecharBriefing:fecharBriefing, briefingDe:briefingDe, iniciarCinema:iniciarCinema, terminarCinema:terminarCinema, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
-        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, coletarSegredoRua:coletarSegredoRua, segredoRuaPorId:segredoRuaPorId, segredoRuaEncontrado:segredoRuaEncontrado, atualizarSegredoRua:atualizarSegredoRua, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
+        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, coletarSegredoRua:coletarSegredoRua, segredoRuaPorId:segredoRuaPorId, segredoRuaEncontrado:segredoRuaEncontrado, atualizarSegredoRua:atualizarSegredoRua, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista, mostrarFeirante:mostrarFeirante, fecharFeirante:fecharFeirante, comprarDica:comprarDica, precoDica:precoDica, proximoSegredoDica:proximoSegredoDica, dicaSegredoComprada:dicaSegredoComprada, get dicasSegredos(){return save.dicasSegredos.slice();},
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, mostrarAlvoDetalhe:mostrarAlvoDetalhe, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
@@ -6596,7 +6714,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          colisão própria da rua livre (collideLivre). Sem timer, sem
          botim e sem detecção: só andar, montar na moto (<1,7u dela) e
          entrar na casa pela porta da rua (<1,9u de (37.5, 5.6)). */
-      if(state==='livre'&&!briefingAberto){ /* ciclo 74: lendo o briefing na porta, o jogador não anda — o trânsito e o detetive seguem atrás do card */
+      if(state==='livre'&&!briefingAberto&&!feiranteAberto){ /* ciclo 74: lendo o briefing na porta, o jogador não anda — o trânsito e o detetive seguem atrás do card; ciclo 92: falando com o Seu Zé, idem */
         var lmx=joyVec.x, lmz=joyVec.y;
         if(keys['w']||keys['arrowup'])lmz-=1; if(keys['s']||keys['arrowdown'])lmz+=1;
         if(keys['a']||keys['arrowleft'])lmx-=1; if(keys['d']||keys['arrowright'])lmx+=1;
@@ -6642,6 +6760,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(Math.hypot(P.x-moto.position.x,P.z-moto.position.z)<1.7) livrePerto='moto';
         else if(Math.hypot(P.x-carroFuga.position.x,P.z-carroFuga.position.z)<1.9) livrePerto='carro'; /* ciclo 64: perto do carro de fuga (<1,9u), o botão vira ENTRAR NO CARRO */
         else if(Math.hypot(P.x-CASA_PORTA_RUA.x,P.z-CASA_PORTA_RUA.z)<1.9) livrePerto='casa';
+        else if(Math.hypot(P.x-84.5,P.z-18.2)<2.6) livrePerto='feirante'; /* ciclo 92: perto do Seu Zé (<2,6u da barraca do meio), o botão vira FALAR COM O FEIRANTE */
         /* Ciclo 49 — item 46, fatia 2: as portas da rua são os outros
            pontos do modo livre (prioridade moto, casa, portas — os
            pontos não se sobrepõem). A porta mais perto, a menos de 2.2u
@@ -6657,6 +6776,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(livrePerto==='moto'){ btnAction.classList.add('show'); btnAction.innerHTML='MONTAR NA MOTO<small>pilote à vontade</small>'; }
         else if(livrePerto==='carro'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR NO CARRO<small>dirija pela rua</small>'; mostrarDica('carro'); }
         else if(livrePerto==='casa'){ btnAction.classList.add('show'); btnAction.innerHTML='ENTRAR NA CASA<small>sua base, em 3D</small>'; }
+        else if(livrePerto==='feirante'){ btnAction.classList.add('show'); btnAction.innerHTML='FALAR COM O FEIRANTE<small>o dono da barraca do meio</small>'; }
         else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){
           btnAction.classList.add('show');
           if(alvoDesbloqueado(livrePerto)) btnAction.innerHTML='ENTRAR EM '+ALVOS[livrePerto].nome.toUpperCase()+'<small>roubar esta noite</small>';
@@ -6685,6 +6805,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       if(escondido&&!escAntes) mostrarDica('esconderijo');
       atualizarPista(); /* ciclo 70: a pista do salão só aparece no roubo furtivo e some ao ser coletada */
       atualizarSegredoRua(); /* ciclo 84: o segredo da rua só aparece no modo livre e some ao ser coletado */
+      atualizarFeirante(t); /* ciclo 92: o Seu Zé e o anel dele só aparecem no modo livre */
       /* apply player transform */
       player.group.position.set(P.x,0,P.z);
       player.group.rotation.y=P.rot;
