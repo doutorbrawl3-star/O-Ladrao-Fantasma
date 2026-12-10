@@ -286,6 +286,41 @@
         box-shadow:inset 0 3px 4px rgba(243,217,139,.18); }
       .mara-lenco::after{ content:''; position:absolute; left:50%; top:2px; width:7px; height:7px; transform:translateX(-50%);
         border-radius:50%; background:var(--gold); }
+      /* Ciclo 96 (Etapa F): o retrato do Seu Zé, o feirante do Mercado
+         Noturno — medalhão circular desenhado só com CSS, no topo do card
+         da Barraca do Mercado, na mesma linguagem do retrato da Mara
+         (ciclo 93): fundo de noite de feira em tons quentes de marrom,
+         boné dourado, bigode grisalho e avental branco — as mesmas cores
+         do modelo 3D dele (terno marrom, boné dourado, avental branco). */
+      .ze-retrato{ position:relative; width:72px; height:72px; margin:0 auto 10px; border-radius:50%;
+        border:2px solid var(--gold); overflow:hidden; flex:none;
+        background:radial-gradient(circle at 72% 20%, rgba(243,217,139,.35) 0 5px, transparent 6px), radial-gradient(circle at 30% 78%, #5a3a1a 0%, #2e1c0c 55%, #140a02 100%);
+        box-shadow:0 4px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.35); }
+      .ze-rosto{ position:absolute; left:50%; top:17px; width:34px; height:40px; transform:translateX(-50%);
+        border-radius:46% 46% 50% 50%; background:linear-gradient(180deg,#eec39c,#d99e6f); }
+      .ze-rosto::before{ content:''; position:absolute; top:15px; left:8px; width:4px; height:5px; border-radius:50%;
+        background:#2a1a10; box-shadow:14px 0 0 #2a1a10; }
+      .ze-rosto::after{ content:''; position:absolute; top:33px; left:50%; width:10px; height:5px; transform:translateX(-50%);
+        border-bottom:2px solid #8a5a3a; border-radius:50%; }
+      .ze-bone{ position:absolute; left:50%; top:5px; width:44px; height:16px; transform:translateX(-50%);
+        border-radius:50% 50% 0 0; background:linear-gradient(180deg,#e8c96a,#a8843a);
+        box-shadow:inset 0 -3px 5px rgba(0,0,0,.3); }
+      .ze-bone::before{ content:''; position:absolute; left:50%; bottom:-4px; width:52px; height:8px; transform:translateX(-50%);
+        border-radius:50%; background:linear-gradient(180deg,#c9a24a,#8a6c2c);
+        box-shadow:0 2px 3px rgba(0,0,0,.35); }
+      .ze-bone::after{ content:''; position:absolute; left:50%; top:-3px; width:6px; height:6px; transform:translateX(-50%);
+        border-radius:50%; background:var(--gold-bright); box-shadow:0 0 4px rgba(243,217,139,.8); }
+      .ze-bigode{ position:absolute; left:50%; top:47px; width:6px; height:5px; transform:translateX(-50%);
+        border-radius:50%; background:linear-gradient(180deg,#e8e2d2,#b8b0a0); }
+      .ze-bigode::before{ content:''; position:absolute; right:2px; top:0; width:16px; height:8px; transform:rotate(10deg);
+        border-radius:50% 50% 50% 50% / 70% 70% 40% 40%; background:linear-gradient(180deg,#e8e2d2,#b8b0a0); }
+      .ze-bigode::after{ content:''; position:absolute; left:2px; top:0; width:16px; height:8px; transform:rotate(-10deg);
+        border-radius:50% 50% 50% 50% / 70% 70% 40% 40%; background:linear-gradient(180deg,#e8e2d2,#b8b0a0); }
+      .ze-avental{ position:absolute; left:50%; bottom:-6px; width:58px; height:22px; transform:translateX(-50%);
+        border-radius:50% 50% 0 0; background:linear-gradient(180deg,#f2ecdc,#cfc6ae);
+        box-shadow:inset 0 3px 4px rgba(0,0,0,.12); }
+      .ze-avental::after{ content:''; position:absolute; left:50%; top:8px; width:14px; height:9px; transform:translateX(-50%);
+        border:1.5px solid rgba(90,70,40,.45); border-radius:2px; }
       /* Ciclo 94 (Etapa F): os rostos do Quadro de Investigação — cada
          personagem ganha um medalhão circular de 56 px desenhado só com
          CSS, à esquerda do texto da linha .missao, na mesma linguagem do
@@ -685,7 +720,7 @@
 
     <div class="card-veil" id="decoracaoCard"><div class="card"><div class="sub">CASA DO FANTASMA · DECORAÇÕES</div><h2>Decore a Casa</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Gaste o botim para deixar o esconderijo com a sua cara: cada decoração comprada aparece na sala na hora — e fica lá para sempre.</p><div class="save-row save-main"><span>Carteira</span><b id="decoracaoCarteira">R$ 0</b></div><div class="save-row"><span>Na sala</span><b id="decoracaoResumo">Você tem 0/5 decorações.</b></div><div id="decoracaoLista"></div><button class="big-btn ghost" id="btnDecoracaoBack">VOLTAR</button></div></div>
     <div class="card-veil" id="oficinaCard"><div class="card"><div class="sub">CASA DO FANTASMA · OFICINA</div><h2>Oficina de Gadgets</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Melhore os gadgets que você já comprou: cada melhoria vale uma só vez e já vale no próximo roubo. Sem o gadget, não dá para melhorar.</p><div class="save-row save-main"><span>Carteira</span><b id="oficinaCarteira">R$ 0</b></div><div class="save-row"><span>Na bancada</span><b id="oficinaResumo">Você tem 0/3 melhorias.</b></div><div id="oficinaLista"></div><button class="big-btn ghost" id="btnOficinaBack">VOLTAR</button></div></div>
-    <div class="card-veil" id="feiranteCard"><div class="card"><div class="sub">MERCADO NOTURNO · BARRACA DO MEIO</div><h2>Barraca do Seu Zé</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O Seu Zé vende de tudo na feira — e sabe de tudo que a cidade esconde. Ele vende dicas dos Segredos da Rua: cada dica diz onde procurar a próxima lembrança, uma só vez.</p><div class="save-row save-main"><span>Carteira</span><b id="feiranteCarteira">R$ 0</b></div><div class="save-row"><span>Dicas</span><b id="feiranteResumo">Você tem 0/6 dicas.</b></div><div id="feiranteSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="feiranteDicaBox"></div><button class="big-btn ghost" id="btnFeiranteBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="feiranteCard"><div class="card"><div class="ze-retrato" aria-hidden="true"><div class="ze-rosto"></div><div class="ze-bone"></div><div class="ze-bigode"></div><div class="ze-avental"></div></div><div class="sub">MERCADO NOTURNO · BARRACA DO MEIO</div><h2>Barraca do Seu Zé</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O Seu Zé vende de tudo na feira — e sabe de tudo que a cidade esconde. Ele vende dicas dos Segredos da Rua: cada dica diz onde procurar a próxima lembrança, uma só vez.</p><div class="save-row save-main"><span>Carteira</span><b id="feiranteCarteira">R$ 0</b></div><div class="save-row"><span>Dicas</span><b id="feiranteResumo">Você tem 0/6 dicas.</b></div><div id="feiranteSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="feiranteDicaBox"></div><button class="big-btn ghost" id="btnFeiranteBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -4609,6 +4644,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:96, data:'10/12', titulo:'O rosto do Seu Zé na Barraca do Mercado (Etapa F)', texto:'O Seu Zé, o feirante do Mercado Noturno, ganhou um rosto: o card da Barraca do Mercado agora abre com o retrato dele, um medalhão circular desenhado só com CSS — boné dourado, bigode grisalho e avental branco, as mesmas cores do Seu Zé que fica atrás da barraca do meio. É ele quem vende as dicas dos Segredos da Rua, e agora dá para ver quem está vendendo. Os preços, as saudações e o jeito de comprar a dica não mudaram em nada.'},
       {ciclo:95, data:'10/12', titulo:'O saque brilha pelo valor da peça (Etapa F)', texto:'O brilho do saque agora cresce com o valor da peça: as joias mais baratas continuam com a mesma explosão de sempre, o Colar de Rubi já explode maior, e as peças de R$ 1 milhão ou mais — o Diamante da Fortuna, a Tiara, o Cetro, a Diadema, o Diamante Negro e o Relógio Astronômico — fazem a maior explosão do jogo, com 40 faíscas se espalhando mais longe e mais alto, e o número do botim no HUD piscando dourado por mais tempo. O momento de pegar a peça principal finalmente pesa tanto quanto ela vale.'},
       {ciclo:94, data:'10/12', titulo:'Os rostos do Quadro de Investigação (Etapa F)', texto:'O Quadro de Investigação, na Casa do Fantasma, agora mostra o rosto de cada personagem: cada linha ganhou um medalhão circular desenhado só com CSS, na mesma linguagem do retrato da Mara no briefing. O Sr. Corvo aparece de capuz escuro e máscara de corvo com bico dourado sobre um fundo dourado-escuro; a Mara traz a boina roxa com broche dourado, o brinco e o lenço roxo; o Raposa veste a máscara laranja de raposa, de orelhas pontudas e focinho claro; e o Detetive Duarte usa a fedora cinza de faixa escura sobre o colarinho do sobretudo. Quem ainda está bloqueado — o nome aparece como "???" — não revela o rosto: o medalhão vira uma silhueta escura com um "?" dourado, e o mistério continua até a sua reputação liberar o personagem. Os textos, os papéis e os status do quadro não mudaram em nada.'},
       {ciclo:93, data:'10/12', titulo:'O retrato da Mara no briefing (Etapa F)', texto:'A Mara, a Olheira, ganhou um rosto: o card do briefing que aparece antes de cada roubo — o "PLANO DA NOITE" — agora abre com o retrato dela, um medalhão circular nas cores dela, roxo e dourado: cabelo escuro, boina roxa com broche dourado, brinco dourado e lenço roxo, sobre o céu roxo da noite. É o mesmo retrato em todos os alvos — é ela quem monta o plano, seja a joalheria, a mansão ou o cofre. O texto do briefing, o botão e o jeito de começar o roubo não mudaram em nada: fechar o card continua abrindo a cena de abertura, como sempre.'},
