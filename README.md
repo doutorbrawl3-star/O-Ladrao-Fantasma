@@ -282,6 +282,10 @@ Cada **roubo** agora começa com uma **cena curta de 3,5 s**: ao entrar pela por
 
 A cidade cresceu para o **oeste**: o **Largo das Flores** (x −60..−28, z 5..22) é o espelho verde da Praça do Relógio — piso de **grama escura**, **coreto** em (−46, 18.5), **2 árvores**, **2 bancos**, **2 canteiros**, **4 postes novos** (16 poças de luz e halos no total) e um muro baixo na borda leste. A rua livre agora vai até **x −60 nos 3 modos** — a pé, de moto e de carro — e a chuva e o trânsito chegam até lá. Uma dica nova ensina o bairro na primeira visita. É mundo novo para passear e explorar: nenhuma regra, valor, XP, dinheiro, missão, conquista, capítulo, catálogo, loja, patrulha, detecção, fuga, câmera, áudio, disfarce ou alarme mudou.
 
+## O Mercado Noturno (ciclo 78, item 57)
+
+A cidade cresceu para o **leste**: depois da Praça do Relógio, a rua continua até o **Mercado Noturno** (x 68.4..96, z 5..22) — piso de **paralelepípedo quente**, **3 barracas de feira** com toldo listrado vinho e creme e mercadorias no balcão, **2 pilhas de caixas**, **1 banco** e **4 postes novos** (20 poças de luz e halos no total), com um muro baixo na borda oeste, espelho do muro da praça. A rua livre agora vai até **x 96 nos 3 modos** — a pé, de moto e de carro — e a chuva e o trânsito chegam até lá. Uma dica nova ensina o bairro na primeira visita. É mundo novo para passear e explorar: nenhuma regra, valor, XP, dinheiro, missão, conquista, capítulo, catálogo, loja, patrulha, detecção, fuga, câmera, áudio, disfarce ou alarme mudou, e o save não ganhou campo novo.
+
 ## Novidades
 
 No menu inicial, o botão **NOVIDADES** (atrás do MAIS) mostra o que mudou no jogo, ciclo a ciclo — da mudança mais recente para a mais antiga. Enquanto houver uma mudança que você ainda não viu, o botão MAIS mostra um selo dourado **NOVO**; abrir o painel marca tudo como visto e o selo some. O painel fecha pelo botão **FECHAR (✕)** no canto superior direito — sem precisar descer até o fim da lista — ou pelo **VOLTAR** no fim dela, que faz a mesma coisa.
