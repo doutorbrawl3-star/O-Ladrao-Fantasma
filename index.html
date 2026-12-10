@@ -249,6 +249,7 @@
       .provador-cor{ flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--gold-bright); }
       .gadget.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       #capituloCard{ display:none; }
+      #briefingCard{ display:none; }
       #planoMapa{ position:relative; width:100%; aspect-ratio:24/26; max-width:320px; margin:8px auto 4px; background:#0d1020; border:1px solid var(--gold-dim); border-radius:8px; overflow:hidden; }
       .plano-sala{ position:absolute; border:1px solid #6b6f8f; background:#171b31; }
       .plano-rua{ position:absolute; background:#0a0d18; }
@@ -356,6 +357,7 @@
         <div class="howto" id="howtoBox" style="display:none">
           <b>Menu simples</b> — o menu mostra só o essencial: mapa, desafio, SAIR À RUA e MAIS. Loja, missões, capítulos, catálogo e novidades moram atrás do MAIS<br />
           <b>Abertura do roubo</b> — cada noite começa com uma cena curta: a câmera varre o salão até a peça principal, com o nome do lugar e o valor dela. Toque na tela para pular e começar a roubar<br />
+          <b>Briefing da Mara</b> — antes de cada roubo, a Mara, a Olheira, te passa o plano da noite: quem vigia o lugar, onde está a peça e o caminho mais seguro. Na primeira vez em cada lugar ela conta tudo; nas próximas, só o lembrete — um toque e a cena de abertura começa<br />
           <b>Joystick</b> — andar · <b>ABAIXAR</b> — passar quieto, o cone de visão dele te alcança menos<br />
           <b>DISFARCE</b> — de longe, ele acha que você é <span id="howtoDisfarceNome">funcionário</span><br />
           <b>Isca Sonora</b> — gadget da loja (R$ 120.000): jogue uma moeda que tilinta com o botão ISCA ou a tecla Q — o segurança larga a patrulha e vai conferir onde ela caiu. 3 iscas por noite<br />
@@ -531,6 +533,7 @@
     </div>
 
     <div class="card-veil" id="capituloCard"><div class="card"><div class="sub">OPERAÇÃO LENDA · CAPÍTULO 1</div><h2>O Recado do Sr. Corvo</h2><div class="rule"></div><p id="cartaTexto">Fantasma,<br><br>Ouvi falar de você nas ruas — e nas delegacias. Quero o <b>Colar de Rubi</b> da Joalheria Luar. Mas quero do MEU jeito. Escolha:</p><div id="contratoOpcoes"><button class="big-btn" id="btnContratoDiscreto">DISCRETO — só o Colar · +R$ 75.000 · +150 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve SÓ o Colar de Rubi. Nenhuma outra joia. Um fantasma não deixa rastro — nem no cofre.</div><button class="big-btn" id="btnContratoOusado">OUSADO — Colar + 3 joias · +R$ 50.000 · +100 XP</button><div style="font-size:13px;color:var(--dim);margin:6px 0 12px">Leve o Colar e pelo menos TRÊS joias laterais. Quero ver a vitrine vazia.</div></div><div id="contratoAtivoTxt" style="display:none"></div><p style="font-size:13px;color:var(--dim)">Escolha com cuidado: depois de aceitar, o contrato só se cumpre do jeito combinado. — Sr. Corvo</p><button class="big-btn ghost" id="btnCapituloBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="briefingCard"><div class="card"><div class="sub">MARA, A OLHEIRA · PLANO DA NOITE</div><h2 id="briefingLugar"></h2><div class="rule"></div><p id="briefingPeca"></p><p id="briefingTexto"></p><button class="big-btn" id="btnBriefingIr">ENTENDIDO — VAMOS LÁ</button></div></div>
 
     <div class="card-veil" id="capitulosCard">
       <div class="card">
@@ -962,6 +965,29 @@
         ]
       }
     };
+    /* Ciclo 74 — Briefing da Mara (OPERAÇÃO LENDA, Etapa F, fatia 2):
+       antes de cada roubo, a Mara, a Olheira, passa o plano da noite.
+       obs = o que ela observou da ronda; dica = o caminho mais seguro;
+       lembrete = a versão curta, mostrada nas visitas seguintes ao mesmo
+       lugar. Os fatos são os do jogo de verdade (número de seguranças e
+       patrulhas da tabela ALVOS; só a joalheria tem câmera). */
+    var BRIEFING={
+      joalheria:{obs:'Um segurança só, e a ronda dele é um retângulo que passa por todas as vitrines — ele para 1,4 s em cada canto.',dica:'A câmera do fundo cobre o salão inteiro: passe abaixado atrás das vitrines quando ela olhar para o outro lado.',lembrete:'Um segurança, ronda em retângulo — passe abaixado quando a câmera virar.'},
+      galeria:{obs:'Um segurança só, e a ronda é um retângulo curto — ele passa pertinho dos quadros.',dica:'Parado, admirando uma obra, ninguém desconfia de você — o disfarce de Visitante é mais forte parado.',lembrete:'Ronda curta, um segurança — pare e admire a obra para sumir.'},
+      museu:{obs:'Dois seguranças em patrulhas cruzadas — quando um sai do fundo, o outro está entrando.',dica:'O Guia engana de longe como ninguém, mas de perto os seguranças conhecem os guias de verdade — não chegue perto.',lembrete:'Dois guardas cruzados — de longe o Guia é invisível, de perto é o mais arriscado.'},
+      mansao:{obs:'Dois seguranças — um no retângulo do salão e outro numa volta interna entre as vitrines.',dica:'O Mordomo some parado: fique parado quando a ronda passar perto.',lembrete:'Dois guardas, um por dentro das vitrines — parado, o Mordomo some.'},
+      cassino:{obs:'Dois seguranças — um no retângulo e outro pelo corredor central, entre as mesas.',dica:'O Croupier passa por funcionário da casa de longe; de perto, não arrisque.',lembrete:'Dois guardas, corredor central vigiado — de longe, o Croupier passa.'},
+      hotel:{obs:'Dois seguranças em patrulhas cruzadas — e tem uma porta de serviço nos fundos, um atalho arriscado.',dica:'Pela porta de serviço você começa perto da Tiara, mas com a ronda por perto — escolha a entrada no menu.',lembrete:'Dois guardas — a porta de serviço é atalho, mas começa com a ronda por perto.'},
+      trem:{obs:'Dois seguranças — e o corredor lateral te esconde dos cones, atrás da divisória.',dica:'Ande pelo corredor e saia pelos fundos, perto do cetro — mas o fim do corredor é vigiado.',lembrete:'Dois guardas — o corredor lateral esconde, mas o fim dele é vigiado.'},
+      gala:{obs:'Dois seguranças — e quatro convidados dançando no salão o tempo todo.',dica:'Perto de um convidado dançando, você some no meio da festa — a detecção cai pela metade.',lembrete:'Dois guardas — dance junto: perto de um convidado, a detecção cai pela metade.'},
+      cofre:{obs:'Dois seguranças — e o Diamante Negro está trancado no cofre-forte, no fundo do salão.',dica:'Fique 6 s colado no cofre para arrombar; se afastar, o progresso fica, mas o arrombamento para.',lembrete:'Dois guardas — 6 s colado no cofre para abrir, e o progresso fica se afastar.'},
+      relojoaria:{obs:'Dois seguranças em patrulhas cruzadas — um no retângulo e outro numa volta interna entre as vitrines.',dica:'O Relógio Astronômico é a maior peça do jogo — R$ 2.400.000. Vale o risco, mas a ronda interna passa pertinho dele.',lembrete:'Dois guardas — a ronda interna passa pertinho do Relógio Astronômico.'}
+    };
+    /* Função pura: o briefing de um alvo; id desconhecido ou inválido
+       cai no briefing da joalheria — nunca quebra. */
+    function briefingDe(id){
+      return (typeof id==='string'&&BRIEFING[id])?BRIEFING[id]:BRIEFING.joalheria;
+    }
     /* Prêmio da primeira nota S por alvo — declarado aqui, antes de qualquer montagem do mapa, porque mostrarAlvos() lê esta constante já no boot. */
     var PREMIO_NOTA_S={moedas:150000, xp:300};
     var ALVO_KEY='ladraoFantasmaAlvo';
@@ -2964,9 +2990,31 @@
       if(temGadget('scanner'))mostrarDica('scanner');
       toast(dicaInicioAtual(),2600);
     }
-    function comecarRouboDaRua(){
+    /* Ciclo 74 — o briefing da Mara vem ANTES da cena de abertura: na
+       primeira vez em cada lugar ela conta tudo (observação + dica); nas
+       próximas, só o lembrete. O lugar entra em save.briefings ao fechar
+       o card, para a próxima visita já ser lembrete. */
+    function mostrarBriefing(){
+      var b=briefingDe(ALVO.id);
+      var primeiraVez=save.briefings.indexOf(ALVO.id)<0;
+      briefingLugar.textContent=ALVO.nome.toUpperCase();
+      briefingPeca.textContent=ALVO.alvo.nome+' · '+fmtR$(ALVO.alvo.valor);
+      briefingTexto.textContent=primeiraVez?(b.obs+' '+b.dica):b.lembrete;
+      briefingEl.style.display='flex';
+      briefingAberto=true;
+      return true;
+    }
+    function fecharBriefing(){
+      if(!briefingAberto)return false;
+      briefingEl.style.display='none';
+      briefingAberto=false;
+      if(save.briefings.indexOf(ALVO.id)<0){ save.briefings.push(ALVO.id); salvarSave(); }
       resetGame();
       iniciarCinema();
+      return true;
+    }
+    function comecarRouboDaRua(){
+      mostrarBriefing();
     }
     /* Ciclo 49 — entrar no roubo pela porta de QUALQUER alvo, no modo
        livre: o id padrão é a porta mais perto (livrePerto). Alvo
@@ -3013,6 +3061,9 @@
        jogador não anda, ninguém detecta e a câmera faz a varredura. */
     var cinemaT=0; var CINEMA_DUR=3.5;
     var cinemaEl=document.getElementById('cinemaTitulo'), cinemaLugar=document.getElementById('cinemaLugar'), cinemaPeca=document.getElementById('cinemaPeca');
+    /* Ciclo 74 — o card do briefing da Mara: aberto enquanto o jogador lê o plano da noite. */
+    var briefingAberto=false;
+    var briefingEl=document.getElementById('briefingCard'), briefingLugar=document.getElementById('briefingLugar'), briefingPeca=document.getElementById('briefingPeca'), briefingTexto=document.getElementById('briefingTexto');
     var P={ x:0,z:4.2, rot:Math.PI, crouch:false, disguise:false, walkPhase:0, moving:false };
     /* Ciclo 47 — níveis de suspeita (OPERAÇÃO LENDA, Etapa C): cada guarda
        tem susp ('calmo'|'desconfiado'|'alerta'), suspT (segundos restantes
@@ -3349,7 +3400,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],pistas:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -3516,7 +3567,23 @@
             prs.push(idPremio);
           }
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
+        /* Campo `briefings` (ciclo 74 — ids dos lugares cujo briefing
+           completo da Mara já foi lido; nas próximas visitas ela só dá o
+           lembrete): save antigo sem o campo carrega com a lista vazia,
+           sem perder nada. Como nas pistas, só strings sem duplicar — e
+           só os ids que existem na tabela ALVOS. A checagem de
+           existência só vale quando a tabela BRIEFING já foi carregada
+           (guarda typeof), o mesmo cuidado das pistas. */
+        var brfs=[];
+        if(Array.isArray(d.briefings)){
+          for(var t=0;t<d.briefings.length;t++){
+            var idBrief=d.briefings[t];
+            if(typeof idBrief!=='string'||brfs.indexOf(idBrief)>=0)continue;
+            if(typeof BRIEFING!=='undefined'&&!ALVOS[idBrief])continue;
+            brfs.push(idBrief);
+          }
+        }
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -3687,6 +3754,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:74, data:'10/12', titulo:'Briefing da Mara — antes do roubo, ela te passa o plano da noite (OPERAÇÃO LENDA, Etapa F)', texto:'Antes de cada roubo, a Mara, a Olheira, te passa o plano da noite: quem vigia o lugar, onde está a peça principal e o caminho mais seguro — ela passou a noite vigiando a ronda. Na primeira vez em cada lugar ela conta tudo; nas próximas vezes, só um lembrete curto. Um toque no botão e a cena de abertura começa. Nada muda nas regras, nos valores, no XP ou no botim: é só a voz que apresenta o trabalho, a segunda fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:73, data:'10/12', titulo:'Abertura cinematográfica — cada roubo começa com uma cena (OPERAÇÃO LENDA, Etapa F)', texto:'Cada noite agora começa com uma cena curta: ao entrar no roubo, a câmera varre o salão até a peça principal, com o nome do lugar e o valor dela na tela. A cena dura 3,5 segundos — e dá para pular com um toque na tela (ou qualquer tecla) e começar a roubar na hora. Durante a cena você não anda, ninguém te detecta e o relógio da noite não corre; os seguranças seguem a patrulha normalmente. Nada muda nas regras, nos valores, no XP ou no botim: é só a apresentação da noite, a primeira fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:72, data:'10/12', titulo:'A cidade cresceu para o oeste — o Largo das Flores (item 57)', texto:'Você disse que a cidade estava pequena — a rua agora continua para o oeste até o Largo das Flores: coreto no meio, árvores, canteiros de flores, bancos e mais postes com poças de luz. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também, e a chuva cobre o largo inteiro. Para ver, saia à rua no menu e siga para o oeste.'},
       {ciclo:71, data:'10/12', titulo:'Prêmio de nota S — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP (OPERAÇÃO LENDA, Etapa E)', texto:'A nota S agora vale prêmio de verdade: a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo — são 10 alvos, até R$ 1.500.000 + 3.000 XP para quem roubar limpo em todos. O prêmio aparece no toast da vitória, no detalhe da nota no bloco Última noite e na ficha do alvo no Mapa da Noite, que mostra se ele já foi pago. O save antigo carrega com a lista de prêmios vazia, sem perder nada — quem já tem nota S num alvo precisa tirar S de novo para receber. Na derrota e no abandono não há prêmio. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: o prêmio só dá um motivo a mais para voltar e tentar o roubo perfeito.'},
@@ -4255,6 +4323,11 @@
     joy.addEventListener('pointerup',joyEnd); joy.addEventListener('pointercancel',joyEnd);
 
     window.addEventListener('keydown',function(e){
+      /* Ciclo 74 — o preventDefault vem ANTES dos early-returns: no ciclo
+         73 o return da cena pulava esta linha e o espaço rolava a página
+         no PC ao pular a cena (ou ao continuar o briefing). */
+      if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(e.key)>=0) e.preventDefault();
+      if(briefingAberto){ fecharBriefing(); return; } /* ciclo 74: qualquer tecla continua o briefing, como qualquer tecla pula a cena */
       if(cinemaT>0){ terminarCinema(); return; } /* ciclo 73: qualquer tecla pula a cena — e não executa mais nada */
       keys[e.key.toLowerCase()]=true;
       if(state==='sneak'||state==='alarm'){
@@ -4266,7 +4339,6 @@
       }
       if(state==='casa'&&(e.key.toLowerCase()==='e'||e.key===' ')) casaAcao();
       if(state==='livre'&&(e.key.toLowerCase()==='e'||e.key===' ')) livreAcao();
-      if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(e.key)>=0) e.preventDefault();
     });
     window.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
 
@@ -4904,6 +4976,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
     function resetGame(){
       cinemaT=0; cinemaEl.classList.remove('show'); ctrlEl.classList.remove('cinema'); /* ciclo 73: noite nova nunca começa no meio da cena de abertura */
+      briefingAberto=false; briefingEl.style.display='none'; /* ciclo 74: segurança — noite nova nunca começa com o briefing aberto */
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
       dentroCasa=false; casaPerto=null; hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa'); /* ciclo 41: sair para o roubo tira o HUD/controls do modo casa */
       modoLivre=false; casaDaRua=false; livrePerto=null; hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre'); /* ciclo 43: o roubo novo começa do zero, sem modo livre */
@@ -5000,6 +5073,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnProvadorGala').addEventListener('click',function(){ ac(); tirarDisfarceTeste(); mostrarProvador(); });
     document.getElementById('btnRecado').addEventListener('click',function(){ ac(); mostrarCapitulo(); });
     document.getElementById('btnCapituloBack').addEventListener('click',function(){ ac(); fecharCapitulo(); });
+    document.getElementById('btnBriefingIr').addEventListener('click',function(){ ac(); fecharBriefing(); }); /* ciclo 74: um toque fecha o briefing e a cena de abertura começa */
     document.getElementById('btnContratoDiscreto').addEventListener('click',function(){ ac(); if(escolherContrato('discreto')){ sfxGem(); toast('Contrato aceito: DISCRETO — leve SÓ o Colar de Rubi.'); mostrarCapitulo(); } else { toast('O contrato já foi aceito — ou o cliente ainda não te procurou.'); } });
     document.getElementById('btnContratoOusado').addEventListener('click',function(){ ac(); if(escolherContrato('ousado')){ sfxGem(); toast('Contrato aceito: OUSADO — leve o Colar e pelo menos 3 joias laterais.'); mostrarCapitulo(); } else { toast('O contrato já foi aceito — ou o cliente ainda não te procurou.'); } });
     document.getElementById('btnSuborno').addEventListener('click',function(){ ac(); if(pagarSuborno()){ toast('Suborno pago: a polícia esfriou uma estrela.'); sfxGem(); } else { toast(save.calor===0?'Sem calor para pagar — a polícia nem lembra de você.':'Falta dinheiro para o suborno.'); } });
@@ -5009,6 +5083,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get state(){return state;}, get detection(){return detection;},
       get cinema(){ return {ativo:cinemaT>0, t:cinemaT, dur:CINEMA_DUR}; },
       get cinemaTitulo(){ var e=document.getElementById('cinemaTitulo'); return e?{visivel:e.classList.contains('show'), lugar:document.getElementById('cinemaLugar').textContent, peca:document.getElementById('cinemaPeca').textContent}:null; },
+      get briefing(){ return {aberto:briefingAberto, alvo:ALVO.id, lugar:briefingLugar.textContent, peca:briefingPeca.textContent, texto:briefingTexto.textContent, primeiraVez:save.briefings.indexOf(ALVO.id)<0}; },
+      get briefings(){return save.briefings.slice();},
+      get briefingTabela(){return BRIEFING;},
       get jogador(){return player;}, get guarda(){return guard;}, get guardaDois(){return guard2;},
       get alcance(){return reachT;}, get susto(){return flinchT;}, get olhar(){return snapT;},
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
@@ -5103,7 +5180,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         mostrarNovidades:mostrarNovidades, fecharNovidades:fecharNovidades,
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
-        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, iniciarCinema:iniciarCinema, terminarCinema:terminarCinema, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
+        entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, mostrarBriefing:mostrarBriefing, fecharBriefing:fecharBriefing, briefingDe:briefingDe, iniciarCinema:iniciarCinema, terminarCinema:terminarCinema, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
         missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista,
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
@@ -5645,7 +5722,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          colisão própria da rua livre (collideLivre). Sem timer, sem
          botim e sem detecção: só andar, montar na moto (<1,7u dela) e
          entrar na casa pela porta da rua (<1,9u de (37.5, 5.6)). */
-      if(state==='livre'){
+      if(state==='livre'&&!briefingAberto){ /* ciclo 74: lendo o briefing na porta, o jogador não anda — o trânsito e o detetive seguem atrás do card */
         var lmx=joyVec.x, lmz=joyVec.y;
         if(keys['w']||keys['arrowup'])lmz-=1; if(keys['s']||keys['arrowdown'])lmz+=1;
         if(keys['a']||keys['arrowleft'])lmx-=1; if(keys['d']||keys['arrowright'])lmx+=1;
