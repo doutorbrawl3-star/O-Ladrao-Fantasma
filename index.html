@@ -84,6 +84,7 @@
       #controls.cinema{ display:none!important; }
       #vig{ position:fixed; inset:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .15s;
         box-shadow:inset 0 0 90px 30px rgba(255,30,30,.55); }
+      #slowmoVig{ position:fixed; inset:0; z-index:6; pointer-events:none; opacity:0; transition:opacity .18s; box-shadow:inset 0 0 110px 40px rgba(255,30,30,.6); }
 
       /* ---------- Controls ---------- */
       #controls{ position:fixed; left:0; right:0; bottom:0; z-index:5; pointer-events:none;
@@ -290,6 +291,7 @@
     <div id="game"></div>
 
     <div id="vig"></div>
+    <div id="slowmoVig"></div>
 
     <div id="hud" style="display:none">
       <div class="hud-row">
@@ -393,6 +395,7 @@
           <b>Arrombamento</b> — no Cofre da Organização, fique 6 s colado no cofre para abrir; se afastar, o arrombamento para mas o progresso fica.<br />
           <b>Chuva</b> — chove na rua a noite toda: os relâmpagos iluminam o céu e a rua molhada reflete as luzes. Na fuga, você corre na chuva.<br />
           <b>Música</b> — a trilha reage ao jogo: calma no menu e na rua, mais rápida conforme a detecção sobe, e um pulso acelerado na fuga.<br />
+          <b>Câmera lenta</b> — quando o alarme dispara, o tempo desacelera por um instante, com a tela em vermelho: é a hora de correr.<br />
           <b>Brilho</b> — o jogo ficou mais claro: a luz da rua e da loja subiu; atrás do MAIS, o botão BRILHO troca entre NOITE, CLARO e MUITO CLARO, e a escolha fica guardada — vale no roubo, na fuga, no modo livre e na casa. Os postes agora iluminam a rua com poças de luz quente no chão, para enxergar o caminho à noite.<br />
           <b>Carteira sempre visível</b> — a barra fixa no topo do menu mostra a carteira, o nível e a reputação o tempo todo, sem precisar descer a lista<br />
           <b>Mapa da Noite</b> — o mapa mostra os lugares da cidade e o que cada um paga; para roubar um lugar, ande até a porta dele na rua — a Casa do Fantasma é onde o botim fica guardado<br />
@@ -669,6 +672,17 @@
       notasMusica++;
       musicaPasso++;
     }
+
+    /* ================= CÂMERA LENTA NO ALARME (ciclo 76) =================
+       No instante do alarme, o tempo do jogo cai para 35% por 1,2 s reais,
+       com uma vinheta vermelha na borda da tela — o momento do "ALARME!"
+       ganha o peso de cinema que a Etapa F pede. Tudo desacelera junto
+       (jogador, guardas, graça do alarme, viatura, chuva e trilha), então
+       nenhuma regra muda: é só o instante ficando mais dramático. Sem luz
+       nova, sem mesh nova, sem setInterval, sem campo novo no save. */
+    var CAM_LENTA_DURACAO=1.2, CAM_LENTA_FATOR=0.35, slowMoT=0;
+    function fatorCameraLenta(t){ return (typeof t==='number'&&isFinite(t)&&t>0)?CAM_LENTA_FATOR:1; }
+    function opacVinhetaLenta(t){ if(typeof t!=='number'||!isFinite(t)||t<=0) return 0; return Math.min(0.6,t*1.5); }
 
     /* ================= THREE SETUP ================= */
     var container=document.getElementById('game');
@@ -3248,7 +3262,7 @@
 
     var hudEl=document.getElementById('hud'), ctrlEl=document.getElementById('controls');
     var objEl=document.getElementById('objective'), timerEl=document.getElementById('timer'), lootEl=document.getElementById('loot');
-    var detWrap=document.getElementById('detectWrap'), detBar=document.getElementById('detectBar'), vig=document.getElementById('vig'), detLabel=document.getElementById('detectLabel');
+    var detWrap=document.getElementById('detectWrap'), detBar=document.getElementById('detectBar'), vig=document.getElementById('vig'), detLabel=document.getElementById('detectLabel'), slowmoVig=document.getElementById('slowmoVig');
     var cofreWrap=document.getElementById('cofreWrap'), cofreBar=document.getElementById('cofreBar');
     var chipC=document.getElementById('chipCrouch'), chipD=document.getElementById('chipDisguise');
     var chipE=document.getElementById('chipEsc'), chipH=document.getElementById('chipHid');
@@ -3807,6 +3821,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:76, data:'10/12', titulo:'Câmera lenta no alarme — o momento do roubo em destaque (OPERAÇÃO LENDA, Etapa F)', texto:'Quando o alarme dispara, o tempo desacelera por um instante: tudo fica em câmera lenta por 1,2 segundo, com uma vinheta vermelha na borda da tela — o momento do roubo ganha o peso de cinema que faltava, junto com o pulso grave da trilha. Nada muda nas regras, nos valores, no XP ou no botim: a fuga continua do mesmo jeito, só o instante do alarme ficou mais dramático. É a quarta fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:75, data:'10/12', titulo:'Música dinâmica — a noite agora tem trilha (OPERAÇÃO LENDA, Etapa F)', texto:'A noite ganhou trilha sonora: no menu e na rua, um arpejo calmo; durante o roubo, as notas chegam mais rápido conforme o segurança desconfia de você; na fuga, um pulso grave e acelerado acompanha a corrida até a moto. É só som — nenhuma regra, valor, XP ou botim mudou: é a terceira fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:74, data:'10/12', titulo:'Briefing da Mara — antes do roubo, ela te passa o plano da noite (OPERAÇÃO LENDA, Etapa F)', texto:'Antes de cada roubo, a Mara, a Olheira, te passa o plano da noite: quem vigia o lugar, onde está a peça principal e o caminho mais seguro — ela passou a noite vigiando a ronda. Na primeira vez em cada lugar ela conta tudo; nas próximas vezes, só um lembrete curto. Um toque no botão e a cena de abertura começa. Nada muda nas regras, nos valores, no XP ou no botim: é só a voz que apresenta o trabalho, a segunda fatia da Etapa F da OPERAÇÃO LENDA.'},
       {ciclo:73, data:'10/12', titulo:'Abertura cinematográfica — cada roubo começa com uma cena (OPERAÇÃO LENDA, Etapa F)', texto:'Cada noite agora começa com uma cena curta: ao entrar no roubo, a câmera varre o salão até a peça principal, com o nome do lugar e o valor dela na tela. A cena dura 3,5 segundos — e dá para pular com um toque na tela (ou qualquer tecla) e começar a roubar na hora. Durante a cena você não anda, ninguém te detecta e o relógio da noite não corre; os seguranças seguem a patrulha normalmente. Nada muda nas regras, nos valores, no XP ou no botim: é só a apresentação da noite, a primeira fatia da Etapa F da OPERAÇÃO LENDA.'},
@@ -4834,7 +4849,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
 
     function startAlarmPhase(){
       viaAtiva=false; viaChegou=false; viatura.visible=false; viatura.position.set(VIA_INICIO.x,0,VIA_INICIO.z); viatura.rotation.y=0; luzVermelhaMat.emissiveIntensity=0.25; luzAzulMat.emissiveIntensity=0.25;
-      state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0; musicaTimer=0;
+      state='alarm'; detection=0; alarmGrace=1.6; chaseTime=0; musicaTimer=0; slowMoT=CAM_LENTA_DURACAO;
       visaoT=0; esconderMarcadoresVisao(); /* ciclo 45: o alarme apaga a visão — na fuga, corra */
       G.mode='patrol'; G.invScan=false; zerarSuspeita(G); if(TEM2){ G2.mode='patrol'; G2.invScan=false; zerarSuspeita(G2); } /* o alarme vence o barulho: ele persegue, não investiga; ciclo 47: o alarme também zera a suspeita — na fuga só existe a perseguição */
       objEl.innerHTML='<b>ALARME!</b> Fuja da loja e alcance a <b>moto</b> na rua!';
@@ -5046,7 +5061,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
       player.torso.rotation.x=0; player.torso.scale.y=1; player.group.scale.y=1;
-      batTimer=0; sireneFase=0; batimentos=0; sirenes=0; musicaTimer=0; musicaPasso=0; notasMusica=0; /* ciclo 75: a trilha recomeça do zero a cada noite */
+      batTimer=0; sireneFase=0; batimentos=0; sirenes=0; musicaTimer=0; musicaPasso=0; notasMusica=0; slowMoT=0; /* ciclo 75: a trilha recomeça do zero a cada noite */
       proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; aplicarBrilho(); iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       if(ALVO.entradaServico&&entradaId==='servico'){ P.x=-9.5; P.z=-6.5; P.rot=Math.PI/2; }
       else{ P.x=0; P.z=4.2; P.rot=Math.PI; }
@@ -5144,6 +5159,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get alcance(){return reachT;}, get susto(){return flinchT;}, get olhar(){return snapT;},
       get batimentos(){return batimentos;}, get sirenes(){return sirenes;}, get batimentoIntervalo(){return intervaloBatimento(detection);},
       get notasMusica(){return notasMusica;}, get musicaIntervalo(){return intervaloMusica(state, detection);}, get musicaNota(){return notaMusica(musicaPasso, state, detection);},
+      get slowMo(){return {t:slowMoT, fator:fatorCameraLenta(slowMoT), vinheta:opacVinhetaLenta(slowMoT)};},
       get loot(){return lootTotal;},
       get save(){return save;}, get nivel(){return nivelDe(save.xp);},
       get ultimoFim(){ return ultimoFim; },
@@ -5242,6 +5258,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
+        fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta,
         montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
         montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
@@ -5494,6 +5511,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     var clock=new THREE.Clock();
     var introAngle=0;
     function update(dt,t){
+      /* Ciclo 76 — câmera lenta no alarme: no instante do alarme o tempo do jogo cai para 35% por 1,2 s reais, com vinheta vermelha na borda da tela — tudo desacelera junto, sem mudar nenhuma regra. */
+      if(slowMoT>0){ slowMoT=Math.max(0,slowMoT-dt); dt=dt*CAM_LENTA_FATOR; }
+      if(slowmoVig) slowmoVig.style.opacity=opacVinhetaLenta(slowMoT);
       /* Ciclo 49: as fachadas das portas da rua só existem no modo livre
          — a pé ou de moto; em qualquer outro estado, o grupo some. */
       if(grupoPortas)grupoPortas.visible=!!(modoLivre&&(state==='livre'||state==='moto'||state==='carro'));
