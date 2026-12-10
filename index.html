@@ -348,6 +348,7 @@
           <b>Suspeita</b> — o segurança tem 3 estados: calmo, desconfiado (depois de investigar sem achar nada: anda devagar, para mais tempo nos cantos e te vê mais rápido — o '?' fica acima dele) e alerta (quando ele te vê de relance, vem conferir onde você estava — o '!' fica acima dele; saia do caminho dele)<br />
           <b>Esconderijo</b> — atrás das cortinas escuras nas laterais, ninguém te vê e a suspeita some rápido; espere o segurança passar<br />
           <b>PEGAR</b> — aparece quando você chega perto de uma joia<br />
+          <b>Sair sem o Colar</b> — no meio do roubo, perto da porta da frente, o botão vira SAIR SEM O COLAR: você abandona a noite e volta livre para a rua, ficando com as joias laterais que já pegou (vão para a carteira). Atravessar a porta faz o mesmo. Sem XP e sem marcar missão — o prêmio grande continua sendo a peça principal com a fuga.<br />
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
           <b>Moto</b> — Depois do alarme, chegue na moto e pilote de verdade: acelere com o joystick para frente, esterçe com os lados, freie com para trás. Suma no fim da rua — devagar, o segurança te alcança. A Moto Turbinada da loja deixa a fuga mais rápida.<br />
@@ -2561,6 +2562,7 @@
       scanner:'O Scanner de Rondas! As linhas douradas no chão são o caminho da patrulha — cruze entre um guarda e outro, nunca na frente dele.',
       desconfiado:'Ele ficou desconfiado! Depois de investigar sem achar nada, o segurança anda devagar, para mais tempo nos cantos e te vê mais rápido — espere ele relaxar.',
       porta:'A porta está aberta! No modo livre, chegue perto da porta e entre para roubar esta noite — do seu jeito, na hora que você quiser.',
+      sair:'Perto da porta! Toque em SAIR SEM O COLAR para abandonar a noite — você fica com as joias que já pegou.',
       duarte:'O Detetive Duarte está te observando. Fora de um roubo ele não pode te prender — mas ele está te marcando. Cuidado com o calor.',
       mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.',
       provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui é só um teste — no roubo, o disfarce é sempre o do lugar.'
@@ -3013,6 +3015,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:59, data:'09/12', titulo:'Sair do roubo sem o Colar — a porta agora é saída (item 54)', texto:'Você pediu e agora dá: no meio do roubo, dá para sair pela porta da frente sem pegar a peça principal. Perto da porta, o botão vira SAIR SEM O COLAR — ou é só atravessar a porta. Você abandona a noite e volta livre para a rua, e fica com as joias laterais que já pegou (vão para a carteira e para o catálogo). Sem XP, sem calor e sem marcar missão: o prêmio grande continua sendo o Colar com a fuga de moto.'},
       {ciclo:58, data:'09/12', titulo:'Prateleira de Troféus completa — o botim inteiro aparece na Casa (OPERAÇÃO LENDA, Etapa D)', texto:'A Prateleira de Troféus da Casa do Fantasma agora mostra o botim inteiro: cada um dos 9 nichos ganhou, abaixo da gema grande da peça principal, uma fileira com 5 geminhas — uma para cada peça lateral daquele alvo. Cada geminha acende na cor da peça quando ela é roubada, do mesmo jeito que a gema grande; peça que ainda falta continua cinza e apagada. As 9 gemas grandes continuam exatamente como antes. Para ver, toque na casa no Mapa da Noite e ande até a Prateleira de Troféus.'},
       {ciclo:57, data:'09/12', titulo:'Menu moderno: a carteira sempre à vista (item 53)', texto:'Você disse que as moedas ficavam escondidas lá embaixo, com rolagem — agora não: o menu ganhou uma barra fixa no topo, sempre visível, com a carteira, o nível de ladrão e a reputação. Role o menu à vontade que a barra fica — e os números dela são os mesmos do painel de progresso.'},
       {ciclo:56, data:'09/12', titulo:'O jogo ficou mais claro — brilho em 3 níveis (item 47)', texto:'Você disse que estava escuro demais para enxergar — e a noite clareou: a luz da rua e da loja subiu, e o salão, as vitrines e a rua ficam mais visíveis no celular, sem perder o clima de noite. E tem mais: atrás do botão MAIS, o novo BRILHO troca entre NOITE (como era antes), CLARO (o padrão novo) e MUITO CLARO — a escolha fica guardada e vale em todo lugar: no roubo, na fuga, no modo livre e na Casa do Fantasma. Se ainda estiver escuro no seu celular, toque no BRILHO até MUITO CLARO.'},
@@ -3613,8 +3616,48 @@
       sfxSteal(); toast('O COFRE ABRIU! O Diamante Negro é seu!',2200);
       startAlarmPhase();
     }
+    /* Ciclo 59 — item 54: a porta da frente como saída do roubo furtivo.
+       sairDisponivel() é pura: só vale em 'sneak' (antes do alarme) e com
+       o ladrão colado na porta por dentro — o vão da parede da frente fica
+       em z=6, com |x|<=1.8, o mesmo vão que o collide() usa. */
+    function sairDisponivel(){
+      return state==='sneak'&&Math.abs(P.x)<1.8&&P.z>5.2&&P.z<6.45;
+    }
+    /* Ciclo 59 — item 54: abandonar a noite sem pegar a peça principal.
+       Estilo Lupin: o Fantasma FICA com as joias laterais já saqueadas —
+       elas vão para a carteira, para o contador de joias e para o
+       catálogo (registrarNoCatalogo(0): estilo 0, que aparece como '—',
+       sem marcar estilo). Mas abandonar NÃO rende XP, NÃO muda o calor,
+       NÃO muda a reputação, NÃO soma roubos e NÃO verifica missão,
+       conquista, capítulo nem desafio — e NÃO marca o contrato do
+       Capítulo 1. No fim, volta livre para a rua com entrarModoLivre(),
+       SEM nenhuma tela de fim de roubo. */
+    function abandonarRoubo(){
+      if(state!=='sneak')return;
+      arrombando=false; /* cancela um arrombamento em andamento */
+      var tinhaBotim=lootTotal>0, valorBotim=lootTotal;
+      save.carteira+=lootTotal;
+      save.joias+=joiasNaBolsa();
+      registrarNoCatalogo(0);
+      salvarSave(); mostrarSave();
+      /* some com o medidor de detecção e a vinheta, apaga as marcas
+         '?'/'!' e devolve os seguranças à patrulha, sem suspeita */
+      detWrap.classList.remove('show'); vig.style.opacity=0;
+      G.mode='patrol'; G.invScan=false; zerarSuspeita(G); G.marca=''; drawMark('','rgba(0,0,0,0)');
+      if(TEM2){ G2.mode='patrol'; G2.invScan=false; zerarSuspeita(G2); G2.marca=''; drawMark2('','rgba(0,0,0,0)'); }
+      esconderDica();
+      entrarModoLivre();
+      /* o aviso do abandono vem DEPOIS do entrarModoLivre() de propósito:
+         ele mostra o próprio toast da rua, e a mensagem que fica é esta */
+      if(tinhaBotim) toast('Você saiu sem o Colar — ficou com '+fmtR$(valorBotim)+' das joias.',2600);
+      else toast('Você saiu sem o Colar — de mãos vazias. A noite continua lá fora.',2600);
+    }
     function doAction(){
-      var t=nearTarget; if(!t||state!=='sneak')return;
+      var t=nearTarget;
+      /* Ciclo 59 — item 54: sem alvo perto, mas colado na porta, a ação
+         (botão, tecla E ou Espaço) abandona a noite */
+      if(!t){ if(sairDisponivel())abandonarRoubo(); return; }
+      if(state!=='sneak')return;
       reachT=0.5; /* gesto de roubo: o braço estende por 0,5 s (ciclo 14) */
       if(t.kind==='cofre'){
         /* Ciclo 39: tocar liga o arrombamento; tocar de novo desliga (e
@@ -4151,7 +4194,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get chipDuarte(){ return chipDuarte?chipDuarte.classList.contains('on'):false; },
       get mara(){ return {confia:(save.roubos||0)>=5, janela:janelaMara(), chip:chipMara?chipMara.classList.contains('on'):false, terno:mara?mara.suitMat.color.getHex():null, x:mara?mara.group.position.x:null, z:mara?mara.group.position.z:null, visivel:mara?mara.group.visible:null, rot:mara?mara.group.rotation.y:null, intel:intelMara()}; },
       get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
-      teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
+      teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, get sairDisponivel(){return sairDisponivel();}, abandonarRoubo:abandonarRoubo, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave,
         temGadget:temGadget, comprarGadget:comprarGadget, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
@@ -4486,6 +4529,10 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
           P.rot+=angDiff(targetRot,P.rot)*Math.min(1,dt*12);
           P.walkPhase+=dt*speed*2.4;
         }
+        /* Ciclo 59 — item 54: atravessar o vão da porta no roubo furtivo
+           (z além de 6.45) abandona a noite na hora — só em 'sneak'; na
+           fuga (alarm/moto) nada muda. */
+        if(state==='sneak'&&P.z>6.45){ abandonarRoubo(); return; }
         /* interact target */
         nearTarget=currentTarget();
         if(nearTarget){
@@ -4497,6 +4544,13 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
             btnAction.innerHTML=(nearTarget.kind==='necklace'?ALVO.alvo.acao+'<small>o alarme vai tocar</small>':'PEGAR JOIA<small>'+nearTarget.name+'</small>');
             mostrarDica('pegar');
           }
+        } else if(sairDisponivel()){
+          /* Ciclo 59 — item 54: sem alvo perto, mas colado na porta, o
+             botão vira a saída — a joia tem prioridade: com alvo perto
+             (PEGAR), é ele que aparece, nunca o SAIR. */
+          btnAction.classList.add('show');
+          btnAction.innerHTML='SAIR SEM O COLAR<small>'+(lootTotal>0?'abandonar a noite — fica com as joias':'abandonar a noite de mãos vazias')+'</small>';
+          mostrarDica('sair');
         } else btnAction.classList.remove('show');
         /* Arrombamento (ciclo 39): com o arrombamento ligado e o ladrão
            colado no cofre, o progresso enche em 6 s e o disco da fechadura
