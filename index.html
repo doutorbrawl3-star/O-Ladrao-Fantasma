@@ -265,6 +265,7 @@
       #maquinistaCard{ display:none; }
       #jardineiroCard{ display:none; }
       #faroleiroCard{ display:none; }
+      #bilheteiroCard{ display:none; }
       /* Ciclo 102: o retrato do Nico, o Barman do Bar Kerberos —
          medalhão circular desenhado só com CSS, no topo do card dele,
          na mesma linguagem do retrato do Seu Zé e do retrato da Mara:
@@ -456,6 +457,46 @@
         border:1.5px solid #8a6d2f; border-bottom:0; border-radius:4px 4px 0 0; }
       .faroleiro-lanterna::after{ content:''; position:absolute; left:50%; top:50%; width:4px; height:6px; transform:translate(-50%,-50%);
         border-radius:50%; background:#fff3c4; box-shadow:0 0 4px rgba(255,243,196,.9); }
+      /* Ciclo 124: o retrato do Bilheteiro do Teatro — medalhão
+         circular desenhado só com CSS, no topo do card dele, na
+         mesma linguagem do retrato do Faroleiro: fundo vinho-escuro
+         do teatro com um brilho dourado no canto (a bilheteria
+         acesa), boné de bilheteiro vinho com faixa dourada, rosto
+         em tom de pele, bigode escuro, casaco vinho com botões
+         dourados e um bilhete dourado girado no canto inferior
+         direito — as mesmas cores do modelo 3D dele. */
+      .bilheteiro-retrato{ position:relative; width:72px; height:72px; margin:0 auto 10px; border-radius:50%;
+        border:2px solid #d8b45a; overflow:hidden; flex:none;
+        background:radial-gradient(circle at 78% 20%, rgba(243,217,139,.5) 0 6px, transparent 7px), radial-gradient(circle at 30% 78%, #4a1a26 0%, #2a0f16 55%, #1a0810 100%);
+        box-shadow:0 4px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.35); }
+      .bilheteiro-rosto{ position:absolute; left:50%; top:17px; width:34px; height:40px; transform:translateX(-50%);
+        border-radius:46% 46% 50% 50%; background:linear-gradient(180deg,#eec39c,#d99e6f); }
+      .bilheteiro-rosto::before{ content:''; position:absolute; top:15px; left:8px; width:4px; height:5px; border-radius:50%;
+        background:#1a1410; box-shadow:14px 0 0 #1a1410; }
+      .bilheteiro-rosto::after{ content:''; position:absolute; top:27px; left:50%; width:10px; height:5px; transform:translateX(-50%);
+        border-bottom:2px solid #8a5a3a; border-radius:50%; }
+      .bilheteiro-bone{ position:absolute; left:50%; top:4px; width:42px; height:16px; transform:translateX(-50%);
+        border-radius:50% 50% 34% 34%; background:linear-gradient(180deg,#5e2233,#4a1a26);
+        box-shadow:inset 0 -3px 5px rgba(0,0,0,.35); }
+      .bilheteiro-bone::after{ content:''; position:absolute; left:50%; bottom:-4px; width:50px; height:7px; transform:translateX(-50%);
+        border-radius:50%; background:linear-gradient(180deg,#f3d98b,#d8b45a);
+        box-shadow:0 2px 3px rgba(0,0,0,.35); }
+      .bilheteiro-bigode{ position:absolute; left:50%; top:41px; width:26px; height:9px; transform:translateX(-50%);
+        border-radius:0 0 50% 50%; background:linear-gradient(180deg,#3a2a22,#241812);
+        box-shadow:inset 0 -2px 3px rgba(0,0,0,.25); }
+      .bilheteiro-casaco{ position:absolute; left:50%; bottom:-6px; width:58px; height:24px; transform:translateX(-50%);
+        border-radius:50% 50% 0 0; background:linear-gradient(180deg,#4a1a26,#2a0f16);
+        box-shadow:inset 0 3px 4px rgba(0,0,0,.3); }
+      .bilheteiro-casaco::before{ content:''; position:absolute; left:50%; top:0; width:18px; height:16px; transform:translateX(-50%);
+        background:linear-gradient(180deg,#5e2233,#4a1a26); clip-path:polygon(0 0,100% 0,50% 100%); }
+      .bilheteiro-casaco::after{ content:''; position:absolute; left:50%; top:5px; width:4px; height:4px; transform:translateX(-50%);
+        border-radius:50%; background:#d8b45a; box-shadow:0 8px 0 #d8b45a; }
+      .bilheteiro-bilhete{ position:absolute; right:6px; bottom:9px; width:16px; height:10px; border-radius:1px;
+        transform:rotate(-18deg);
+        background:linear-gradient(180deg,#f3d98b,#d8b45a); border:1.5px solid #8a6d2f;
+        box-shadow:0 0 8px rgba(243,217,139,.95), 0 0 3px rgba(243,217,139,.8); z-index:3; }
+      .bilheteiro-bilhete::after{ content:''; position:absolute; left:50%; top:1px; bottom:1px; width:0;
+        border-left:1.5px dashed #8a6d2f; }
       .provador-cor{ flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--gold-bright); }
       .gadget.sel{ border-color:var(--gold-bright); background:rgba(216,180,90,.08); }
       #capituloCard{ display:none; }
@@ -783,7 +824,7 @@
           <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — cada uma pede um feito diferente no lugar dela — nota alta, noite limpa, levar tudo, ser rápido.<br />
           <b>Segredos da rua</b> — a cidade também esconde lembranças fora dos roubos: no coreto do Largo das Flores há uma partitura escondida — encoste nela no modo livre para guardar R$ 75.000 e +200 XP, uma só vez. Quem guardar a partitura revela um segundo segredo no Cais da Lua — o bilhete só aparece depois dela. E quem guardar o bilhete revela um terceiro segredo no Beco das Lanternas, diante do lampião de pedra. E quem guardar a lanterna revela um quarto segredo no Jardim da Lua, ao lado do canteiro de flores. E quem guardar a flor revela um quinto segredo no Mercado Noturno, entre as barracas de feira. E quem guardar a moeda revela um sexto segredo na Praça do Relógio, ao pé da torre do relógio. E quem guardar o ponteiro revela um sétimo segredo na Estação da Meia-Noite, na plataforma, ao lado do trem. E quem guardar a passagem revela um oitavo segredo no Parque da Meia-Noite, ao pé da estátua do Fantasma. E quem guardar a chave revela um nono segredo na Praça Grande, ao pé do chafariz — uma rosa que só abre à meia-noite. E quem guardar a rosa revela um décimo segredo na Ponta do Farol, ao pé da torre — uma luz que só acende à meia-noite. E quem guardar a luz revela um décimo primeiro segredo no Teatro da Meia-Noite, diante do letreiro — uma máscara que só aparece à meia-noite. A corrente fecha no teatro — todos os bairros grandes escondem um segredo.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
-          <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre. A rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e até o Mercado Noturno, com barracas de feira e o Bar Kerberos, com letreiro de néon e o Barman, que paga o dobro pela Safira do Mar da Joalheria Luar — e, depois dela, pelo Busto de Mármore da Galeria Aurora, e a Estação da Meia-Noite, com plataforma de pedra, trilhos e um trem parado de janelas acesas, e o Maquinista, que paga o dobro pela Pulseira de Platina da Relojoaria do Tempo — e, depois dela, pelo Relógio do Maquinista, e o Teatro da Meia-Noite, com letreiro dourado, tapete vermelho e bilheteria acesa; para o oeste até o Largo das Flores, com coreto e árvores, e até o Cais da Lua, com rio e barco, e o Barqueiro, que paga o dobro pela Espada Cerimonial do Museu Noctis — e, depois dela, pelo Vaso Ming; e a Ponta do Farol, no fim do cais, com a torre listrada e o feixe de luz girando sobre o rio, e o Faroleiro, que paga o dobro pelo Farol da Locomotiva da Estação da Meia-Noite — e, depois dele, pela Ampulheta da Estação; ao norte o Beco das Lanternas, com lanternas vermelhas; e ao sul o Jardim da Lua, com lagoa, salgueiro e bancos, e o Parque da Meia-Noite, com a estátua do Fantasma de cartola, árvores, bancos e lanternas douradas, e o Jardineiro, que paga o dobro pela Floresta de Esmeralda da Galeria Aurora — e, depois dela, pela Maré de Safira, e a Praça Grande, ao sul do parque, com o maior chafariz da cidade, árvores, bancos e lanternas douradas. A porta da casa está aberta — saia do modo livre quando quiser. Moradores passeiam pela calçada em frente às lojas e param para deixar você passar.<br />
+          <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre. A rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e até o Mercado Noturno, com barracas de feira e o Bar Kerberos, com letreiro de néon e o Barman, que paga o dobro pela Safira do Mar da Joalheria Luar — e, depois dela, pelo Busto de Mármore da Galeria Aurora, e a Estação da Meia-Noite, com plataforma de pedra, trilhos e um trem parado de janelas acesas, e o Maquinista, que paga o dobro pela Pulseira de Platina da Relojoaria do Tempo — e, depois dela, pelo Relógio do Maquinista, e o Teatro da Meia-Noite, com letreiro dourado, tapete vermelho e bilheteria acesa, e o Bilheteiro, que paga o dobro pelo Retrato da Dama de Prata da Galeria Aurora; para o oeste até o Largo das Flores, com coreto e árvores, e até o Cais da Lua, com rio e barco, e o Barqueiro, que paga o dobro pela Espada Cerimonial do Museu Noctis — e, depois dela, pelo Vaso Ming; e a Ponta do Farol, no fim do cais, com a torre listrada e o feixe de luz girando sobre o rio, e o Faroleiro, que paga o dobro pelo Farol da Locomotiva da Estação da Meia-Noite — e, depois dele, pela Ampulheta da Estação; ao norte o Beco das Lanternas, com lanternas vermelhas; e ao sul o Jardim da Lua, com lagoa, salgueiro e bancos, e o Parque da Meia-Noite, com a estátua do Fantasma de cartola, árvores, bancos e lanternas douradas, e o Jardineiro, que paga o dobro pela Floresta de Esmeralda da Galeria Aurora — e, depois dela, pela Maré de Safira, e a Praça Grande, ao sul do parque, com o maior chafariz da cidade, árvores, bancos e lanternas douradas. A porta da casa está aberta — saia do modo livre quando quiser. Moradores passeiam pela calçada em frente às lojas e param para deixar você passar.<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
           <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. A porta da Relojoaria do Tempo fica na Praça do Relógio, na frente do chafariz. A porta da Estação da Meia-Noite fica na plataforma, na frente da porta escura da fachada. No fim da noite não há tela nenhuma: na vitória ou na derrota, você já está de volta à rua livre, andando, sem tocar em nada — o resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso do menu<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
@@ -846,6 +887,7 @@
             <div class="noite-linha" id="svNoiteMaquinista"></div>
             <div class="noite-linha" id="svNoiteJardineiro"></div>
             <div class="noite-linha" id="svNoiteFaroleiro"></div>
+            <div class="noite-linha" id="svNoiteBilheteiro"></div>
             <div class="noite-linha" id="svNoiteRecompensas"></div>
             <div class="noite-linha" id="svNoiteDesafio"></div>
             <div class="noite-linha" id="svNoiteNota"></div>
@@ -945,6 +987,7 @@
     <div class="card-veil" id="maquinistaCard"><div class="card"><div class="maquinista-retrato" aria-hidden="true"><div class="maquinista-rosto"></div><div class="maquinista-bone"></div><div class="maquinista-bigode"></div><div class="maquinista-casaco"></div><div class="maquinista-relogio"></div></div><div class="sub">ESTAÇÃO DA MEIA-NOITE · NA PLATAFORMA</div><h2>O Maquinista da Estação</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O maquinista apita o trem da meia-noite toda noite — e compra peças raras de quem trabalha à noite. Ele encomenda peças raras, uma de cada vez, e paga o dobro por cada uma.</p><div id="maquinistaSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="maquinistaTrabalhoBox"></div><button class="big-btn ghost" id="btnMaquinistaBack">VOLTAR</button></div></div>
     <div class="card-veil" id="jardineiroCard"><div class="card"><div class="jardineiro-retrato" aria-hidden="true"><div class="jardineiro-rosto"></div><div class="jardineiro-chapeu"></div><div class="jardineiro-bigode"></div><div class="jardineiro-casaco"></div><div class="jardineiro-regador"></div></div><div class="sub">PARQUE DA MEIA-NOITE · JUNTO À ESTÁTUA</div><h2>O Jardineiro do Parque</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O jardineiro cuida da estátua do Fantasma e do parque toda noite — e compra peças raras de quem trabalha à noite. Ele encomenda peças raras, uma de cada vez, e paga o dobro por cada uma.</p><div id="jardineiroSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="jardineiroTrabalhoBox"></div><button class="big-btn ghost" id="btnJardineiroBack">VOLTAR</button></div></div>
     <div class="card-veil" id="faroleiroCard"><div class="card"><div class="faroleiro-retrato" aria-hidden="true"><div class="faroleiro-rosto"></div><div class="faroleiro-bone"></div><div class="faroleiro-bigode"></div><div class="faroleiro-casaco"></div><div class="faroleiro-lanterna"></div></div><div class="sub">PONTA DO FAROL · AO PÉ DA TORRE</div><h2>O Faroleiro da Ponta</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O faroleiro acende a luz da torre toda noite — e compra peças raras de quem trabalha à noite. Ele encomenda peças raras, uma de cada vez, e paga o dobro por cada uma.</p><div id="faroleiroSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="faroleiroTrabalhoBox"></div><button class="big-btn ghost" id="btnFaroleiroBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="bilheteiroCard"><div class="card"><div class="bilheteiro-retrato" aria-hidden="true"><div class="bilheteiro-rosto"></div><div class="bilheteiro-bone"></div><div class="bilheteiro-bigode"></div><div class="bilheteiro-casaco"></div><div class="bilheteiro-bilhete"></div></div><div class="sub">TEATRO DA MEIA-NOITE · DIANTE DA BILHETERIA</div><h2>O Bilheteiro do Teatro</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O bilheteiro vende os ingressos do teatro toda noite — e compra peças raras de quem trabalha à noite. Ele encomenda peças raras, uma de cada vez, e paga o dobro por cada uma.</p><div id="bilheteiroSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="bilheteiroTrabalhoBox"></div><button class="big-btn ghost" id="btnBilheteiroBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
 
@@ -3898,6 +3941,24 @@
     faroleiro.group.visible=false;
     var anelFaroleiro=new THREE.Mesh(new THREE.RingGeometry(0.55,0.65,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
     anelFaroleiro.rotation.x=-Math.PI/2; anelFaroleiro.position.set(-111.6,0.03,11); anelFaroleiro.visible=false; scene.add(anelFaroleiro);
+    /* Ciclo 124 — itens 57 e 62: o Bilheteiro do Teatro, diante da
+       bilheteria (164, 9.5), de frente para a rua (sul,
+       rotation.y=0). Terno vinho, calça escura, detalhe dourado,
+       boné de bilheteiro e um bilhete dourado emissivo na mão. O
+       anel dourado fino no chão em (164, 11.9) marca o lugar — a
+       10,4u do segredo A Máscara da Meia-Noite, em (174, 6.5), sem
+       cobrir nem tocar a máscara; a 2,5u da bilheteria, em
+       (164, 7), fora do círculo dela (r 1,4). Nasce escondido:
+       quem liga e desliga é atualizarBilheteiro(), só no modo
+       livre. Nenhuma luz nova de verdade, nenhuma textura nova.
+       Ele é sólido como os moradores. */
+    var bilheteiro=humanoid({suit:0x4a1a26,pants:0x1e1218,accent:0xd8b45a,hat:'cap'});
+    bilheteiro.group.position.set(164,0,9.5);
+    bilheteiro.group.rotation.y=0;
+    box(0.16,0.11,0.02,std(0xd8b45a,0.35,0.9,0xd8b45a,0.9),0.34,0.75,0.15,bilheteiro.group,false); /* o bilhete dourado na mão do Bilheteiro */
+    bilheteiro.group.visible=false;
+    var anelBilheteiro=new THREE.Mesh(new THREE.RingGeometry(0.55,0.65,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
+    anelBilheteiro.rotation.x=-Math.PI/2; anelBilheteiro.position.set(164,0.03,11.9); anelBilheteiro.visible=false; scene.add(anelBilheteiro);
     /* ================= MORADORES NA RUA (ciclo 99 — item 56, fatia 4) =================
        Três moradores passeiam pela calçada (z=7.0) em frente às lojas,
        de um lado para o outro entre x=-22 e x=26, parando um pouco em
@@ -4328,6 +4389,20 @@
       if(anelFaroleiro){
         anelFaroleiro.visible=!!livreAtivo;
         if(livreAtivo)anelFaroleiro.material.opacity=0.55+0.4*Math.sin(t*5);
+      }
+    }
+    /* Ciclo 124: o Bilheteiro e o anel dourado dele só existem no
+       modo livre (a pé, de moto ou de carro) — escondidos no menu,
+       na casa, no roubo, no alarme e na fuga, como o Faroleiro. O
+       anel pulsa no mesmo ritmo dos anéis da moto, das portas, do
+       Seu Zé, do Nico, do Barqueiro, do Maquinista, do Jardineiro
+       e do Faroleiro. */
+    function atualizarBilheteiro(t){
+      var livreAtivo=modoLivre&&(state==='livre'||state==='moto'||state==='carro');
+      if(bilheteiro)bilheteiro.group.visible=!!livreAtivo;
+      if(anelBilheteiro){
+        anelBilheteiro.visible=!!livreAtivo;
+        if(livreAtivo)anelBilheteiro.material.opacity=0.55+0.4*Math.sin(t*5);
       }
     }
     /* ================= CASA DO FANTASMA EM 3D (ciclo 41) =================
@@ -5033,6 +5108,7 @@
       else if(livrePerto==='maquinista'){ reachT=0.5; mostrarMaquinista(); } /* ciclo 106: falar com o Maquinista abre o card do Maquinista */
       else if(livrePerto==='jardineiro'){ reachT=0.5; mostrarJardineiro(); } /* ciclo 111: falar com o Jardineiro abre o card do Jardineiro */
       else if(livrePerto==='faroleiro'){ reachT=0.5; mostrarFaroleiro(); } /* ciclo 121: falar com o Faroleiro abre o card do Faroleiro */
+      else if(livrePerto==='bilheteiro'){ reachT=0.5; mostrarBilheteiro(); } /* ciclo 124: falar com o Bilheteiro abre o card do Bilheteiro */
       else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){ reachT=0.5; entrarRouboLivre(); } /* ciclo 49: cada porta da rua entra no roubo do seu alvo */
     }
 
@@ -5209,7 +5285,8 @@
       barqueiro:'O Barqueiro do Cais! O barqueiro que deixou os bilhetes da corrente de segredos agora está no cais, junto ao barco — ele paga o dobro pela Espada Cerimonial do Museu Noctis, uma só vez. Aceite o trabalho no cais e roube a espada numa noite.',
       maquinista:'O Maquinista da Estação! O maquinista que assinou o bilhete da Passagem da Meia-Noite agora está na plataforma, junto ao trem — ele paga o dobro pela Pulseira de Platina da Relojoaria do Tempo, uma só vez. Aceite o trabalho na estação e roube a pulseira numa noite.',
       jardineiro:'O Jardineiro do Parque! O jardineiro que cuida da estátua do Fantasma agora está no parque — ele paga o dobro pela Floresta de Esmeralda da Galeria Aurora, uma só vez. Aceite o trabalho no parque e roube o quadro numa noite.',
-      faroleiro:'O Faroleiro da Ponta! O faroleiro que acende a luz da torre agora está na ponta — ele paga o dobro pelo Farol da Locomotiva da Estação da Meia-Noite, uma só vez. Aceite o trabalho na ponta e roube o farol numa noite.'
+      faroleiro:'O Faroleiro da Ponta! O faroleiro que acende a luz da torre agora está na ponta — ele paga o dobro pelo Farol da Locomotiva da Estação da Meia-Noite, uma só vez. Aceite o trabalho na ponta e roube o farol numa noite.',
+      bilheteiro:'O Bilheteiro do Teatro! O bilheteiro da bilheteria acesa agora está no teatro — ele paga o dobro pelo Retrato da Dama de Prata da Galeria Aurora, uma só vez. Aceite o trabalho no teatro e roube o retrato numa noite.'
     };
     var dicaEl=document.getElementById('dica'), dicaTimer=null;
     function dicaVista(id){ return Array.isArray(save.dicas)&&save.dicas.indexOf(id)>=0; }
@@ -5442,7 +5519,7 @@
       var c=custoSuborno(); if(save.carteira<c) return false;
       save.carteira-=c; save.calor--; salvarSave(); mostrarSave(); return true;
     }
-    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],melhorias:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],segredosRua:[],dicasSegredos:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},barman:{feitos:0,aceito:false},barqueiro:{feitos:0,aceito:false},maquinista:{feitos:0,aceito:false},jardineiro:{feitos:0,aceito:false},faroleiro:{feitos:0,aceito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
+    function savePadrao(){ return {v:1,carteira:0,xp:0,roubos:0,pegos:0,joias:0,melhorEstilo:0,melhorTempo:0,gadgets:[],decoracoes:[],melhorias:[],missoes:[],conquistas:[],pistas:[],briefings:[],secretas:[],segredosRua:[],dicasSegredos:[],fantasmas:0,catalogo:{},dicas:[],desafios:[],calor:0,reputacao:0,capitulo1:{escolha:null,feito:false},barman:{feitos:0,aceito:false},barqueiro:{feitos:0,aceito:false},maquinista:{feitos:0,aceito:false},jardineiro:{feitos:0,aceito:false},faroleiro:{feitos:0,aceito:false},bilheteiro:{feitos:0,aceito:false},capitulos:capitulosPadrao(),notas:{},premiosS:[],ultimaNoite:''}; }
     var save=savePadrao();
     /* Nível do ladrão: 1 + um nível a cada 250 de XP. */
     function nivelDe(xp){ xp=+xp||0; return 1+Math.floor(xp/250); }
@@ -5516,6 +5593,14 @@
            padrão do jardineiro. */
         if(!d.faroleiro||typeof d.faroleiro!=='object'||Array.isArray(d.faroleiro))d.faroleiro={feitos:0,aceito:false};
         else if(!(d.faroleiro.feitos===0||d.faroleiro.feitos===1||d.faroleiro.feitos===2)||typeof d.faroleiro.aceito!=='boolean')d.faroleiro={feitos:0,aceito:false};
+        /* Campo `bilheteiro` (ciclo 124 — o contrato do Bilheteiro
+           do Teatro): save antigo sem o campo carrega com o padrão
+           {feitos:0,aceito:false}; se não for objeto (ou for array),
+           ou feitos não for 0 ou 1 (UM contrato só, por enquanto),
+           ou aceito não for booleano, reseta para o padrão, sem
+           perder o resto do save — o mesmo padrão do faroleiro. */
+        if(!d.bilheteiro||typeof d.bilheteiro!=='object'||Array.isArray(d.bilheteiro))d.bilheteiro={feitos:0,aceito:false};
+        else if(!(d.bilheteiro.feitos===0||d.bilheteiro.feitos===1)||typeof d.bilheteiro.aceito!=='boolean')d.bilheteiro={feitos:0,aceito:false};
         /* Campo `capitulos` (progresso dos capítulos da campanha, Etapa
            A4): save antigo sem o campo carrega com os 3 capítulos
            zerados; valores corrompidos são higienizados campo a campo
@@ -5726,7 +5811,7 @@
             brfs.push(idBrief);
           }
         }
-        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,melhorias:mels,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,segredosRua:sgs,dicasSegredos:dsg,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,barman:d.barman,barqueiro:d.barqueiro,maquinista:d.maquinista,jardineiro:d.jardineiro,faroleiro:d.faroleiro,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
+        save={v:1,carteira:d.carteira,xp:d.xp,roubos:d.roubos,pegos:d.pegos,joias:d.joias,melhorEstilo:d.melhorEstilo,melhorTempo:d.melhorTempo,gadgets:gads,decoracoes:decs,melhorias:mels,fantasmas:d.fantasmas,missoes:ms,conquistas:cs,pistas:pis,briefings:brfs,secretas:secs,segredosRua:sgs,dicasSegredos:dsg,catalogo:cat,dicas:ds,desafios:dch,calor:d.calor,reputacao:d.reputacao,capitulo1:cap1,barman:d.barman,barqueiro:d.barqueiro,maquinista:d.maquinista,jardineiro:d.jardineiro,faroleiro:d.faroleiro,bilheteiro:d.bilheteiro,capitulos:caps,notas:nts,premiosS:prs,ultimaNoite:un};
       }catch(e){ save=savePadrao(); }
       return save;
     }
@@ -5946,6 +6031,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:124, data:'11/12', titulo:'O Bilheteiro do Teatro — um contato no teatro que paga o dobro pelo Retrato (itens 57 e 62)', texto:'O Teatro da Meia-Noite não é só cenário mais: o Bilheteiro que vende os ingressos do teatro agora trabalha lá — encontre-o diante da bilheteria acesa e aceite o trabalho dele: traga o Retrato da Dama de Prata, da Galeria Aurora, e ele paga o dobro — R$ 140.000 + 350 XP — uma só vez. O retrato da diva, para o homem do teatro. Aceite no teatro, roube o retrato numa noite e receba na vitória. Depois do trabalho pago, o teatro fica só na saudação. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: é só o bilheteiro continuando a trabalhar.'},
       {ciclo:123, data:'11/12', titulo:'O Teatro da Meia-Noite — a cidade cresce para o leste, com o tapete vermelho (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o leste de novo: depois da Estação da Meia-Noite abriu o Teatro da Meia-Noite, entrando pela rua da estação — uma fachada vinha com letreiro dourado, marquise com lâmpadas quentes, tapete vermelho até a porta, dois cartazes com a máscara dourada, bilheteria acesa, totem de cartazes e bancos. Dá para chegar a pé, de moto ou de carro. E o teatro esconde o décimo primeiro Segredo da Rua: A Máscara da Meia-Noite, R$ 660.000 e +1200 XP, uma só vez — mas ela só aparece depois que você guardar A Luz da Meia-Noite na Ponta do Farol, e desta vez o segredo tem visual próprio: uma máscara dourada sobre o tapete vermelho. Com ela, a corrente completa dos segredos paga R$ 3.975.000 e +7.700 XP. O Seu Zé vende a dica dela normalmente, com preço de amigo. Para ver, saia à rua no menu e siga para o leste, passando do bar e da estação. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:122, data:'11/12', titulo:'O segundo trabalho do Faroleiro — a Ampulheta da Estação por R$ 560.000 (itens 57 e 62)', texto:'O Faroleiro da Ponta do Farol tem um segundo trabalho: depois do Farol da Locomotiva pago, ele encomenda a Ampulheta da Estação, da Estação da Meia-Noite, e paga o dobro — R$ 560.000 + 500 XP — uma só vez. A ampulheta que marca o tempo da meia-noite, para o homem que acende a luz da torre toda noite. Aceite na ponta, roube a ampulheta numa noite e receba na vitória. Depois dos dois trabalhos pagos, a ponta fica só na saudação. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: é só o faroleiro continuando a trabalhar.'},
       {ciclo:121, data:'11/12', titulo:'O Faroleiro da Ponta do Farol — um contato na ponta que paga o dobro pelo Farol (itens 57 e 62)', texto:'A Ponta do Farol não é só cenário mais: o Faroleiro que acende a luz da torre agora trabalha lá — encontre-o a leste da torre, de frente para o cais, e aceite o trabalho dele: traga o Farol da Locomotiva da Estação da Meia-Noite e ele paga o dobro — R$ 540.000 + 450 XP — uma só vez. Aceite na ponta, roube o farol numa noite e receba na vitória. Depois do trabalho pago, a ponta fica só na saudação. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: é só o faroleiro continuando a trabalhar.'},
@@ -6358,7 +6444,7 @@
       salvarSave();
       var chip=document.getElementById('chipNoite');
       if(chip){ chip.textContent='ÚLTIMA NOITE · '+resumo; chip.classList.add('on'); }
-      var linhas={svNoiteSave:'save',svNoiteNivel:'nivel',svNoiteCalor:'calor',svNoiteReputacao:'reputacao',svNoiteCapitulo:'capitulo',svNoiteCapitulos:'capitulos',svNoiteBarman:'barman',svNoiteBarqueiro:'barqueiro',svNoiteMaquinista:'maquinista',svNoiteJardineiro:'jardineiro',svNoiteFaroleiro:'faroleiro',svNoiteRecompensas:'recompensas',svNoiteDesafio:'desafio',svNoiteNota:'nota'};
+      var linhas={svNoiteSave:'save',svNoiteNivel:'nivel',svNoiteCalor:'calor',svNoiteReputacao:'reputacao',svNoiteCapitulo:'capitulo',svNoiteCapitulos:'capitulos',svNoiteBarman:'barman',svNoiteBarqueiro:'barqueiro',svNoiteMaquinista:'maquinista',svNoiteJardineiro:'jardineiro',svNoiteFaroleiro:'faroleiro',svNoiteBilheteiro:'bilheteiro',svNoiteRecompensas:'recompensas',svNoiteDesafio:'desafio',svNoiteNota:'nota'};
       Object.keys(linhas).forEach(function(id){
         var el=document.getElementById(id); if(!el) return;
         var v=detalhe[linhas[id]]||'';
@@ -6376,7 +6462,7 @@
       if(chip){ chip.textContent='ÚLTIMA NOITE'; chip.classList.remove('on'); }
       var det=document.getElementById('svUltimaDetalhe');
       if(det) det.style.display='none';
-      ['svNoiteSave','svNoiteNivel','svNoiteCalor','svNoiteReputacao','svNoiteCapitulo','svNoiteCapitulos','svNoiteBarman','svNoiteBarqueiro','svNoiteMaquinista','svNoiteJardineiro','svNoiteFaroleiro','svNoiteRecompensas','svNoiteDesafio','svNoiteNota'].forEach(function(id){
+      ['svNoiteSave','svNoiteNivel','svNoiteCalor','svNoiteReputacao','svNoiteCapitulo','svNoiteCapitulos','svNoiteBarman','svNoiteBarqueiro','svNoiteMaquinista','svNoiteJardineiro','svNoiteFaroleiro','svNoiteBilheteiro','svNoiteRecompensas','svNoiteDesafio','svNoiteNota'].forEach(function(id){
         var el=document.getElementById(id); if(el){ el.textContent=''; el.innerHTML=''; }
       });
     }
@@ -7142,6 +7228,49 @@
        jogador continua no modo livre, na frente do Faroleiro. */
     function fecharFaroleiro(){ document.getElementById('faroleiroCard').style.display='none'; faroleiroAberto=false; }
     function aceitarTrabalhoFaroleiro(){ var contrato=faroleiroContratoAtual(); if(!contrato||save.faroleiro.aceito)return false; save.faroleiro.aceito=true; salvarSave(); mostrarSave(); toast('Trabalho aceito — traga '+contrato.artigo+' '+contrato.nome+' da '+contrato.alvoNome+'. O Faroleiro paga o dobro: '+fmtR$(contrato.pagamento)+' + '+contrato.xp+' XP.',3000); mostrarFaroleiro(); return true; }
+    /* Ciclo 124 — itens 57 e 62: o contrato do Bilheteiro do
+       Teatro. Ele quer o Retrato da Dama de Prata, da Galeria
+       Aurora (R$ 70.000) — e paga o dobro por ele (R$ 140.000) +
+       350 XP, uma só vez, na vitória da noite em que o retrato
+       for levado com o trabalho aceito. No mesmo padrão do
+       contrato do Faroleiro (ciclo 121). Um contrato só, como os
+       cinco contatos começaram. Enquanto o card está aberto
+       (bilheteiroAberto), o jogador não anda no modo livre — o
+       botão de ação some atrás do card. */
+    var BILHETEIRO_CONTRATOS=[{peca:'retrato-dama',alvo:'galeria',nome:'Retrato da Dama de Prata',alvoNome:'Galeria Aurora',artigo:'o',pagamento:140000,xp:350}];
+    function bilheteiroContratoAtual(){ if(!save||!save.bilheteiro||save.bilheteiro.feitos>=BILHETEIRO_CONTRATOS.length)return null; return BILHETEIRO_CONTRATOS[save.bilheteiro.feitos]; }
+    function bilheteiroPaga(feitos,aceito,alvoId,tomouPeca){ if(!aceito||feitos>=BILHETEIRO_CONTRATOS.length||alvoId!==BILHETEIRO_CONTRATOS[feitos].alvo||!tomouPeca)return null; return {moedas:BILHETEIRO_CONTRATOS[feitos].pagamento,xp:BILHETEIRO_CONTRATOS[feitos].xp}; }
+    var bilheteiroAberto=false;
+    function mostrarBilheteiro(){
+      var saud=document.getElementById('bilheteiroSaudacao');
+      var boxB=document.getElementById('bilheteiroTrabalhoBox'); boxB.innerHTML='';
+      var aceito=!!(save.bilheteiro&&save.bilheteiro.aceito);
+      var contrato=bilheteiroContratoAtual();
+      if(!contrato){
+        saud.textContent='O trabalho está pago — o Bilheteiro não tem mais encomenda agora. Se aparecer outro trabalho, você vai saber.';
+      } else {
+        var row=document.createElement('div'); row.className='gadget';
+        var info=document.createElement('div'); info.className='g-info';
+        info.innerHTML='<div class="g-name">'+contrato.nome+'</div><div class="g-efeito">'+contrato.alvoNome+'</div><div class="g-preco">'+fmtR$(contrato.pagamento)+' + '+contrato.xp+' XP</div>';
+        var btn=document.createElement('button'); btn.className='g-buy';
+        if(aceito){
+          saud.textContent='O trabalho está de pé: '+contrato.artigo+' '+contrato.nome+', da '+contrato.alvoNome+'. Traga '+(contrato.artigo==='a'?'ela':'ele')+' numa noite e o dobro é seu.';
+          btn.textContent='✓ TRABALHO ACEITO'; btn.disabled=true; btn.classList.add('owned');
+        } else {
+          saud.textContent='Você tem cara de quem trabalha à noite... Traga-me '+contrato.artigo+' '+contrato.nome+', da '+contrato.alvoNome+', e eu pago o dobro do valor '+(contrato.artigo==='a'?'dela':'dele')+'.';
+          btn.textContent='ACEITAR O TRABALHO';
+          btn.addEventListener('click',function(){ aceitarTrabalhoBilheteiro(); });
+        }
+        row.appendChild(info); row.appendChild(btn); boxB.appendChild(row);
+      }
+      mostrarDica('bilheteiro');
+      bilheteiroAberto=true;
+      document.getElementById('bilheteiroCard').style.display='flex';
+    }
+    /* Fechar o card do Bilheteiro só esconde o card e limpa a flag:
+       o jogador continua no modo livre, na frente do Bilheteiro. */
+    function fecharBilheteiro(){ document.getElementById('bilheteiroCard').style.display='none'; bilheteiroAberto=false; }
+    function aceitarTrabalhoBilheteiro(){ var contrato=bilheteiroContratoAtual(); if(!contrato||save.bilheteiro.aceito)return false; save.bilheteiro.aceito=true; salvarSave(); mostrarSave(); toast('Trabalho aceito — traga '+contrato.artigo+' '+contrato.nome+' da '+contrato.alvoNome+'. O Bilheteiro paga o dobro: '+fmtR$(contrato.pagamento)+' + '+contrato.xp+' XP.',3000); mostrarBilheteiro(); return true; }
     /* o visual do disfarce é o do alvo — vendedor: terno vinho, avental branco e gravata; visitante: terno marrom, sem avental nem gravata; guia: terno verde-escuro, sem avental nem gravata; sem o disfarce, volta o terno de gala com cartola, máscara, cachecol e gravata. Ciclo 52: dentro da casa, o disfarce de teste do provador veste o ladrão com o perfil do alvo provado — fora da casa, só P.disguise com o perfil do alvo da noite, como sempre. */
     function aplicarVisualDisfarce(){
       var d=ALVO.disfarce;
@@ -7668,8 +7797,17 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var bonusFaroleiro=0, bonusFaroleiroXP=0, faroleiroCumprido=false, faroleiroTentado=false, faroleiroPecaPaga=null;
         var contratoFaroleiro=faroleiroContratoAtual();
         if(contratoFaroleiro&&save.faroleiro&&save.faroleiro.aceito&&ALVO.id===contratoFaroleiro.alvo){ faroleiroTentado=true; var tomouPeca=false; sideGems.forEach(function(s){ if(s.id===contratoFaroleiro.peca&&s.taken)tomouPeca=true; }); var pgFaroleiro=faroleiroPaga(save.faroleiro.feitos,true,ALVO.id,tomouPeca); if(pgFaroleiro){ faroleiroCumprido=true; faroleiroPecaPaga=contratoFaroleiro.nome; bonusFaroleiro=pgFaroleiro.moedas; bonusFaroleiroXP=pgFaroleiro.xp; save.faroleiro.feitos++; save.faroleiro.aceito=false; xpGanho+=bonusFaroleiroXP; } }
+        /* Ciclo 124: o contrato do Bilheteiro do Teatro — na
+           vitória na Galeria Aurora com o trabalho aceito e ainda
+           não pago, se o Retrato da Dama de Prata foi levado nesta
+           noite, ele paga o dobro (R$ 140.000) + 350 XP, uma só
+           vez. Na derrota e no abandono, nada muda: o contrato só
+           paga na vitória com o retrato na bolsa. */
+        var bonusBilheteiro=0, bonusBilheteiroXP=0, bilheteiroCumprido=false, bilheteiroTentado=false, bilheteiroPecaPaga=null;
+        var contratoBilheteiro=bilheteiroContratoAtual();
+        if(contratoBilheteiro&&save.bilheteiro&&save.bilheteiro.aceito&&ALVO.id===contratoBilheteiro.alvo){ bilheteiroTentado=true; var tomouPeca=false; sideGems.forEach(function(s){ if(s.id===contratoBilheteiro.peca&&s.taken)tomouPeca=true; }); var pgBilheteiro=bilheteiroPaga(save.bilheteiro.feitos,true,ALVO.id,tomouPeca); if(pgBilheteiro){ bilheteiroCumprido=true; bilheteiroPecaPaga=contratoBilheteiro.nome; bonusBilheteiro=pgBilheteiro.moedas; bonusBilheteiroXP=pgBilheteiro.xp; save.bilheteiro.feitos++; save.bilheteiro.aceito=false; xpGanho+=bonusBilheteiroXP; } }
         var nivelAntes = nivelDe(save.xp);
-        save.carteira+=lootTotal+bonusCapitulo+bonusBarman+bonusBarqueiro+bonusMaquinista+bonusJardineiro+bonusFaroleiro;
+        save.carteira+=lootTotal+bonusCapitulo+bonusBarman+bonusBarqueiro+bonusMaquinista+bonusJardineiro+bonusFaroleiro+bonusBilheteiro;
         save.xp+=xpGanho;
         var repAntes=reputacaoAtual(); save.reputacao=(save.reputacao||0)+pontosReputacaoPorEstilo(codigoEstilo); var repDepois=reputacaoAtual();
         save.roubos++;
@@ -7724,6 +7862,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(maquinistaTentado) detalhe.maquinista=maquinistaCumprido?('★ O Maquinista da Estação pagou o dobro pel'+(maquinistaPecaPaga==='Pulseira de Platina'?'a':'o')+' '+maquinistaPecaPaga+': +'+fmtR$(bonusMaquinista)+' · +'+bonusMaquinistaXP+' XP'):('O Maquinista da Estação ainda espera '+(contratoMaquinista.artigo==='a'?'a':'o')+' '+contratoMaquinista.nome+' — o trabalho continua valendo.');
         if(jardineiroTentado) detalhe.jardineiro=jardineiroCumprido?('★ O Jardineiro do Parque pagou o dobro pela '+jardineiroPecaPaga+': +'+fmtR$(bonusJardineiro)+' · +'+bonusJardineiroXP+' XP'):('O Jardineiro do Parque ainda espera '+(contratoJardineiro.artigo==='a'?'a':'o')+' '+contratoJardineiro.nome+' — o trabalho continua valendo.');
         if(faroleiroTentado) detalhe.faroleiro=faroleiroCumprido?('★ O Faroleiro da Ponta pagou o dobro pel'+(contratoFaroleiro.artigo==='a'?'a':'o')+' '+faroleiroPecaPaga+': +'+fmtR$(bonusFaroleiro)+' · +'+bonusFaroleiroXP+' XP'):('O Faroleiro da Ponta ainda espera '+(contratoFaroleiro.artigo==='a'?'a':'o')+' '+contratoFaroleiro.nome+' — o trabalho continua valendo.');
+        if(bilheteiroTentado) detalhe.bilheteiro=bilheteiroCumprido?('★ O Bilheteiro do Teatro pagou o dobro pelo '+bilheteiroPecaPaga+': +'+fmtR$(bonusBilheteiro)+' · +'+bonusBilheteiroXP+' XP'):('O Bilheteiro do Teatro ainda espera '+(contratoBilheteiro.artigo==='a'?'a':'o')+' '+contratoBilheteiro.nome+' — o trabalho continua valendo.');
         if(capDefNoite) detalhe.capitulos='Capítulo '+capDefNoite.n+' — '+ALVO.nome+': '+capituloFeitos(ALVO.id)+'/4 objetivos';
         if(spots===0)save.fantasmas++;
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
@@ -7745,6 +7884,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(maquinistaCumprido) toastTxt+=' · ★ O Maquinista pagou o dobro pel'+(maquinistaPecaPaga==='Pulseira de Platina'?'a':'o')+' '+maquinistaPecaPaga+': +'+fmtR$(bonusMaquinista)+' · +'+bonusMaquinistaXP+' XP';
         if(jardineiroCumprido) toastTxt+=' · ★ O Jardineiro do Parque pagou o dobro pela '+jardineiroPecaPaga+': +'+fmtR$(bonusJardineiro)+' · +'+bonusJardineiroXP+' XP';
         if(faroleiroCumprido) toastTxt+=' · ★ O Faroleiro da Ponta pagou o dobro pel'+(contratoFaroleiro.artigo==='a'?'a':'o')+' '+faroleiroPecaPaga+': +'+fmtR$(bonusFaroleiro)+' · +'+bonusFaroleiroXP+' XP';
+        if(bilheteiroCumprido) toastTxt+=' · ★ O Bilheteiro do Teatro pagou o dobro pelo '+bilheteiroPecaPaga+': +'+fmtR$(bonusBilheteiro)+' · +'+bonusBilheteiroXP+' XP';
         if(nivelDepois>nivelAntes) toastTxt+=' · NOVO NÍVEL! Nível '+nivelDepois;
         recompensasTodas.forEach(function(f){ toastTxt+=' · '+(f.tipo==='missao'?'✓ Missão completa: ':f.tipo==='secreta'?'🔍 Missão secreta: ':'★ Conquista: ')+f.nome; });
         if(desafioId!=='nenhum'&&desafioCumprido) toastTxt+=' · ★ Desafio cumprido: '+desafio.nome;
@@ -7879,6 +8019,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     document.getElementById('btnMaquinistaBack').addEventListener('click',function(){ ac(); fecharMaquinista(); });
     document.getElementById('btnJardineiroBack').addEventListener('click',function(){ ac(); fecharJardineiro(); });
     document.getElementById('btnFaroleiroBack').addEventListener('click',function(){ ac(); fecharFaroleiro(); });
+    document.getElementById('btnBilheteiroBack').addEventListener('click',function(){ ac(); fecharBilheteiro(); });
     document.getElementById('btnProvadorGala').addEventListener('click',function(){ ac(); tirarDisfarceTeste(); mostrarProvador(); });
     document.getElementById('btnRecado').addEventListener('click',function(){ ac(); mostrarCapitulo(); });
     document.getElementById('btnCapituloBack').addEventListener('click',function(){ ac(); fecharCapitulo(); });
@@ -7934,6 +8075,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get maquinista(){ return {visivel: maquinista.group.visible, x: 137, z: 7, perto: livrePerto==='maquinista', aberto: maquinistaAberto, aceito: save.maquinista.aceito, feitos: save.maquinista.feitos, contrato: maquinistaContratoAtual(), anel: anelMaquinista?anelMaquinista.visible:false}; },
       get jardineiro(){ return {visivel: jardineiro.group.visible, x: 18, z: 60, perto: livrePerto==='jardineiro', aberto: jardineiroAberto, aceito: save.jardineiro.aceito, feitos: save.jardineiro.feitos, contrato: jardineiroContratoAtual(), anel: anelJardineiro?anelJardineiro.visible:false}; },
       get faroleiro(){ return {visivel: faroleiro.group.visible, x: -114, z: 11, perto: livrePerto==='faroleiro', aberto: faroleiroAberto, aceito: save.faroleiro.aceito, feitos: save.faroleiro.feitos, contrato: faroleiroContratoAtual(), anel: anelFaroleiro?anelFaroleiro.visible:false}; },
+      get bilheteiro(){ return {visivel: bilheteiro.group.visible, x: 164, z: 9.5, perto: livrePerto==='bilheteiro', aberto: bilheteiroAberto, aceito: save.bilheteiro.aceito, feitos: save.bilheteiro.feitos, contrato: bilheteiroContratoAtual(), anel: anelBilheteiro?anelBilheteiro.visible:false}; },
       get dicasSegredos(){return save.dicasSegredos.slice();},
       get catalogo(){return save.catalogo;}, get catalogoItens(){return itensCatalogo();}, get catalogoUnicos(){return catalogoUnicos();},
       get fantasmas(){return save.fantasmas;},
@@ -8020,7 +8162,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         alternarMais:alternarMais, alternarComoJogar:alternarComoJogar,
         entrarCasa:entrarCasa, sairCasa:sairCasa, casaAcao:casaAcao, atualizarCasa:atualizarCasa, collideCasa:collideCasa, casaPontoPerto:casaPontoPerto,
         entrarModoLivre:entrarModoLivre, sairModoLivre:sairModoLivre, livreAcao:livreAcao, collideLivre:collideLivre, montarMotoLivre:montarMotoLivre, entrarCasaDaRua:entrarCasaDaRua, entrarRouboLivre:entrarRouboLivre, comecarRouboDaRua:comecarRouboDaRua, mostrarBriefing:mostrarBriefing, fecharBriefing:fecharBriefing, briefingDe:briefingDe, iniciarCinema:iniciarCinema, terminarCinema:terminarCinema, esconderAneisPorta:esconderAneisPorta, atualizarAneisPorta:atualizarAneisPorta,
-        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, coletarSegredoRua:coletarSegredoRua, segredoRuaPorId:segredoRuaPorId, segredoRuaEncontrado:segredoRuaEncontrado, atualizarSegredoRua:atualizarSegredoRua, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista, mostrarFeirante:mostrarFeirante, fecharFeirante:fecharFeirante, mostrarBarman:mostrarBarman, fecharBarman:fecharBarman, aceitarTrabalhoBarman:aceitarTrabalhoBarman, barmanPaga:barmanPaga, barmanContratoAtual:barmanContratoAtual, mostrarBarqueiro:mostrarBarqueiro, fecharBarqueiro:fecharBarqueiro, aceitarTrabalhoBarqueiro:aceitarTrabalhoBarqueiro, barqueiroPaga:barqueiroPaga, barqueiroContratoAtual:barqueiroContratoAtual, mostrarMaquinista:mostrarMaquinista, fecharMaquinista:fecharMaquinista, aceitarTrabalhoMaquinista:aceitarTrabalhoMaquinista, maquinistaPaga:maquinistaPaga, maquinistaContratoAtual:maquinistaContratoAtual, mostrarJardineiro:mostrarJardineiro, fecharJardineiro:fecharJardineiro, aceitarTrabalhoJardineiro:aceitarTrabalhoJardineiro, jardineiroPaga:jardineiroPaga, jardineiroContratoAtual:jardineiroContratoAtual, mostrarFaroleiro:mostrarFaroleiro, fecharFaroleiro:fecharFaroleiro, aceitarTrabalhoFaroleiro:aceitarTrabalhoFaroleiro, faroleiroPaga:faroleiroPaga, faroleiroContratoAtual:faroleiroContratoAtual, comprarDica:comprarDica, precoDica:precoDica, proximoSegredoDica:proximoSegredoDica, dicaSegredoComprada:dicaSegredoComprada, get dicasSegredos(){return save.dicasSegredos.slice();},
+        missaoAtual:missaoAtual, verificarMissao:verificarMissao, verificarConquistas:verificarConquistas, verificarSecretas:verificarSecretas, coletarPista:coletarPista, condicaoSecreta:condicaoSecreta, pistaPorId:pistaPorId, secretaPorId:secretaPorId, pistaEncontrada:pistaEncontrada, atualizarPista:atualizarPista, coletarSegredoRua:coletarSegredoRua, segredoRuaPorId:segredoRuaPorId, segredoRuaEncontrado:segredoRuaEncontrado, atualizarSegredoRua:atualizarSegredoRua, mostrarMissoes:mostrarMissoes, fecharMissoes:fecharMissoes, missaoPorId:missaoPorId, conquistaPorId:conquistaPorId, progressoConquista:progressoConquista, mostrarFeirante:mostrarFeirante, fecharFeirante:fecharFeirante, mostrarBarman:mostrarBarman, fecharBarman:fecharBarman, aceitarTrabalhoBarman:aceitarTrabalhoBarman, barmanPaga:barmanPaga, barmanContratoAtual:barmanContratoAtual, mostrarBarqueiro:mostrarBarqueiro, fecharBarqueiro:fecharBarqueiro, aceitarTrabalhoBarqueiro:aceitarTrabalhoBarqueiro, barqueiroPaga:barqueiroPaga, barqueiroContratoAtual:barqueiroContratoAtual, mostrarMaquinista:mostrarMaquinista, fecharMaquinista:fecharMaquinista, aceitarTrabalhoMaquinista:aceitarTrabalhoMaquinista, maquinistaPaga:maquinistaPaga, maquinistaContratoAtual:maquinistaContratoAtual, mostrarJardineiro:mostrarJardineiro, fecharJardineiro:fecharJardineiro, aceitarTrabalhoJardineiro:aceitarTrabalhoJardineiro, jardineiroPaga:jardineiroPaga, jardineiroContratoAtual:jardineiroContratoAtual, mostrarFaroleiro:mostrarFaroleiro, fecharFaroleiro:fecharFaroleiro, aceitarTrabalhoFaroleiro:aceitarTrabalhoFaroleiro, faroleiroPaga:faroleiroPaga, faroleiroContratoAtual:faroleiroContratoAtual, mostrarBilheteiro:mostrarBilheteiro, fecharBilheteiro:fecharBilheteiro, aceitarTrabalhoBilheteiro:aceitarTrabalhoBilheteiro, bilheteiroPaga:bilheteiroPaga, bilheteiroContratoAtual:bilheteiroContratoAtual, comprarDica:comprarDica, precoDica:precoDica, proximoSegredoDica:proximoSegredoDica, dicaSegredoComprada:dicaSegredoComprada, get dicasSegredos(){return save.dicasSegredos.slice();},
         mostrarCatalogo:mostrarCatalogo, fecharCatalogo:fecharCatalogo, mostrarCasa:mostrarCasa, fecharCasa:fecharCasa, planoDoRoubo:planoDoRoubo, itensCatalogo:itensCatalogo, registrarNoCatalogo:registrarNoCatalogo, catalogoUnicos:catalogoUnicos, catalogoTotalRoubado:catalogoTotalRoubado, mostrarDica:mostrarDica, esconderDica:esconderDica,
         alvoAtual:alvoAtual, alvoDesbloqueado:alvoDesbloqueado, mostrarAlvos:mostrarAlvos, mostrarAlvoDetalhe:mostrarAlvoDetalhe, selecionarDesafio:selecionarDesafio, mostrarDesafios:mostrarDesafios, desafioPorId:desafioPorId, desafioSalvo:desafioSalvo,
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
@@ -8600,6 +8742,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(maquinista.group.visible) empurrarCirculoMoto(137,7,0.9); /* ciclo 106: de moto, o Maquinista também é obstáculo */
         if(jardineiro.group.visible) empurrarCirculoMoto(18,60,0.9); /* ciclo 111: de moto, o Jardineiro também é obstáculo */
         if(faroleiro.group.visible) empurrarCirculoMoto(-114,11,0.9); /* ciclo 121: de moto, o Faroleiro também é obstáculo */
+        if(bilheteiro.group.visible) empurrarCirculoMoto(164,9.5,0.9); /* ciclo 124: de moto, o Bilheteiro também é obstáculo */
         if(modoLivre) empurrarCirculoMoto(carroFuga.position.x,carroFuga.position.z,2.0); /* ciclo 64: de moto, o carro de fuga estacionado também é obstáculo (raio 2.0) */
         if(modoLivre) PRACA_OBST.forEach(function(obM){ empurrarCirculoMoto(obM.x,obM.z,obM.r); }); /* ciclo 65: de moto na praça, chafariz, torre e bancos também são obstáculo */
         if(modoLivre) LARGO_OBST.forEach(function(obL){ empurrarCirculoMoto(obL.x,obL.z,obL.r); }); /* ciclo 72: de moto no largo, coreto, árvores, bancos e canteiros também são obstáculo */
@@ -8696,6 +8839,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(maquinista.group.visible) empurrarCirculoMoto(137,7,0.9); /* ciclo 106: dirigindo, o Maquinista também é obstáculo */
         if(jardineiro.group.visible) empurrarCirculoMoto(18,60,0.9); /* ciclo 111: dirigindo, o Jardineiro também é obstáculo */
         if(faroleiro.group.visible) empurrarCirculoMoto(-114,11,0.9); /* ciclo 121: dirigindo, o Faroleiro também é obstáculo */
+        if(bilheteiro.group.visible) empurrarCirculoMoto(164,9.5,0.9); /* ciclo 124: dirigindo, o Bilheteiro também é obstáculo */
         PRACA_OBST.forEach(function(obC){ empurrarCirculoMoto(obC.x,obC.z,obC.r); }); /* ciclo 65: dirigindo na praça, chafariz, torre e bancos também são obstáculo */
         LARGO_OBST.forEach(function(obL){ empurrarCirculoMoto(obL.x,obL.z,obL.r); }); /* ciclo 72: dirigindo no largo, coreto, árvores, bancos e canteiros também são obstáculo */
         MERCADO_OBST.forEach(function(obMe){ empurrarCirculoMoto(obMe.x,obMe.z,obMe.r); }); /* ciclo 78: dirigindo no mercado, barracas, caixas e banco também são obstáculo */
@@ -8750,7 +8894,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          colisão própria da rua livre (collideLivre). Sem timer, sem
          botim e sem detecção: só andar, montar na moto (<1,7u dela) e
          entrar na casa pela porta da rua (<1,9u de (37.5, 5.6)). */
-      if(state==='livre'&&!briefingAberto&&!feiranteAberto&&!barmanAberto&&!barqueiroAberto&&!maquinistaAberto&&!jardineiroAberto&&!faroleiroAberto){ /* ciclo 74: lendo o briefing na porta, o jogador não anda — o trânsito e o detetive seguem atrás do card; ciclo 92: falando com o Seu Zé, idem */
+      if(state==='livre'&&!briefingAberto&&!feiranteAberto&&!barmanAberto&&!barqueiroAberto&&!maquinistaAberto&&!jardineiroAberto&&!faroleiroAberto&&!bilheteiroAberto){ /* ciclo 74: lendo o briefing na porta, o jogador não anda — o trânsito e o detetive seguem atrás do card; ciclo 92: falando com o Seu Zé, idem */
         var lmx=joyVec.x, lmz=joyVec.y;
         if(keys['w']||keys['arrowup'])lmz-=1; if(keys['s']||keys['arrowdown'])lmz+=1;
         if(keys['a']||keys['arrowleft'])lmx-=1; if(keys['d']||keys['arrowright'])lmx+=1;
@@ -8776,6 +8920,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(maquinista.group.visible) empurrarCirculoMoto(137,7,0.9); /* ciclo 106: a pé, o Maquinista também é sólido */
         if(jardineiro.group.visible) empurrarCirculoMoto(18,60,0.9); /* ciclo 111: a pé, o Jardineiro também é sólido */
         if(faroleiro.group.visible) empurrarCirculoMoto(-114,11,0.9); /* ciclo 121: a pé, o Faroleiro também é sólido */
+        if(bilheteiro.group.visible) empurrarCirculoMoto(164,9.5,0.9); /* ciclo 124: a pé, o Bilheteiro também é sólido */
         /* Ciclo 64: a pé, o carro de fuga estacionado também é sólido
            — empurra o jogador para fora do círculo de 1.6u. */
         var dxF=P.x-carroFuga.position.x, dzF=P.z-carroFuga.position.z, dF=Math.hypot(dxF,dzF);
@@ -8828,6 +8973,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         else if(Math.hypot(P.x-137,P.z-9.6)<2.6) livrePerto='maquinista'; /* ciclo 106: perto do Maquinista (<2,6u da frente dele, em (137, 9.6)), o botão vira FALAR COM O MAQUINISTA */
         else if(Math.hypot(P.x-18,P.z-57.4)<2.6) livrePerto='jardineiro'; /* ciclo 111: perto do Jardineiro (<2,6u da frente dele, em (18, 57.4)), o botão vira FALAR COM O JARDINEIRO */
         else if(Math.hypot(P.x-(-111.4),P.z-11)<2.6) livrePerto='faroleiro'; /* ciclo 121: perto do Faroleiro (<2,6u da frente dele, em (-111.4, 11)), o botão vira FALAR COM O FAROLEIRO */
+        else if(Math.hypot(P.x-164,P.z-11.7)<2.6) livrePerto='bilheteiro'; /* ciclo 124: perto do Bilheteiro (<2,6u da frente dele, em (164, 11.7)), o botão vira FALAR COM O BILHETEIRO */
         /* Ciclo 49 — item 46, fatia 2: as portas da rua são os outros
            pontos do modo livre (prioridade moto, casa, portas — os
            pontos não se sobrepõem). A porta mais perto, a menos de 2.2u
@@ -8849,6 +8995,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         else if(livrePerto==='maquinista'){ btnAction.classList.add('show'); btnAction.innerHTML='FALAR COM O MAQUINISTA<small>o maquinista da estação</small>'; }
         else if(livrePerto==='jardineiro'){ btnAction.classList.add('show'); btnAction.innerHTML='FALAR COM O JARDINEIRO<small>o jardineiro do parque</small>'; }
         else if(livrePerto==='faroleiro'){ btnAction.classList.add('show'); btnAction.innerHTML='FALAR COM O FAROLEIRO<small>o faroleiro da ponta</small>'; }
+        else if(livrePerto==='bilheteiro'){ btnAction.classList.add('show'); btnAction.innerHTML='FALAR COM O BILHETEIRO<small>o bilheteiro do teatro</small>'; }
         else if(livrePerto&&Object.prototype.hasOwnProperty.call(PORTAS_RUA,livrePerto)){
           btnAction.classList.add('show');
           if(alvoDesbloqueado(livrePerto)) btnAction.innerHTML='ENTRAR EM '+ALVOS[livrePerto].nome.toUpperCase()+'<small>roubar esta noite</small>';
@@ -8883,6 +9030,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       atualizarMaquinista(t); /* ciclo 106: o Maquinista e o anel dele só aparecem no modo livre */
       atualizarJardineiro(t); /* ciclo 111: o Jardineiro e o anel dele só aparecem no modo livre */
       atualizarFaroleiro(t); /* ciclo 121: o Faroleiro e o anel dele só aparecem no modo livre */
+      atualizarBilheteiro(t); /* ciclo 124: o Bilheteiro e o anel dele só aparecem no modo livre */
       /* apply player transform */
       player.group.position.set(P.x,0,P.z);
       player.group.rotation.y=P.rot;
