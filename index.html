@@ -4762,13 +4762,13 @@
         if(!d.barqueiro||typeof d.barqueiro!=='object'||Array.isArray(d.barqueiro))d.barqueiro={feitos:0,aceito:false};
         else if(!(d.barqueiro.feitos===0||d.barqueiro.feitos===1)||typeof d.barqueiro.aceito!=='boolean')d.barqueiro={feitos:0,aceito:false};
         /* Campo `maquinista` (ciclo 106 — o contrato do Maquinista da
-           Estação): save antigo sem o campo carrega com o padrão
-           {feitos:0,aceito:false}; se não for objeto (ou for array),
-           ou feitos não for 0 ou 1, ou aceito não for booleano,
-           reseta para o padrão, sem perder o resto do save — o mesmo
-           padrão do barqueiro. */
+           Estação; ciclo 108 — o segundo trabalho dele): save antigo
+           sem o campo carrega com o padrão {feitos:0,aceito:false};
+           se não for objeto (ou for array), ou feitos não for 0, 1
+           ou 2, ou aceito não for booleano, reseta para o padrão,
+           sem perder o resto do save — o mesmo padrão do barqueiro. */
         if(!d.maquinista||typeof d.maquinista!=='object'||Array.isArray(d.maquinista))d.maquinista={feitos:0,aceito:false};
-        else if(!(d.maquinista.feitos===0||d.maquinista.feitos===1)||typeof d.maquinista.aceito!=='boolean')d.maquinista={feitos:0,aceito:false};
+        else if(!(d.maquinista.feitos===0||d.maquinista.feitos===1||d.maquinista.feitos===2)||typeof d.maquinista.aceito!=='boolean')d.maquinista={feitos:0,aceito:false};
         /* Campo `capitulos` (progresso dos capítulos da campanha, Etapa
            A4): save antigo sem o campo carrega com os 3 capítulos
            zerados; valores corrompidos são higienizados campo a campo
@@ -5199,6 +5199,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:108, data:'11/12', titulo:'O segundo trabalho do Maquinista — o Relógio do Maquinista (itens 57 e 62)', texto:'O Maquinista da Estação não fica sem trabalho depois da Pulseira: agora ele encomenda o Relógio do Maquinista, da Estação da Meia-Noite — o relógio que leva o nome dele — e paga o dobro por ele — R$ 640.000 + 500 XP — uma só vez. Aceite na plataforma, roube o relógio numa noite e receba na vitória. Depois dos dois trabalhos pagos, a plataforma fica só na saudação. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: é só o maquinista continuando a trabalhar.'},
       {ciclo:107, data:'11/12', titulo:'A Estação da Meia-Noite — o 11º alvo, com o Sino da Meia-Noite (item 57)', texto:'Você disse que a cidade estava pequena — e agora a Estação da Meia-Noite tem porta de roubo: entre pela porta escura da fachada, na plataforma, e roube o Sino da Meia-Noite de R$ 2.800.000 — a maior peça única do jogo — com 5 peças em vitrine (Bilhete Dourado, Relógio do Maquinista, Ampulheta da Estação, Broche da Companhia e Farol da Locomotiva). Destrava no Nível 11 de ladrão. O roubo completo vale R$ 4.260.000, o novo maior botim do jogo. O disfarce lá dentro é de Bilheteiro, a 15ª missão é O Sino da Meia-Noite e o Capítulo 11 acompanha seus objetivos. O catálogo agora tem 66 peças — e a estação esconde uma pista nova, o Apito do Maquinista, com a missão secreta O Último Trem. Para entrar, saia à rua no menu, siga para o leste até a estação e chegue perto da porta.'},
       {ciclo:106, data:'11/12', titulo:'O Maquinista da Estação — um contato na estação que paga o dobro pela Pulseira (itens 57 e 62)', texto:'A Estação da Meia-Noite agora tem dono: o Maquinista, que assinou o bilhete da Passagem da Meia-Noite, está na plataforma, de uniforme azul-marinho e relógio de bolso dourado na mão. Chegue perto dele no modo livre e fale com ele: ele quer a Pulseira de Platina, da Relojoaria do Tempo, e paga o dobro do valor dela — R$ 580.000 + 450 XP — uma só vez. Aceite o trabalho na estação, roube a pulseira numa noite e receba na vitória. O anel dourado no chão marca o lugar. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: é só a estação ganhando um uso de verdade.'},
       {ciclo:105, data:'11/12', titulo:'A Estação da Meia-Noite — o trem parado no fim da rua (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o leste de novo: depois do Bar Kerberos abriu a Estação da Meia-Noite, com plataforma de pedra cinza-azulada, a fachada com letreiro dourado e relógio redondo marcando meia-noite, trilhos com dormentes e um trem parado — locomotiva e dois vagões — com as janelas acesas, bancos na plataforma e 4 postes novos com poças de luz. A rua livre agora vai até x=156, e dá para chegar a pé, de moto ou de carro — o trânsito e a chuva chegam até lá também. E a estação esconde o sétimo Segredo da Rua: A Passagem da Meia-Noite, R$ 420.000 e +800 XP, uma só vez — mas ela só aparece depois que você guardar O Ponteiro da Meia-Noite na Praça do Relógio, e desta vez o segredo tem visual próprio: uma passagem dourada na plataforma, ao lado do trem. O Seu Zé vende a dica dela normalmente, com preço de amigo. Para ver, saia à rua no menu e siga para o leste, passando do bar. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
@@ -6226,14 +6227,20 @@
        dobro por ela (R$ 580.000) + 450 XP, uma só vez, na vitória da
        noite em que a pulseira for levada com o trabalho aceito. No
        mesmo padrão do contrato do Barqueiro (ciclo 104) e do Nico
-       (ciclo 102). Enquanto o card está aberto (maquinistaAberto), o
+       (ciclo 102). Ciclo 108 — depois da Pulseira paga, ele
+       encomenda o Relógio do Maquinista, a peça lateral mais
+       valiosa da Estação (R$ 320.000), e paga o dobro (R$ 640.000)
+       + 500 XP, uma só vez; um de cada vez, no mesmo padrão do
+       segundo trabalho do Nico (ciclo 103). Enquanto o card está
+       aberto (maquinistaAberto), o
        jogador não anda no modo livre — o botão de ação some atrás do
        card. */
     var MAQUINISTA_CONTRATOS=[
-      {peca:'pulseira-platina',alvo:'relojoaria',nome:'Pulseira de Platina',alvoNome:'Relojoaria do Tempo',artigo:'a',pagamento:580000,xp:450}
+      {peca:'pulseira-platina',alvo:'relojoaria',nome:'Pulseira de Platina',alvoNome:'Relojoaria do Tempo',artigo:'a',pagamento:580000,xp:450},
+      {peca:'relogio-maquinista',alvo:'estacao',nome:'Relógio do Maquinista',alvoNome:'Estação da Meia-Noite',artigo:'o',pagamento:640000,xp:500}
     ];
-    function maquinistaContratoAtual(){ if(!save||!save.maquinista||save.maquinista.feitos>=1)return null; return MAQUINISTA_CONTRATOS[save.maquinista.feitos]; }
-    function maquinistaPaga(feitos,aceito,alvoId,tomouPeca){ if(!aceito||feitos>=1||alvoId!==MAQUINISTA_CONTRATOS[feitos].alvo||!tomouPeca)return null; return {moedas:MAQUINISTA_CONTRATOS[feitos].pagamento,xp:MAQUINISTA_CONTRATOS[feitos].xp}; }
+    function maquinistaContratoAtual(){ if(!save||!save.maquinista||save.maquinista.feitos>=2)return null; return MAQUINISTA_CONTRATOS[save.maquinista.feitos]; }
+    function maquinistaPaga(feitos,aceito,alvoId,tomouPeca){ if(!aceito||feitos>=2||alvoId!==MAQUINISTA_CONTRATOS[feitos].alvo||!tomouPeca)return null; return {moedas:MAQUINISTA_CONTRATOS[feitos].pagamento,xp:MAQUINISTA_CONTRATOS[feitos].xp}; }
     var maquinistaAberto=false;
     function mostrarMaquinista(){
       var saud=document.getElementById('maquinistaSaudacao');
@@ -6241,17 +6248,17 @@
       var aceito=!!(save.maquinista&&save.maquinista.aceito);
       var contrato=maquinistaContratoAtual();
       if(!contrato){
-        saud.textContent='O trem agradece a pontualidade — o trabalho está pago. Se aparecer outra encomenda, você vai saber.';
+        saud.textContent='Os dois trabalhos estão pagos — o Maquinista não tem mais encomenda agora. Se aparecer outro trabalho, você vai saber.';
       } else {
         var row=document.createElement('div'); row.className='gadget';
         var info=document.createElement('div'); info.className='g-info';
         info.innerHTML='<div class="g-name">'+contrato.nome+'</div><div class="g-efeito">'+contrato.alvoNome+'</div><div class="g-preco">'+fmtR$(contrato.pagamento)+' + '+contrato.xp+' XP</div>';
         var btn=document.createElement('button'); btn.className='g-buy';
         if(aceito){
-          saud.textContent='O trabalho está de pé: a Pulseira de Platina, da Relojoaria do Tempo. Traga ela numa noite e o dobro é seu.';
+          saud.textContent='O trabalho está de pé: '+contrato.artigo+' '+contrato.nome+', da '+contrato.alvoNome+'. Traga '+(contrato.artigo==='a'?'ela':'ele')+' numa noite e o dobro é seu.';
           btn.textContent='✓ TRABALHO ACEITO'; btn.disabled=true; btn.classList.add('owned');
         } else {
-          saud.textContent='Você tem cara de quem trabalha à noite... Traga-me a Pulseira de Platina, da Relojoaria do Tempo, e eu pago o dobro do valor dela.';
+          saud.textContent='Você tem cara de quem trabalha à noite... Traga-me '+contrato.artigo+' '+contrato.nome+', da '+contrato.alvoNome+', e eu pago o dobro do valor '+(contrato.artigo==='a'?'dela':'dele')+'.';
           btn.textContent='ACEITAR O TRABALHO';
           btn.addEventListener('click',function(){ aceitarTrabalhoMaquinista(); });
         }
@@ -6264,7 +6271,7 @@
     /* Fechar o card do Maquinista só esconde o card e limpa a flag: o
        jogador continua no modo livre, na frente do Maquinista. */
     function fecharMaquinista(){ document.getElementById('maquinistaCard').style.display='none'; maquinistaAberto=false; }
-    function aceitarTrabalhoMaquinista(){ var contrato=maquinistaContratoAtual(); if(!contrato||save.maquinista.aceito)return false; save.maquinista.aceito=true; salvarSave(); mostrarSave(); toast('Trabalho aceito — traga a Pulseira de Platina da Relojoaria do Tempo. O Maquinista paga o dobro: R$ 580.000 + 450 XP.',3000); mostrarMaquinista(); return true; }
+    function aceitarTrabalhoMaquinista(){ var contrato=maquinistaContratoAtual(); if(!contrato||save.maquinista.aceito)return false; save.maquinista.aceito=true; salvarSave(); mostrarSave(); toast('Trabalho aceito — traga '+contrato.artigo+' '+contrato.nome+' da '+contrato.alvoNome+'. O Maquinista paga o dobro: '+fmtR$(contrato.pagamento)+' + '+contrato.xp+' XP.',3000); mostrarMaquinista(); return true; }
     /* o visual do disfarce é o do alvo — vendedor: terno vinho, avental branco e gravata; visitante: terno marrom, sem avental nem gravata; guia: terno verde-escuro, sem avental nem gravata; sem o disfarce, volta o terno de gala com cartola, máscara, cachecol e gravata. Ciclo 52: dentro da casa, o disfarce de teste do provador veste o ladrão com o perfil do alvo provado — fora da casa, só P.disguise com o perfil do alvo da noite, como sempre. */
     function aplicarVisualDisfarce(){
       var d=ALVO.disfarce;
@@ -6756,7 +6763,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(capituloTentado) detalhe.capitulo=capituloCumprido?('★ Capítulo 1 — O Recado do Sr. Corvo: contrato '+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+' cumprido! +'+fmtR$(bonusCapitulo)+' do cliente · +'+bonusCapituloXP+' XP'):('Contrato do Sr. Corvo não cumprido ('+CONTRATOS_CAPITULO1[save.capitulo1.escolha].nome+') — o recado continua valendo na próxima noite.');
         if(barmanTentado) detalhe.barman=barmanCumprido?('★ O Barman do Kerberos pagou o dobro pel'+(barmanPecaPaga==='Safira do Mar'?'a':'o')+' '+barmanPecaPaga+': +'+fmtR$(bonusBarman)+' · +'+bonusBarmanXP+' XP'):('O Barman do Kerberos ainda espera '+(contratoBarman.artigo==='a'?'a':'o')+' '+contratoBarman.nome+' — o trabalho continua valendo.');
         if(barqueiroTentado) detalhe.barqueiro=barqueiroCumprido?('★ O Barqueiro do Cais pagou o dobro pela Espada Cerimonial: +'+fmtR$(bonusBarqueiro)+' · +'+bonusBarqueiroXP+' XP'):('O Barqueiro do Cais ainda espera a Espada Cerimonial — o trabalho continua valendo.');
-        if(maquinistaTentado) detalhe.maquinista=maquinistaCumprido?('★ O Maquinista da Estação pagou o dobro pela Pulseira de Platina: +'+fmtR$(bonusMaquinista)+' · +'+bonusMaquinistaXP+' XP'):('O Maquinista da Estação ainda espera a Pulseira de Platina — o trabalho continua valendo.');
+        if(maquinistaTentado) detalhe.maquinista=maquinistaCumprido?('★ O Maquinista da Estação pagou o dobro pel'+(maquinistaPecaPaga==='Pulseira de Platina'?'a':'o')+' '+maquinistaPecaPaga+': +'+fmtR$(bonusMaquinista)+' · +'+bonusMaquinistaXP+' XP'):('O Maquinista da Estação ainda espera '+(contratoMaquinista.artigo==='a'?'a':'o')+' '+contratoMaquinista.nome+' — o trabalho continua valendo.');
         if(capDefNoite) detalhe.capitulos='Capítulo '+capDefNoite.n+' — '+ALVO.nome+': '+capituloFeitos(ALVO.id)+'/4 objetivos';
         if(spots===0)save.fantasmas++;
         var recompensasMissao=verificarMissao({joias:joiasDaNoite,spots:spots,tempo:elapsed,alvo:ALVO.id});
@@ -6775,7 +6782,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         if(premioS) toastTxt+=' · ★ Prêmio de nota S: +'+fmtR$(premioS.moedas)+' · +'+premioS.xp+' XP';
         if(barmanCumprido) toastTxt+=' · ★ O Barman pagou o dobro pel'+(barmanPecaPaga==='Safira do Mar'?'a':'o')+' '+barmanPecaPaga+': +'+fmtR$(bonusBarman)+' · +'+bonusBarmanXP+' XP';
         if(barqueiroCumprido) toastTxt+=' · ★ O Barqueiro pagou o dobro pela Espada Cerimonial: +'+fmtR$(bonusBarqueiro)+' · +'+bonusBarqueiroXP+' XP';
-        if(maquinistaCumprido) toastTxt+=' · ★ O Maquinista pagou o dobro pela Pulseira de Platina: +'+fmtR$(bonusMaquinista)+' · +'+bonusMaquinistaXP+' XP';
+        if(maquinistaCumprido) toastTxt+=' · ★ O Maquinista pagou o dobro pel'+(maquinistaPecaPaga==='Pulseira de Platina'?'a':'o')+' '+maquinistaPecaPaga+': +'+fmtR$(bonusMaquinista)+' · +'+bonusMaquinistaXP+' XP';
         if(nivelDepois>nivelAntes) toastTxt+=' · NOVO NÍVEL! Nível '+nivelDepois;
         recompensasTodas.forEach(function(f){ toastTxt+=' · '+(f.tipo==='missao'?'✓ Missão completa: ':f.tipo==='secreta'?'🔍 Missão secreta: ':'★ Conquista: ')+f.nome; });
         if(desafioId!=='nenhum'&&desafioCumprido) toastTxt+=' · ★ Desafio cumprido: '+desafio.nome;
