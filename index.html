@@ -127,6 +127,9 @@
       /* ---------- Carro de fuga dirigível (ciclo 64) ---------- */
       #btnDescerCarro{ display:none; }
       #controls.carro #btnDescerCarro{ display:block; }
+      /* ---------- Buzina do carro (ciclo 118) ---------- */
+      #btnBuzinaCarro{ display:none; }
+      #controls.carro #btnBuzinaCarro{ display:block; }
       #controls.carro .btn-row{ display:none; }
       #controls.carro #btnAction{ visibility:hidden; }
       /* ---------- Modo livre (ciclo 43) ---------- */
@@ -651,6 +654,7 @@
         <button class="gbtn" id="btnDescer">DESCER DA MOTO<small>a moto fica parada aqui</small></button>
         <button class="gbtn" id="btnBuzina">BUZINA<small>avisa quem está na frente</small></button>
         <button class="gbtn" id="btnDescerCarro">DESCER DO CARRO<small>o carro fica parado aqui</small></button>
+        <button class="gbtn" id="btnBuzinaCarro">BUZINA<small>avisa quem está na frente</small></button>
         <div class="btn-row">
           <button class="gbtn" id="btnCrouch">ABAIXAR<small>anda quieto</small></button>
           <button class="gbtn" id="btnDisguise">DISFARCE<small id="btnDisguiseSub">vira funcionário</small></button>
@@ -690,6 +694,7 @@
           <b>Farol da moto</b> — ao montar, o farol acende e clareia a estrada à frente: pilote pela luz, no modo livre e na fuga. Ao descer, ele apaga.<br />
           <b>Carro de fuga</b> — no modo livre, o seu carro preto de faixa dourada fica estacionado na rua, perto da casa: chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua. Ele é mais pesado que a moto, mas corre até 110 km/h — toque em DESCER DO CARRO para estacionar onde você parar. No roubo, a fuga continua sendo a moto.<br />
           <b>Farol do carro</b> — ao entrar, os dois faróis acendem e clareiam a estrada à frente: dirija pela luz. Ao descer, eles apagam.<br />
+          <b>Buzina do carro</b> — dirigindo o carro, toque em BUZINA (ou na tecla B no PC) para avisar quem está na frente: os moradores na calçada dão um passo para o lado das lojas, esperam você passar e depois voltam para o lugar deles. Quem está atrás, ao lado ou longe não reage — e entre uma buzina e outra há uma recarga curta.<br />
           <b>Praça do Relógio</b> — a rua continua para o leste até a praça: chafariz, torre do relógio com o mostrador à meia-noite, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Largo das Flores</b> — a rua continua para o oeste até o largo: coreto, árvores, canteiros de flores, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Mercado Noturno</b> — a rua continua para o leste até o mercado: barracas de feira com toldo listrado, caixas, banco e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
@@ -740,7 +745,7 @@
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
           <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. A porta da Relojoaria do Tempo fica na Praça do Relógio, na frente do chafariz. A porta da Estação da Meia-Noite fica na plataforma, na frente da porta escura da fachada. No fim da noite não há tela nenhuma: na vitória ou na derrota, você já está de volta à rua livre, andando, sem tocar em nada — o resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso do menu<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
-          No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão, <b>B</b> buzina da moto
+          No PC: <b>WASD</b> anda, <b>C</b> abaixa, <b>F</b> disfarce, <b>E</b> pega, <b>Q</b> isca, <b>V</b> visão, <b>B</b> buzina na moto e no carro
         </div>
         <div class="save-head" style="margin-top:14px">MAPA DA NOITE</div>
         <div id="mapaNoite">
@@ -3252,6 +3257,15 @@
     var buzinaAnel=new THREE.Mesh(new THREE.RingGeometry(0.2,0.35,32),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
     buzinaAnel.rotation.x=-Math.PI/2; buzinaAnel.position.set(0,0.04,0); buzinaAnel.visible=false; scene.add(buzinaAnel);
     var buzinaT=0, buzinaRecarga=0, buzinaBtnUltimo='';
+    /* Buzina do carro (ciclo 118 — Etapa F): irmã direta da buzina da
+       moto (ciclo 117) — o mesmo anel dourado no chão, agora ao redor
+       do carro de fuga, com timers próprios: buzinar de moto não deixa
+       a buzina do carro em recarga e vice-versa. Nasce escondido;
+       buzinarCarro() posiciona e mostra, o update expande de 1x a 4x
+       e some em 1,5 s. */
+    var buzinaCarroAnel=new THREE.Mesh(new THREE.RingGeometry(0.2,0.35,32),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+    buzinaCarroAnel.rotation.x=-Math.PI/2; buzinaCarroAnel.position.set(0,0.04,0); buzinaCarroAnel.visible=false; scene.add(buzinaCarroAnel);
+    var buzinaCarroT=0, buzinaCarroRecarga=0, buzinaCarroBtnUltimo='';
     /* Visão de Fantasma (ciclo 45 — OPERAÇÃO LENDA, Etapa C): marcadores
        dourados que aparecem através das paredes enquanto a visão está ativa —
        um octaedro sobre cada segurança, um sobre cada peça lateral ainda não
@@ -4872,6 +4886,7 @@
       farol:'O farol acendeu! A estrada à frente fica clara — pilote pela luz.',
       farolCarro:'O farol do carro acendeu! A estrada à frente fica clara — dirija pela luz.',
       buzina:'Buzina da moto! Os moradores saem da frente — e a cidade inteira ouve o Fantasma passar.',
+      buzinaCarro:'Buzina do carro! Os moradores saem da frente — e a cidade inteira ouve o Fantasma passar.',
       esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
       pista:'Uma pista! Alguém deixou um bilhete escondido neste lugar — encoste para ler. Pistas revelam missões secretas no card de Missões.',
       segredoRua:'Um segredo da rua! Alguém escondeu uma lembrança neste lugar — encoste para guardar. Segredos da rua valem R$ e XP, uma só vez.',
@@ -4945,6 +4960,7 @@
     var btnDescer=document.getElementById('btnDescer');
     var btnBuzina=document.getElementById('btnBuzina'); /* ciclo 117: a buzina da moto, ao lado do DESCER DA MOTO */
     var btnDescerCarro=document.getElementById('btnDescerCarro');
+    var btnBuzinaCarro=document.getElementById('btnBuzinaCarro'); /* ciclo 118: a buzina do carro, ao lado do DESCER DO CARRO */
     var visaoVeil=document.getElementById('visaoVeil');
     /* o botão DISFARCE e o "Como jogar" mostram o disfarce deste alvo (vendedor, visitante ou guia), não um funcionário genérico */
     var btnDisguiseSub=document.getElementById('btnDisguiseSub'); if(btnDisguiseSub) btnDisguiseSub.textContent='vira '+ALVO.disfarce.rotulo; var howtoDisfarceNome=document.getElementById('howtoDisfarceNome'); if(howtoDisfarceNome) howtoDisfarceNome.textContent=ALVO.disfarce.rotulo;
@@ -5633,6 +5649,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:118, data:'11/12', titulo:'O carro de fuga ganhou buzina — os moradores saem da frente (Etapa F)', texto:'O carro de fuga já tinha farol — agora ele também buzina, a outra metade do par, igual à moto. Dirigindo o carro preto de faixa dourada no modo livre, o HUD ganha o botão BUZINA, ao lado do DESCER DO CARRO (no PC, a tecla B também buzina): são dois apitos curtos e graves, mais graves e mais longos que os da moto, um anel dourado se expande no chão ao redor do carro e os moradores que estão à frente dele, na calçada das lojas, dão um passo para o lado, esperam você passar e depois voltam andando para o lugar deles — a calçada abre. Quem está atrás do carro, ao lado ou longe não reage, e entre uma buzina e outra há uma recarga curta. Com ela, os dois veículos ficam completos: moto e carro com farol e buzina. Para ver, saia à rua no menu, entre no carro e buzine perto da calçada das lojas. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na oficina, na patrulha, na detecção, na fuga, na chuva, na câmera, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:117, data:'11/12', titulo:'A moto ganhou buzina — os moradores saem da frente (Etapa F)', texto:'A moto já tinha farol — agora ela também buzina, a outra metade do pedido. Montado na moto, no modo livre ou na fuga do alarme, o HUD ganha o botão BUZINA, ao lado do DESCER DA MOTO (no PC, a tecla B também buzina): são dois apitos curtos, um anel dourado se expande no chão ao redor da moto e os moradores que estão à frente dela, na calçada das lojas, dão um passo para o lado, esperam você passar e depois voltam andando para o lugar deles — a calçada abre. Quem está atrás da moto, ao lado ou longe não reage, e entre uma buzina e outra há uma recarga curta. Para ver, saia à rua no menu, monte na moto e buzine perto da calçada das lojas. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na oficina, na patrulha, na detecção, na fuga, na chuva, na câmera, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:116, data:'11/12', titulo:'O carro de fuga ganhou farol — a estrada à frente agora clareia (Etapa F)', texto:'A rua à noite é escura — e dirigindo o carro de fuga no modo livre, você não enxergava a estrada à frente. Agora o carro ganhou farol, irmão do farol da moto: ao entrar, os dois faróis dianteiros acendem com um brilho quente e uma poça de luz alongada clareia o chão à frente do carro, acompanhando o rumo em qualquer bairro da cidade. Ao descer, o farol apaga — nunca fica aceso no carro estacionado. Sem nenhuma luz nova de verdade — é o mesmo truque das poças de luz dos postes e do farol da moto, só brilho e disco no chão, sem pesar no celular. Para ver, saia à rua no menu e entre no carro preto de faixa dourada, perto da casa. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na oficina, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:115, data:'11/12', titulo:'A moto ganhou farol — a estrada à frente agora clareia (Etapa F)', texto:'A rua à noite é escura — e pilotando a moto, no modo livre ou na fuga do alarme, você não enxergava a estrada à frente. Agora a moto ganhou farol: ao montar, o farol acende com um brilho quente e uma poça de luz alongada clareia o chão à frente da moto, acompanhando o rumo em qualquer bairro da cidade. Ao descer, o farol apaga. Sem nenhuma luz nova de verdade — é o mesmo truque das poças de luz dos postes, só brilho e disco no chão, sem pesar no celular. Para ver, saia à rua no menu e monte na moto. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
@@ -6345,6 +6362,7 @@
         if(e.key.toLowerCase()==='e'||e.key===' ') doAction();
       }
       if(state==='moto'&&e.key.toLowerCase()==='b') buzinar(); /* ciclo 117: a tecla B buzina — só montado na moto, no modo livre e na fuga */
+      if(state==='carro'&&e.key.toLowerCase()==='b') buzinarCarro(); /* ciclo 118: a tecla B também buzina no carro — só dirigindo, no modo livre */
       if(state==='casa'&&(e.key.toLowerCase()==='e'||e.key===' ')) casaAcao();
       if(state==='livre'&&(e.key.toLowerCase()==='e'||e.key===' ')) livreAcao();
     });
@@ -6359,6 +6377,7 @@
     bindBtn(btnDescer,function(){ descerMoto(); });
     bindBtn(btnBuzina,function(){ buzinar(); }); /* ciclo 117: o botão BUZINA, só visível montado na moto */
     bindBtn(btnDescerCarro,function(){ descerCarro(); }); /* ciclo 64: descer do carro de fuga */
+    bindBtn(btnBuzinaCarro,function(){ buzinarCarro(); }); /* ciclo 118: o botão BUZINA do carro, só visível dirigindo */
 
     function toggleCrouch(){
       if(state!=='sneak'&&state!=='alarm')return;
@@ -7022,6 +7041,40 @@ function buzinar(){
   atualizarBotaoBuzina();
   return true;
 }
+/* ================= BUZINA DO CARRO (ciclo 118 — Etapa F) =================
+   A outra metade do par do carro (o farol veio no ciclo 116) e irmã
+   direta da buzina da moto (ciclo 117) — com ela, o follow-up
+   farol/buzina do ciclo 100 fica completo nos dois veículos. Só
+   dirigindo o carro (state 'carro', no modo livre — no roubo o carro
+   não existe e a fuga continua sendo a moto) o botão BUZINA aparece,
+   ao lado do DESCER DO CARRO, e a tecla B buzina. Dois apitos curtos
+   e GRAVES no mesmo tone() do jogo — 262 Hz contra 392 da moto e 320
+   dos carros do trânsito, 0,15 s contra 0,12 — para soar como buzina
+   de carro pesado. O anel dourado se expande no chão ao redor do
+   carro e os moradores visíveis à frente dele e a menos de 6u
+   (moradorDeveAssustar com carroAng, a mesma função pura da moto) se
+   assustam por 1,5 s e dão um passo para o lado das lojas — a
+   calçada abre. Recarga própria de 1,2 s, separada da moto: apertar
+   durante a recarga não toca nada e o botão fica 'locked'. Nenhum
+   campo novo no save — a dica usa a lista que já existe e o susto é
+   estado da noite. */
+function atualizarBotaoBuzinaCarro(){
+  var chave=buzinaCarroRecarga>0?'locked':'livre';
+  if(chave===buzinaCarroBtnUltimo)return;
+  buzinaCarroBtnUltimo=chave;
+  btnBuzinaCarro.classList.toggle('locked',buzinaCarroRecarga>0);
+}
+function buzinarCarro(){
+  if(state!=='carro')return false;
+  if(buzinaCarroRecarga>0)return false;
+  tone(262,.15,'square',.09,0); tone(262,.15,'square',.09,.2);
+  buzinaCarroAnel.position.set(P.x,0.04,P.z); buzinaCarroAnel.scale.set(1,1,1); buzinaCarroAnel.material.opacity=0.9; buzinaCarroAnel.visible=true;
+  buzinaCarroT=1.5; buzinaCarroRecarga=1.2;
+  mostrarDica('buzinaCarro');
+  MORADORES.forEach(function(m){ if(m.parts.group.visible&&moradorDeveAssustar(m,P.x,P.z,carroAng))m.susto=1.5; });
+  atualizarBotaoBuzinaCarro();
+  return true;
+}
 /* Visão de Fantasma (ciclo 45): 6 s de visão, 12 s de recarga. Só no roubo
    furtivo (state 'sneak') e só com o gadget comprado. Ativar de novo com a
    visão ligada ou em recarga recusa (false) sem gastar nada; o alarme e o
@@ -7370,6 +7423,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       reachT=0; flinchT=0; snapT=0; /* ciclo 14: zera os temporizadores de animação */
       iscasRestantes=maxIscas(); iscaT=0; iscaMoeda.visible=false; iscaAnel.visible=false; atualizarBotaoIsca(); /* ciclo 44: noite nova, iscas de volta e moeda escondida — ciclo 79: o teto é maxIscas(), 5 com a Isca Reforçada */
       buzinaT=0; buzinaRecarga=0; buzinaAnel.visible=false; atualizarBotaoBuzina(); /* ciclo 117: noite nova, buzina sem recarga e anel escondido */
+      buzinaCarroT=0; buzinaCarroRecarga=0; buzinaCarroAnel.visible=false; atualizarBotaoBuzinaCarro(); /* ciclo 118: noite nova, buzina do carro sem recarga e anel escondido */
       visaoT=0; visaoCd=0; esconderMarcadoresVisao(); atualizarBotaoVisao(); /* ciclo 45: noite nova, visão zerada e marcadores escondidos */
       desafioFalhou=false;
       player.head.rotation.set(0,0,0); guard.head.rotation.set(0,0,0); guard2.head.rotation.set(0,0,0);
@@ -7561,6 +7615,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get farolMoto(){ return {ligado:farolMotoBrilho.visible&&farolMotoPoco.visible, brilho:farolMotoBrilho, poco:farolMotoPoco, posicao:posicaoFarolMoto}; }, /* ciclo 115: o farol da moto — o brilho, a poça, se está ligado e a função pura de posição */
       get farolCarro(){ return {ligado:farolCarroBrilho1.visible&&farolCarroBrilho2.visible&&farolCarroPoco.visible, brilhos:[farolCarroBrilho1,farolCarroBrilho2], brilho1:farolCarroBrilho1, brilho2:farolCarroBrilho2, poco:farolCarroPoco, posicao:posicaoFarolCarro}; }, /* ciclo 116: o farol do carro — os dois brilhos, a poça, se está ligado e a função pura de posição */
       get buzina(){ return {recarga:buzinaRecarga, tempo:buzinaT, anelVisivel:buzinaAnel.visible, anelOpacidade:buzinaAnel.material.opacity, anelEscala:buzinaAnel.scale.x, anel:buzinaAnel}; }, /* ciclo 117: a buzina da moto — recarga restante e o anel dourado (visível, opacidade, escala) */
+      get buzinaCarro(){ return {recarga:buzinaCarroRecarga, tempo:buzinaCarroT, anelVisivel:buzinaCarroAnel.visible, anelOpacidade:buzinaCarroAnel.material.opacity, anelEscala:buzinaCarroAnel.scale.x, anel:buzinaCarroAnel}; }, /* ciclo 118: a buzina do carro — recarga restante e o anel dourado (visível, opacidade, escala) */
       get motoKmH(){ return Math.round(motoVel*10); },
       get carro(){ return {dirigindo:state==='carro', vel:carroVel, ang:carroAng, x:carroFuga.position.x, z:carroFuga.position.z, topo:velCarroMaxima(), jogadorVisivel:player.group.visible, anel:carroRing.material.opacity}; },
       get carroKmH(){ return Math.round(carroVel*10); },
@@ -7620,7 +7675,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
         passoDuarte:passoDuarte, atualizarDuarte:atualizarDuarte, duarteVeJogador:duarteVeJogador, duarteAtivo:duarteAtivo, duarteVel:duarteVel,
         carroDeveFrear:carroDeveFrear, passoTransito:passoTransito, transito:TRANSITO, liderFaixa:liderFaixa, tetoTransito:tetoTransito, pracaObst:PRACA_OBST, largoObst:LARGO_OBST,
-        passoMorador:passoMorador, passoMoradores:passoMoradores, atualizarMoradores:atualizarMoradores, moradorDeveParar:moradorDeveParar, moradorDeveAssustar:moradorDeveAssustar, buzinar:buzinar, atualizarBotaoBuzina:atualizarBotaoBuzina, moradores:MORADORES, estacaoObst:ESTACAO_OBST,
+        passoMorador:passoMorador, passoMoradores:passoMoradores, atualizarMoradores:atualizarMoradores, moradorDeveParar:moradorDeveParar, moradorDeveAssustar:moradorDeveAssustar, buzinar:buzinar, atualizarBotaoBuzina:atualizarBotaoBuzina, buzinarCarro:buzinarCarro, atualizarBotaoBuzinaCarro:atualizarBotaoBuzinaCarro, moradores:MORADORES, estacaoObst:ESTACAO_OBST,
         intelMara:intelMara, tempoVoltaPatrulha:tempoVoltaPatrulha, janelaMara:janelaMara,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -7902,6 +7957,20 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         buzinaAnel.scale.set(buzinaEsc,buzinaEsc,1);
         buzinaAnel.material.opacity=0.9*(buzinaT/1.5);
         if(buzinaT<=0)buzinaAnel.visible=false;
+      }
+      /* Buzina do carro (ciclo 118): o mesmo padrão da moto, com os
+         timers próprios do carro — a recarga de 1,2 s decrementa e o
+         anel dourado se expande de 1x a 4x sumindo em 1,5 s, rodando
+         em todo estado para o anel sumir mesmo se o jogador descer do
+         carro no meio. O botão 'locked' é atualizado no ramo do carro,
+         mais abaixo. */
+      if(buzinaCarroRecarga>0)buzinaCarroRecarga=Math.max(0,buzinaCarroRecarga-dt);
+      if(buzinaCarroT>0){
+        buzinaCarroT=Math.max(0,buzinaCarroT-dt);
+        var buzinaCarroK=1-buzinaCarroT/1.5, buzinaCarroEsc=1+3*buzinaCarroK;
+        buzinaCarroAnel.scale.set(buzinaCarroEsc,buzinaCarroEsc,1);
+        buzinaCarroAnel.material.opacity=0.9*(buzinaCarroT/1.5);
+        if(buzinaCarroT<=0)buzinaCarroAnel.visible=false;
       }
       /* Visão de Fantasma (ciclo 45): o botão reflete o estado todo frame;
          a visão dura 6 s e, ao acabar, entra em recarga de 12 s. */
@@ -8189,6 +8258,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
          6 postes e nos carros do trânsito (raio 2.0). Sem vitória, sem
          timer e sem perseguição: a rua é sua. --- */
       if(state==='carro'){
+        atualizarBotaoBuzinaCarro(); /* ciclo 118: o botão BUZINA do carro apaga (locked) durante a recarga de 1,2 s */
         var cmx=joyVec.x, cmz=joyVec.y;
         if(keys['w']||keys['arrowup'])cmz-=1; if(keys['s']||keys['arrowdown'])cmz+=1;
         if(keys['a']||keys['arrowleft'])cmx-=1; if(keys['d']||keys['arrowright'])cmx+=1;
