@@ -684,6 +684,7 @@
           <b>Moto</b> — Depois do alarme, chegue na moto e pilote de verdade: acelere com o joystick para frente, esterçe com os lados, freie com para trás. Suma no fim da rua — devagar, o segurança te alcança. A Moto Turbinada da loja deixa a fuga mais rápida.<br />
           <b>Farol da moto</b> — ao montar, o farol acende e clareia a estrada à frente: pilote pela luz, no modo livre e na fuga. Ao descer, ele apaga.<br />
           <b>Carro de fuga</b> — no modo livre, o seu carro preto de faixa dourada fica estacionado na rua, perto da casa: chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua. Ele é mais pesado que a moto, mas corre até 110 km/h — toque em DESCER DO CARRO para estacionar onde você parar. No roubo, a fuga continua sendo a moto.<br />
+          <b>Farol do carro</b> — ao entrar, os dois faróis acendem e clareiam a estrada à frente: dirija pela luz. Ao descer, eles apagam.<br />
           <b>Praça do Relógio</b> — a rua continua para o leste até a praça: chafariz, torre do relógio com o mostrador à meia-noite, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Largo das Flores</b> — a rua continua para o oeste até o largo: coreto, árvores, canteiros de flores, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
           <b>Mercado Noturno</b> — a rua continua para o leste até o mercado: barracas de feira com toldo listrado, caixas, banco e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
@@ -3432,6 +3433,47 @@
       carroFuga.rotation.set(0,carroAng-Math.PI/2,0);
       carroRing.position.set(CARRO_CASA.x,0.03,CARRO_CASA.z); carroRing.material.opacity=0;
     }
+    /* Ciclo 116 — o farol do carro de fuga (Etapa F, apresentação
+       cinematográfica): a outra metade do follow-up do ciclo 100 e o
+       irmão direto do farol da moto do ciclo 115. A rua à noite é
+       escura e, dirigindo no modo livre, o jogador não enxerga a
+       estrada à frente. Agora os dois faróis acendem ao entrar: um
+       brilho quente sobre cada farol dianteiro que já existe (sprites
+       filhos do grupo do carro, seguem o carro sozinhos) e uma poça
+       de luz alongada no chão, centrada 4,0u à frente e reposicionada
+       todo frame no update. SEM luz real nova — só sprite e mesh com
+       a brilhoTex, a mesma receita das poças dos postes do ciclo 61 e
+       do farol da moto. Nenhuma regra, velocidade, colisão, câmera ou
+       alarme muda; o carro estacionado fica sempre com o farol apagado. */
+    var farolCarroBrilho1=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xffd9a0,transparent:true,opacity:0.8,depthWrite:false,blending:THREE.AdditiveBlending}));
+    farolCarroBrilho1.scale.set(1.0,1.0,1); farolCarroBrilho1.position.set(1.32,0.6,0.4); farolCarroBrilho1.visible=false; carroFuga.add(farolCarroBrilho1); /* o brilho do farol dianteiro aceso, preso no carro */
+    var farolCarroBrilho2=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoTex,color:0xffd9a0,transparent:true,opacity:0.8,depthWrite:false,blending:THREE.AdditiveBlending}));
+    farolCarroBrilho2.scale.set(1.0,1.0,1); farolCarroBrilho2.position.set(1.32,0.6,-0.4); farolCarroBrilho2.visible=false; carroFuga.add(farolCarroBrilho2); /* o brilho do outro farol dianteiro aceso, preso no carro */
+    var farolCarroPoco=new THREE.Mesh(new THREE.CircleGeometry(2.6,24),new THREE.MeshBasicMaterial({map:brilhoTex,color:0xffc873,transparent:true,opacity:0.35,depthWrite:false,blending:THREE.AdditiveBlending}));
+    farolCarroPoco.rotation.order='YXZ'; farolCarroPoco.rotation.x=-Math.PI/2; farolCarroPoco.scale.set(1,2,1); /* disco deitado, esticado 2× ao longo do rumo (o eixo local Y, depois do giro, aponta para a frente) */
+    farolCarroPoco.position.set(29,0.03,8.4); farolCarroPoco.visible=false; scene.add(farolCarroPoco); /* a poça de luz do farol no chão — nasce escondida 4,0u à frente do carro estacionado (33, 8.4), apontando para o oeste; só acende dirigindo */
+    var FAROL_CARRO_DIST=4.0; /* o centro da poça fica 4,0u à frente do carro */
+    /* Função pura: onde fica o centro da poça para uma posição e um
+       rumo dados — direção = (sin, cos) de carroAng, como o resto do
+       jogo. Não lê nem muda estado. */
+    function posicaoFarolCarro(x,z,ang){ return {x:x+Math.sin(ang)*FAROL_CARRO_DIST, z:z+Math.cos(ang)*FAROL_CARRO_DIST}; }
+    /* Reposiciona a poça à frente do carro e gira o alongamento para o
+       rumo atual — chamado todo frame enquanto dirige, no mesmo lugar
+       onde o carro é sincronizado no update. */
+    function atualizarFarolCarro(){
+      var pf=posicaoFarolCarro(P.x,P.z,carroAng);
+      farolCarroPoco.position.set(pf.x,0.03,pf.z);
+      farolCarroPoco.rotation.y=carroAng+Math.PI; /* com a ordem YXZ, o eixo local Y esticado aponta para (sin, cos) de carroAng */
+    }
+    /* Liga/desliga o farol: os dois brilhos e a poça juntos, só
+       dirigindo. Ao ligar, a poça já nasce no lugar certo, sem
+       esperar o próximo frame. */
+    function ligarFarolCarro(ligado){
+      farolCarroBrilho1.visible=!!ligado;
+      farolCarroBrilho2.visible=!!ligado;
+      farolCarroPoco.visible=!!ligado;
+      if(ligado)atualizarFarolCarro();
+    }
 
     /* ================= CHARACTERS ================= */
     function humanoid(opts){
@@ -4473,6 +4515,7 @@
       motoRing.position.set(4.5,0.03,12.5); motoRing.material.opacity=0;
       ligarFarolMoto(false); /* ciclo 115: a moto espera estacionada, farol apagado */
       resetarCarroFuga(); /* ciclo 64: o carro de fuga espera perto da casa, no lugar dele */
+      ligarFarolCarro(false); /* ciclo 116: o carro espera estacionado, farol apagado */
       hudEl.classList.add('livre'); ctrlEl.classList.add('livre');
       hudEl.style.display='block'; ctrlEl.style.display='flex';
       objEl.classList.remove('alarm');
@@ -4492,6 +4535,7 @@
       motoVel=0; moto.position.set(4.5,0,12.5); moto.rotation.set(0,-0.5,0);
       ligarFarolMoto(false); /* ciclo 115: sair da rua apaga o farol — ele só acende montado */
       resetarCarroFuga(); player.group.visible=true; /* ciclo 64: sair da rua devolve o carro ao lugar dele — e o jogador para fora dele */
+      ligarFarolCarro(false); /* ciclo 116: sair da rua apaga o farol — ele só acende dirigindo */
       hudEl.classList.remove('livre'); ctrlEl.classList.remove('livre');
       hudEl.classList.remove('casa'); ctrlEl.classList.remove('casa');
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on');
@@ -4529,16 +4573,19 @@
       state='carro'; carroVel=0;
       P.x=carroFuga.position.x; P.z=carroFuga.position.z; P.rot=carroAng; P.moving=false;
       carroRing.material.opacity=0;
+      ligarFarolCarro(true); /* ciclo 116: entrou, os dois faróis acendem e clareiam a estrada à frente */
       esconderAneisPorta(); /* dirigindo, os anéis das portas somem — eles só existem a pé, no modo livre */
       player.group.visible=false; /* o Fantasma some dentro do carro */
       hudEl.classList.add('carro'); ctrlEl.classList.add('carro');
       chipCarro.classList.add('on'); chipCarro.textContent='NO CARRO · 0 km/h';
       sfxMoto();
       toast('Você está no carro de fuga! Pilote à vontade pela rua.',2200);
+      mostrarDica('farolCarro'); /* ciclo 116: a dica do farol do carro, uma só vez por save, ao entrar no modo livre */
     }
     function descerCarro(){
       if(state!=='carro')return;
       state='livre'; carroVel=0;
+      ligarFarolCarro(false); /* ciclo 116: desceu, o farol apaga — nunca fica aceso no carro estacionado */
       player.group.visible=true; /* de volta a pé, na rua */
       hudEl.classList.remove('carro'); ctrlEl.classList.remove('carro');
       chipCarro.classList.remove('on');
@@ -4781,6 +4828,7 @@
       viatura:'A viatura está chegando! Se ela bloquear a moto, a fuga acaba — corra sem parar.',
       moto:'Você está na moto! Empurre o joystick para frente para acelerar e vire com os lados — suma no fim da rua, de qualquer um dos dois lados. Devagar, o segurança te puxa da moto.',
       farol:'O farol acendeu! A estrada à frente fica clara — pilote pela luz.',
+      farolCarro:'O farol do carro acendeu! A estrada à frente fica clara — dirija pela luz.',
       esconderijo:'Um esconderijo! Atrás da cortina, o segurança e a câmera não te veem — e a suspeita some bem mais rápido. Espere ele passar.',
       pista:'Uma pista! Alguém deixou um bilhete escondido neste lugar — encoste para ler. Pistas revelam missões secretas no card de Missões.',
       segredoRua:'Um segredo da rua! Alguém escondeu uma lembrança neste lugar — encoste para guardar. Segredos da rua valem R$ e XP, uma só vez.',
@@ -5541,6 +5589,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:116, data:'11/12', titulo:'O carro de fuga ganhou farol — a estrada à frente agora clareia (Etapa F)', texto:'A rua à noite é escura — e dirigindo o carro de fuga no modo livre, você não enxergava a estrada à frente. Agora o carro ganhou farol, irmão do farol da moto: ao entrar, os dois faróis dianteiros acendem com um brilho quente e uma poça de luz alongada clareia o chão à frente do carro, acompanhando o rumo em qualquer bairro da cidade. Ao descer, o farol apaga — nunca fica aceso no carro estacionado. Sem nenhuma luz nova de verdade — é o mesmo truque das poças de luz dos postes e do farol da moto, só brilho e disco no chão, sem pesar no celular. Para ver, saia à rua no menu e entre no carro preto de faixa dourada, perto da casa. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na oficina, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:115, data:'11/12', titulo:'A moto ganhou farol — a estrada à frente agora clareia (Etapa F)', texto:'A rua à noite é escura — e pilotando a moto, no modo livre ou na fuga do alarme, você não enxergava a estrada à frente. Agora a moto ganhou farol: ao montar, o farol acende com um brilho quente e uma poça de luz alongada clareia o chão à frente da moto, acompanhando o rumo em qualquer bairro da cidade. Ao descer, o farol apaga. Sem nenhuma luz nova de verdade — é o mesmo truque das poças de luz dos postes, só brilho e disco no chão, sem pesar no celular. Para ver, saia à rua no menu e monte na moto. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:114, data:'11/12', titulo:'Uma praça maior ao sul do parque — a Praça Grande (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o sul de novo: depois do Parque da Meia-Noite abriu a Praça Grande, entrando pelo vão no muro do parque — uma praça maior de pedra com o maior chafariz da cidade, árvores, bancos e lanternas douradas. Dá para chegar a pé, de moto ou de carro. E a praça esconde o nono Segredo da Rua: A Rosa da Meia-Noite, R$ 540.000 e +1000 XP, uma só vez — mas ela só aparece depois que você guardar A Chave da Meia-Noite no parque, e desta vez o segredo tem visual próprio: uma rosa dourada ao pé do chafariz. Com ela, a corrente completa dos segredos paga R$ 2.715.000 e +5.400 XP. O Seu Zé vende a dica dela normalmente, com preço de amigo. Para ver, saia à rua no menu e siga para o sul, passando do jardim e do parque. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:113, data:'11/12', titulo:'A fuga a pé agora tem câmera de cinema (Etapa F)', texto:'Quando o alarme toca e você corre a pé, a câmera abre o campo de visão de 50 para até 62 conforme a velocidade — a mesma sensação de velocidade da moto e do carro, agora na corrida até ela. Parado, o campo volta a 50; com a bolsa cheia, a corrida é mais lenta e a câmera abre menos. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção ou no alarme: é só a fuga ficando mais cinematográfica.'},
@@ -7291,6 +7340,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       ligarFarolMoto(false); /* ciclo 115: noite nova, farol apagado — ele só acende montado */
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto'); chipMoto.classList.remove('on');
       resetarCarroFuga(); player.group.visible=true; /* ciclo 64: noite nova — o carro de fuga volta para (33, 8.4) e some da rua do roubo */
+      ligarFarolCarro(false); /* ciclo 116: noite nova, farol apagado — ele só acende dirigindo */
       hudEl.classList.remove('carro'); ctrlEl.classList.remove('carro'); chipCarro.classList.remove('on');
       camera.fov=50; camera.updateProjectionMatrix();
       var mMissao=missaoAtual();
@@ -7430,6 +7480,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get tempoFuga(){return chaseTime;},
       get moto(){ return {montado:state==='moto', vel:motoVel, ang:motoAng, x:moto.position.x, z:moto.position.z, topo:velMotoMaxima(), arranque:motoArranque}; },
       get farolMoto(){ return {ligado:farolMotoBrilho.visible&&farolMotoPoco.visible, brilho:farolMotoBrilho, poco:farolMotoPoco, posicao:posicaoFarolMoto}; }, /* ciclo 115: o farol da moto — o brilho, a poça, se está ligado e a função pura de posição */
+      get farolCarro(){ return {ligado:farolCarroBrilho1.visible&&farolCarroBrilho2.visible&&farolCarroPoco.visible, brilhos:[farolCarroBrilho1,farolCarroBrilho2], brilho1:farolCarroBrilho1, brilho2:farolCarroBrilho2, poco:farolCarroPoco, posicao:posicaoFarolCarro}; }, /* ciclo 116: o farol do carro — os dois brilhos, a poça, se está ligado e a função pura de posição */
       get motoKmH(){ return Math.round(motoVel*10); },
       get carro(){ return {dirigindo:state==='carro', vel:carroVel, ang:carroAng, x:carroFuga.position.x, z:carroFuga.position.z, topo:velCarroMaxima(), jogadorVisivel:player.group.visible, anel:carroRing.material.opacity}; },
       get carroKmH(){ return Math.round(carroVel*10); },
@@ -7476,7 +7527,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
         fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta, cameraLentaAlarme:cameraLentaAlarme, fovAlvoPe:fovAlvoPe,
         dispararSaquearFx:dispararSaquearFx, deslocParticulaSaquear:deslocParticulaSaquear, raioSaquear:raioSaquear, alturaSaquear:alturaSaquear, opacSaquear:opacSaquear, atualizarSaquearFx:atualizarSaquearFx, tamanhoBurst:tamanhoBurst, tomSaque:tomSaque, sfxGem:sfxGem, sfxSteal:sfxSteal,
-        montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima, posicaoFarolMoto:posicaoFarolMoto, ligarFarolMoto:ligarFarolMoto, atualizarFarolMoto:atualizarFarolMoto,
+        montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima, posicaoFarolMoto:posicaoFarolMoto, ligarFarolMoto:ligarFarolMoto, atualizarFarolMoto:atualizarFarolMoto, posicaoFarolCarro:posicaoFarolCarro, ligarFarolCarro:ligarFarolCarro, atualizarFarolCarro:atualizarFarolCarro,
         montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
         multPatrulhaCalor:multPatrulhaCalor, multDeteccaoCalor:multDeteccaoCalor, custoSuborno:custoSuborno, pagarSuborno:pagarSuborno, estrelasCalor:estrelasCalor,
         reputacaoDe:reputacaoDe, reputacaoAtual:reputacaoAtual, pontosReputacaoPorEstilo:pontosReputacaoPorEstilo, clienteDisponivel:clienteDisponivel, textoReputacao:textoReputacao,
@@ -8116,6 +8167,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         P.moving=Math.abs(carroVel)>0.3;
         carroFuga.position.set(P.x,0,P.z);
         carroFuga.rotation.set(0,carroAng-Math.PI/2,0);
+        atualizarFarolCarro(); /* ciclo 116: a poça do farol acompanha o carro, 4,0u à frente, em qualquer bairro */
         chipCarro.textContent='NO CARRO · '+Math.round(carroVel*10)+' km/h';
         /* Ronco grave do motor: o mesmo padrão da moto (tons curtos de
            serra, pitch subindo com a velocidade), com base em 36 Hz. */
