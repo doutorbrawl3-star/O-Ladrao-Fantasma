@@ -570,7 +570,7 @@
           <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — cada uma pede um feito diferente no lugar dela — nota alta, noite limpa, levar tudo, ser rápido.<br />
           <b>Segredos da rua</b> — a cidade também esconde lembranças fora dos roubos: no coreto do Largo das Flores há uma partitura escondida — encoste nela no modo livre para guardar R$ 75.000 e +200 XP, uma só vez. Quem guardar a partitura revela um segundo segredo no Cais da Lua — o bilhete só aparece depois dela. E quem guardar o bilhete revela um terceiro segredo no Beco das Lanternas, diante do lampião de pedra. E quem guardar a lanterna revela um quarto segredo no Jardim da Lua, ao lado do canteiro de flores. E quem guardar a flor revela um quinto segredo no Mercado Noturno, entre as barracas de feira. E quem guardar a moeda revela um sexto segredo na Praça do Relógio, ao pé da torre do relógio. A corrente fecha na praça — todos os bairros grandes escondem um segredo.<br />
           <b>Mara, a Olheira</b> — na Casa do Fantasma, encoste nela e planeje o roubo: ela te passa os horários da ronda (depois de 5 roubos), o ponto fraco do alvo e a janela certa de entrar. Na noite, com 5 roubos ou mais, o chip MARA acende no HUD quando a ronda está no fundo do salão e a frente está livre<br />
-          <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre. A rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e até o Mercado Noturno, com barracas de feira; para o oeste até o Largo das Flores, com coreto e árvores, e até o Cais da Lua, com rio e barco; ao norte o Beco das Lanternas, com lanternas vermelhas; e ao sul o Jardim da Lua, com lagoa, salgueiro e bancos. A porta da casa está aberta — saia do modo livre quando quiser.<br />
+          <b>Modo livre</b> — a rua à noite é o jogo: ande por ela sem alarme e sem guarda, pilote a moto de verdade, entre na casa pela porta da rua — e, para roubar, ande até a porta de um lugar e entre. A rua continua para o leste até a Praça do Relógio, com chafariz e torre do relógio, e até o Mercado Noturno, com barracas de feira; para o oeste até o Largo das Flores, com coreto e árvores, e até o Cais da Lua, com rio e barco; ao norte o Beco das Lanternas, com lanternas vermelhas; e ao sul o Jardim da Lua, com lagoa, salgueiro e bancos. A porta da casa está aberta — saia do modo livre quando quiser. Moradores passeiam pela calçada em frente às lojas e param para deixar você passar.<br />
           <b>Trânsito</b> — a rua tem carros passando à noite no modo livre: eles freiam e buzinam se você estiver na frente deles na pista; não dá para atravessar um carro parado, contorne pela calçada. Durante o roubo a rua esvazia — o trânsito é só do modo livre<br />
           <b>Roubar no modo livre</b> — a rua tem uma porta para cada alvo: chegue perto da porta de um lugar (o anel no chão) e toque no botão de ação para entrar e roubar aquela noite, na hora que você quiser; a porta trancada pede o nível de ladrão indicado nela — roube mais para destravar. A porta da Relojoaria do Tempo fica na Praça do Relógio, na frente do chafariz. No fim da noite não há tela nenhuma: na vitória ou na derrota, você já está de volta à rua livre, andando, sem tocar em nada — o resultado aparece no toast, no chip ÚLTIMA NOITE do HUD e no bloco Última noite do painel de progresso do menu<br />
           <b>Instalar no celular</b> — no Chrome, toque no menu e em “Instalar app”: o jogo ganha o ícone da cartola na tela inicial, abre em tela cheia e funciona até sem internet<br />
@@ -2926,6 +2926,21 @@
     feirante.group.visible=false;
     var anelFeirante=new THREE.Mesh(new THREE.RingGeometry(0.55,0.65,36),new THREE.MeshBasicMaterial({color:0xd8b45a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
     anelFeirante.rotation.x=-Math.PI/2; anelFeirante.position.set(84.5,0.03,20.6); anelFeirante.visible=false; scene.add(anelFeirante);
+    /* ================= MORADORES NA RUA (ciclo 99 — item 56, fatia 4) =================
+       Três moradores passeiam pela calçada (z=7.0) em frente às lojas,
+       de um lado para o outro entre x=-22 e x=26, parando um pouco em
+       cada ponta (MOR_PAUSA) e parando para deixar o jogador passar
+       quando ele está na frente deles (moradorDeveParar). Só existem no
+       modo livre (a pé, de moto ou de carro): quem liga e desliga é
+       atualizarMoradores(). São sólidos como os carros do trânsito
+       (círculo de 0.9u). Nenhuma luz nova, nenhuma textura nova. */
+    var MOR_X_MIN=-22, MOR_X_MAX=26, MOR_Z=7.0, MOR_PAUSA=1.2;
+    var MORADORES_CFG=[{nome:'Dona Lúcia',suit:0x6b2a3a,pants:0x2a1a22,accent:0xd8b45a,hair:0x2a1a2e,x0:-18,vel:1.0,dir:1},{nome:'Seu Antônio',suit:0x3a4556,pants:0x232830,accent:0x6b7a8a,hat:'cap',x0:8,vel:1.25,dir:-1},{nome:'Beto',suit:0x2e4a38,pants:0x1a241e,accent:0xb18cff,hair:0x1a1210,x0:2,vel:1.45,dir:1}];
+    var MORADORES=MORADORES_CFG.map(function(cfg){ var h=humanoid({suit:cfg.suit,pants:cfg.pants,accent:cfg.accent,hat:cfg.hat,hair:cfg.hair}); h.group.position.set(cfg.x0,0,MOR_Z); h.group.rotation.y=cfg.dir>0?Math.PI/2:-Math.PI/2; h.group.visible=false; return {cfg:cfg,parts:h,x:cfg.x0,z:MOR_Z,dir:cfg.dir,vel:cfg.vel,pause:0,walkPhase:0,rot:cfg.dir>0?Math.PI/2:-Math.PI/2,andando:false,parou:false}; });
+    function moradorDeveParar(m,px,pz){ var frente=m.dir*(px-m.x); return frente>0&&frente<1.6&&Math.abs(pz-m.z)<1.2; }
+    function passoMorador(m,dt){ if(moradorDeveParar(m,P.x,P.z)){ if(!m.parou)mostrarDica('moradores'); m.parou=true; return {speed:0,targetRot:m.rot}; } m.parou=false; if(m.pause>0){ m.pause-=dt; return {speed:0,targetRot:Math.atan2(m.dir,0)}; } m.x+=m.dir*m.vel*dt; if(m.x>=MOR_X_MAX){ m.x=MOR_X_MAX; m.dir=-1; m.pause=MOR_PAUSA; } else if(m.x<=MOR_X_MIN){ m.x=MOR_X_MIN; m.dir=1; m.pause=MOR_PAUSA; } return {speed:m.vel,targetRot:Math.atan2(m.dir,0)}; }
+    function passoMoradores(dt){ MORADORES.forEach(function(m){ var rp=passoMorador(m,dt); m.rot+=angDiff(rp.targetRot,m.rot)*Math.min(1,dt*4.5); if(rp.speed>0)m.walkPhase+=dt*rp.speed*2.6; m.andando=rp.speed>0; }); }
+    function atualizarMoradores(dt,t){ var vis=modoLivre&&(state==='livre'||state==='moto'||state==='carro'); MORADORES.forEach(function(m){ m.parts.group.visible=vis; }); if(!vis)return; passoMoradores(dt); MORADORES.forEach(function(m){ m.parts.group.position.set(m.x,0,m.z); m.parts.group.rotation.y=m.rot; var msw=m.andando?Math.sin(m.walkPhase)*0.5:0; m.parts.legL.rotation.x=msw; m.parts.legR.rotation.x=-msw; m.parts.armL.rotation.x=-msw*0.7; m.parts.armR.rotation.x=msw*0.7; }); }
     /* Ciclo 17 — câmera de segurança na parede do fundo (z=-7.9, altura
        3,4): ela varre o salão virando de um lado para o outro, com cone
        amarelo, e vê o ladrão do mesmo jeito que o segurança — alimenta o
@@ -3988,6 +4003,7 @@
       oficina:'A Oficina! Aqui você melhora os gadgets que já comprou — mais iscas por noite, visão mais longa e o scanner mostrando onde o segurança está agora. Cada melhoria é comprada uma só vez.',
       roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.',
       transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.',
+      moradores:'Moradores passeiam pela calçada à noite — a cidade está viva. Eles param para deixar você passar: contorne pela calçada ou espere.',
       carro:'Seu carro de fuga! Preto, com faixa dourada, estacionado perto da casa. Toque em ENTRAR NO CARRO para dirigir pela rua — ele é mais pesado que a moto, mas corre até 110 km/h.',
       praca:'A Praça do Relógio! A rua continua para o leste — chafariz, torre do relógio com o mostrador à meia-noite e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
       largo:'O Largo das Flores! A rua continua para o oeste — coreto, árvores, canteiros de flores e bancos para descansar. Dá para chegar a pé, de moto ou de carro.',
@@ -4676,6 +4692,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:99, data:'10/12', titulo:'Moradores na rua — a cidade está viva (item 56)', texto:'A rua do modo livre ganhou vida: três moradores — Dona Lúcia, Seu Antônio e o Beto — passeiam pela calçada em frente às lojas, de um lado para o outro, parando um pouco em cada ponta. Quando você está na frente deles, eles param para deixar você passar — e a dica aparece uma só vez. Eles só existem no modo livre: durante o roubo a rua continua vazia, como sempre. A pé, de moto ou de carro, eles são sólidos como os carros do trânsito — dá para contornar pela calçada. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:98, data:'10/12', titulo:'A câmera lenta do alarme cresce com o valor da peça (Etapa F)', texto:'Quando o alarme dispara, a câmera lenta agora cresce com o valor da peça principal: o Colar de Rubi desacelera o tempo por 1,5 segundo, a Coroa Imperial por 1,8 e o Relógio Astronômico de R$ 2,4 milhões por 2,2 segundos, cada vez mais devagar — o golpe maior ganha a pausa maior. É só efeito: nenhuma regra, valor, XP ou botim mudou — é um follow-up do ciclo 95, que fez o brilho do saque crescer com o valor, e do ciclo 97, que fez o som crescer junto.'},
       {ciclo:97, data:'10/12', titulo:'O som do saque cresce com o valor da peça (Etapa F)', texto:'Pegar uma joia agora soa diferente conforme o valor: a joia barata faz o "plin-plin" de sempre, e a peça cara ganha notas a mais no arpejo — até 5 notas, mais alto e mais longo. O Colar de Rubi continua com o mesmo som de sempre, e o Relógio Astronômico de R$ 2,4 milhões faz o arpejo mais longo do jogo. É só som: nenhuma regra, valor, XP ou botim mudou — é um follow-up do ciclo 95, que fez o brilho do saque crescer com o valor.'},
       {ciclo:96, data:'10/12', titulo:'O rosto do Seu Zé na Barraca do Mercado (Etapa F)', texto:'O Seu Zé, o feirante do Mercado Noturno, ganhou um rosto: o card da Barraca do Mercado agora abre com o retrato dele, um medalhão circular desenhado só com CSS — boné dourado, bigode grisalho e avental branco, as mesmas cores do Seu Zé que fica atrás da barraca do meio. É ele quem vende as dicas dos Segredos da Rua, e agora dá para ver quem está vendendo. Os preços, as saudações e o jeito de comprar a dica não mudaram em nada.'},
@@ -6144,6 +6161,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       G.x=ALVO.guarda[0]; G.z=ALVO.guarda[1]; G.wp=0; G.pause=0; G.rot=Math.PI/2; G.mode='patrol'; G.invScan=false; G.susp='calmo'; G.suspT=0; G.alScan=false; G.marca=''; /* ciclo 47: noite nova, suspeita zerada */
       if(TEM2){ G2.x=ALVO.guarda2[0]; G2.z=ALVO.guarda2[1]; G2.wp=0; G2.pause=0; G2.rot=Math.PI; G2.mode='patrol'; G2.invScan=false; G2.susp='calmo'; G2.suspT=0; G2.alScan=false; G2.marca=''; }
       D.x=-8; D.z=8.5; D.wp=0; D.pause=0; D.rot=Math.PI/2; D.observando=false; D.semVer=0; D.marca=''; drawMarkDuarte('','rgba(0,0,0,0)'); duarte.group.visible=false; duarte.group.position.set(-8,0,8.5); duarte.head.rotation.set(0,0,0); if(chipDuarte)chipDuarte.classList.remove('on'); /* ciclo 50: noite nova, o detetive volta ao canto da rua, escondido e sem observar */
+      MORADORES.forEach(function(mo){ mo.x=mo.cfg.x0; mo.z=7.0; mo.dir=mo.cfg.dir; mo.pause=0; mo.walkPhase=0; mo.rot=mo.cfg.dir>0?Math.PI/2:-Math.PI/2; mo.andando=false; mo.parou=false; mo.parts.group.visible=false; mo.parts.group.position.set(mo.x,0,mo.z); mo.parts.group.rotation.y=mo.rot; }); /* ciclo 99: noite nova, os moradores voltam ao ponto de partida, escondidos */
       necklace.visible=!ALVO.cofre; sparks.visible=!ALVO.cofre; /* ciclo 39: no cofre, o diamante continua trancado — nada no pedestal */
       sideGems.forEach(function(s){ s.taken=false; s.gem.visible=true; });
       keySpot.color.set(0xffd98a); goldPt.color.set(0xffc766);
@@ -6305,6 +6323,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get waypoints(){ return WAYPOINTS; },
       get temGuarda2(){return TEM2;}, get guardas(){return TEM2?2:1;}, get guarda2Visivel(){return guard2.group.visible;}, get waypoints2(){return WAYPOINTS2;},
       get duarte(){ return {ativo:duarteAtivo(), visivel:duarte.group.visible, x:D.x, z:D.z, rot:D.rot, observando:D.observando, marca:D.marca, vel:duarteVel(), coneDist:DUARTE_DIST, coneMeioAngulo:DUARTE_HALF, chip:chipDuarte?chipDuarte.classList.contains('on'):false, cabeca:duarte.head.rotation.y, terno:duarte.suitMat.color.getHex(), chapeu:duarte.hat?duarte.hat.children[0].material.color.getHex():null}; },
+      get moradores(){ return MORADORES.map(function(m){ return {nome:m.cfg.nome, x:m.x, z:m.z, dir:m.dir, vel:m.vel, andando:m.andando, parou:m.parou, pausa:m.pause, visivel:m.parts.group.visible, terno:m.parts.suitMat.color.getHex(), rot:m.rot}; }); },
       get chipDuarte(){ return chipDuarte?chipDuarte.classList.contains('on'):false; },
       get mara(){ return {confia:(save.roubos||0)>=5, janela:janelaMara(), chip:chipMara?chipMara.classList.contains('on'):false, terno:mara?mara.suitMat.color.getHex():null, x:mara?mara.group.position.x:null, z:mara?mara.group.position.z:null, visivel:mara?mara.group.visible:null, rot:mara?mara.group.rotation.y:null, intel:intelMara()}; },
       get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
@@ -6339,6 +6358,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         entrarAlerta:entrarAlerta, ficarDesconfiado:ficarDesconfiado, sairAlerta:sairAlerta, zerarSuspeita:zerarSuspeita,
         passoDuarte:passoDuarte, atualizarDuarte:atualizarDuarte, duarteVeJogador:duarteVeJogador, duarteAtivo:duarteAtivo, duarteVel:duarteVel,
         carroDeveFrear:carroDeveFrear, passoTransito:passoTransito, transito:TRANSITO, liderFaixa:liderFaixa, tetoTransito:tetoTransito, pracaObst:PRACA_OBST, largoObst:LARGO_OBST,
+        passoMorador:passoMorador, passoMoradores:passoMoradores, atualizarMoradores:atualizarMoradores, moradorDeveParar:moradorDeveParar, moradores:MORADORES,
         intelMara:intelMara, tempoVoltaPatrulha:tempoVoltaPatrulha, janelaMara:janelaMara,
         gemas:function(){ return sideGems.map(function(s){ return {nome:s.name,tipo:s.tipo||'vitrine',valor:s.value,gira:s.gira!==false,forma:s.forma,cor:s.cor,filhos:s.gem.children.filter(function(c){ return !!c.geometry; }).length,brilhoCor:s.gem.brilho?s.gem.brilho.material.color.c:null,placa:!!s.gem.placa,brilhoNoGrupo:s.gem.children.indexOf(s.gem.brilho)>=0,visivel:s.gem.visible,rot:s.gem.rotation.y}; }); } } };
     function collide(x,z,r,prevZ){
@@ -6816,6 +6836,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
         if(viatura.visible) empurrarCirculoMoto(viatura.position.x,viatura.position.z,2.0);
         TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* ciclo 63: na moto, carro civil também é obstáculo */
+        if(modoLivre) MORADORES.forEach(function(mo){ if(mo.parts.group.visible) empurrarCirculoMoto(mo.x,mo.z,0.9); }); /* ciclo 99: de moto, os moradores também são obstáculo */
         if(modoLivre) empurrarCirculoMoto(carroFuga.position.x,carroFuga.position.z,2.0); /* ciclo 64: de moto, o carro de fuga estacionado também é obstáculo (raio 2.0) */
         if(modoLivre) PRACA_OBST.forEach(function(obM){ empurrarCirculoMoto(obM.x,obM.z,obM.r); }); /* ciclo 65: de moto na praça, chafariz, torre e bancos também são obstáculo */
         if(modoLivre) LARGO_OBST.forEach(function(obL){ empurrarCirculoMoto(obL.x,obL.z,obL.r); }); /* ciclo 72: de moto no largo, coreto, árvores, bancos e canteiros também são obstáculo */
@@ -6882,6 +6903,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         empurrarCirculoMoto(-16,15,0.3); empurrarCirculoMoto(16,15,0.3);
         empurrarCirculoMoto(-24,15,0.3); empurrarCirculoMoto(24,15,0.3);
         TRANSITO.forEach(function(carroT){ if(carroT.grupo.visible) empurrarCirculoMoto(carroT.grupo.position.x,carroT.grupo.position.z,2.0); }); /* dirigindo, carro civil também é obstáculo */
+        MORADORES.forEach(function(mo){ if(mo.parts.group.visible) empurrarCirculoMoto(mo.x,mo.z,0.9); }); /* ciclo 99: dirigindo, os moradores também são obstáculo */
         PRACA_OBST.forEach(function(obC){ empurrarCirculoMoto(obC.x,obC.z,obC.r); }); /* ciclo 65: dirigindo na praça, chafariz, torre e bancos também são obstáculo */
         LARGO_OBST.forEach(function(obL){ empurrarCirculoMoto(obL.x,obL.z,obL.r); }); /* ciclo 72: dirigindo no largo, coreto, árvores, bancos e canteiros também são obstáculo */
         MERCADO_OBST.forEach(function(obMe){ empurrarCirculoMoto(obMe.x,obMe.z,obMe.r); }); /* ciclo 78: dirigindo no mercado, barracas, caixas e banco também são obstáculo */
@@ -6949,6 +6971,8 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
           var dxT=P.x-carroT.grupo.position.x, dzT=P.z-carroT.grupo.position.z, dT=Math.hypot(dxT,dzT);
           if(dT<1.6){ if(dT<0.001){ P.x=carroT.grupo.position.x+1.6; } else { P.x=carroT.grupo.position.x+dxT/dT*1.6; P.z=carroT.grupo.position.z+dzT/dT*1.6; } }
         });
+        /* Ciclo 99: a pé, cada morador também é sólido — empurra o jogador para fora do círculo de 0.9u, como os carros civis. */
+        MORADORES.forEach(function(mo){ if(mo.parts.group.visible) empurrarCirculoMoto(mo.x,mo.z,0.9); });
         /* Ciclo 64: a pé, o carro de fuga estacionado também é sólido
            — empurra o jogador para fora do círculo de 1.6u. */
         var dxF=P.x-carroFuga.position.x, dzF=P.z-carroFuga.position.z, dF=Math.hypot(dxF,dzF);
@@ -7121,6 +7145,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       animarCabecaGuarda(guard2,G2,dt,t);
       /* Ciclo 50: o Detetive Duarte ronda (ou some) na rua do modo livre. */
       atualizarDuarte(dt,t);
+      atualizarMoradores(dt,t); /* ciclo 99: os moradores passeiam na rua do modo livre */
 
       /* --- detection (sneak) --- */
       if(state==='sneak'&&cinemaT<=0){
