@@ -680,6 +680,7 @@
           <b>Sair sem o Colar</b> — no meio do roubo, perto da porta da frente, o botão vira SAIR SEM O COLAR: você abandona a noite e volta livre para a rua, ficando com as joias laterais que já pegou (vão para a carteira). Atravessar a porta faz o mesmo. Sem XP e sem marcar missão — o prêmio grande continua sendo a peça principal com a fuga.<br />
           <b>Bolsa cheia pesa</b> — cada joia lateral deixa você mais devagar; levar tudo paga mais, mas a fuga fica mais lenta. A Bolsa Maior da loja corta esse peso pela metade<br />
           <b>Viatura</b> — se a fuga demorar, a polícia chega de carro e bloqueia a moto; não enrole depois do alarme<br />
+          <b>Fuga a pé</b> — quando o alarme toca, você corre mais rápido e a câmera abre — a fuga ganha sensação de velocidade; com a bolsa cheia, a corrida é mais lenta e a câmera abre menos.<br />
           <b>Moto</b> — Depois do alarme, chegue na moto e pilote de verdade: acelere com o joystick para frente, esterçe com os lados, freie com para trás. Suma no fim da rua — devagar, o segurança te alcança. A Moto Turbinada da loja deixa a fuga mais rápida.<br />
           <b>Carro de fuga</b> — no modo livre, o seu carro preto de faixa dourada fica estacionado na rua, perto da casa: chegue perto e toque em ENTRAR NO CARRO para dirigir à vontade pela rua. Ele é mais pesado que a moto, mas corre até 110 km/h — toque em DESCER DO CARRO para estacionar onde você parar. No roubo, a fuga continua sendo a moto.<br />
           <b>Praça do Relógio</b> — a rua continua para o leste até a praça: chafariz, torre do relógio com o mostrador à meia-noite, bancos e mais postes. Dá para ir a pé, de moto ou de carro — o trânsito vai até lá também.<br />
@@ -1047,6 +1048,12 @@
     function fatorCameraLenta(t){ return (typeof t==='number'&&isFinite(t)&&t>0)?slowMoFator:1; }
     function opacVinhetaLenta(t){ if(typeof t!=='number'||!isFinite(t)||t<=0) return 0; return Math.min(0.6,t*1.5); }
     function cameraLentaAlarme(valor){ if(typeof valor!=='number'||!isFinite(valor)||valor<100000) return {duracao:CAM_LENTA_DURACAO,fator:CAM_LENTA_FATOR}; if(valor<400000) return {duracao:1.5,fator:0.32}; if(valor<1000000) return {duracao:1.8,fator:0.30}; return {duracao:2.2,fator:0.28}; }
+    /* Ciclo 113 — FOV de cinema na fuga a pé (Etapa F): quando o alarme
+       toca e o ladrão corre, o campo de visão abre de 50 para até 62
+       conforme a velocidade, no mesmo padrão da moto e do carro
+       (60→72). A bolsa cheia pesa (pesoBolsa), a corrida fica mais
+       lenta e o FOV abre menos; parado ou fora do alarme, volta a 50. */
+    function fovAlvoPe(estado, vel, velRef){ if(estado!=='alarm') return 50; if(typeof vel!=='number'||!isFinite(vel)||vel<=0) return 50; var ref=(typeof velRef==='number'&&isFinite(velRef)&&velRef>0)?velRef:5.7; return 50+12*Math.min(1, vel/ref); }
 
     /* ================= EFEITO AO SAQUEAR (ciclo 77) =================
        Pegar uma joia ganha brilho de verdade: no instante do saque, uma
@@ -4514,7 +4521,7 @@
     /* Ciclo 74 — o card do briefing da Mara: aberto enquanto o jogador lê o plano da noite. */
     var briefingAberto=false;
     var briefingEl=document.getElementById('briefingCard'), briefingLugar=document.getElementById('briefingLugar'), briefingPeca=document.getElementById('briefingPeca'), briefingTexto=document.getElementById('briefingTexto');
-    var P={ x:0,z:4.2, rot:Math.PI, crouch:false, disguise:false, walkPhase:0, moving:false };
+    var P={ x:0,z:4.2, rot:Math.PI, crouch:false, disguise:false, walkPhase:0, moving:false, vel:0 };
     /* Ciclo 47 — níveis de suspeita (OPERAÇÃO LENDA, Etapa C): cada guarda
        tem susp ('calmo'|'desconfiado'|'alerta'), suspT (segundos restantes
        do estado), alX/alZ (alvo do alerta: o último lugar onde ele te viu),
@@ -5390,6 +5397,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:113, data:'11/12', titulo:'A fuga a pé agora tem câmera de cinema (Etapa F)', texto:'Quando o alarme toca e você corre a pé, a câmera abre o campo de visão de 50 para até 62 conforme a velocidade — a mesma sensação de velocidade da moto e do carro, agora na corrida até ela. Parado, o campo volta a 50; com a bolsa cheia, a corrida é mais lenta e a câmera abre menos. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção ou no alarme: é só a fuga ficando mais cinematográfica.'},
       {ciclo:112, data:'11/12', titulo:'O segundo trabalho do Jardineiro — a Maré de Safira (itens 57 e 62)', texto:'O Jardineiro do Parque não fica sem trabalho depois da Floresta: agora ele encomenda a Maré de Safira, da Galeria Aurora — o mar inteiro numa parede, para um jardim que vive de água — e paga o dobro por ela — R$ 130.000 + 350 XP — uma só vez. Aceite no parque, roube o quadro numa noite e receba na vitória. Depois dos dois trabalhos pagos, o parque fica só na saudação. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: é só o jardineiro continuando a trabalhar.'},
       {ciclo:111, data:'11/12', titulo:'O Jardineiro do Parque — um contato no parque que paga o dobro pela Floresta (itens 57 e 62)', texto:'O Parque da Meia-Noite não é só cenário mais: o Jardineiro que cuida da estátua do Fantasma agora trabalha lá — encontre-o ao sul da estátua, no caminho de pedra, e aceite o trabalho dele: traga a Floresta de Esmeralda da Galeria Aurora e ele paga o dobro — R$ 120.000 + 300 XP — uma só vez. Aceite no parque, roube o quadro numa noite e receba na vitória. Depois do trabalho pago, o parque fica só na saudação. Nada muda nas regras, nos valores das peças, no XP do roubo, nas missões, nas conquistas, nos capítulos ou no catálogo: é só o jardineiro continuando a trabalhar.'},
       {ciclo:110, data:'11/12', titulo:'Um parque ao sul do jardim — o Parque da Meia-Noite (item 57)', texto:'Você disse que a cidade estava pequena — e agora ela cresce para o sul de novo: depois do Jardim da Lua abriu o Parque da Meia-Noite, entrando pelo vão no muro do jardim — grama escura, caminho de pedra, a estátua do Fantasma de cartola no centro, árvores, bancos virados para a estátua e lanternas douradas. Dá para chegar a pé, de moto ou de carro. E o parque esconde o oitavo Segredo da Rua: A Chave da Meia-Noite, R$ 480.000 e +900 XP, uma só vez — mas ela só aparece depois que você guardar A Passagem da Meia-Noite na Estação, e desta vez o segredo tem visual próprio: uma chave dourada ao pé da estátua do Fantasma. Com ela, a corrente completa dos segredos paga R$ 2.175.000 e +4.400 XP. O Seu Zé vende a dica dela normalmente, com preço de amigo. Para ver, saia à rua no menu e siga para o sul, passando do jardim. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
@@ -6807,14 +6815,14 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
     function descerMoto(){
       if(state!=='moto')return;
       if(modoLivre){ /* ciclo 43: no modo livre, descer da moto volta a andar pela rua — sem alarme */
-        state='livre'; motoVel=0; motoZona=true;
+        state='livre'; motoVel=0; P.vel=0; motoZona=true; /* ciclo 113: a pé e parado, o FOV volta a 50 */
         hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto');
         chipMoto.classList.remove('on');
         camera.fov=50; camera.updateProjectionMatrix();
         objEl.innerHTML=OBJ_LIVRE;
         return;
       }
-      state='alarm'; motoVel=0; motoZona=true;
+      state='alarm'; motoVel=0; P.vel=0; motoZona=true; /* ciclo 113: a pé e parado, o FOV volta a 50 */
       hudEl.classList.remove('moto'); ctrlEl.classList.remove('moto');
       chipMoto.classList.remove('on');
       camera.fov=50; camera.updateProjectionMatrix();
@@ -7093,7 +7101,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       proxRelampago=6+Math.random()*8; flashT=0; trovoes=0; aplicarBrilho(); iniciarSomChuva(); /* ciclo 25: noite nova, relâmpago e som de chuva do zero */
       if(ALVO.entradaServico&&entradaId==='servico'){ P.x=-9.5; P.z=-6.5; P.rot=Math.PI/2; }
       else{ P.x=0; P.z=4.2; P.rot=Math.PI; }
-      P.crouch=false; P.disguise=false;
+      P.crouch=false; P.disguise=false; P.vel=0; /* ciclo 113: noite nova, velocidade a pé zerada e FOV de volta a 50 */
       disfarceTeste=null; /* ciclo 52: o roubo novo sempre começa de terno de gala — o provador ficou na casa */
       aplicarVisualDisfarce();
       btnCrouch.classList.remove('active'); btnDisguise.classList.remove('active');
@@ -7249,6 +7257,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get placa(){ return storeSign?storeSign.material.opacity:null; },
       get placaVisivel(){ return storeSign?storeSign.visible:null; },
       get camZ(){ return camera.position.z; },
+      get fov(){ return camera.fov; },
       get camRot(){ return camRot; }, get camVendo(){ return camVendo; }, get cameraGrupo(){ return camGroup; }, get camAlcance(){ return CAM_DIST; }, get camMeioAngulo(){ return CAM_HALF; },
       get escondido(){ return escondido; }, get esconderijos(){ return ESCONDERIJOS; }, esconderijoPerto:esconderijoPerto, get veuEsconderijo(){ return veuMat.opacity; },
       get chuva(){ return {gotas:CHUVA_N, ativa:!!chuva, y0:chuvaPos[1]}; }, get chuvaPos(){ return chuvaPos; }, get chuvaArrayVivo(){ return chuvaGeo.attributes.position.array===chuvaPos; }, /* ciclo 25: o atributo usa o mesmo array — sem isso a chuva congela na tela (Float32BufferAttribute copia o array) */
@@ -7312,7 +7321,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         entradaSalva:entradaSalva, selecionarEntrada:selecionarEntrada, mostrarEntradas:mostrarEntradas, dicaInicioAtual:dicaInicioAtual,
         intervaloBatimento:intervaloBatimento, tomSirene:tomSirene, sfxBatimento:sfxBatimento, sfxSirene:sfxSirene,
         intervaloMusica:intervaloMusica, notaMusica:notaMusica, volumeMusica:volumeMusica, sfxMusica:sfxMusica,
-        fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta, cameraLentaAlarme:cameraLentaAlarme,
+        fatorCameraLenta:fatorCameraLenta, opacVinhetaLenta:opacVinhetaLenta, cameraLentaAlarme:cameraLentaAlarme, fovAlvoPe:fovAlvoPe,
         dispararSaquearFx:dispararSaquearFx, deslocParticulaSaquear:deslocParticulaSaquear, raioSaquear:raioSaquear, alturaSaquear:alturaSaquear, opacSaquear:opacSaquear, atualizarSaquearFx:atualizarSaquearFx, tamanhoBurst:tamanhoBurst, tomSaque:tomSaque, sfxGem:sfxGem, sfxSteal:sfxSteal,
         montarMoto:montarMoto, descerMoto:descerMoto, velMotoMaxima:velMotoMaxima,
         montarCarroLivre:montarCarroLivre, descerCarro:descerCarro, velCarroMaxima:velCarroMaxima,
@@ -7692,6 +7701,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         var len=Math.hypot(mx,mz); if(len>1){mx/=len;mz/=len;len=1;}
         P.moving=len>0.12;
         var speed = (state==='alarm' ? velFuga() : (P.crouch?velAbaixado() : (P.disguise?3.0:3.5))) * pesoBolsa(); /* ciclo 18: a bolsa cheia pesa */
+        P.vel = P.moving ? speed : 0; /* ciclo 113: velocidade atual a pé para o FOV da fuga */
         if(P.moving){
           var nx=P.x+mx*speed*dt, nz=P.z+mz*speed*dt;
           var res=collide(nx,nz,0.42,P.z); P.x=res.x; P.z=res.z;
@@ -8320,6 +8330,9 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         camTarget=new THREE.Vector3(P.x*0.9,8.6,P.z*0.9+7.0);
         camera.position.lerp(camTarget,Math.min(1,dt*4.5));
         camera.lookAt(P.x*0.95,0.6,P.z*0.95-0.6);
+        /* ciclo 113: na fuga a pé, o FOV abre com a velocidade; parado ou fora do alarme, volta a 50 */
+        var fovPe=fovAlvoPe(state, P.moving?P.vel:0, velFuga());
+        if(Math.abs(camera.fov-fovPe)>0.05){ camera.fov+=(fovPe-camera.fov)*Math.min(1,dt*5); camera.updateProjectionMatrix(); }
       }
       /* Placa da fachada: quando o roubo está rolando e a câmera está fora
          da loja (jogador perto da porta), a placa fica entre a câmera e o
