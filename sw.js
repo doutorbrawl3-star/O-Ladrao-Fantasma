@@ -6,7 +6,7 @@
 // o index.html velho em cache. O cache é "melhor esforço" arquivo a
 // arquivo: um 404 não derruba os outros. Navegações sem rede caem no
 // index.html em cache. Nada aqui toca no save do jogador (localStorage).
-const VERSAO = 75;
+const VERSAO = 76;
 const CACHE = "ladrao-fantasma-v" + VERSAO;
 
 // Arquivos do jogo, sempre relativos à raiz do app (o escopo do worker é
