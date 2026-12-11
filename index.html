@@ -564,7 +564,7 @@
           <b>Prateleira de Troféus</b> — na Casa do Fantasma, ela mostra as 60 peças do jogo (10 principais + 50 laterais): cada gema acende na cor da peça quando ela é roubada<br />
           <b>Provador de Disfarces</b> — na Casa do Fantasma, encoste no Guarda-Roupa e prove os disfarces dos lugares que você já desbloqueou: vista e veja como cada um engana (de longe, de perto e parado). O que você vestir sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.<br />
           <b>Decore a Casa</b> — na Casa do Fantasma, encoste no ponto DECORAR e compre decorações com o botim: planta, quadro, tapete, poltrona e cofre aparecem na sala e ficam lá. É o seu esconderijo evoluindo — nada muda no roubo.<br />
-          <b>Oficina</b> — na Casa do Fantasma, melhore os gadgets que você já comprou — Isca Reforçada, Visão Longa e Scanner Vivo.<br />
+          <b>Oficina</b> — na Casa do Fantasma, melhore os 9 gadgets que você já comprou — um reforço para cada um.<br />
           <b>Nota da noite</b> — cada roubo vencido ganha uma nota de S a C: discrição (não ser quase visto), tempo (fugir rápido), laterais (levar as 5 peças) e desafio. A melhor nota de cada alvo fica guardada na ficha dele no Mapa da Noite — volte e tente melhorar.<br />
           <b>Prêmio de nota S</b> — a primeira nota S em cada alvo paga R$ 150.000 + 300 XP, uma só vez por alvo. A ficha do alvo no Mapa da Noite mostra se o prêmio já foi pago.<br />
           <b>Pistas e missões secretas</b> — em cada lugar há uma pista escondida fora do caminho principal, nos cantos do fundo do salão: encoste nela para ler o bilhete e revelar uma missão secreta no card de Missões. Cada missão secreta paga R$ e XP uma só vez — cada uma pede um feito diferente no lugar dela — nota alta, noite limpa, levar tudo, ser rápido.<br />
@@ -720,7 +720,7 @@
     <div class="card-veil" id="provadorCard"><div class="card"><div class="sub">GUARDA-ROUPA · PROVE ANTES DE SAIR</div><h2>Provador de Disfarces</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Toque num disfarce para vestir. O ladrão na sala muda de roupa na hora — feche e olhe para ele. O que você veste aqui sai com você para a rua — ande e pilote vestido dele. No roubo, o disfarce é sempre o do lugar.</p><div id="provadorLista"></div><div class="save-head" style="margin-top:14px">COMO ELE ENGANA</div><div id="provadorDetalhe"></div><button class="big-btn ghost" id="btnProvadorGala">TERNO DE GALA</button><button class="big-btn ghost" id="btnProvadorBack">VOLTAR</button></div></div>
 
     <div class="card-veil" id="decoracaoCard"><div class="card"><div class="sub">CASA DO FANTASMA · DECORAÇÕES</div><h2>Decore a Casa</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Gaste o botim para deixar o esconderijo com a sua cara: cada decoração comprada aparece na sala na hora — e fica lá para sempre.</p><div class="save-row save-main"><span>Carteira</span><b id="decoracaoCarteira">R$ 0</b></div><div class="save-row"><span>Na sala</span><b id="decoracaoResumo">Você tem 0/5 decorações.</b></div><div id="decoracaoLista"></div><button class="big-btn ghost" id="btnDecoracaoBack">VOLTAR</button></div></div>
-    <div class="card-veil" id="oficinaCard"><div class="card"><div class="sub">CASA DO FANTASMA · OFICINA</div><h2>Oficina de Gadgets</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Melhore os gadgets que você já comprou: cada melhoria vale uma só vez e já vale no próximo roubo. Sem o gadget, não dá para melhorar.</p><div class="save-row save-main"><span>Carteira</span><b id="oficinaCarteira">R$ 0</b></div><div class="save-row"><span>Na bancada</span><b id="oficinaResumo">Você tem 0/3 melhorias.</b></div><div id="oficinaLista"></div><button class="big-btn ghost" id="btnOficinaBack">VOLTAR</button></div></div>
+    <div class="card-veil" id="oficinaCard"><div class="card"><div class="sub">CASA DO FANTASMA · OFICINA</div><h2>Oficina de Gadgets</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">Melhore os gadgets que você já comprou: cada melhoria vale uma só vez e já vale no próximo roubo. Sem o gadget, não dá para melhorar.</p><div class="save-row save-main"><span>Carteira</span><b id="oficinaCarteira">R$ 0</b></div><div class="save-row"><span>Na bancada</span><b id="oficinaResumo">Você tem 0/9 melhorias.</b></div><div id="oficinaLista"></div><button class="big-btn ghost" id="btnOficinaBack">VOLTAR</button></div></div>
     <div class="card-veil" id="feiranteCard"><div class="card"><div class="ze-retrato" aria-hidden="true"><div class="ze-rosto"></div><div class="ze-bone"></div><div class="ze-bigode"></div><div class="ze-avental"></div></div><div class="sub">MERCADO NOTURNO · BARRACA DO MEIO</div><h2>Barraca do Seu Zé</h2><div class="rule"></div><p style="font-size:13px;color:var(--dim)">O Seu Zé vende de tudo na feira — e sabe de tudo que a cidade esconde. Ele vende dicas dos Segredos da Rua: cada dica diz onde procurar a próxima lembrança, uma só vez.</p><div class="save-row save-main"><span>Carteira</span><b id="feiranteCarteira">R$ 0</b></div><div class="save-row"><span>Dicas</span><b id="feiranteResumo">Você tem 0/6 dicas.</b></div><div id="feiranteSaudacao" style="font-size:13px;color:var(--dim);margin:8px 0"></div><div id="feiranteDicaBox"></div><button class="big-btn ghost" id="btnFeiranteBack">VOLTAR</button></div></div>
 
     <div id="errBox"></div>
@@ -3960,8 +3960,8 @@
        montar (só monta ao ENTRAR no raio da moto — depois de descer, é
        preciso sair e voltar), roncoTimer/roncos o som do motor. */
     var motoVel=0, motoAng=Math.PI/2, motoLean=0, motoZona=false, roncoTimer=0, roncos=0, motoArranque=0;
-    function velMotoMaxima(){ return temGadget('moto') ? 11.5 : 9; }  /* Moto Turbinada: a moto anda mais */
-    function acelMoto(){ return temGadget('moto') ? 8.5 : 7; }        /* Moto Turbinada: acelera mais */
+    function velMotoMaxima(){ return temMelhoria('motoRelampago') ? 13 : (temGadget('moto') ? 11.5 : 9); }  /* Moto Turbinada: a moto anda mais · Moto Relâmpago: 13 */
+    function acelMoto(){ return temMelhoria('motoRelampago') ? 9.5 : (temGadget('moto') ? 8.5 : 7); }        /* Moto Turbinada: acelera mais · Moto Relâmpago: 9.5 */
     /* Ciclo 14 — animação com mais vida (só visual, nenhuma regra muda):
        reachT = gesto de roubo do braço; flinchT = susto/encolher ao quase
        ser visto; snapT = cabeça do guarda virando de repente para o ladrão. */
@@ -4000,7 +4000,7 @@
       mara:'A Mara te avisa na noite: quando o chip MARA acender, a ronda está no fundo do salão — a frente está livre para andar e saquear as vitrines da frente.',
       provador:'O provador! Vista um disfarce e veja como ele engana — de longe, de perto e parado. Feche o card e olhe para o ladrão na sala: ele está vestido. O que você veste aqui sai com você para a rua — no roubo, o disfarce é sempre o do lugar.',
       decorar:'A Casa do Fantasma é sua: compre decorações com o botim e elas aparecem na sala — o esconderijo fica com a sua cara.',
-      oficina:'A Oficina! Aqui você melhora os gadgets que já comprou — mais iscas por noite, visão mais longa e o scanner mostrando onde o segurança está agora. Cada melhoria é comprada uma só vez.',
+      oficina:'A Oficina! Aqui você melhora os gadgets que já comprou — agora são 9 melhorias, uma para cada gadget: mais iscas, visão mais longa, scanner vivo, saque mais longe, passo mais rápido, manto mais escuro, bolsa mais leve, disfarce perfeito e moto relâmpago. Cada melhoria é comprada uma só vez.',
       roupaRua:'Você saiu vestido — na rua, o disfarce é só o visual: ande e pilote com ele. No roubo, vale o disfarce do lugar.',
       transito:'Um carro freou para você! A rua tem trânsito no modo livre: os carros param quando você está na pista — contorne pela calçada ou espere passar.',
       moradores:'Moradores passeiam pela calçada à noite — a cidade está viva. Eles param para deixar você passar: contorne pela calçada ou espere.',
@@ -4563,7 +4563,13 @@
     var MELHORIAS=[
       {id:'iscaMais', gadget:'isca', nome:'Isca Reforçada', preco:80000, efeito:'Mais 2 iscas por noite: 5 em vez de 3. A moeda tilinta do mesmo jeito — só tem mais dela.'},
       {id:'visaoLonga', gadget:'visao', nome:'Visão Longa', preco:100000, efeito:'A Visão de Fantasma dura 9 s em vez de 6 s e recarrega em 9 s em vez de 12 s.'},
-      {id:'scannerVivo', gadget:'scanner', nome:'Scanner Vivo', preco:90000, efeito:'O ponto do waypoint onde cada segurança está agora pulsa no chão — você vê o timing da ronda, não só o caminho.'}
+      {id:'scannerVivo', gadget:'scanner', nome:'Scanner Vivo', preco:90000, efeito:'O ponto do waypoint onde cada segurança está agora pulsa no chão — você vê o timing da ronda, não só o caminho.'},
+      {id:'dedosSeda', gadget:'luvas', nome:'Dedos de Seda', preco:120000, efeito:'O alcance do saque cresce: pegue as joias a 2,6u de distância em vez de 1,9u — menos exposição ao segurança.'},
+      {id:'passoLeve', gadget:'sapatos', nome:'Passo Leve', preco:150000, efeito:'Abaixado, você anda ainda mais rápido: 3,4 u/s em vez de 2,7 u/s.'},
+      {id:'mantoProfundo', gadget:'manto', nome:'Manto Profundo', preco:200000, efeito:'O cone de visão do segurança te alcança 35% menos longe (×0,65 em vez de ×0,8).'},
+      {id:'bolsaLeve', gadget:'bolsaMaior', nome:'Bolsa Leve', preco:180000, efeito:'Cada joia na bolsa pesa só 1% de velocidade (máx. 5% com a bolsa cheia).'},
+      {id:'disfarcePerfeito', gadget:'disfarceLuxo', nome:'Disfarce Perfeito', preco:300000, efeito:'O disfarce engana até colado: o limiar de perto cai de 2,2u para 1,4u e a atenção de perto cai 40%.'},
+      {id:'motoRelampago', gadget:'moto', nome:'Moto Relâmpago', preco:250000, efeito:'Na fuga, você corre a 7,1 u/s e o segurança persegue no máximo 3,6 u/s; a moto livre chega a 13 u/s.'}
     ];
     function melhoriaPorId(id){ for(var i=0;i<MELHORIAS.length;i++) if(MELHORIAS[i].id===id) return MELHORIAS[i]; return null; }
     /* ================= DECORAÇÕES DA CASA (ciclo 68) =================
@@ -4621,6 +4627,8 @@
        Visão de Fantasma de 6 s para 9 s e corta a recarga de 12 s
        para 9 s. As constantes VISAO_DURACAO/VISAO_RECARGA continuam
        sendo a base de quem não melhorou. */
+    function alcanceSaque(){ return temMelhoria('dedosSeda') ? 2.6 : 1.9; } /* Dedos de Seda: saque mais longe */
+    function limiarDisfarce(luxo){ return temMelhoria('disfarcePerfeito') ? 1.4 : (luxo ? 2.2 : 4.2); } /* Disfarce Perfeito: engana até colado */
     function maxIscas(){ return temMelhoria('iscaMais') ? 5 : 3; }
     function duracaoVisao(){ return temMelhoria('visaoLonga') ? 9 : VISAO_DURACAO; }
     function recargaVisao(){ return temMelhoria('visaoLonga') ? 9 : VISAO_RECARGA; }
@@ -4643,8 +4651,8 @@
       return true;
     }
     /* Regras de efeito dos gadgets, usadas no update e no barulho. */
-    function velAbaixado(){ return temGadget('sapatos') ? 2.7 : 1.9; }        /* Sapatos de Veludo: abaixado mais rápido */
-    function velFuga(){ return temGadget('moto') ? 6.4 : 5.7; }               /* Moto Turbinada: fuga mais rápida */
+    function velAbaixado(){ return temMelhoria('passoLeve') ? 3.4 : (temGadget('sapatos') ? 2.7 : 1.9); } /* Sapatos de Veludo: abaixado mais rápido · Passo Leve: ainda mais */
+    function velFuga(){ return temMelhoria('motoRelampago') ? 7.1 : (temGadget('moto') ? 6.4 : 5.7); }   /* Moto Turbinada: fuga mais rápida · Moto Relâmpago: ainda mais */
     /* Ciclo 18 — peso da bolsa: cada joia lateral na bolsa deixa o ladrão
        4% mais devagar (máx. −20% com as 5), no roubo furtivo e na fuga.
        Ciclo 20 — Bolsa Maior: o peso cai pela metade, 2% por joia
@@ -4653,9 +4661,9 @@
        vale mais ainda num roubo de bolsa cheia. O alvo principal não pesa:
        ele dispara o alarme na hora, e a fuga já é a tensão dele. */
     function joiasNaBolsa(){ var n=0; sideGems.forEach(function(s){ if(s.taken)n++; }); return n; }
-    function pesoBolsa(){ return 1-(temGadget('bolsaMaior')?0.02:0.04)*joiasNaBolsa(); }
-    function tetoPerseguicao(){ return temGadget('moto') ? 3.9 : 4.3; }       /* Moto Turbinada: segurança persegue no máximo 3.9 */
-    function alcanceVisao(){ return VIEW_DIST*(temGadget('manto') ? 0.8 : 1); } /* Manto Sombrio: cone 20% mais curto */
+    function pesoBolsa(){ return 1-(temMelhoria('bolsaLeve')?0.01:(temGadget('bolsaMaior')?0.02:0.04))*joiasNaBolsa(); } /* Bolsa Leve: só 1% por joia */
+    function tetoPerseguicao(){ return temMelhoria('motoRelampago') ? 3.6 : (temGadget('moto') ? 3.9 : 4.3); } /* Moto Turbinada: segurança persegue no máximo 3.9 · Moto Relâmpago: 3.6 */
+    function alcanceVisao(){ return VIEW_DIST*(temMelhoria('mantoProfundo') ? 0.65 : (temGadget('manto') ? 0.8 : 1)); } /* Manto Sombrio: cone 20% mais curto · Manto Profundo: 35% mais curto */
     /* Abre a loja: carteira no topo e a lista dos 9 gadgets com preço e
        botão (COMPRAR / FALTA R$ / ✓ COMPRADO). */
     function mostrarLoja(){
@@ -4692,6 +4700,7 @@
        tudo como visto. Leitura protegida: qualquer problema volta 0
        (nada visto) sem nunca quebrar o boot. */
     var NOVIDADES=[
+      {ciclo:100, data:'10/12', titulo:'Oficina de Gadgets — camada 2: os 9 gadgets agora melhoram', texto:'A Oficina da Casa do Fantasma ganhou a camada 2: agora os 9 gadgets têm melhoria — Dedos de Seda (saque a 2,6u), Passo Leve (abaixado a 3,4), Manto Profundo (cone ×0,65), Bolsa Leve (1% por joia), Disfarce Perfeito (limiar 1,4u e atenção de perto −40%) e Moto Relâmpago (fuga a 7,1). São 6 melhorias novas, R$ 1.200.000 no total, e a Oficina agora mostra 9 melhorias. Cada uma exige o gadget-base e vale uma só vez.'},
       {ciclo:99, data:'10/12', titulo:'Moradores na rua — a cidade está viva (item 56)', texto:'A rua do modo livre ganhou vida: três moradores — Dona Lúcia, Seu Antônio e o Beto — passeiam pela calçada em frente às lojas, de um lado para o outro, parando um pouco em cada ponta. Quando você está na frente deles, eles param para deixar você passar — e a dica aparece uma só vez. Eles só existem no modo livre: durante o roubo a rua continua vazia, como sempre. A pé, de moto ou de carro, eles são sólidos como os carros do trânsito — dá para contornar pela calçada. Nada muda nas regras, nos valores, no XP, nas missões, nas conquistas, nos capítulos, no catálogo, na loja, na patrulha, na detecção, na fuga, na chuva, na câmera, no áudio, no disfarce, no alarme, na moto, no carro ou nas notas.'},
       {ciclo:98, data:'10/12', titulo:'A câmera lenta do alarme cresce com o valor da peça (Etapa F)', texto:'Quando o alarme dispara, a câmera lenta agora cresce com o valor da peça principal: o Colar de Rubi desacelera o tempo por 1,5 segundo, a Coroa Imperial por 1,8 e o Relógio Astronômico de R$ 2,4 milhões por 2,2 segundos, cada vez mais devagar — o golpe maior ganha a pausa maior. É só efeito: nenhuma regra, valor, XP ou botim mudou — é um follow-up do ciclo 95, que fez o brilho do saque crescer com o valor, e do ciclo 97, que fez o som crescer junto.'},
       {ciclo:97, data:'10/12', titulo:'O som do saque cresce com o valor da peça (Etapa F)', texto:'Pegar uma joia agora soa diferente conforme o valor: a joia barata faz o "plin-plin" de sempre, e a peça cara ganha notas a mais no arpejo — até 5 notas, mais alto e mais longo. O Colar de Rubi continua com o mesmo som de sempre, e o Relógio Astronômico de R$ 2,4 milhões faz o arpejo mais longo do jogo. É só som: nenhuma regra, valor, XP ou botim mudou — é um follow-up do ciclo 95, que fez o brilho do saque crescer com o valor.'},
@@ -5518,7 +5527,7 @@
        re-renderiza o card — e a melhoria já vale no próximo roubo. */
     function mostrarOficina(){
       document.getElementById('oficinaCarteira').textContent=fmtR$(save.carteira);
-      document.getElementById('oficinaResumo').textContent='Você tem '+save.melhorias.length+'/3 melhorias.';
+      document.getElementById('oficinaResumo').textContent='Você tem '+save.melhorias.length+'/'+MELHORIAS.length+' melhorias.';
       var lista=document.getElementById('oficinaLista'); lista.innerHTML='';
       MELHORIAS.forEach(function(ml){
         var row=document.createElement('div'); row.className='gadget';
@@ -5633,7 +5642,7 @@
     var nearTarget=null;
     function currentTarget(){
       if(state!=='sneak')return null;
-      var best=null,bd=1.9;
+      var best=null,bd=alcanceSaque();
       if(!hasNecklace){ var d=Math.hypot(P.x-0,P.z-(-5.0)); if(d<bd){best={kind:ALVO.cofre?'cofre':'necklace'};bd=d;} }
       for(var i=0;i<sideGems.length;i++){ var s=sideGems[i]; if(s.taken)continue; var dd=Math.hypot(P.x-s.x,P.z-s.z); if(dd<bd){best=s;bd=dd;} }
       return best;
@@ -6329,7 +6338,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
       get chipMara(){ return chipMara?chipMara.classList.contains('on'):false; },
       teste:{ resetGame:resetGame, endGame:endGame, doAction:doAction, update:update, get sairDisponivel(){return sairDisponivel();}, abandonarRoubo:abandonarRoubo, aplicarVisualDisfarce:aplicarVisualDisfarce, textoDisfarce:textoDisfarce,
         carregarSave:carregarSave, salvarSave:salvarSave, nivelDe:nivelDe, apagarSave:apagarSave, notaRoubo:notaRoubo, notaMelhor:notaMelhor, premioNotaS:premioNotaS,
-        temGadget:temGadget, comprarGadget:comprarGadget, DECORACOES:DECORACOES, temDecoracao:temDecoracao, comprarDecoracao:comprarDecoracao, decoracaoPorId:decoracaoPorId, mostrarDecoracao:mostrarDecoracao, fecharDecoracao:fecharDecoracao, MELHORIAS:MELHORIAS, temMelhoria:temMelhoria, comprarMelhoria:comprarMelhoria, mostrarOficina:mostrarOficina, fecharOficina:fecharOficina, maxIscas:maxIscas, duracaoVisao:duracaoVisao, recargaVisao:recargaVisao, melhoriaPorId:melhoriaPorId, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
+        temGadget:temGadget, comprarGadget:comprarGadget, DECORACOES:DECORACOES, temDecoracao:temDecoracao, comprarDecoracao:comprarDecoracao, decoracaoPorId:decoracaoPorId, mostrarDecoracao:mostrarDecoracao, fecharDecoracao:fecharDecoracao, MELHORIAS:MELHORIAS, temMelhoria:temMelhoria, comprarMelhoria:comprarMelhoria, mostrarOficina:mostrarOficina, fecharOficina:fecharOficina, maxIscas:maxIscas, duracaoVisao:duracaoVisao, recargaVisao:recargaVisao, alcanceSaque:alcanceSaque, limiarDisfarce:limiarDisfarce, velMotoMaxima:velMotoMaxima, acelMoto:acelMoto, melhoriaPorId:melhoriaPorId, velAbaixado:velAbaixado, velFuga:velFuga, pesoBolsa:pesoBolsa, joiasNaBolsa:joiasNaBolsa,
         jogarIsca:jogarIsca, atualizarBotaoIsca:atualizarBotaoIsca,
         ativarVisao:ativarVisao, atualizarBotaoVisao:atualizarBotaoVisao,
         tetoPerseguicao:tetoPerseguicao, alcanceVisao:alcanceVisao, mostrarLoja:mostrarLoja,
@@ -6488,7 +6497,7 @@ function waypointMaisProximo(){ return waypointMaisProximoDe(G,WAYPOINTS); }
         /* multiplicador do disfarce vem do perfil do alvo: a joalheria mantém os números de sempre (longe 0.06, perto 0.38, luxo 0.15); o limiar 4.2/2.2 não muda */
         var luxo=temGadget('disfarceLuxo');
         var perf=ALVO.disfarce;
-        rate*= (dist>(luxo?2.2:4.2)? perf.longe : (luxo?perf.pertoLuxo:perf.perto));
+        rate*= (dist>limiarDisfarce(luxo)? perf.longe : (luxo ? perf.pertoLuxo*(temMelhoria('disfarcePerfeito') ? 0.6 : 1) : perf.perto));
         if(perf.parado<1&&!P.moving) rate*=perf.parado;
       }
       if(P.crouch&&P.disguise)rate*=0.6;
