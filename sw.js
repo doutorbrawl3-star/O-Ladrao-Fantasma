@@ -1,20 +1,15 @@
-// sw.js — Service Worker de O Ladrão Fantasma.
-// Estratégia: cache-first para os arquivos do jogo (app shell), com
-// versionamento do cache. Ao publicar uma versão nova do index.html,
-// suba o número em VERSAO: o navegador só troca o worker quando o
-// arquivo sw.js muda — sem subir a versão, o celular continua servindo
-// o index.html velho em cache. O cache é "melhor esforço" arquivo a
-// arquivo: um 404 não derruba os outros. Navegações sem rede caem no
-// index.html em cache. Nada aqui toca no save do jogador (localStorage).
-const VERSAO = 103;
-const CACHE = "ladrao-fantasma-v" + VERSAO;
+// sw.js — Service Worker de Meu Aprendiz.
+// A versão 104 substitui o cache do jogo anterior neste repositório.
+// Estratégia cache-first para o app shell, com melhor esforço por arquivo.
+// O save do jogador fica em localStorage e nunca é tocado aqui.
+const VERSAO = 104;
+const CACHE = "meu-aprendiz-v" + VERSAO;
 
-// Arquivos do jogo, sempre relativos à raiz do app (o escopo do worker é
-// a pasta onde ele está servido — no GitHub Pages, a raiz do repositório).
 const NUCLEO = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./capa.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
@@ -27,11 +22,7 @@ self.addEventListener("install", (evento) => {
     caches
       .open(CACHE)
       .then((cache) =>
-        // Melhor esforço: cada arquivo é tentado sozinho; um 404 não
-        // derruba os outros.
-        Promise.all(
-          NUCLEO.map((url) => cache.add(url).catch(function () {}))
-        )
+        Promise.all(NUCLEO.map((url) => cache.add(url).catch(function () {})))
       )
       .then(() => self.skipWaiting())
   );
@@ -55,14 +46,12 @@ self.addEventListener("activate", (evento) => {
 self.addEventListener("fetch", (evento) => {
   const req = evento.request;
   if (req.method !== "GET") return;
-  // Só o que é do nosso domínio entra no cache.
   if (new URL(req.url).origin !== self.location.origin) return;
   evento.respondWith(
     caches.match(req, { ignoreSearch: true }).then((emCache) => {
       if (emCache) return emCache;
       return fetch(req)
         .then((resp) => {
-          // Guarda uma cópia do que veio da rede para a próxima vez.
           if (resp && resp.ok) {
             const copia = resp.clone();
             caches.open(CACHE).then((cache) => cache.put(req, copia));
@@ -70,7 +59,6 @@ self.addEventListener("fetch", (evento) => {
           return resp;
         })
         .catch(() => {
-          // Sem rede e sem cache: a navegação abre o jogo em cache.
           if (req.mode === "navigate") return caches.match("./index.html");
           return new Response("", { status: 504 });
         });
