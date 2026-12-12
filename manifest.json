@@ -1,1 +1,47 @@
-{"background_color":"#05070f","description":"Entre na joalheria à noite, desvie do segurança, roube o Colar de Rubi e fuja de moto. O botim compra gadgets para roubos cada vez maiores.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/icon-maskable-512.png","type":"image/png"},{"purpose":"any","sizes":"180x180","src":"icons/apple-touch-icon.png","type":"image/png"}],"lang":"pt-BR","name":"O Ladrão Fantasma","orientation":"any","scope":"./","short_name":"Ladrão Fantasma","start_url":"./index.html","theme_color":"#05070f"}
+{
+  "background_color": "#ffae69",
+  "description": "Um robozinho acorda sem saber nada e aprende a viver com o mestre num bairro aberto e bonito.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-maskable-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "180x180",
+      "src": "icons/apple-touch-icon.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Meu Aprendiz",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "Meu Aprendiz",
+  "start_url": "./index.html",
+  "theme_color": "#2a7f8f",
+  "screenshots": [
+    {
+      "src": "capa.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Meu Aprendiz — ele aprende com você"
+    }
+  ]
+}
