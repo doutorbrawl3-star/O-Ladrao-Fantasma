@@ -37,25 +37,81 @@ button,input{font:inherit;min-height:44px}
 #bolha{top:118px;left:50%;transform:translateX(-50%) translateY(-6px);background:#fff8ec;color:#33305e;font-weight:800;font-size:15px;padding:8px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
 #bolha.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
 #acoes{right:14px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:12px;pointer-events:auto}
-.acao{width:86px;height:64px;border:0;border-radius:20px;color:#fff;font-weight:900;font-size:14px;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.acao{width:88px;height:60px;border:0;border-radius:20px;color:#fff;font-weight:900;font-size:14px;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .acao span{font-size:21px;line-height:1}
 .acao:active{transform:scale(.94)}
 #btnChamar{background:linear-gradient(160deg,#ffb35c,#ff7d5c)}
 #btnElogiar{background:linear-gradient(160deg,#ff7d9c,#c95cff)}
+#btnConversar{background:linear-gradient(160deg,#22c3d6,#2e7fd9)}
+#acoes{transition:bottom .25s ease,transform .25s ease}
+body.conversando #joyBase{opacity:0;pointer-events:none!important;transform:scale(.8)}
+#joyBase{transition:opacity .2s ease,transform .2s ease}
+body.conversando #acoes{top:calc(196px + env(safe-area-inset-top,0px));bottom:auto;transform:scale(.9);transform-origin:top right}
+#btnCerebro{pointer-events:auto;margin-top:8px;border:1px solid rgba(125,232,255,.55);background:rgba(20,90,120,.55);color:#dff7ff;border-radius:99px;padding:5px 12px;min-height:34px;font-size:12.5px;font-weight:900;cursor:pointer}
+#btnCerebro:active{transform:scale(.95)}
+#balaoRobo{position:fixed;z-index:7;left:50%;top:40%;transform:translate(-50%,-100%) scale(.92);max-width:min(290px,74vw);background:#fff8ec;color:#26305e;font-weight:800;font-size:16px;line-height:1.3;padding:10px 15px;border-radius:19px;box-shadow:0 10px 28px rgba(10,10,40,.35);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;text-align:center;overflow-wrap:anywhere}
+#balaoRobo:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:9px solid transparent;border-top-color:#fff8ec;border-bottom:0}
+#balaoRobo.mostrar{opacity:1;transform:translate(-50%,-100%) scale(1)}
+#balaoRobo.balbucio{font-style:italic;color:#7a4fb8}
+#selinho{position:fixed;z-index:8;left:50%;top:calc(166px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-8px) scale(.9);background:linear-gradient(160deg,#123a5c,#0d6d7d);border:1px solid rgba(125,232,255,.8);color:#eafcff;font-weight:900;font-size:14px;padding:8px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,40,60,.45);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;white-space:nowrap;max-width:94vw}
+#selinho.mostrar{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+#btnCorrigir{position:fixed;z-index:8;right:14px;bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:1px solid rgba(255,255,255,.5);background:rgba(38,44,80,.72);backdrop-filter:blur(8px);color:#ffe9f2;border-radius:99px;padding:9px 16px;min-height:42px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
+#btnCorrigir.mostrar{opacity:1;pointer-events:auto;transform:translateY(0)}
+#btnCorrigir:active{transform:scale(.94)}
+body.conversando #btnCorrigir{top:calc(382px + env(safe-area-inset-top,0px));bottom:auto}
+#conversa{position:fixed;z-index:9;left:50%;width:min(560px,calc(100vw - 18px));bottom:calc(12px + var(--teclado,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(18px);background:rgba(16,22,48,.82);backdrop-filter:blur(12px);border:1px solid rgba(125,232,255,.4);border-radius:24px;padding:12px;box-shadow:0 18px 48px rgba(5,8,30,.5);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaConversa{display:none;align-items:center;gap:10px;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.45);color:#ffe9b8;border-radius:16px;padding:9px 12px;font-size:13.5px;font-weight:700;line-height:1.4;margin-bottom:9px}
+#dicaConversa.mostrar{display:flex}
+#btnDica{flex:0 0 auto;border:0;border-radius:99px;background:#ffd166;color:#5c3d00;font-weight:900;padding:7px 13px;min-height:36px;cursor:pointer}
+#historico{display:flex;flex-direction:column;gap:6px;max-height:138px;overflow-y:auto;padding:2px 2px 8px;scrollbar-width:none}
+#historico::-webkit-scrollbar{display:none}
+.msg{max-width:82%;padding:7px 12px;border-radius:16px;font-size:14.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.msg.mestre{align-self:flex-end;background:linear-gradient(160deg,#22c3d6,#2e7fd9);color:#fff;border-bottom-right-radius:5px}
+.msg.robo{align-self:flex-start;background:#fff8ec;color:#26305e;border-bottom-left-radius:5px}
+.msg.robo.balbucio{font-style:italic;color:#7a4fb8}
+.msg.vazia{align-self:center;background:transparent;color:rgba(223,247,255,.85);font-size:13.5px;text-align:center}
+#dicaRapida{display:none;color:#aee9ff;font-size:13px;font-weight:700;line-height:1.4;padding:0 4px 8px}
+#dicaRapida.mostrar{display:block}
+#formConversa{display:flex;gap:8px;align-items:center}
+#campoConversa{flex:1;min-width:0;border:2px solid rgba(125,232,255,.45);border-radius:16px;padding:11px 14px;font-size:16px;font-weight:700;color:#26305e;background:#fff;outline:none;user-select:text;-webkit-user-select:text}
+#campoConversa:focus{border-color:#22c3d6}
+#btnEnviar{flex:0 0 auto;border:0;border-radius:16px;padding:11px 17px;background:linear-gradient(160deg,#22c3d6,#2e7fd9);color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(34,195,214,.4)}
+#btnEnviar:active{transform:scale(.95)}
+#btnFecharConversa{flex:0 0 auto;width:46px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+#fundoPainel{position:fixed;inset:0;z-index:11;background:rgba(10,14,36,.5);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:14px}
+#fundoPainel.mostrar{display:flex}
+#painelCerebro{width:min(390px,94vw);max-height:84dvh;overflow-y:auto;background:linear-gradient(170deg,rgba(24,34,72,.96),rgba(13,52,74,.96));border:1px solid rgba(125,232,255,.5);border-radius:26px;padding:18px 20px 16px;box-shadow:0 24px 64px rgba(0,0,20,.55);color:#eafcff}
+#painelCerebro h2{margin:0;font-size:21px}
+#painelCerebro .sub{opacity:.85;font-size:13.5px;margin:3px 0 12px;line-height:1.4}
+#painelCerebro h3{margin:15px 0 7px;font-size:14px;color:#aee9ff}
+.linhaPainel{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:700;padding:3px 0}
+.linhaPainel b{color:#ffd166;text-align:right;overflow-wrap:anywhere}
+.pilhas{display:flex;flex-wrap:wrap;gap:7px}
+.pilha{background:rgba(34,195,214,.18);border:1px solid rgba(125,232,255,.45);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:800}
+.pilha small{opacity:.8;font-weight:700}
+.semNada{font-size:13.5px;opacity:.8;line-height:1.45}
+.traco{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;margin:7px 0}
+.traco span{width:96px}
+.traco .medidor{flex:1;width:auto}
+#barraCuriosidade{background:linear-gradient(90deg,#22c3d6,#7de8ff)}
+#barraAlegria{background:linear-gradient(90deg,#ffd166,#ff7d9c)}
+#barraCalma{background:linear-gradient(90deg,#9a8aff,#c9b8ff)}
+#btnFecharPainel{width:100%;margin-top:16px;border:0;border-radius:16px;padding:12px;background:linear-gradient(160deg,#22c3d6,#2e7fd9);color:#fff;font-weight:900;font-size:15px;cursor:pointer}
 #joyBase{left:18px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:124px;height:124px;border-radius:50%;background:rgba(24,28,54,.38);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
 #joyBotao{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd9a8 55%,#ff9a5c);box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #inicio{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:14px;padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:radial-gradient(ellipse 90% 62% at 50% 30%,transparent 55%,rgba(43,32,84,.28)),linear-gradient(180deg,transparent 46%,rgba(43,32,84,.45) 88%)}
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
 #btnComecar{width:100%;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,#ffb35c,#ff6d4d);color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(255,109,77,.4)}
 #btnComecar:active{transform:scale(.98)}
 #erro{position:fixed;z-index:20;left:12px;right:12px;top:12px;background:#7a1f2b;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;display:none}
-@media(max-width:560px){#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:132px}}
+@media(max-width:560px){#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:132px}.acao{width:78px;height:56px;font-size:12.5px}.acao span{font-size:18px}#historico{max-height:104px}body.conversando #acoes{top:calc(188px + env(safe-area-inset-top,0px))}body.conversando #btnCorrigir{top:calc(362px + env(safe-area-inset-top,0px))}#btnCorrigir{bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 </style>
 </head>
 <body>
@@ -68,6 +124,7 @@ body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase{d
     <div id="humor">sonolento…</div>
     <div class="linhaMedidor">💛 <div class="medidor"><i id="barraVinculo"></i></div><span id="txtVinculo">0</span></div>
     <div class="linhaMedidor">👣 <div class="medidor"><i id="barraAndar"></i></div><span id="txtAndar">aprendendo</span></div>
+    <button id="btnCerebro" title="Ver o cérebro dele">🧠 0 palavras</button>
   </div>
   <div class="cartao" id="objetivo">Ele está acordando…<small>chegue pertinho dele</small></div>
 </div>
@@ -76,14 +133,49 @@ body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase{d
 <div class="hud" id="joyBase"><div id="joyBotao"></div></div>
 <div class="hud" id="acoes">
   <button class="acao" id="btnChamar"><span>🎵</span>CHAMAR</button>
+  <button class="acao" id="btnConversar"><span>💬</span>CONVERSAR</button>
   <button class="acao" id="btnElogiar"><span>💛</span>ELOGIAR</button>
+</div>
+<div id="balaoRobo"></div>
+<div id="selinho"></div>
+<button id="btnCorrigir">↩ CORRIGIR</button>
+
+<div id="conversa">
+  <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → mostre a ação (CHAMAR 🎵 ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
+  <div id="historico"></div>
+  <div id="dicaRapida"></div>
+  <form id="formConversa">
+    <button type="button" id="btnFecharConversa" title="Fechar conversa">✕</button>
+    <input id="campoConversa" maxlength="90" placeholder="Fala com ele…" autocomplete="off" enterkeyhint="send">
+    <button type="submit" id="btnEnviar">Enviar ➤</button>
+  </form>
+</div>
+
+<div id="fundoPainel">
+  <div id="painelCerebro">
+    <h2 id="painelNome">🧠 Cérebro</h2>
+    <p class="sub">Tudo que ele sabe, ele aprendeu com você — palavra por palavra.</p>
+    <div class="linhaPainel"><span>Palavras aprendidas</span><b id="painelPalavras">0</b></div>
+    <div class="linhaPainel"><span>Palavra favorita</span><b id="painelFavorita">—</b></div>
+    <div class="linhaPainel"><span>Vínculo 💛</span><b id="painelVinculo">0</b></div>
+    <div class="linhaPainel"><span>Andar 👣</span><b id="painelAndar">aprendendo</b></div>
+    <h3>Comandos que ele já obedece</h3>
+    <div class="pilhas" id="painelComandos"></div>
+    <h3>Lugares que ele conhece</h3>
+    <div class="pilhas" id="painelLugares"></div>
+    <h3>Jeitinho dele</h3>
+    <div class="traco"><span>🔎 Curiosidade</span><div class="medidor"><i id="barraCuriosidade"></i></div></div>
+    <div class="traco"><span>☀️ Alegria</span><div class="medidor"><i id="barraAlegria"></i></div></div>
+    <div class="traco"><span>🌙 Calma</span><div class="medidor"><i id="barraCalma"></i></div></div>
+    <button id="btnFecharPainel">Voltar pro bairro</button>
+  </div>
 </div>
 
 <div id="inicio">
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 💛 Elogie quando ele conseguir</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -124,23 +216,338 @@ function vinculoAposElogio(vinculo,intensidade){
   var i=limitar(intensidade===undefined?1:intensidade,0,3);
   return Math.round(limitar(v+(1-v)*(1-Math.exp(-0.2*i)),0,1)*10000)/10000;
 }
+
+/* ============ CÉREBRO QUE APRENDE (puro: sem DOM, sem relógio, sem aleatório) ============
+   Vocabulário nasce VAZIO. Ele só responde com palavras que ouviu do mestre
+   (balbucio "♪ bip" é som, marcado, nunca palavra). Nenhum comando vem pronto:
+   a ligação palavra→ação só nasce quando a palavra é dita junto da ação. */
+var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar"];
+var LUGARES_APRENDIZ=["oficina","praca","lagoa","mercado","rua"];
+var LIMIAR_COMANDO=0.55,LIMIAR_LUGAR=0.5;
+var MAX_PALAVRAS=220,MAX_VIZINHAS=24,MAX_HISTORICO=16;
+function chaveValida(k){return typeof k==="string"&&/^[a-z0-9]{1,24}$/.test(k);}
+function normalizarChave(texto){
+  return String(texto||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,24);}
+function tokenizar(texto){
+  var partes=String(texto||"").match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu)||[];
+  var out=[];
+  for(var i=0;i<partes.length&&out.length<24;i++){
+    var chave=normalizarChave(partes[i]);
+    if(chave)out.push({chave:chave,forma:partes[i].slice(0,24)});}
+  return out;}
+function criarCerebro(){
+  return {palavras:{},ligacoesAcao:{},ligacoesLugar:{},
+    tracos:{curiosidade:0.45,alegria:0.4,calma:0.35},
+    historico:[],totalOuvido:0,ultimoLugar:null,
+    ultimoAlvo:{palavras:[],acao:null,lugar:null}};}
+function contagensLimpas(o,permitidas,max){
+  var out={};if(!o||typeof o!=="object"||Array.isArray(o))return out;
+  Object.keys(o).slice(0,60).forEach(function(k){
+    if(Object.keys(out).length>=max)return;
+    if(permitidas&&permitidas.indexOf(k)<0)return;
+    if(!permitidas&&!chaveValida(k))return;
+    var v=Math.floor(Number(o[k]));if(isFinite(v)&&v>0)out[k]=Math.min(9999,v);});
+  return out;}
+function historicoLimpo(o){
+  if(!Array.isArray(o))return [];
+  return o.slice(-MAX_HISTORICO).filter(function(m){
+    return m&&typeof m==="object"&&(m.quem==="mestre"||m.quem==="robo")&&
+      typeof m.texto==="string"&&m.texto.trim();})
+    .map(function(m){return {quem:m.quem,texto:m.texto.slice(0,140)};});}
+function validarCerebro(o){
+  var c=criarCerebro();
+  if(!o||typeof o!=="object"||Array.isArray(o))return c;
+  if(o.tracos&&typeof o.tracos==="object"){
+    c.tracos.curiosidade=limitar(o.tracos.curiosidade,0,1);
+    c.tracos.alegria=limitar(o.tracos.alegria,0,1);
+    c.tracos.calma=limitar(o.tracos.calma,0,1);}
+  if(o.palavras&&typeof o.palavras==="object"&&!Array.isArray(o.palavras)){
+    var chaves=Object.keys(o.palavras).filter(chaveValida);
+    chaves.sort(function(a,b){
+      return (Number(o.palavras[b]&&o.palavras[b].vezes)||0)-
+             (Number(o.palavras[a]&&o.palavras[a].vezes)||0);});
+    chaves.slice(0,MAX_PALAVRAS).forEach(function(k){
+      var w=o.palavras[k];if(!w||typeof w!=="object")return;
+      var ctx=(w.contextos&&typeof w.contextos==="object")?w.contextos:{};
+      c.palavras[k]={
+        forma:(typeof w.forma==="string"&&w.forma.trim())?w.forma.trim().slice(0,24):k,
+        vezes:Math.min(9999,Math.max(1,Math.floor(Number(w.vezes)||1))),
+        confianca:limitar(w.confianca,0,1),
+        contextos:{lugar:contagensLimpas(ctx.lugar,LUGARES_APRENDIZ,8),
+          acao:contagensLimpas(ctx.acao,ACOES_APRENDIZ,10),
+          emocao:contagensLimpas(ctx.emocao,null,8)},
+        vizinhas:contagensLimpas(w.vizinhas,null,MAX_VIZINHAS)};});}
+  function ligacoes(o2,permitidas,campo){
+    var out={};if(!o2||typeof o2!=="object"||Array.isArray(o2))return out;
+    Object.keys(o2).filter(chaveValida).slice(0,MAX_PALAVRAS).forEach(function(k){
+      var l=o2[k];if(!l||typeof l!=="object"||permitidas.indexOf(l[campo])<0)return;
+      if(!c.palavras[k])return; /* ligação sem palavra conhecida é lixo */
+      var item={forca:limitar(l.forca,0,1),
+        vezes:Math.min(9999,Math.max(1,Math.floor(Number(l.vezes)||1)))};
+      item[campo]=l[campo];out[k]=item;});
+    return out;}
+  c.ligacoesAcao=ligacoes(o.ligacoesAcao,ACOES_APRENDIZ,"acao");
+  c.ligacoesLugar=ligacoes(o.ligacoesLugar,LUGARES_APRENDIZ,"lugar");
+  c.historico=historicoLimpo(o.historico);
+  c.totalOuvido=Math.min(999999,Math.max(0,Math.floor(Number(o.totalOuvido)||0)));
+  c.ultimoLugar=LUGARES_APRENDIZ.indexOf(o.ultimoLugar)>=0?o.ultimoLugar:null;
+  if(o.ultimoAlvo&&typeof o.ultimoAlvo==="object"){
+    c.ultimoAlvo={palavras:Array.isArray(o.ultimoAlvo.palavras)?
+        o.ultimoAlvo.palavras.filter(chaveValida).slice(0,12):[],
+      acao:ACOES_APRENDIZ.indexOf(o.ultimoAlvo.acao)>=0?o.ultimoAlvo.acao:null,
+      lugar:LUGARES_APRENDIZ.indexOf(o.ultimoAlvo.lugar)>=0?o.ultimoAlvo.lugar:null};}
+  return c;}
+function assegurarCerebro(c){
+  if(!c||typeof c!=="object"||Array.isArray(c))return criarCerebro();
+  var base=criarCerebro();
+  ["palavras","ligacoesAcao","ligacoesLugar"].forEach(function(k){
+    if(!c[k]||typeof c[k]!=="object"||Array.isArray(c[k]))c[k]=base[k];});
+  if(!c.tracos||typeof c.tracos!=="object")c.tracos=base.tracos;
+  ["curiosidade","alegria","calma"].forEach(function(k){
+    c.tracos[k]=limitar(c.tracos[k]===undefined?base.tracos[k]:c.tracos[k],0,1);});
+  if(!Array.isArray(c.historico))c.historico=[];
+  if(!isFinite(Number(c.totalOuvido)))c.totalOuvido=0;
+  if(!c.ultimoAlvo||typeof c.ultimoAlvo!=="object")c.ultimoAlvo=base.ultimoAlvo;
+  if(!Array.isArray(c.ultimoAlvo.palavras))c.ultimoAlvo.palavras=[];
+  return c;}
+function garantirPalavra(c,token){
+  var w=c.palavras[token.chave];
+  if(w)return w;
+  var total=Object.keys(c.palavras).length;
+  if(total>=MAX_PALAVRAS){ /* esquece a mais fraquinha pra caber palavra nova */
+    var pior=null,piorNota=Infinity;
+    Object.keys(c.palavras).forEach(function(k){
+      var nota=c.palavras[k].confianca+Math.min(c.palavras[k].vezes,20)*0.01;
+      if(nota<piorNota){piorNota=nota;pior=k;}});
+    if(pior){delete c.palavras[pior];delete c.ligacoesAcao[pior];delete c.ligacoesLugar[pior];}}
+  w={forma:token.forma,vezes:0,confianca:0.2,
+    contextos:{lugar:{},acao:{},emocao:{}},vizinhas:{}};
+  c.palavras[token.chave]=w;return w;}
+function ligarAcao(c,chave,acao){
+  var l=c.ligacoesAcao[chave],nova=!l||l.acao!==acao;
+  if(nova)l=c.ligacoesAcao[chave]={acao:acao,forca:0.36,vezes:1};
+  else{l.forca=Math.round((l.forca+(1-l.forca)*0.38)*10000)/10000;l.vezes++;}
+  return {ligacao:l,nova:nova};}
+function ligarLugar(c,chave,lugar){
+  var l=c.ligacoesLugar[chave],nova=!l||l.lugar!==lugar;
+  if(nova)l=c.ligacoesLugar[chave]={lugar:lugar,forca:0.32,vezes:1};
+  else{l.forca=Math.round((l.forca+(1-l.forca)*0.34)*10000)/10000;l.vezes++;}
+  return {ligacao:l,nova:nova};}
+function ligacaoDe(c,texto){
+  c=assegurarCerebro(c);var melhor=null;
+  tokenizar(texto).forEach(function(t){
+    var l=c.ligacoesAcao[t.chave];
+    if(l&&(!melhor||l.forca>melhor.forca))
+      melhor={chave:t.chave,forma:c.palavras[t.chave]?c.palavras[t.chave].forma:t.forma,
+        acao:l.acao,forca:l.forca,vezes:l.vezes};});
+  return melhor;}
+function comandoDe(c,texto){
+  var l=ligacaoDe(c,texto);
+  return l&&l.forca>=LIMIAR_COMANDO?l.acao:null;}
+function ligacaoLugarDe(c,texto){
+  c=assegurarCerebro(c);var melhor=null;
+  tokenizar(texto).forEach(function(t){
+    var l=c.ligacoesLugar[t.chave];
+    if(l&&(!melhor||l.forca>melhor.forca))
+      melhor={chave:t.chave,forma:c.palavras[t.chave]?c.palavras[t.chave].forma:t.forma,
+        lugar:l.lugar,forca:l.forca,vezes:l.vezes};});
+  return melhor;}
+function lugarDe(c,texto){
+  var l=ligacaoLugarDe(c,texto);
+  return l&&l.forca>=LIMIAR_LUGAR?l.lugar:null;}
+function gerarResposta(c,tokens,comando){
+  /* REGRA DURA: só sai palavra que está no vocabulário (+ balbucio marcado). */
+  var distintas=Object.keys(c.palavras).length;
+  if(!tokens.length)return {texto:"♪ bip?",balbucio:true};
+  if(comando){
+    var lig=ligacaoDe(c,tokens.map(function(t){return t.forma;}).join(" "));
+    return {texto:(lig?lig.forma:tokens[0].forma)+"!",balbucio:false};}
+  var somaConf=0;tokens.forEach(function(t){
+    somaConf+=c.palavras[t.chave]?c.palavras[t.chave].confianca:0;});
+  var confMedia=somaConf/tokens.length;
+  if(distintas<=2||confMedia<0.3){
+    if(tokens.length>=2&&c.totalOuvido%2===0) /* erra fofo: troca a ordem */
+      return {texto:tokens[1].forma+" "+tokens[0].forma+"?",balbucio:false};
+    return {texto:"♪ bip… "+tokens[0].forma+"?",balbucio:true};}
+  /* frase curta seguindo os bigramas que ele ouviu do mestre */
+  var inicio=null;
+  tokens.forEach(function(t){
+    var w=c.palavras[t.chave];
+    if(w&&Object.keys(w.vizinhas).length&&
+       (!inicio||w.confianca>c.palavras[inicio].confianca))inicio=t.chave;});
+  if(!inicio)inicio=tokens[0].chave;
+  var frase=[inicio],atual=inicio;
+  for(var passo=0;passo<3;passo++){
+    var viz=c.palavras[atual]?c.palavras[atual].vizinhas:{};
+    var candidatas=Object.keys(viz).filter(function(k){
+      return c.palavras[k]&&frase.indexOf(k)<0;});
+    if(!candidatas.length)break;
+    candidatas.sort(function(a,b){
+      return viz[b]-viz[a]||(a<b?-1:1);});
+    atual=candidatas[0];frase.push(atual);}
+  var formas=frase.map(function(k){return c.palavras[k].forma;});
+  if(formas.length>=2&&confMedia<0.45&&c.totalOuvido%3===0){
+    var tmp=formas[0];formas[0]=formas[1];formas[1]=tmp;}
+  return {texto:formas.join(" ")+(c.totalOuvido%4===0?"?":"!"),balbucio:false};}
+function ouvir(cerebro,texto,contexto){
+  var c=assegurarCerebro(cerebro),ctx=contexto||{};
+  var tokens=tokenizar(texto).slice(0,12);
+  var comandoAntes=comandoDe(c,texto),lugarAntes=lugarDe(c,texto);
+  var conhecidasAntes=tokens.filter(function(t){return !!c.palavras[t.chave];}).length;
+  var aprendeu=[],ligacaoNova=false;
+  var lugar=LUGARES_APRENDIZ.indexOf(ctx.lugar)>=0?ctx.lugar:null;
+  var acao=ACOES_APRENDIZ.indexOf(ctx.acao)>=0?ctx.acao:null;
+  var emocao=typeof ctx.emocao==="string"?normalizarChave(ctx.emocao):null;
+  tokens.forEach(function(t,i){
+    var nova=!c.palavras[t.chave],w=garantirPalavra(c,t);
+    if(nova)aprendeu.push(t.forma);
+    else w.confianca=Math.round((w.confianca+(1-w.confianca)*0.2)*10000)/10000;
+    w.vezes=Math.min(9999,w.vezes+1);
+    if(lugar)w.contextos.lugar[lugar]=(w.contextos.lugar[lugar]||0)+1;
+    if(acao)w.contextos.acao[acao]=(w.contextos.acao[acao]||0)+1;
+    if(emocao)w.contextos.emocao[emocao]=(w.contextos.emocao[emocao]||0)+1;
+    if(i>0){var anterior=c.palavras[tokens[i-1].chave];
+      if(anterior){
+        if(!anterior.vizinhas[t.chave]&&
+           Object.keys(anterior.vizinhas).length>=MAX_VIZINHAS){
+          var piorV=null,piorN=Infinity;
+          Object.keys(anterior.vizinhas).forEach(function(k){
+            if(anterior.vizinhas[k]<piorN){piorN=anterior.vizinhas[k];piorV=k;}});
+          if(piorV)delete anterior.vizinhas[piorV];}
+        anterior.vizinhas[t.chave]=(anterior.vizinhas[t.chave]||0)+1;}}
+    if(acao&&ligarAcao(c,t.chave,acao).nova)ligacaoNova=true;
+    if(lugar)ligarLugar(c,t.chave,lugar);});
+  c.totalOuvido+=tokens.length;
+  c.tracos.curiosidade=limitar(c.tracos.curiosidade+
+    (1-c.tracos.curiosidade)*(0.006+aprendeu.length*0.012+
+    (lugar&&c.ultimoLugar&&lugar!==c.ultimoLugar?0.014:0)),0,1);
+  if(emocao==="feliz")c.tracos.alegria=limitar(
+    c.tracos.alegria+(1-c.tracos.alegria)*0.01,0,1);
+  if(lugar)c.ultimoLugar=lugar;
+  c.ultimoAlvo={palavras:tokens.map(function(t){return t.chave;}),
+    acao:comandoAntes||acao,lugar:lugar};
+  var resposta=gerarResposta(c,tokens,comandoAntes);
+  if(tokens.length){
+    c.historico.push({quem:"mestre",texto:String(texto).slice(0,140)});
+    c.historico.push({quem:"robo",texto:resposta.texto.slice(0,140)});
+    c.historico=c.historico.slice(-MAX_HISTORICO);}
+  return {cerebro:c,resposta:resposta.texto,balbucio:resposta.balbucio,
+    aprendeu:aprendeu,comando:comandoAntes,lugar:lugarAntes,
+    confuso:tokens.length>0&&conhecidasAntes===0&&!comandoAntes,
+    ligacaoNova:ligacaoNova,tokens:tokens};}
+function ensinarAcao(cerebro,palavra,acao){
+  var c=assegurarCerebro(cerebro);
+  if(ACOES_APRENDIZ.indexOf(acao)<0)return c;
+  var tokens=tokenizar(palavra).slice(0,4);
+  tokens.forEach(function(t){
+    var w=garantirPalavra(c,t);
+    if(w.vezes===0)w.vezes=1;
+    w.confianca=Math.round((w.confianca+(1-w.confianca)*0.12)*10000)/10000;
+    w.contextos.acao[acao]=(w.contextos.acao[acao]||0)+1;
+    ligarAcao(c,t.chave,acao);});
+  c.tracos.curiosidade=limitar(c.tracos.curiosidade+(1-c.tracos.curiosidade)*0.01,0,1);
+  c.tracos.alegria=limitar(c.tracos.alegria+(1-c.tracos.alegria)*0.008,0,1);
+  c.ultimoAlvo={palavras:tokens.map(function(t){return t.chave;}),
+    acao:acao,lugar:c.ultimoLugar};
+  return c;}
+function resolverAlvo(c,alvo){
+  if(typeof alvo==="string"){
+    var t=tokenizar(alvo)[0];
+    return {palavras:t?[t.chave]:[],acao:null};}
+  if(alvo&&typeof alvo==="object"){
+    var palavras=[];
+    if(Array.isArray(alvo.palavras))palavras=alvo.palavras.filter(chaveValida);
+    else if(alvo.palavra||alvo.chave){
+      var t2=tokenizar(alvo.palavra||alvo.chave)[0];
+      if(t2)palavras=[t2.chave];}
+    return {palavras:palavras.slice(0,12),
+      acao:ACOES_APRENDIZ.indexOf(alvo.acao)>=0?alvo.acao:null};}
+  return {palavras:(c.ultimoAlvo.palavras||[]).slice(),acao:c.ultimoAlvo.acao||null};}
+function reforcar(cerebro,alvo){
+  var c=assegurarCerebro(cerebro),a=resolverAlvo(c,alvo);
+  a.palavras.forEach(function(k){
+    var w=c.palavras[k];if(!w)return;
+    w.confianca=Math.round((w.confianca+(1-w.confianca)*0.22)*10000)/10000;
+    var l=c.ligacoesAcao[k];
+    if(l&&(!a.acao||l.acao===a.acao))
+      l.forca=Math.round((l.forca+(1-l.forca)*0.3)*10000)/10000;
+    var ll=c.ligacoesLugar[k];
+    if(ll)ll.forca=Math.round((ll.forca+(1-ll.forca)*0.18)*10000)/10000;});
+  c.tracos.alegria=limitar(c.tracos.alegria+(1-c.tracos.alegria)*0.045,0,1);
+  c.tracos.curiosidade=limitar(c.tracos.curiosidade+(1-c.tracos.curiosidade)*0.006,0,1);
+  return c;}
+function corrigir(cerebro,alvo){
+  var c=assegurarCerebro(cerebro),a=resolverAlvo(c,alvo);
+  a.palavras.forEach(function(k){
+    var w=c.palavras[k];if(!w)return;
+    w.confianca=Math.round(w.confianca*0.72*10000)/10000;
+    var l=c.ligacoesAcao[k];
+    if(l&&(!a.acao||l.acao===a.acao))
+      l.forca=Math.round(l.forca*0.55*10000)/10000;
+    var ll=c.ligacoesLugar[k];
+    if(ll)ll.forca=Math.round(ll.forca*0.7*10000)/10000;});
+  c.tracos.alegria=limitar(c.tracos.alegria-0.025,0,1);
+  c.tracos.calma=limitar(c.tracos.calma+(1-c.tracos.calma)*0.04,0,1);
+  return c;}
+function palavraFavorita(cerebro){
+  var c=assegurarCerebro(cerebro),melhor=null;
+  Object.keys(c.palavras).forEach(function(k){
+    var w=c.palavras[k];
+    var nota=w.confianca+Math.min(w.vezes,20)*0.012;
+    if(!melhor||nota>melhor.nota)
+      melhor={chave:k,forma:w.forma,confianca:w.confianca,vezes:w.vezes,nota:nota};});
+  if(melhor)delete melhor.nota;
+  return melhor;}
+function comandosAprendidos(cerebro){
+  var c=assegurarCerebro(cerebro);
+  return Object.keys(c.ligacoesAcao).filter(function(k){
+      return c.ligacoesAcao[k].forca>=LIMIAR_COMANDO&&c.palavras[k];})
+    .map(function(k){return {chave:k,forma:c.palavras[k].forma,
+      acao:c.ligacoesAcao[k].acao,forca:c.ligacoesAcao[k].forca};})
+    .sort(function(a,b){return b.forca-a.forca;});}
+function lugaresAprendidos(cerebro){
+  var c=assegurarCerebro(cerebro);
+  return Object.keys(c.ligacoesLugar).filter(function(k){
+      return c.ligacoesLugar[k].forca>=LIMIAR_LUGAR&&c.palavras[k];})
+    .map(function(k){return {chave:k,forma:c.palavras[k].forma,
+      lugar:c.ligacoesLugar[k].lugar,forca:c.ligacoesLugar[k].forca};})
+    .sort(function(a,b){return b.forca-a.forca;});}
+
 function serializarSave(s){
   s=s||{};
   var nome=String(s.nome||"").trim().slice(0,16)||"Aprendiz";
-  return JSON.stringify({nome:nome,
+  var cerebro=validarCerebro(s.cerebro);
+  var historico=historicoLimpo(s.historico||cerebro.historico);
+  cerebro.historico=historico;
+  return JSON.stringify({versao:2,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
-    vinculo:limitar(s.vinculo,0,1)});
+    vinculo:limitar(s.vinculo,0,1),
+    cerebro:cerebro,historico:historico,
+    dicaVista:!!(s.dicaVista||s.dicaDispensada)});
 }
 function validarSave(entrada){
   var o=entrada;
   if(typeof entrada==="string"){try{o=JSON.parse(entrada);}catch(e){return null;}}
   if(!o||typeof o!=="object"||Array.isArray(o))return null;
   var nome=typeof o.nome==="string"?o.nome.trim().slice(0,16):"";
-  return {nome:nome||"Aprendiz",habilidadeAndar:limitar(o.habilidadeAndar,0,1),vinculo:limitar(o.vinculo,0,1)};
+  /* save antigo (fatia 2): nome/andar/vínculo migram, cérebro nasce vazio */
+  var cerebro=validarCerebro(o.cerebro);
+  var historico=historicoLimpo(o.historico||cerebro.historico);
+  cerebro.historico=historico;
+  return {nome:nome||"Aprendiz",habilidadeAndar:limitar(o.habilidadeAndar,0,1),
+    vinculo:limitar(o.vinculo,0,1),cerebro:cerebro,historico:historico,
+    dicaVista:!!(o.dicaVista||o.dicaDispensada)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:1,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:2,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
-  serializarSave:serializarSave,validarSave:validarSave};
+  serializarSave:serializarSave,validarSave:validarSave,
+  tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
+  ouvir:ouvir,ensinarAcao:ensinarAcao,reforcar:reforcar,corrigir:corrigir,
+  comandoDe:comandoDe,ligacaoDe:ligacaoDe,lugarDe:lugarDe,
+  ligacaoLugarDe:ligacaoLugarDe,palavraFavorita:palavraFavorita,
+  comandosAprendidos:comandosAprendidos,lugaresAprendidos:lugaresAprendidos,
+  ACOES:ACOES_APRENDIZ,LUGARES:LUGARES_APRENDIZ,LIMIAR_COMANDO:LIMIAR_COMANDO};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -160,9 +567,17 @@ try{save=validarSave(localStorage.getItem(CHAVE));}catch(e){}
 var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   vinculo:save?save.vinculo:0.08,jogando:false,expressao:"sonolento",
   chamadoAte:0,comemorandoAte:0,caidoAte:0,ultimoElogio:0,marcos:{},
-  acordandoAte:0,levantandoAte:0,introAte:0,modo:"repouso",poeiraDaQueda:false};
+  acordandoAte:0,levantandoAte:0,introAte:0,modo:"repouso",poeiraDaQueda:false,
+  cerebro:save?save.cerebro:criarCerebro(),dicaVista:save?save.dicaVista:false,
+  conversando:false,ouvindoAte:0,falandoAte:0,reacaoAte:0,reacaoExpressao:"curioso",
+  seguindoAte:0,esperandoAte:0,girandoAte:0,olhandoAte:0,dormindoAte:0,
+  apontandoAte:0,apontarRot:0,passosAte:0,alvoPasso:null,
+  ultimaPalavra:null,ultimoEvento:null,corrigirAte:0,
+  proximaPratica:0,mestreAndava:0,ultimaFalaRobo:0};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
-  {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo}));}catch(e){}}
+  {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
+   cerebro:estado.cerebro,historico:estado.cerebro.historico,
+   dicaVista:estado.dicaVista}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -757,7 +1172,8 @@ var EXPRESSOES={
   assustado:{olho:[0.62,0.72],rot:0.18,boca:"o",cor:0xffd93d,bochecha:0.25},
   determinado:{olho:[0.92,0.82],rot:0.42,boca:"linha",cor:0xffb35c,bochecha:0.4},
   sonolento:{olho:[1,0.1],rot:0,boca:"o",cor:0x9a8aff,bochecha:0.5,linha:true},
-  triste:{olho:[0.85,0.88],rot:-0.4,boca:"triste",cor:0x8ab8ff,bochecha:0.3}};
+  triste:{olho:[0.85,0.88],rot:-0.4,boca:"triste",cor:0x8ab8ff,bochecha:0.3},
+  confuso:{olho:[0.8,1.22],rot:0.22,boca:"o",cor:0xc9a0ff,bochecha:0.45}};
 var corAlvo=new THREE.Color(0x22d3ee);
 function aplicarExpressao(nome,t,olharX,olharY){
   var e=EXPRESSOES[nome]||EXPRESSOES.curioso,u=robo.userData;
@@ -777,6 +1193,8 @@ function aplicarExpressao(nome,t,olharX,olharY){
     olho.nucleo.visible=olho.oval.visible;
     olho.arco.visible=arco;olho.coracao.visible=apaixonado;olho.linha.visible=!!e.linha;
     var alvoX=0.105*e.olho[0],alvoY=0.165*e.olho[1]*piscar;
+    if(nome==="confuso"){ /* um olhinho maior que o outro: "hm?" */
+      if(lado<0){alvoX*=1.18;alvoY*=1.14;}else{alvoX*=0.82;alvoY*=0.8;}}
     olho.oval.scale.x+=(alvoX-olho.oval.scale.x)*0.28;
     olho.oval.scale.y+=(alvoY-olho.oval.scale.y)*0.38;
     olho.grupo.position.x=0.23*lado+(olharX||0)*0.045+tremor;
@@ -795,7 +1213,9 @@ function aplicarExpressao(nome,t,olharX,olharY){
     m.emissive.lerp(corAlvo,0.14);});
   var brilhoOlho=0.95+estado.vinculo*0.45+(apaixonado?0.3:0);
   u.olhoMat.emissiveIntensity+=(brilhoOlho-u.olhoMat.emissiveIntensity)*0.1;
-  u.antenaMat.emissiveIntensity=0.9+Math.sin(t*3.4)*0.25;
+  var falando=agora()<estado.falandoAte,ouvindo=agora()<estado.ouvindoAte;
+  u.antenaMat.emissiveIntensity=falando?1.35+Math.sin(t*16)*0.45:
+    ouvindo?1.3+Math.sin(t*9)*0.35:0.9+Math.sin(t*3.4)*0.25;
   u.bochechaMat.opacity+=((e.bochecha*0.85)-u.bochechaMat.opacity)*0.12;
   u.luzinha.material.color.lerp(corAlvo,0.1);
   u.luzinha.material.opacity=0.26+estado.vinculo*0.16+Math.sin(t*3.4)*0.035;
@@ -817,7 +1237,11 @@ function joySoltar(e){if(e.pointerId!==joy.id)return;joy.ativo=false;joy.x=0;joy
   botao.style.transform="";}
 base.addEventListener("pointerup",joySoltar);base.addEventListener("pointercancel",joySoltar);
 var teclas={};
-addEventListener("keydown",function(e){teclas[e.key.toLowerCase()]=true;
+function digitando(){var a=document.activeElement;
+  return a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA");}
+addEventListener("keydown",function(e){
+  if(digitando())return;
+  teclas[e.key.toLowerCase()]=true;
   if(e.key.toLowerCase()==="f")chamar();if(e.key.toLowerCase()==="e")elogiar();});
 addEventListener("keyup",function(e){teclas[e.key.toLowerCase()]=false;});
 var camYaw=0,camAlvoYaw=0,arrastando=null;
@@ -834,7 +1258,8 @@ var bolhaAte=0;
 function dizer(texto,seg){var b=$("bolha");b.textContent=texto;b.classList.add("mostrar");
   bolhaAte=performance.now()/1000+(seg||2.6);}
 var HUMORES={sonolento:"sonolento… 💤",curioso:"curioso 👀",feliz:"feliz! 💛",
-  assustado:"assustado 😳",determinado:"determinado! 💪",triste:"procurando você…"};
+  assustado:"assustado 😳",determinado:"determinado! 💪",triste:"procurando você…",
+  confuso:"confuso? 🤔"};
 function rotuloAndar(h){return h<0.2?"primeiros passos":h<0.45?"aprendendo":
   h<0.7?"andando bem":h<0.92?"quase craque":"craque! 🏆";}
 function atualizarHUD(){
@@ -843,17 +1268,20 @@ function atualizarHUD(){
   $("barraVinculo").style.width=Math.round(estado.vinculo*100)+"%";
   $("txtVinculo").textContent=Math.round(estado.vinculo*100);
   $("barraAndar").style.width=Math.round(estado.habilidade*100)+"%";
-  $("txtAndar").textContent=rotuloAndar(estado.habilidade);}
+  $("txtAndar").textContent=rotuloAndar(estado.habilidade);
+  var nPalavras=Object.keys(estado.cerebro.palavras).length;
+  $("btnCerebro").textContent="🧠 "+nPalavras+(nPalavras===1?" palavra":" palavras");}
 function objetivo(titulo,sub){var o=$("objetivo");o.textContent=titulo;
   var sm=document.createElement("small");sm.textContent=sub;o.appendChild(sm);}
 
 /* ---------- interações ---------- */
 function agora(){return performance.now()/1000;}
 function chamar(){if(!estado.jogando)return;garantirAudio();assobio();
-  estado.chamadoAte=agora()+6;
+  estado.chamadoAte=agora()+6;estado.esperandoAte=0;estado.dormindoAte=0;
   estado.habilidade=habilidadeAposPratica(estado.habilidade,0,1);
   dizer(estado.nome+"! Vem cá! 🎵",2);
   setTimeout(function(){bipRobo(true);},350);
+  ensinarPalavraRecente("vir");
   atualizarHUD();salvar();}
 function elogiar(){if(!estado.jogando)return;garantirAudio();
   var d=mestre.position.distanceTo(robo.position);
@@ -861,13 +1289,302 @@ function elogiar(){if(!estado.jogando)return;garantirAudio();
   if(agora()-estado.ultimoElogio<1.2)return;
   estado.ultimoElogio=agora();somElogio();
   estado.vinculo=vinculoAposElogio(estado.vinculo,1);
-  estado.comemorandoAte=agora()+1.6;estado.expressao="feliz";
+  estado.comemorandoAte=agora()+1.3+estado.cerebro.tracos.alegria*0.7;
+  estado.expressao="feliz";
   soltarCoracoes();soltarBrilhos(10);bipRobo(true);
+  if(!ensinarPalavraRecente("comemorar",true))reforcarEventoRecente();
   dizer(["Isso aí, "+estado.nome+"! 💛","Você consegue! ⭐","Que orgulho de você! 💛"]
     [Math.floor(Math.random()*3)],2.4);
   atualizarHUD();salvar();}
 $("btnChamar").addEventListener("click",chamar);
 $("btnElogiar").addEventListener("click",elogiar);
+
+/* ---------- conversa + cérebro no jogo ---------- */
+var ACOES_ROTULO={vir:"vir até você",seguir:"te seguir",esperar:"esperar",
+  comemorar:"comemorar",girar:"girar",olhar:"olhar / procurar",
+  dormir:"dormir",acordar:"acordar"};
+var LUGARES_ROTULO={oficina:"a oficina",praca:"a praça",lagoa:"a lagoa",
+  mercado:"o mercado",rua:"a rua"};
+var LUGARES_COORD={oficina:[-4,-8.5],praca:[13,-11],lagoa:[21.5,16.5],
+  mercado:[16,12.8],rua:[0,6]};
+function lugarAtual(){
+  var x=robo.position.x,z=robo.position.z;
+  function d(px,pz){return Math.hypot(x-px,z-pz);}
+  if(d(-4,-10)<8.5)return "oficina";
+  if(d(13,-11)<10.5)return "praca";
+  if(d(24,20)<11)return "lagoa";
+  if(d(-16,13.5)<7||d(16,12.8)<7||d(30,-4)<7)return "mercado";
+  return "rua";}
+function acaoAtual(){
+  var ag=agora();
+  if(ag<estado.dormindoAte)return "dormir";
+  if(ag<estado.acordandoAte)return "acordar";
+  if(ag<estado.girandoAte)return "girar";
+  if(ag<estado.esperandoAte)return "esperar";
+  if(ag<estado.olhandoAte)return "olhar";
+  if(ag<estado.comemorandoAte)return "comemorar";
+  if(ag<estado.chamadoAte&&roboAndando>0.15)return "vir";
+  if(roboAndando>0.3&&estado.modo==="seguir")return "seguir";
+  return null;}
+function reagir(expressao,seg){
+  estado.expressao=expressao;estado.reacaoExpressao=expressao;
+  estado.reacaoAte=agora()+(seg||1.8);atualizarHUD();}
+var selinhoTimer=null;
+function mostrarSelinho(texto){
+  var el=$("selinho");el.textContent=texto;el.classList.add("mostrar");
+  clearTimeout(selinhoTimer);
+  selinhoTimer=setTimeout(function(){el.classList.remove("mostrar");},2400);}
+function mostrarCorrigir(){
+  estado.corrigirAte=agora()+12;$("btnCorrigir").classList.add("mostrar");}
+function esconderCorrigir(){
+  estado.corrigirAte=0;$("btnCorrigir").classList.remove("mostrar");}
+function dicaRapida(texto){
+  var el=$("dicaRapida");el.textContent=texto;el.classList.add("mostrar");
+  if(!estado.conversando)dizer(texto,3.4);}
+function limparDicaRapida(){$("dicaRapida").classList.remove("mostrar");}
+
+/* balão de fala dele, grudado no robozinho, digitando letra a letra */
+var balaoTimer=null,balaoEsconderTimer=null,vetorBalao=new THREE.Vector3();
+function falarRobo(texto,seg){
+  var el=$("balaoRobo"),balbucio=texto.indexOf("♪")===0;
+  el.classList.toggle("balbucio",balbucio);
+  el.classList.add("mostrar");
+  clearInterval(balaoTimer);clearTimeout(balaoEsconderTimer);
+  var i=0,velocidade=Math.max(16,34-estado.cerebro.tracos.alegria*16);
+  estado.falandoAte=agora()+texto.length*velocidade/1000+0.7;
+  estado.ultimaFalaRobo=agora();
+  reagir(balbucio?"curioso":"feliz",Math.min(3.2,texto.length*velocidade/1000+1));
+  bipRobo(!balbucio);
+  el.textContent="";
+  balaoTimer=setInterval(function(){
+    i++;el.textContent=texto.slice(0,i);
+    if(i%5===0&&audio)tom(balbucio?720:940,0.05,"triangle",0.035);
+    if(i>=texto.length){clearInterval(balaoTimer);
+      balaoEsconderTimer=setTimeout(function(){
+        el.classList.remove("mostrar");},(seg||2.8)*1000);}},velocidade);}
+function atualizarBalao(){
+  var el=$("balaoRobo");
+  if(!el.classList.contains("mostrar"))return;
+  robo.userData.cabeca.getWorldPosition(vetorBalao);
+  vetorBalao.y+=1.05;vetorBalao.project(camera);
+  if(vetorBalao.z>1){el.style.opacity="0";return;}
+  el.style.opacity="";
+  var x=(vetorBalao.x*0.5+0.5)*innerWidth;
+  var y=(-vetorBalao.y*0.5+0.5)*innerHeight;
+  el.style.left=Math.max(84,Math.min(innerWidth-84,x))+"px";
+  el.style.top=Math.max(96,Math.min(innerHeight-120,y))+"px";}
+
+function executarAcao(acao){
+  var ag=agora();
+  if(acao==="vir"){estado.chamadoAte=ag+6;estado.esperandoAte=0;estado.dormindoAte=0;
+    estado.habilidade=habilidadeAposPratica(estado.habilidade,0,1);}
+  else if(acao==="seguir"){estado.seguindoAte=ag+25;estado.esperandoAte=0;estado.dormindoAte=0;}
+  else if(acao==="esperar"){estado.esperandoAte=ag+8;estado.chamadoAte=0;estado.seguindoAte=0;}
+  else if(acao==="comemorar"){
+    estado.comemorandoAte=ag+1.3+estado.cerebro.tracos.alegria*0.8;
+    soltarCoracoes();soltarBrilhos(10);}
+  else if(acao==="girar")estado.girandoAte=ag+1.5;
+  else if(acao==="olhar")estado.olhandoAte=ag+2.6;
+  else if(acao==="dormir"){estado.dormindoAte=ag+7;estado.chamadoAte=0;estado.seguindoAte=0;}
+  else if(acao==="acordar"){estado.dormindoAte=0;estado.acordandoAte=ag+1.6;
+    estado.comemorandoAte=ag+2.7;soltarBrilhos(12);
+    robo.userData.antVZ=5;robo.userData.antVX=-3.5;}
+  bipRobo(acao!=="dormir");
+  reagir(acao==="dormir"?"sonolento":acao==="olhar"||acao==="esperar"?"curioso":"feliz",2);
+  atualizarHUD();}
+function apontarParaLugar(lugar,forca){
+  var coord=LUGARES_COORD[lugar];if(!coord)return;
+  var dx=coord[0]-robo.position.x,dz=coord[1]-robo.position.z;
+  estado.apontarRot=Math.atan2(dx,dz);
+  estado.apontandoAte=agora()+2.6;
+  reagir("curioso",2.4);bipRobo(true);
+  /* confiança alta: uns passinhos na direção, sem se perder do mestre */
+  var distMestre=mestre.position.distanceTo(robo.position);
+  if(forca>=0.72&&Math.hypot(dx,dz)>3.5&&distMestre<8){
+    estado.alvoPasso={x:coord[0],z:coord[1]};
+    estado.passosAte=agora()+2.6;}}
+function feedbackLigacao(palavraForma,acao,forca){
+  robo.userData.antVZ=4.5;robo.userData.antVX=-3;
+  soltarBrilhos(9);
+  if(forca>=LIMIAR_COMANDO){
+    mostrarSelinho("✨ ele aprendeu: “"+palavraForma+"” → "+ACOES_ROTULO[acao]+"!");
+    objetivo("Ele aprendeu um comando! ✨","digite “"+palavraForma+"” sozinha pra testar");
+    dicaRapida("Agora digite só “"+palavraForma+"” e veja ele obedecer ✨");
+  }else{
+    mostrarSelinho("✨ ligação nova: “"+palavraForma+"” → "+ACOES_ROTULO[acao]);
+    dicaRapida("Quase lá: digite “"+palavraForma+"” de novo e mostre a ação outra vez 💛");}}
+function ensinarPalavraRecente(acao,gentil){
+  var up=estado.ultimaPalavra;
+  if(!up||agora()>up.ate)return false;
+  var antes=ligacaoDe(estado.cerebro,up.texto);
+  /* elogio é carinho, não troca de significado: comando já aprendido só reforça */
+  if(gentil&&antes&&antes.forca>=LIMIAR_COMANDO&&antes.acao!==acao){
+    estado.ultimaPalavra=null;return false;}
+  estado.ultimaPalavra=null;
+  ensinarAcao(estado.cerebro,up.texto,acao);
+  var depois=ligacaoDe(estado.cerebro,up.texto);
+  estado.ultimoEvento={palavras:up.chaves,acao:acao,quando:agora(),reforcado:false};
+  mostrarCorrigir();
+  if(depois)feedbackLigacao(depois.forma,acao,depois.forca);
+  atualizarHUD();salvar();
+  return true;}
+function reforcarEventoRecente(){
+  var ev=estado.ultimoEvento;
+  if(!ev||ev.reforcado||agora()-(ev.quando||0)>12)return false;
+  ev.reforcado=true;
+  reforcar(estado.cerebro,{palavras:ev.palavras,acao:ev.acao});
+  mostrarSelinho("💛 ele entendeu melhor!");
+  atualizarHUD();salvar();
+  return true;}
+function corrigirEvento(){
+  var ev=estado.ultimoEvento;
+  esconderCorrigir();
+  if(!ev)return;
+  corrigir(estado.cerebro,{palavras:ev.palavras,acao:ev.acao});
+  estado.ultimoEvento=null;
+  reagir("triste",1.8);bipRobo(false);
+  robo.userData.antVX=3.2;
+  dizer("Tudo bem, "+estado.nome+". A gente tenta de novo 💛",2.6);
+  dicaRapida("Sem bronca: ensine de novo, com calma, que ele aprende 💛");
+  atualizarHUD();salvar();}
+$("btnCorrigir").addEventListener("click",corrigirEvento);
+
+function renderHistorico(){
+  var caixa=$("historico");caixa.innerHTML="";
+  var hist=estado.cerebro.historico.slice(-8);
+  if(!hist.length){
+    var v=document.createElement("div");v.className="msg vazia";
+    v.textContent="Ele ainda não sabe nenhuma palavra. Ensine a primeira! 💬";
+    caixa.appendChild(v);return;}
+  hist.forEach(function(m){
+    var d=document.createElement("div");
+    d.className="msg "+m.quem+(m.texto.indexOf("♪")===0?" balbucio":"");
+    d.textContent=m.texto;caixa.appendChild(d);});
+  caixa.scrollTop=caixa.scrollHeight;}
+function abrirConversa(){
+  if(!estado.jogando)return;
+  garantirAudio();estado.conversando=true;
+  document.body.classList.add("conversando");
+  $("dicaConversa").classList.toggle("mostrar",!estado.dicaVista);
+  renderHistorico();
+  reagir("curioso",2);estado.ouvindoAte=agora()+2;
+  setTimeout(function(){$("campoConversa").focus();},60);}
+function fecharConversa(){
+  estado.conversando=false;
+  document.body.classList.remove("conversando");
+  $("campoConversa").blur();
+  document.documentElement.style.setProperty("--teclado","0px");}
+$("btnConversar").addEventListener("click",function(){
+  if(estado.conversando)fecharConversa();else abrirConversa();});
+$("btnFecharConversa").addEventListener("click",fecharConversa);
+$("btnDica").addEventListener("click",function(){
+  estado.dicaVista=true;$("dicaConversa").classList.remove("mostrar");salvar();
+  $("campoConversa").focus();});
+$("campoConversa").addEventListener("keydown",function(e){
+  if(e.key==="Escape")fecharConversa();
+  e.stopPropagation();});
+function enviarConversa(texto){
+  texto=String(texto||"").trim().slice(0,90);
+  if(!texto||!estado.jogando)return;
+  garantirAudio();
+  var tokens=tokenizar(texto);
+  /* "não" logo depois de um erro = correção gentil */
+  if(tokens.length===1&&tokens[0].chave==="nao"&&
+     estado.ultimoEvento&&agora()<estado.corrigirAte){
+    estado.cerebro.historico.push({quem:"mestre",texto:texto});
+    estado.cerebro.historico=estado.cerebro.historico.slice(-16);
+    renderHistorico();corrigirEvento();salvar();return;}
+  estado.ouvindoAte=agora()+1.1;reagir("curioso",1.4);
+  robo.userData.antVZ=3.6;
+  var ctx={lugar:lugarAtual(),acao:acaoAtual(),emocao:estado.expressao};
+  var r=ouvir(estado.cerebro,texto,ctx);
+  estado.ultimaPalavra={texto:texto,ate:agora()+12,
+    chaves:tokens.map(function(t){return t.chave;})};
+  renderHistorico();atualizarHUD();salvar();
+  setTimeout(function(){
+    if(!estado.jogando)return;
+    falarRobo(r.resposta,3);
+    estado.ultimoEvento={palavras:estado.ultimaPalavra.chaves,
+      acao:r.comando||ctx.acao,quando:agora(),reforcado:false};
+    mostrarCorrigir();
+    if(r.comando){
+      estado.ultimaPalavra=null;
+      executarAcao(r.comando);
+      mostrarSelinho("✨ ele obedeceu!");
+      limparDicaRapida();
+    }else{
+      var lig=ligacaoDe(estado.cerebro,texto);
+      var ligLugar=ligacaoLugarDe(estado.cerebro,texto);
+      if(r.lugar&&ligLugar){
+        apontarParaLugar(r.lugar,ligLugar.forca);
+        dicaRapida("Ele conhece "+LUGARES_ROTULO[r.lugar]+"! 👉");
+      }else if(lig&&lig.forca>0&&lig.forca<LIMIAR_COMANDO){
+        reagir("confuso",2.2);
+        dicaRapida("Ele quase sabe “"+lig.forma+"”: digite de novo e mostre "+
+          (lig.acao==="vir"?"apertando CHAMAR 🎵":
+           lig.acao==="comemorar"?"apertando ELOGIAR 💛":
+           "a ação de "+ACOES_ROTULO[lig.acao])+" 💛");
+      }else if(r.confuso){
+        reagir("confuso",2.2);
+        dicaRapida("Palavra nova pra ele! Mostre o que significa: "+
+          "CHAMAR 🎵, ELOGIAR 💛 ou perto de um lugar.");
+      }else if(r.aprendeu.length){
+        dicaRapida("Ele ouviu “"+r.aprendeu[0]+"” pela primeira vez 👂 "+
+          "Repita e elogie pra ele guardar.");
+      }else limparDicaRapida();
+      if(r.ligacaoNova&&ctx.acao){
+        var nova=ligacaoDe(estado.cerebro,texto);
+        if(nova)feedbackLigacao(nova.forma,ctx.acao,nova.forca);
+        estado.ultimaPalavra=null;
+      }
+    }
+    renderHistorico();atualizarHUD();salvar();
+  },420);}
+$("formConversa").addEventListener("submit",function(e){
+  e.preventDefault();
+  var campo=$("campoConversa"),texto=campo.value;
+  campo.value="";enviarConversa(texto);campo.focus();});
+/* teclado virtual: o painel sobe junto, sem quebrar HUD/câmera */
+if(window.visualViewport){
+  var ajustarTeclado=function(){
+    if(!estado.conversando)return;
+    var vv=window.visualViewport;
+    var kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);
+    document.documentElement.style.setProperty("--teclado",kb+"px");};
+  window.visualViewport.addEventListener("resize",ajustarTeclado);
+  window.visualViewport.addEventListener("scroll",ajustarTeclado);}
+
+/* painel do cérebro */
+function renderPainel(){
+  var c=estado.cerebro,fav=palavraFavorita(c);
+  $("painelNome").textContent="🧠 Cérebro do "+(estado.nome||"aprendiz");
+  $("painelPalavras").textContent=Object.keys(c.palavras).length;
+  $("painelFavorita").textContent=fav?"“"+fav.forma+"”":"—";
+  $("painelVinculo").textContent=Math.round(estado.vinculo*100);
+  $("painelAndar").textContent=rotuloAndar(estado.habilidade);
+  var cmds=comandosAprendidos(c),caixaC=$("painelComandos");caixaC.innerHTML="";
+  if(!cmds.length)caixaC.innerHTML='<span class="semNada">Nenhum ainda. Digite uma palavra e aperte CHAMAR 🎵 — repita pra ele aprender.</span>';
+  cmds.forEach(function(cmd){
+    var d=document.createElement("span");d.className="pilha";
+    d.textContent="“"+cmd.forma+"” → "+ACOES_ROTULO[cmd.acao];
+    caixaC.appendChild(d);});
+  var lugares=lugaresAprendidos(c),caixaL=$("painelLugares");caixaL.innerHTML="";
+  if(!lugares.length)caixaL.innerHTML='<span class="semNada">Nenhum ainda. Converse com ele na praça, na lagoa, no mercado…</span>';
+  lugares.slice(0,8).forEach(function(l){
+    var d=document.createElement("span");d.className="pilha";
+    d.textContent="“"+l.forma+"” → "+LUGARES_ROTULO[l.lugar];
+    caixaL.appendChild(d);});
+  $("barraCuriosidade").style.width=Math.round(c.tracos.curiosidade*100)+"%";
+  $("barraAlegria").style.width=Math.round(c.tracos.alegria*100)+"%";
+  $("barraCalma").style.width=Math.round(c.tracos.calma*100)+"%";}
+$("btnCerebro").addEventListener("click",function(){
+  if(!estado.jogando)return;garantirAudio();renderPainel();
+  $("fundoPainel").classList.add("mostrar");});
+$("btnFecharPainel").addEventListener("click",function(){
+  $("fundoPainel").classList.remove("mostrar");});
+$("fundoPainel").addEventListener("click",function(e){
+  if(e.target===$("fundoPainel"))$("fundoPainel").classList.remove("mostrar");});
+
 
 $("btnComecar").addEventListener("click",function(){
   garantirAudio();
@@ -875,6 +1592,12 @@ $("btnComecar").addEventListener("click",function(){
   if(!nome){nome=["Pipoca","Bolt","Lume","Tico","Nina"][Math.floor(Math.random()*5)];
     $("campoNome").value=nome;}
   estado.nome=nome;estado.jogando=true;
+  estado.proximaPratica=agora()+16;
+  var primeiroToken=tokenizar(nome)[0];
+  if(primeiroToken&&!estado.cerebro.palavras[primeiroToken.chave]){
+    ouvir(estado.cerebro,nome,{lugar:"oficina",emocao:"feliz"});
+    estado.cerebro.historico=estado.cerebro.historico.filter(function(m){
+      return m.quem!=="mestre";});}
   document.body.classList.add("jogando");
   $("inicio").style.display="none";
   estado.expressao="curioso";
@@ -886,7 +1609,7 @@ $("btnComecar").addEventListener("click",function(){
   setTimeout(function(){soltarCoracoes();soltarBrilhos(10);bipRobo(true);},1550);
   bipRobo(true);somElogio();
   dizer(nome+" acordou! ☀️",3);
-  objetivo("Ensine "+nome+" a andar","chame ele 🎵 e ande devagar pertinho");
+  objetivo("Ensine "+nome+" a andar e a falar","chame 🎵, converse 💬 e elogie 💛");
   atualizarHUD();salvar();});
 
 /* ---------- colisão simples ---------- */
@@ -925,7 +1648,10 @@ function animarRobo(dt,t){
   var levantando=!caido&&ag<estado.levantandoAte;
   var comemorando=ag<estado.comemorandoAte&&ag>=estado.acordandoAte;
   var acordando=estado.jogando&&ag<estado.acordandoAte;
-  var dormindo=!estado.jogando;
+  var dormindo=!estado.jogando||ag<estado.dormindoAte;
+  var girando=ag<estado.girandoAte;
+  var esperando=ag<estado.esperandoAte;
+  var apontando=ag<estado.apontandoAte&&roboAndando<0.2;
   var desajeitado=1-estado.habilidade;
   var f=Math.min(1,dt*11),fLento=Math.min(1,dt*5);
   function rumo(obj,prop,alvo,k){obj[prop]+=(alvo-obj[prop])*(k||f);}
@@ -996,22 +1722,60 @@ function animarRobo(dt,t){
     rumo(u.pernaE.rotation,"x",-0.35*(1-pLev));rumo(u.pernaD.rotation,"x",-0.2*(1-pLev));
     rumo(u.joelhoE.rotation,"x",0.7*(1-pLev));rumo(u.joelhoD.rotation,"x",0.55*(1-pLev));
     rumo(u.peE.rotation,"x",0);rumo(u.peD.rotation,"x",0);
+  }else if(girando){ /* girando de alegria, bracinhos abertos */
+    var velGiro=7+estado.cerebro.tracos.alegria*5;
+    u.corpo.rotation.y+=dt*velGiro;
+    u.corpo.position.y=Math.abs(Math.sin(t*velGiro*0.5))*0.14;
+    escY=1.03;escX=escZ=0.98;
+    rumo(u.corpo.rotation,"x",-0.04);rumo(u.corpo.rotation,"z",Math.sin(t*6)*0.05);
+    rumo(u.cabeca.rotation,"x",-0.1);u.cabeca.rotation.z=Math.sin(t*5)*0.12;
+    rumo(u.cabeca.rotation,"y",0);
+    rumo(u.bracoE.rotation,"z",-1.55);rumo(u.bracoD.rotation,"z",1.55);
+    rumo(u.bracoE.rotation,"x",0);rumo(u.bracoD.rotation,"x",0);
+    rumo(u.cotoveloE.rotation,"x",-0.15);rumo(u.cotoveloD.rotation,"x",-0.15);
+    u.pernaE.rotation.x=Math.sin(t*velGiro)*0.3;u.pernaD.rotation.x=-Math.sin(t*velGiro)*0.3;
+    u.joelhoE.rotation.x=0.35;u.joelhoD.rotation.x=0.35;
+  }else if(esperando){ /* sentadinho esperando, balançando de leve */
+    u.corpo.position.y=-0.15+Math.sin(t*2.2)*0.012;
+    escY=0.96;escX=escZ=1.03;
+    rumo(u.corpo.rotation,"x",0.06);u.corpo.rotation.z=Math.sin(t*1.4)*0.045;
+    rumo(u.cabeca.rotation,"x",-0.06);
+    u.cabeca.rotation.z=0.14+Math.sin(t*0.9)*0.06;
+    rumo(u.cabeca.rotation,"y",Math.max(-0.5,Math.min(0.5,diffOlhar*0.6)),fLento);
+    rumo(u.bracoE.rotation,"z",-0.75);rumo(u.bracoD.rotation,"z",0.75);
+    rumo(u.bracoE.rotation,"x",0.5);rumo(u.bracoD.rotation,"x",0.5);
+    rumo(u.cotoveloE.rotation,"x",-0.2);rumo(u.cotoveloD.rotation,"x",-0.2);
+    rumo(u.pernaE.rotation,"x",-1.05);rumo(u.pernaD.rotation,"x",-0.9);
+    rumo(u.joelhoE.rotation,"x",0.45);rumo(u.joelhoD.rotation,"x",0.6);
+    rumo(u.peE.rotation,"x",0.4);rumo(u.peD.rotation,"x",0.4);
+  }else if(apontando){ /* apontando o bracinho pro lugar */
+    u.corpo.position.y=Math.abs(Math.sin(t*5))*0.03;
+    rumo(u.corpo.rotation,"x",-0.03);u.corpo.rotation.z=Math.sin(t*5)*0.03;
+    rumo(u.cabeca.rotation,"x",-0.08);rumo(u.cabeca.rotation,"z",0.1);
+    rumo(u.cabeca.rotation,"y",0);
+    rumo(u.bracoD.rotation,"x",-1.45);rumo(u.bracoD.rotation,"z",0.18);
+    rumo(u.cotoveloD.rotation,"x",-0.05);
+    rumo(u.bracoE.rotation,"z",-0.55);rumo(u.bracoE.rotation,"x",0.25);
+    rumo(u.cotoveloE.rotation,"x",-0.6);
+    rumo(u.pernaE.rotation,"x",0.05);rumo(u.pernaD.rotation,"x",-0.05);
+    rumo(u.joelhoE.rotation,"x",0.1);rumo(u.joelhoD.rotation,"x",0.1);
   }else if(comemorando){ /* pulando, girando, bracinhos pra cima */
-    var pulo=Math.abs(Math.sin(t*8.6));
+    var freqComemora=7.4+estado.cerebro.tracos.alegria*3.2;
+    var pulo=Math.abs(Math.sin(t*freqComemora));
     u.corpo.position.y=pulo*0.37;
     escY=1-(1-pulo)*0.13+pulo*0.05;escX=escZ=1+(1-pulo)*0.07;
     if(u.puloAnterior!==undefined&&u.puloAnterior>0.25&&pulo<=0.25)
       soltarPoeira(robo.position.x,0.12,robo.position.z,4,0.7);
     u.puloAnterior=pulo;
     u.corpo.rotation.y+=dt*7.2;
-    rumo(u.corpo.rotation,"x",-0.05);rumo(u.corpo.rotation,"z",Math.sin(t*8.6)*0.06);
+    rumo(u.corpo.rotation,"x",-0.05);rumo(u.corpo.rotation,"z",Math.sin(t*freqComemora)*0.06);
     rumo(u.cabeca.rotation,"x",-0.14);u.cabeca.rotation.z=Math.sin(t*4.3)*0.13;
     rumo(u.cabeca.rotation,"y",0);
     u.bracoE.rotation.z=-2.62+Math.sin(t*10)*0.28;
     u.bracoD.rotation.z=2.62-Math.sin(t*10)*0.28;
     u.bracoE.rotation.x=u.bracoD.rotation.x=Math.sin(t*10)*0.22;
     u.cotoveloE.rotation.x=u.cotoveloD.rotation.x=-0.35-Math.abs(Math.sin(t*10))*0.4;
-    u.pernaE.rotation.x=Math.sin(t*8.6)*0.45;u.pernaD.rotation.x=-Math.sin(t*8.6)*0.45;
+    u.pernaE.rotation.x=Math.sin(t*freqComemora)*0.45;u.pernaD.rotation.x=-Math.sin(t*freqComemora)*0.45;
     u.joelhoE.rotation.x=0.25+pulo*0.75;u.joelhoD.rotation.x=0.25+pulo*0.6;
     u.peE.rotation.x=u.peD.rotation.x=0.35*pulo;
   }else if(roboAndando>0.12){ /* andando: bamboleio de criancinha */
@@ -1073,7 +1837,7 @@ function animarRobo(dt,t){
     u.peE.rotation.x=0;
     u.peD.rotation.x=estado.vinculo>0.3?Math.max(0,Math.sin(t*4.2))*0.22:0;
   }
-  if(!comemorando){
+  if(!comemorando&&!girando){
     var alvoGiro=Math.round(u.corpo.rotation.y/(Math.PI*2))*Math.PI*2;
     u.corpo.rotation.y+=(alvoGiro-u.corpo.rotation.y)*Math.min(1,dt*7);}
   u.corpo.scale.set(escX,escY,escZ);
@@ -1082,8 +1846,11 @@ function animarRobo(dt,t){
   var antAlvoZ=balanco*0.16*roboAndando;
   if(dormindo){antAlvoX=0.62;antAlvoZ=0.3;}
   else if(estado.expressao==="triste"||estado.expressao==="assustado")antAlvoX=0.55;
+  else if(ag<estado.ouvindoAte){antAlvoX=-0.32;antAlvoZ=Math.sin(t*10)*0.09;}
+  else if(ag<estado.falandoAte){antAlvoX=-0.2+Math.sin(t*13)*0.1;antAlvoZ=Math.cos(t*11)*0.08;}
+  else if(estado.expressao==="confuso"){antAlvoX=0.18;antAlvoZ=0.38+Math.sin(t*7)*0.1;}
   else if(estado.expressao==="curioso")antAlvoX=-0.14+Math.sin(t*2.6)*0.05;
-  else if(comemorando||acordando)antAlvoX=-0.2;
+  else if(comemorando||acordando||girando)antAlvoX=-0.2;
   u.antVX+=((antAlvoX-u.antX)*95-u.antVX*8.5)*dt;
   u.antVZ+=((antAlvoZ-u.antZ)*95-u.antVZ*8.5)*dt;
   u.antX+=u.antVX*dt;u.antZ+=u.antVZ*dt;
@@ -1107,12 +1874,23 @@ function atualizarRobo(dt,t){
   var modo=estado.jogando?estadoSeguir({distancia:dist,habilidade:estado.habilidade,
     vinculo:estado.vinculo,chamado:chamado,vendoMestre:vendo}):"repouso";
   if(chamado&&dist>2.4)modo="seguir"; /* chamado, ele vem de onde estiver */
+  var agR=agora();
+  if(agR<estado.dormindoAte||agR<estado.esperandoAte||agR<estado.girandoAte)
+    modo="repouso";
+  else if(agR<estado.olhandoAte)modo="procurar";
+  else if(agR<estado.passosAte&&estado.alvoPasso&&dist<10)modo="passos";
+  else if(agR<estado.seguindoAte&&dist>2.3)modo="seguir";
   estado.modo=modo;
   var caido=agora()<estado.caidoAte;
   var comemorando=agora()<estado.comemorandoAte;
   var alvo=null,velMax=0;
   if(!caido&&!comemorando){
-    if(modo==="seguir"||modo==="procurar"||modo==="assustado"){
+    if(modo==="passos"){
+      alvo=new THREE.Vector3(estado.alvoPasso.x,0,estado.alvoPasso.z);
+      velMax=1.7;
+      if(Math.hypot(alvo.x-robo.position.x,alvo.z-robo.position.z)<1.4)
+        estado.passosAte=0;
+    }else if(modo==="seguir"||modo==="procurar"||modo==="assustado"){
       alvo=mestre.position.clone();
       var base=1.15+estado.habilidade*2.5; /* 1.15 → 3.65 */
       velMax=base*(modo==="assustado"?1.25:1);
@@ -1130,6 +1908,7 @@ function atualizarRobo(dt,t){
   roboAndando=Math.min(1,roboVel.length()/2.2);
   /* virar suave pro rumo (ou pro mestre quando pertinho) */
   var rotAlvo=!estado.jogando?0.12:roboAndando>0.12?roboAlvoRot:
+    agR<estado.apontandoAte?estado.apontarRot:
     Math.atan2(paraMestre.x,paraMestre.z);
   var diff=((rotAlvo-robo.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
   robo.rotation.y+=diff*Math.min(1,dt*5);
@@ -1160,16 +1939,18 @@ function atualizarRobo(dt,t){
         roboVel.set(0,0,0);bipRobo(false);
         dizer("Ops! "+estado.nome+" caiu sentado 🌀",2.2);
         setTimeout(function(){if(estado.jogando)dizer("Levanta, "+estado.nome+"! Você consegue 💪",2);},1600);}}}
-  /* expressão conforme o momento */
-  if(!comemorando&&!caido){
-    if(!estado.jogando)estado.expressao="sonolento";
-    else if(modo==="assustado")estado.expressao="assustado";
+  /* expressão conforme o momento (reação de conversa tem prioridade) */
+  if(!estado.jogando||agR<estado.dormindoAte)estado.expressao="sonolento";
+  else if(agR<estado.reacaoAte)estado.expressao=estado.reacaoExpressao;
+  else if(comemorando)estado.expressao="feliz";
+  else if(!caido){
+    if(modo==="assustado")estado.expressao="assustado";
     else if(modo==="procurar")estado.expressao="triste";
     else if(modo==="seguir")estado.expressao=estado.habilidade<0.4?"determinado":"curioso";
     else estado.expressao=estado.vinculo>0.45?"feliz":"curioso";
-  }else if(comemorando)estado.expressao="feliz";
+  }
   /* falinhas de reação (sem spam) */
-  if(estado.jogando&&agora()-ultimaFala>7){
+  if(estado.jogando&&agora()-ultimaFala>7&&agora()>estado.falandoAte&&!estado.conversando){
     if(modo==="assustado"){ultimaFala=agora();
       dizer(estado.nome+" ficou pra trás! 😳 Chame ele 🎵",2.8);}
     else if(modo==="procurar"){ultimaFala=agora();
@@ -1177,6 +1958,46 @@ function atualizarRobo(dt,t){
     else if(modo==="repouso"&&Math.random()<0.4){ultimaFala=agora();
       dizer(["Olha que bairro bonito! 🌇","O que é aquilo? 👀","Adoro passear com você 💛"]
         [Math.floor(Math.random()*3)],2.6);}}
+  /* prática sozinho + imitação do mestre (sutil, sem spam) */
+  if(estado.jogando){
+    var imitou=false;
+    if(estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
+       agR>estado.proximaPratica-6&&!caido&&!comemorando&&
+       agR>estado.dormindoAte&&Math.random()<0.3+estado.cerebro.tracos.curiosidade*0.4){
+      imitou=true;
+      if(Math.random()<0.5)estado.girandoAte=agR+1.3;
+      else estado.comemorandoAte=agR+1.1;
+      bipRobo(true);estado.proximaPratica=agR+14+Math.random()*8;}
+    estado.mestreAndava=mestreAndando;
+    if(!imitou&&agR>estado.proximaPratica){
+      var tr=estado.cerebro.tracos;
+      estado.proximaPratica=agR+Math.max(9,25-tr.curiosidade*11-tr.alegria*5)+Math.random()*7;
+      var livre=(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
+        !comemorando&&agR>estado.dormindoAte&&agR>estado.esperandoAte&&
+        agR>estado.girandoAte&&agR>estado.falandoAte;
+      if(livre){
+        var vocab=Object.keys(estado.cerebro.palavras);
+        var sorteio=Math.random();
+        if(!estado.conversando&&vocab.length>1&&sorteio<0.34&&
+           agR-estado.ultimaFalaRobo>12){
+          /* ensaia uma palavra aprendida no balãozinho */
+          var fav=palavraFavorita(estado.cerebro);
+          var chaveEnsaio=(fav&&Math.random()<0.55)?fav.chave:
+            vocab[Math.floor(Math.random()*vocab.length)];
+          falarRobo(estado.cerebro.palavras[chaveEnsaio].forma+"?",2.2);
+          estado.ultimoEvento={palavras:[chaveEnsaio],acao:null,
+            quando:agR,reforcado:false};
+          mostrarCorrigir();
+        }else if(sorteio<0.52)estado.girandoAte=agR+1.3;
+        else if(sorteio<0.68)estado.olhandoAte=agR+2.4;
+        else if(sorteio<0.82)estado.esperandoAte=agR+2.5+tr.calma*2.5;
+        else if(sorteio<0.92&&tr.alegria>0.45){
+          estado.comemorandoAte=agR+1.1;soltarBrilhos(6);}
+        else if(tr.calma>0.5)estado.dormindoAte=agR+4;
+        else estado.girandoAte=agR+1.2;
+      }
+    }
+  }
   animarRobo(dt,t);
 }
 
@@ -1197,7 +2018,7 @@ function quadro(){
     if(teclas["a"]||teclas["arrowleft"])mx-=1;
     if(teclas["d"]||teclas["arrowright"])mx+=1;
     var len=Math.hypot(mx,mz);
-    var querendo=estado.jogando&&len>0.12;
+    var querendo=estado.jogando&&!estado.conversando&&len>0.12;
     if(querendo){mx/=Math.max(1,len);mz/=Math.max(1,len);
       var correndo=teclas["shift"]||len>0.92;
       var vel=correndo?6.2:4.1;
@@ -1248,6 +2069,8 @@ function quadro(){
       c.m.material.opacity=Math.min(1,c.vida);
       if(c.vida<=0)c.m.visible=false;}});
     if(bolhaAte&&agora()>bolhaAte){$("bolha").classList.remove("mostrar");bolhaAte=0;}
+    atualizarBalao();
+    if(estado.corrigirAte&&agora()>estado.corrigirAte)esconderCorrigir();
     contaQuadros++;if(contaQuadros%2===0)renderer.shadowMap.needsUpdate=true;
     tempoSave+=dt;
     if(tempoSave>6&&estado.jogando){tempoSave=0;salvar();}
@@ -1258,7 +2081,10 @@ function quadro(){
 camera.position.set(-4.7,2.05,-1.6);
 atualizarHUD();
 setTimeout(function(){requestAnimationFrame(quadro);},40); /* load primeiro, frame depois */
+var ultimaLargura=innerWidth;
 addEventListener("resize",function(){
+  if(estado.conversando&&innerWidth===ultimaLargura)return; /* só o teclado */
+  ultimaLargura=innerWidth;
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight);});
 addEventListener("beforeunload",salvar);
