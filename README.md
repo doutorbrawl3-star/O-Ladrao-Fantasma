@@ -1,21 +1,24 @@
 # Meu Aprendiz 🤖
 
-Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito. Dê um nome a ele, ensine pelo exemplo e pelo cuidado, e veja uma personalidade nascer do jeito que você ensina.
+Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, nem falar. Dê um nome a ele, ensine pelo exemplo e pelo cuidado, e veja uma personalidade nascer do jeito que você ensina.
 
-## Primeira fatia
+## O que já tem
 
-- Bairro 3D pequeno e bonito ao fim da tarde: oficina, rua, praça, rio, mercado e casas coloridas.
-- Robô expressivo, com olhos que mudam, antena e animações próprias.
+- Bairro 3D pequeno e bonito ao fim da tarde: oficina, rua, praça, lagoa, mercado e casas coloridas.
+- Robô muito bonito e expressivo: casca perolada, olhos LED que mudam com a emoção, anteninha reativa, animações de andar, tropeçar, comemorar, dormir e procurar o mestre.
 - Aprendizado real de andar: tropeços e quedas no começo, melhora com prática acompanhada e chamados.
-- Ele segue o mestre, comemora, observa o bairro, fica assustado com distância e procura o mestre quando o perde de vista.
-- Botões **CHAMAR** e **ELOGIAR**, medidor de vínculo/humor e save persistente no aparelho.
+- **Cérebro que aprende + conversa digitando**: o vocabulário nasce vazio (o nome dele é a primeira palavra). Ele aprende as suas palavras, associa com lugares e ações, balbucia no começo e depois responde só com palavras que aprendeu.
+- **Obediência aprendida**: nenhum comando vem pronto. Digite uma palavra e mostre a ação (ex.: digite `vem` e aperte **CHAMAR**); repetindo, ele passa a obedecer só pela palavra. **ELOGIAR** reforça, **CORRIGIR** enfraquece sem bronca.
+- Palavras de lugar, imitação, prática sozinho e traços de personalidade (curiosidade, alegria, calma) no painel 🧠.
+- Botões **CHAMAR**, **ELOGIAR** e **CONVERSAR**, medidor de vínculo/humor e save persistente no aparelho.
 - Joystick virtual no celular e WASD no teclado.
 
 ## Como jogar
 
 1. Dê um nome ao seu aprendiz.
 2. Ande perto dele para ensinar os primeiros passos.
-3. Use **CHAMAR** para assobiar e **ELOGIAR** para fortalecer o vínculo.
-4. Explore o bairro juntos e veja ele ficar cada vez mais confiante.
+3. Toque em **CONVERSAR** e digite palavras para ele.
+4. Para ensinar um comando: digite a palavra, mostre a ação (CHAMAR/ELOGIAR) e elogie. Repita até ele obedecer só pela palavra.
+5. Explore o bairro juntos e veja ele ficar cada vez mais confiante.
 
-O progresso fica salvo neste aparelho. Fatias futuras trarão correr e pular, bicicleta, moto e grau, natação, bola, trabalhos da vizinhança, competições, corpo melhor, casa melhor e áreas novas — uma fatia grande e polida de cada vez.
+O progresso fica salvo neste aparelho. Fatias futuras trarão vizinhos com os próprios aprendizes e loja de melhorias — uma fatia grande e polida de cada vez.
