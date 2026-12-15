@@ -104,14 +104,52 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
 #btnComecar{width:100%;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,#ffb35c,#ff6d4d);color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(255,109,77,.4)}
 #btnComecar:active{transform:scale(.98)}
+#btnApresentar{position:fixed;z-index:6;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(14px) scale(.94);border:0;border-radius:24px;padding:11px 16px;background:linear-gradient(160deg,#c95cff,#ff7d9c);color:#fff;font-weight:900;font-size:15px;line-height:1.3;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 30px rgba(160,60,180,.45),inset 0 -4px 0 rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;width:196px;max-width:44vw;white-space:pre-line;text-align:center}
+#btnApresentar.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
+#btnApresentar:active{transform:translateX(-50%) scale(.95)}
+body.conversando #btnApresentar{display:none!important}
+#dicaVizinhos{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.96);color:#33305e;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaVizinhos.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaVizinhos b{color:#b84a8b}
+#btnDicaVizinhos{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ffb35c,#ff6d4d);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaVizinhos:active{transform:scale(.95)}
+.balaoVizinho{position:fixed;z-index:7;left:50%;top:40%;transform:translate(-50%,-100%) scale(.92);width:max-content;max-width:min(236px,62vw);background:#fff8ec;color:#33305e;font-weight:800;font-size:14.5px;line-height:1.3;padding:8px 13px;border-radius:17px;box-shadow:0 9px 24px rgba(10,10,40,.32);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;text-align:center;overflow-wrap:anywhere}
+.balaoVizinho:after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff8ec;border-bottom:0}
+.balaoVizinho.mostrar{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.balaoVizinho.robozinho{background:#eafcff;color:#0d4d66}
+.balaoVizinho.robozinho:after{border-top-color:#eafcff}
+#fundoComparar{position:fixed;inset:0;z-index:12;background:rgba(10,14,36,.52);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:12px}
+#fundoComparar.mostrar{display:flex}
+#painelComparar{width:min(440px,96vw);max-height:88dvh;overflow-y:auto;background:linear-gradient(170deg,rgba(52,30,84,.97),rgba(24,34,72,.97));border:1px solid rgba(255,158,196,.55);border-radius:26px;padding:17px 16px 15px;box-shadow:0 24px 64px rgba(0,0,20,.55);color:#fff2fa}
+#painelComparar h2{margin:0;font-size:20px;text-align:center}
+#painelComparar .sub{text-align:center;opacity:.88;font-size:13.5px;margin:4px 0 13px;line-height:1.4}
+#colunasComparar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.colunaAprendiz{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:19px;padding:12px 11px;min-width:0}
+.colunaAprendiz h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.colunaAprendiz .deQuem{font-size:11.5px;opacity:.85;font-weight:700;margin:2px 0 9px;line-height:1.35}
+.colunaAprendiz h4{margin:11px 0 5px;font-size:11.5px;color:#ffd9ec;letter-spacing:.02em}
+.linhaComparar{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;padding:2.5px 0}
+.linhaComparar b{color:#ffd166;text-align:right;overflow-wrap:anywhere}
+.pilhaComparar{display:block;background:rgba(255,125,156,.2);border:1px solid rgba(255,158,196,.5);border-radius:13px;padding:5px 9px;font-size:12.5px;font-weight:800;margin:4px 0;overflow-wrap:anywhere}
+.semNadaComparar{font-size:12.5px;opacity:.82;line-height:1.4}
+.tracoComparar{font-size:12.5px;font-weight:800}
+.tracoComparar .medidor{width:auto;margin-top:5px}
+.tracoComparar .medidor>i{background:linear-gradient(90deg,#ff7d9c,#ffd166)}
+#amizadeComparar{margin-top:13px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.45);border-radius:17px;padding:10px 13px;font-size:13.5px;font-weight:800}
+#amizadeComparar .medidor{width:auto;margin-top:6px}
+#barraAmizade{background:linear-gradient(90deg,#ff7d9c,#ffb35c)}
+#btnBrincar{width:100%;margin-top:13px;border:0;border-radius:17px;padding:14px;background:linear-gradient(160deg,#ffb35c,#ff6d8a);color:#fff;font-weight:900;font-size:16.5px;cursor:pointer;box-shadow:0 10px 24px rgba(255,109,138,.4)}
+#btnBrincar:active{transform:scale(.98)}
+#btnBrincar:disabled{background:linear-gradient(160deg,#8a8fb5,#6a6f96);box-shadow:none;cursor:default}
+#btnFecharComparar{width:100%;margin-top:9px;border:1px solid rgba(255,255,255,.4);border-radius:17px;padding:11px;background:rgba(255,255,255,.1);color:#fff;font-weight:900;font-size:14.5px;cursor:pointer}
 #erro{position:fixed;z-index:20;left:12px;right:12px;top:12px;background:#7a1f2b;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;display:none}
-@media(max-width:560px){#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:132px}.acao{width:78px;height:56px;font-size:12.5px}.acao span{font-size:18px}#historico{max-height:104px}body.conversando #acoes{top:calc(188px + env(safe-area-inset-top,0px))}body.conversando #btnCorrigir{top:calc(362px + env(safe-area-inset-top,0px))}#btnCorrigir{bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(max-width:560px){#btnApresentar{left:calc(50% + 26px);width:150px;max-width:40vw;font-size:14px;padding:10px 8px}#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:132px}.acao{width:78px;height:56px;font-size:12.5px}.acao span{font-size:18px}#historico{max-height:104px}body.conversando #acoes{top:calc(188px + env(safe-area-inset-top,0px))}body.conversando #btnCorrigir{top:calc(362px + env(safe-area-inset-top,0px))}#btnCorrigir{bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 </style>
 </head>
 <body>
@@ -139,6 +177,9 @@ body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,b
 <div id="balaoRobo"></div>
 <div id="selinho"></div>
 <button id="btnCorrigir">↩ CORRIGIR</button>
+<button id="btnApresentar">👋 APRESENTAR</button>
+<div id="dicaVizinhos">👋 Tem <b>vizinhos novos</b> no bairro, cada um com seu aprendiz: <b>Dona Lina e Mimo</b> na praça 🌸, <b>Seu Rafa e Pingo</b> no mercado 🎉 e <b>Marina e Bolha</b> na lagoa 👀. Chegue pertinho de uma dupla e aperte <b>APRESENTAR</b>!
+<button id="btnDicaVizinhos">Entendi, vou conhecer! 💛</button></div>
 
 <div id="conversa">
   <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → mostre a ação (CHAMAR 🎵 ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
@@ -163,11 +204,27 @@ body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,b
     <div class="pilhas" id="painelComandos"></div>
     <h3>Lugares que ele conhece</h3>
     <div class="pilhas" id="painelLugares"></div>
+    <h3>Amigos no bairro 👋</h3>
+    <div class="pilhas" id="painelAmigos"></div>
     <h3>Jeitinho dele</h3>
     <div class="traco"><span>🔎 Curiosidade</span><div class="medidor"><i id="barraCuriosidade"></i></div></div>
     <div class="traco"><span>☀️ Alegria</span><div class="medidor"><i id="barraAlegria"></i></div></div>
     <div class="traco"><span>🌙 Calma</span><div class="medidor"><i id="barraCalma"></i></div></div>
     <button id="btnFecharPainel">Voltar pro bairro</button>
+  </div>
+</div>
+
+<div id="fundoComparar">
+  <div id="painelComparar">
+    <h2 id="tituloComparar">👋 Dois aprendizes</h2>
+    <p class="sub">Cada um aprendeu do jeitinho do seu mestre.</p>
+    <div id="colunasComparar">
+      <div class="colunaAprendiz" id="colunaJogador"></div>
+      <div class="colunaAprendiz" id="colunaVizinho"></div>
+    </div>
+    <div id="amizadeComparar"></div>
+    <button id="btnBrincar">🎉 BRINCAR JUNTOS</button>
+    <button id="btnFecharComparar">Voltar pro bairro</button>
   </div>
 </div>
 
@@ -514,17 +571,184 @@ function lugaresAprendidos(cerebro){
       lugar:c.ligacoesLugar[k].lugar,forca:c.ligacoesLugar[k].forca};})
     .sort(function(a,b){return b.forca-a.forca;});}
 
+
+/* ============ VIZINHOS E SEUS APRENDIZES (puro, testável) ============
+   Três duplas pré-treinadas, cada uma do jeitinho do dono. O cérebro de
+   cada robozinho vizinho é construído com as MESMAS funções de aprender
+   (ouvir/ensinarAcao) — nada de atalho que o aprendiz do jogador não tenha. */
+var VIZINHOS_APRENDIZ=[
+  {id:"lina",vizinho:"Dona Lina",robo:"Mimo",lugar:"praca",
+   corDetalhe:0xd977c9,corOlhos:0xa06bff,acessorio:"flor",
+   tracos:{curiosidade:0.38,alegria:0.46,calma:0.86},
+   palavras:["praça","flor","banco","calminha","espera"],
+   comandos:[{palavra:"espera",acao:"esperar"}],
+   lugares:[{palavra:"praça",lugar:"praca"}],
+   palavraAssinatura:"espera",
+   falaCumprimento:"Oi! Essa é a Mimo, minha aprendiz 🌸",
+   falaChamada:"Mimo, espera um pouquinho 🌸",
+   falaElogio:"Isso, Mimo! 💛"},
+  {id:"rafa",vizinho:"Seu Rafa",robo:"Pingo",lugar:"mercado",
+   corDetalhe:0xffa51f,corOlhos:0xffb020,acessorio:"bone",
+   tracos:{curiosidade:0.52,alegria:0.9,calma:0.3},
+   palavras:["mercado","fruta","oi","gira","festa"],
+   comandos:[{palavra:"gira",acao:"girar"},{palavra:"festa",acao:"comemorar"}],
+   lugares:[{palavra:"mercado",lugar:"mercado"}],
+   palavraAssinatura:"gira",
+   falaCumprimento:"Opa! Esse é o Pingo, meu aprendiz 🎉",
+   falaChamada:"Pingo, gira pra gente ver! 🎉",
+   falaElogio:"Isso aí, Pingo! 🎉"},
+  {id:"marina",vizinho:"Marina",robo:"Bolha",lugar:"lagoa",
+   corDetalhe:0x1fb6a6,corOlhos:0x2dd4bf,acessorio:"boia",
+   tracos:{curiosidade:0.9,alegria:0.56,calma:0.5},
+   palavras:["lagoa","peixe","água","olha"],
+   comandos:[{palavra:"olha",acao:"olhar"}],
+   lugares:[{palavra:"lagoa",lugar:"lagoa"}],
+   palavraAssinatura:"olha",
+   falaCumprimento:"Oi! Essa é a Bolha, minha aprendiz 👀",
+   falaChamada:"Bolha, olha a lagoa! 👀",
+   falaElogio:"Isso, Bolha! 👀💛"}];
+var COOLDOWN_BRINCADEIRA=90;
+function perfilVizinho(id){
+  for(var i=0;i<VIZINHOS_APRENDIZ.length;i++)
+    if(VIZINHOS_APRENDIZ[i].id===id)return VIZINHOS_APRENDIZ[i];
+  return null;}
+function cerebroDoVizinho(idOuPerfil){
+  var perfil=(idOuPerfil&&typeof idOuPerfil==="object")?
+    perfilVizinho(idOuPerfil.id):perfilVizinho(idOuPerfil);
+  if(!perfil)return null;
+  var c=criarCerebro();
+  perfil.palavras.forEach(function(palavra){
+    ouvir(c,palavra,{lugar:perfil.lugar,emocao:"feliz"});});
+  /* palavra de lugar repetida no lugar: passa do limiar e ele reconhece */
+  perfil.lugares.forEach(function(l){
+    ouvir(c,l.palavra,{lugar:l.lugar,emocao:"feliz"});
+    ouvir(c,l.palavra,{lugar:l.lugar,emocao:"feliz"});});
+  /* comando ensinado mostrando a ação, como o jogador faz: ~2-3 vezes */
+  perfil.comandos.forEach(function(cmd){
+    ensinarAcao(c,cmd.palavra,cmd.acao);
+    ensinarAcao(c,cmd.palavra,cmd.acao);
+    ensinarAcao(c,cmd.palavra,cmd.acao);});
+  c.tracos={curiosidade:limitar(perfil.tracos.curiosidade,0,1),
+    alegria:limitar(perfil.tracos.alegria,0,1),
+    calma:limitar(perfil.tracos.calma,0,1)};
+  c.historico=[];c.ultimoLugar=perfil.lugar;
+  c.ultimoAlvo={palavras:[],acao:null,lugar:perfil.lugar};
+  return c;}
+function resumoAprendiz(nome,cerebro){
+  var c=validarCerebro(cerebro);
+  var fav=palavraFavorita(c);
+  var forte={chave:"curiosidade",valor:c.tracos.curiosidade};
+  ["alegria","calma"].forEach(function(k){
+    if(c.tracos[k]>forte.valor)forte={chave:k,valor:c.tracos[k]};});
+  return {nome:(typeof nome==="string"&&nome.trim())?nome.trim().slice(0,16):"Aprendiz",
+    palavras:Object.keys(c.palavras).length,
+    favorita:fav?fav.forma:null,
+    comandos:comandosAprendidos(c).map(function(cmd){
+      return {forma:cmd.forma,acao:cmd.acao};}),
+    lugares:lugaresAprendidos(c).map(function(l){
+      return {forma:l.forma,lugar:l.lugar};}),
+    tracoForte:forte};}
+function compararAprendizes(nomeJogador,cerebroJogador,idVizinho){
+  var perfil=perfilVizinho(idVizinho);
+  if(!perfil)return null;
+  var resumoVizinho=resumoAprendiz(perfil.robo,cerebroDoVizinho(perfil));
+  resumoVizinho.vizinho=perfil.vizinho;
+  resumoVizinho.lugar=perfil.lugar;
+  return {jogador:resumoAprendiz(nomeJogador,cerebroJogador),
+    vizinho:resumoVizinho};}
+function validarVizinhosSave(entrada){
+  var o=entrada;
+  if(o&&typeof o==="object"&&!Array.isArray(o)&&
+     o.vizinhos&&typeof o.vizinhos==="object"&&!o.conhecidos&&!o.amizades)
+    o=o.vizinhos;
+  var saida={conhecidos:{},amizades:{},dicaVista:false};
+  if(!o||typeof o!=="object"||Array.isArray(o))return saida;
+  saida.dicaVista=!!(o.dicaVista||o.dicaVizinhosVista);
+  var conhecidos=o.conhecidos;
+  if(Array.isArray(conhecidos)){
+    conhecidos.forEach(function(id){
+      if(perfilVizinho(id))saida.conhecidos[id]=true;});
+  }else if(conhecidos&&typeof conhecidos==="object"){
+    Object.keys(conhecidos).forEach(function(id){
+      if(perfilVizinho(id)&&conhecidos[id])saida.conhecidos[id]=true;});}
+  var amizades=o.amizades;
+  if(amizades&&typeof amizades==="object"&&!Array.isArray(amizades)){
+    Object.keys(amizades).forEach(function(id){
+      if(!perfilVizinho(id))return;
+      var a=amizades[id];
+      if(!a||typeof a!=="object"||Array.isArray(a))return;
+      var ultima=Number(a.ultimaBrincadeira);
+      saida.amizades[id]={nivel:limitar(a.nivel,0,1),
+        brincadeiras:Math.min(9999,Math.max(0,Math.floor(Number(a.brincadeiras)||0))),
+        ultimaBrincadeira:isFinite(ultima)&&ultima>0?Math.min(ultima,9999999999):0};});}
+  return saida;}
+function registrarEncontro(vizinhosSave,id){
+  var vizinhos=validarVizinhosSave(vizinhosSave);
+  if(!perfilVizinho(id))return {vizinhos:vizinhos,novo:false};
+  var novo=!vizinhos.conhecidos[id];
+  vizinhos.conhecidos[id]=true;
+  return {vizinhos:vizinhos,novo:novo};}
+function brincarComVizinho(estadoPuro,id,agoraSeg){
+  var e=(estadoPuro&&typeof estadoPuro==="object")?estadoPuro:{};
+  var vizinhos=validarVizinhosSave(e.vizinhos);
+  var vinculo=limitar(e.vinculo,0,1);
+  var t=(e.tracos&&typeof e.tracos==="object")?e.tracos:{};
+  var tracos={curiosidade:limitar(t.curiosidade===undefined?0.45:t.curiosidade,0,1),
+    alegria:limitar(t.alegria===undefined?0.4:t.alegria,0,1),
+    calma:limitar(t.calma===undefined?0.35:t.calma,0,1)};
+  var perfil=perfilVizinho(id);
+  var amizade=perfil?(vizinhos.amizades[id]||
+    {nivel:0,brincadeiras:0,ultimaBrincadeira:0}):
+    {nivel:0,brincadeiras:0,ultimaBrincadeira:0};
+  var agora=Number(agoraSeg);
+  if(!perfil||!isFinite(agora)||agora<0)
+    return {ok:false,motivo:"invalido",vinculo:vinculo,tracos:tracos,
+      vizinhos:vizinhos,nivelAmizade:amizade.nivel,ganhoAmizade:0};
+  if(amizade.ultimaBrincadeira>0&&
+     agora-amizade.ultimaBrincadeira<COOLDOWN_BRINCADEIRA)
+    return {ok:false,motivo:"descansando",vinculo:vinculo,tracos:tracos,
+      vizinhos:vizinhos,nivelAmizade:amizade.nivel,ganhoAmizade:0};
+  /* retorno decrescente: a primeira brincadeira é a que mais rende */
+  var n=amizade.brincadeiras;
+  var ganhoAmizade=Math.round((1-amizade.nivel)*0.3/(1+n*0.65)*10000)/10000;
+  var nivel=Math.round(limitar(amizade.nivel+ganhoAmizade,0,1)*10000)/10000;
+  vizinhos.conhecidos[id]=true;
+  vizinhos.amizades[id]={nivel:nivel,brincadeiras:n+1,
+    ultimaBrincadeira:agora};
+  vinculo=Math.round(limitar(vinculo+
+    (1-vinculo)*0.07/(1+n*0.55),0,1)*10000)/10000;
+  tracos.curiosidade=Math.round(limitar(tracos.curiosidade+
+    (1-tracos.curiosidade)*0.05/(1+n*0.55),0,1)*10000)/10000;
+  tracos.alegria=Math.round(limitar(tracos.alegria+
+    (1-tracos.alegria)*0.06/(1+n*0.55),0,1)*10000)/10000;
+  return {ok:true,motivo:"ok",vinculo:vinculo,tracos:tracos,
+    vizinhos:vizinhos,nivelAmizade:nivel,ganhoAmizade:ganhoAmizade};}
+function ouvirPalavraDoVizinho(cerebro,palavra,lugar){
+  var c=assegurarCerebro(cerebro);
+  var token=tokenizar(palavra)[0];
+  if(!token)return {cerebro:c,nova:false};
+  if(c.palavras[token.chave])return {cerebro:c,nova:false}; /* não rebaixa */
+  var w=garantirPalavra(c,token);
+  w.vezes=1;w.confianca=0.22; /* ouviu do amiguinho: confiança baixinha */
+  if(LUGARES_APRENDIZ.indexOf(lugar)>=0)
+    w.contextos.lugar[lugar]=(w.contextos.lugar[lugar]||0)+1;
+  c.totalOuvido+=1;
+  return {cerebro:c,nova:true};}
+
 function serializarSave(s){
   s=s||{};
   var nome=String(s.nome||"").trim().slice(0,16)||"Aprendiz";
   var cerebro=validarCerebro(s.cerebro);
   var historico=historicoLimpo(s.historico||cerebro.historico);
   cerebro.historico=historico;
-  return JSON.stringify({versao:2,nome:nome,
+  var vizinhos=validarVizinhosSave(s.vizinhos);
+  if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
+  return JSON.stringify({versao:3,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
-    dicaVista:!!(s.dicaVista||s.dicaDispensada)});
+    dicaVista:!!(s.dicaVista||s.dicaDispensada),
+    vizinhos:vizinhos,dicaVizinhosVista:vizinhos.dicaVista});
 }
 function validarSave(entrada){
   var o=entrada;
@@ -535,11 +759,14 @@ function validarSave(entrada){
   var cerebro=validarCerebro(o.cerebro);
   var historico=historicoLimpo(o.historico||cerebro.historico);
   cerebro.historico=historico;
+  var vizinhos=validarVizinhosSave(o.vizinhos);
+  if(o.dicaVizinhosVista)vizinhos.dicaVista=true;
   return {nome:nome||"Aprendiz",habilidadeAndar:limitar(o.habilidadeAndar,0,1),
     vinculo:limitar(o.vinculo,0,1),cerebro:cerebro,historico:historico,
-    dicaVista:!!(o.dicaVista||o.dicaDispensada)};
+    dicaVista:!!(o.dicaVista||o.dicaDispensada),
+    vizinhos:vizinhos,dicaVizinhosVista:vizinhos.dicaVista};
 }
-window.__MEU_APRENDIZ_TEST__={versao:2,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:3,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -547,7 +774,14 @@ window.__MEU_APRENDIZ_TEST__={versao:2,habilidadeAposPratica:habilidadeAposPrati
   comandoDe:comandoDe,ligacaoDe:ligacaoDe,lugarDe:lugarDe,
   ligacaoLugarDe:ligacaoLugarDe,palavraFavorita:palavraFavorita,
   comandosAprendidos:comandosAprendidos,lugaresAprendidos:lugaresAprendidos,
-  ACOES:ACOES_APRENDIZ,LUGARES:LUGARES_APRENDIZ,LIMIAR_COMANDO:LIMIAR_COMANDO};
+  ACOES:ACOES_APRENDIZ,LUGARES:LUGARES_APRENDIZ,LIMIAR_COMANDO:LIMIAR_COMANDO,
+  VIZINHOS_APRENDIZ:VIZINHOS_APRENDIZ,perfilVizinho:perfilVizinho,
+  cerebroDoVizinho:cerebroDoVizinho,resumoAprendiz:resumoAprendiz,
+  compararAprendizes:compararAprendizes,
+  validarVizinhosSave:validarVizinhosSave,registrarEncontro:registrarEncontro,
+  brincarComVizinho:brincarComVizinho,
+  ouvirPalavraDoVizinho:ouvirPalavraDoVizinho,
+  COOLDOWN_BRINCADEIRA:COOLDOWN_BRINCADEIRA};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -573,11 +807,16 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   seguindoAte:0,esperandoAte:0,girandoAte:0,olhandoAte:0,dormindoAte:0,
   apontandoAte:0,apontarRot:0,passosAte:0,alvoPasso:null,
   ultimaPalavra:null,ultimoEvento:null,corrigirAte:0,
-  proximaPratica:0,mestreAndava:0,ultimaFalaRobo:0};
+  proximaPratica:0,mestreAndava:0,ultimaFalaRobo:0,
+  vizinhos:save?save.vizinhos:validarVizinhosSave(null),
+  dicaVizinhosVista:save?save.dicaVizinhosVista:false,
+  encontro:null,apresentando:null,brincando:null,inicioJogo:0,
+  objetivoVizinhosMostrado:false};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
   {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
    cerebro:estado.cerebro,historico:estado.cerebro.historico,
-   dicaVista:estado.dicaVista}));}catch(e){}}
+   dicaVista:estado.dicaVista,vizinhos:estado.vizinhos,
+   dicaVizinhosVista:estado.dicaVizinhosVista}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -833,29 +1072,68 @@ var borboletas=[];
     cena.add(g);borboletas.push(g);}})();
 
 /* ---------- MESTRE (jogador) ---------- */
-function criarMestre(){
+function criarMestre(opcoes){
+  var o=opcoes||{};
   var g=new THREE.Group();
-  var pele=0xf2b98a,camisa=0x2e8b8b,calca=0x3d4a7a,cabelo=0x3a2a20;
+  var pele=o.pele||0xf2b98a,camisa=o.camisa||0x2e8b8b,
+      calca=o.calca||0x3d4a7a,cabelo=o.cabelo||0x3a2a20;
   var quadril=new THREE.Group();quadril.position.y=0.98;g.add(quadril);
-  var tronco=capsula(0.34,0.42,camisa,0,0.38,0,quadril);tronco.scale.set(1.12,1,0.82);
-  esfera(0.2,0xffd93d,0,0.42,0.3,quadril).scale.set(1,1,0.35); /* estampa */
+  var tronco=capsula(0.34,0.42,o.vestido||camisa,0,0.38,0,quadril);tronco.scale.set(1.12,1,0.82);
+  if(o.vestido){ /* saia do vestido com volume */
+    var saia=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.56,0.78,22),mat(o.vestido));
+    saia.position.y=-0.22;saia.castShadow=true;quadril.add(saia);
+    var barra=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.035,10,30),
+      mat(o.vestidoDetalhe||0xffffff));
+    barra.rotation.x=Math.PI/2;barra.position.y=-0.6;quadril.add(barra);
+    esfera(0.09,0xffffff,0,0.52,0.3,quadril).scale.set(1,1,0.4); /* broche */
+  }else if(o.avental){
+    var avental=caixa(0.52,0.72,0.07,o.avental,0,0.3,0.29,quadril);
+    avental.rotation.x=0.05;
+    caixa(0.34,0.2,0.05,o.aventalBolso||0xffffff,0,0.12,0.34,quadril);
+    esfera(0.07,0xffd93d,-0.14,0.62,0.33,quadril).scale.z=0.4;
+    esfera(0.07,0xff6d4d,0.14,0.62,0.33,quadril).scale.z=0.4;
+  }else esfera(0.2,0xffd93d,0,0.42,0.3,quadril).scale.set(1,1,0.35); /* estampa */
   var cabeca=new THREE.Group();cabeca.position.y=1.02;quadril.add(cabeca);
   esfera(0.31,pele,0,0.12,0,cabeca);
   var topo=esfera(0.325,cabelo,0,0.2,-0.03,cabeca);topo.scale.set(1,0.78,1);
-  esfera(0.13,cabelo,0,0.42,-0.05,cabeca); /* coque */
+  if(o.tranca){ /* trança caindo pelo ombro */
+    for(var ti=0;ti<5;ti++)
+      esfera(0.1-ti*0.008,cabelo,0.3+Math.sin(ti*1.4)*0.035,0.22-ti*0.17,-0.12,cabeca);
+    esfera(0.055,0xff7d9c,0.3,-0.52,-0.12,cabeca); /* lacinho */
+  }else esfera(0.13,cabelo,0,0.42,-0.05,cabeca); /* coque */
+  if(o.oculos){ /* óculos redondos */
+    [-1,1].forEach(function(lado){
+      var lente=new THREE.Mesh(new THREE.TorusGeometry(0.105,0.018,8,24),mat(0x5a4232));
+      lente.position.set(0.115*lado,0.13,0.3);cabeca.add(lente);});
+    caixa(0.09,0.025,0.025,0x5a4232,0,0.15,0.3,cabeca);
+  }
+  if(o.bone){ /* boné com aba pra frente */
+    var copa=esfera(0.335,o.bone,0,0.26,-0.02,cabeca);copa.scale.set(1,0.62,1);
+    var aba=esfera(0.24,o.bone,0,0.24,0.34,cabeca);aba.scale.set(1.05,0.16,1.15);
+    esfera(0.05,0xffffff,0,0.46,-0.02,cabeca);
+  }
+  if(o.chapeu){ /* chapéu de aba larga */
+    var abaChapeu=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.55,0.045,28),mat(o.chapeu));
+    abaChapeu.position.y=0.34;abaChapeu.castShadow=true;cabeca.add(abaChapeu);
+    var copaChapeu=esfera(0.31,o.chapeu,0,0.4,0,cabeca);copaChapeu.scale.set(1,0.72,1);
+    var fita=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.035,8,28),
+      mat(o.chapeuFita||0xffffff));
+    fita.rotation.x=Math.PI/2;fita.position.y=0.36;cabeca.add(fita);
+  }
   esfera(0.045,0x2c2c34,-0.11,0.12,0.29,cabeca);esfera(0.045,0x2c2c34,0.11,0.12,0.29,cabeca);
   var boca=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.022,8,14,Math.PI),mat(0x9a5a3c,0.7));
   boca.position.set(0,0.02,0.29);boca.rotation.z=Math.PI;cabeca.add(boca);
   esfera(0.07,0xffa08a,-0.2,0.02,0.24,cabeca).scale.z=0.4;
   esfera(0.07,0xffa08a,0.2,0.02,0.24,cabeca).scale.z=0.4;
   function braco(lado){var ombro=new THREE.Group();ombro.position.set(0.42*lado,0.66,0);quadril.add(ombro);
-    esfera(0.16,camisa,0,0,0,ombro);
+    esfera(0.16,o.vestido||camisa,0,0,0,ombro);
     capsula(0.11,0.3,pele,0,-0.3,0,ombro);esfera(0.12,pele,0,-0.56,0,ombro);return ombro;}
   function perna(lado){var q=new THREE.Group();q.position.set(0.17*lado,-0.05,0);quadril.add(q);
-    capsula(0.14,0.42,calca,0,-0.38,0,q);
-    var pe=esfera(0.16,0xff6d4d,0,-0.86,0.07,q);pe.scale.set(0.9,0.55,1.5);return q;}
+    capsula(0.14,0.42,o.vestido?pele:calca,0,-0.38,0,q);
+    var pe=esfera(0.16,o.sapato||0xff6d4d,0,-0.86,0.07,q);pe.scale.set(0.9,0.55,1.5);return q;}
   g.userData={quadril:quadril,cabeca:cabeca,bracoE:braco(-1),bracoD:braco(1),
     pernaE:perna(-1),pernaD:perna(1),fase:0};
+  if(o.semSombra)g.traverse(function(m){if(m.isMesh)m.castShadow=false;});
   return g;}
 var mestre=criarMestre();
 mestre.position.set(-3.1,0,-6.9);mestre.rotation.y=0.35;
@@ -863,8 +1141,9 @@ cena.add(mestre);
 var mestreVel=new THREE.Vector3(),mestreAndando=0;
 
 /* ---------- ROBOZINHO (casca perolada, visor de vidro, olhos LED) ---------- */
-function criarRobo(){
-  var g=new THREE.Group();g.scale.setScalar(0.94);
+function criarRobo(opcoes){
+  var o=opcoes||{};
+  var g=new THREE.Group();g.scale.setScalar(o.escala||0.94);
   var corpoG=new THREE.Group();g.add(corpoG);
   /* materiais premium */
   function acetinado(cor,asp){return new THREE.MeshStandardMaterial({color:cor,
@@ -872,15 +1151,17 @@ function criarRobo(){
   var casca=acetinado(0xffffff,0.3);          /* branco perolado */
   var cascaSuave=acetinado(0xfff4e6,0.38);
   var vidro=acetinado(0x0d1226,0.42);vidro.metalness=0; /* visor preto fosco, sem estourar */
-  var teal=acetinado(0x12a5b4,0.24);
-  var tealEscuro=acetinado(0x0a6d7d,0.3);
-  var coral=acetinado(0xff7a5c,0.3);
+  var corDetalhe=o.corDetalhe||0x12a5b4;
+  var teal=acetinado(corDetalhe,0.24);
+  var tealEscuro=acetinado(new THREE.Color(corDetalhe).multiplyScalar(0.62).getHex(),0.3);
+  var coral=acetinado(o.corSecundaria||0xff7a5c,0.3);
   var junta=new THREE.MeshStandardMaterial({color:0x2b3350,roughness:0.5,metalness:0.4});
   function brilho(cor,intensidade){return new THREE.MeshStandardMaterial(
     {color:cor,emissive:cor,emissiveIntensity:intensidade,roughness:0.35});}
-  var olhoMat=brilho(0x22d3ee,1.0),bocaMat=brilho(0x22d3ee,0.9);
-  var antenaMat=brilho(0x22d3ee,0.95),anelMat=brilho(0x22d3ee,0.75);
-  var solaMat=brilho(0x22d3ee,0.7),faixaMat=brilho(0x22d3ee,0.55);
+  var corOlhos=o.corOlhos||0x22d3ee;
+  var olhoMat=brilho(corOlhos,1.0),bocaMat=brilho(corOlhos,0.9);
+  var antenaMat=brilho(corOlhos,0.95),anelMat=brilho(corOlhos,0.75);
+  var solaMat=brilho(corOlhos,0.7),faixaMat=brilho(corOlhos,0.55);
   var coracaoMat=new THREE.MeshStandardMaterial({color:0xff8fab,
     emissive:0xff3d71,emissiveIntensity:1.5,roughness:0.35});
   var bochechaMat=new THREE.MeshBasicMaterial({color:0xff9ec4,transparent:true,opacity:0.8,depthWrite:false});
@@ -1036,10 +1317,31 @@ function criarRobo(){
     gr.addColorStop(0,"rgba(255,255,255,0.85)");gr.addColorStop(0.45,"rgba(255,255,255,0.32)");
     gr.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gr;x.fillRect(0,0,128,128);
     return new THREE.CanvasTexture(c);})();
-  var luzinha=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0x66e0ff,
-    transparent:true,opacity:0.34,depthWrite:false,blending:THREE.AdditiveBlending}));
+  var luzinha=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,
+    color:o.corOlhos||0x66e0ff,
+    transparent:true,opacity:o.semSombra?0.2:0.34,depthWrite:false,blending:THREE.AdditiveBlending}));
   luzinha.scale.set(3.4,3.4,1);luzinha.position.set(0,1.35,-0.25);corpoG.add(luzinha);
 
+  if(o.acessorio==="flor"){ /* florzinha na cabecinha */
+    var florG=new THREE.Group();florG.position.set(0.42,0.5,0.34);
+    florG.rotation.set(-0.5,0.3,0.4);cabeca.add(florG);
+    for(var pi=0;pi<5;pi++){var pa=pi/5*Math.PI*2;
+      bola(0.075,acetinado(0xff9ec4,0.4),Math.cos(pa)*0.1,Math.sin(pa)*0.1,0,florG,1,1,0.45);}
+    bola(0.06,acetinado(0xffd93d,0.4),0,0,0.03,florG,1,1,0.6);
+  }else if(o.acessorio==="bone"){ /* bonezinho torto */
+    var boneG=new THREE.Group();boneG.position.set(0.06,0.46,0.02);
+    boneG.rotation.z=-0.16;cabeca.add(boneG);
+    bola(0.44,acetinado(0xff8a1f,0.42),0,0.02,-0.04,boneG,1.08,0.58,1.02);
+    bola(0.3,acetinado(0xff8a1f,0.42),0,-0.03,0.46,boneG,1.05,0.14,1.1);
+    bola(0.06,acetinado(0xffffff,0.4),0,0.27,-0.04,boneG);
+  }else if(o.acessorio==="boia"){ /* boiazinha colorida na cintura */
+    var boia=M(new THREE.TorusGeometry(0.47,0.14,14,36),acetinado(0xff7d9c,0.38),0,0.62,0,corpoG);
+    boia.rotation.x=Math.PI/2;
+    var coresBoia=[0xffffff,0xffd93d,0xffffff,0x2ec4b6];
+    for(var bi=0;bi<8;bi++){var ba=bi/8*Math.PI*2;
+      bola(0.085,acetinado(coresBoia[bi%4],0.38),
+        Math.cos(ba)*0.47,0.62,Math.sin(ba)*0.47,corpoG,1,0.75,1);}
+  }
   g.userData={corpo:corpoG,cabeca:cabeca,
     bracoE:bracoE.ombro,bracoD:bracoD.ombro,
     cotoveloE:bracoE.cotovelo,cotoveloD:bracoD.cotovelo,
@@ -1052,6 +1354,7 @@ function criarRobo(){
     olhoMat:olhoMat,bocaMat:bocaMat,antenaMat:antenaMat,anelMat:anelMat,
     coracaoMat:coracaoMat,bochechaMat:bochechaMat,
     fase:0,olhar:0,antX:0,antZ:0,antVX:0,antVZ:0,giro:0};
+  if(o.semSombra)g.traverse(function(m){if(m.isMesh)m.castShadow=false;});
   return g;}
 var robo=criarRobo();
 robo.position.set(-5.6,0,-7.6);robo.rotation.y=0.12;
@@ -1108,14 +1411,15 @@ function soltarPoeira(x,y,z,n,forca){var soltos=0;
     q.vx=Math.cos(a)*r;q.vz=Math.sin(a)*r;q.vy=0.35+Math.random()*0.5;
     q.m.position.set(x+(Math.random()-0.5)*0.5,y,z+(Math.random()-0.5)*0.5);
     q.m.visible=true;}});}
-function soltarBrilhos(n){var soltos=0,cores=[0x9be8ff,0xffd93d,0xff9ec4,0x7dffb0];
+function soltarBrilhos(n,px,pz){var soltos=0,cores=[0x9be8ff,0xffd93d,0xff9ec4,0x7dffb0];
+  var cx=px===undefined?robo.position.x:px,cz=pz===undefined?robo.position.z:pz;
   brilhos.forEach(function(q,i){if(q.vida<=0&&soltos<n){soltos++;
     q.vida=q.vidaMax=0.8+Math.random()*0.7;q.tam=0.16+Math.random()*0.2;
     var a=Math.random()*Math.PI*2;
     q.vx=Math.cos(a)*0.7;q.vz=Math.sin(a)*0.7;q.vy=1+Math.random()*0.9;
     q.m.material.color.setHex(cores[i%cores.length]);
-    q.m.position.set(robo.position.x+(Math.random()-0.5)*1.1,
-      1.1+Math.random()*1.1,robo.position.z+(Math.random()-0.5)*1.1);
+    q.m.position.set(cx+(Math.random()-0.5)*1.1,
+      1.1+Math.random()*1.1,cz+(Math.random()-0.5)*1.1);
     q.m.visible=true;}});}
 var tmpVetor=new THREE.Vector3();
 function atualizarParticulas(dt,t){
@@ -1159,10 +1463,11 @@ var coracoes=[];
   for(var i=0;i<10;i++){var m=new THREE.Mesh(geo,
     new THREE.MeshBasicMaterial({color:0xff7d9c,side:THREE.DoubleSide,transparent:true,opacity:0}));
     m.visible=false;cena.add(m);coracoes.push({m:m,vida:0});}})();
-function soltarCoracoes(){var n=0;
+function soltarCoracoes(px,pz){var n=0;
+  var cx=px===undefined?robo.position.x:px,cz=pz===undefined?robo.position.z:pz;
   coracoes.forEach(function(c){if(c.vida<=0&&n<6){n++;c.vida=1.4+Math.random()*0.5;
-    c.m.visible=true;c.m.position.set(robo.position.x+(Math.random()-0.5)*0.9,
-      1.9+Math.random()*0.3,robo.position.z+(Math.random()-0.5)*0.9);
+    c.m.visible=true;c.m.position.set(cx+(Math.random()-0.5)*0.9,
+      1.9+Math.random()*0.3,cz+(Math.random()-0.5)*0.9);
     c.m.material.opacity=1;}});}
 
 /* ---------- expressões (olhos LED que mudam de forma) ---------- */
@@ -1175,10 +1480,13 @@ var EXPRESSOES={
   triste:{olho:[0.85,0.88],rot:-0.4,boca:"triste",cor:0x8ab8ff,bochecha:0.3},
   confuso:{olho:[0.8,1.22],rot:0.22,boca:"o",cor:0xc9a0ff,bochecha:0.45}};
 var corAlvo=new THREE.Color(0x22d3ee);
-function aplicarExpressao(nome,t,olharX,olharY){
-  var e=EXPRESSOES[nome]||EXPRESSOES.curioso,u=robo.userData;
-  var comemorando=agora()<estado.comemorandoAte;
-  var apaixonado=comemorando||(nome==="feliz"&&estado.vinculo>0.68);
+function aplicarExpressao(nome,t,olharX,olharY,roboObj,opcoes){
+  var e=EXPRESSOES[nome]||EXPRESSOES.curioso;
+  var u=(roboObj||robo).userData,op=opcoes||{};
+  var vinculo=op.vinculo===undefined?estado.vinculo:op.vinculo;
+  var comemorando=op.comemorando===undefined?
+    agora()<estado.comemorandoAte:op.comemorando;
+  var apaixonado=comemorando||(nome==="feliz"&&vinculo>0.68);
   var arco=!!e.arco&&!apaixonado;
   /* piscar natural (as vezes pisca duas vezes) */
   var fasePisca=t%3.1,faseDupla=t%8.7;
@@ -1211,14 +1519,15 @@ function aplicarExpressao(nome,t,olharX,olharY){
   corAlvo.setHex(e.cor);
   [u.olhoMat,u.bocaMat,u.antenaMat,u.anelMat].forEach(function(m){
     m.emissive.lerp(corAlvo,0.14);});
-  var brilhoOlho=0.95+estado.vinculo*0.45+(apaixonado?0.3:0);
+  var brilhoOlho=0.95+vinculo*0.45+(apaixonado?0.3:0);
   u.olhoMat.emissiveIntensity+=(brilhoOlho-u.olhoMat.emissiveIntensity)*0.1;
-  var falando=agora()<estado.falandoAte,ouvindo=agora()<estado.ouvindoAte;
+  var falando=op.falando===undefined?agora()<estado.falandoAte:op.falando;
+  var ouvindo=op.ouvindo===undefined?agora()<estado.ouvindoAte:op.ouvindo;
   u.antenaMat.emissiveIntensity=falando?1.35+Math.sin(t*16)*0.45:
     ouvindo?1.3+Math.sin(t*9)*0.35:0.9+Math.sin(t*3.4)*0.25;
   u.bochechaMat.opacity+=((e.bochecha*0.85)-u.bochechaMat.opacity)*0.12;
   u.luzinha.material.color.lerp(corAlvo,0.1);
-  u.luzinha.material.opacity=0.26+estado.vinculo*0.16+Math.sin(t*3.4)*0.035;
+  u.luzinha.material.opacity=(op.luzBase===undefined?0.26:op.luzBase)+vinculo*0.16+Math.sin(t*3.4)*0.035;
 }
 
 /* ---------- entrada: joystick, teclado, câmera ---------- */
@@ -1276,7 +1585,9 @@ function objetivo(titulo,sub){var o=$("objetivo");o.textContent=titulo;
 
 /* ---------- interações ---------- */
 function agora(){return performance.now()/1000;}
-function chamar(){if(!estado.jogando)return;garantirAudio();assobio();
+function chamar(){if(!estado.jogando)return;
+  if(estado.encontro){dizer("Um instantinho, ele está fazendo um amigo 💛",2.2);return;}
+  garantirAudio();assobio();
   estado.chamadoAte=agora()+6;estado.esperandoAte=0;estado.dormindoAte=0;
   estado.habilidade=habilidadeAposPratica(estado.habilidade,0,1);
   dizer(estado.nome+"! Vem cá! 🎵",2);
@@ -1463,6 +1774,7 @@ function renderHistorico(){
   caixa.scrollTop=caixa.scrollHeight;}
 function abrirConversa(){
   if(!estado.jogando)return;
+  if(estado.encontro){dizer("Um instantinho, ele está fazendo um amigo 💛",2.2);return;}
   garantirAudio();estado.conversando=true;
   document.body.classList.add("conversando");
   $("dicaConversa").classList.toggle("mostrar",!estado.dicaVista);
@@ -1574,16 +1886,640 @@ function renderPainel(){
     var d=document.createElement("span");d.className="pilha";
     d.textContent="“"+l.forma+"” → "+LUGARES_ROTULO[l.lugar];
     caixaL.appendChild(d);});
+  var caixaAmigos=$("painelAmigos");caixaAmigos.innerHTML="";
+  var amigos=VIZINHOS_APRENDIZ.filter(function(p){
+    return estado.vizinhos.conhecidos[p.id];});
+  if(!amigos.length)caixaAmigos.innerHTML=
+    '<span class="semNada">Ainda nenhum. Visite a praça, o mercado e a lagoa e aperte APRESENTAR 👋</span>';
+  amigos.forEach(function(p){
+    var amizade=estado.vizinhos.amizades[p.id];
+    var nivel=amizade?Math.round(amizade.nivel*100):0;
+    var d=document.createElement("span");d.className="pilha";
+    d.textContent=p.robo+" 💛 "+nivel+"%";
+    caixaAmigos.appendChild(d);});
   $("barraCuriosidade").style.width=Math.round(c.tracos.curiosidade*100)+"%";
   $("barraAlegria").style.width=Math.round(c.tracos.alegria*100)+"%";
   $("barraCalma").style.width=Math.round(c.tracos.calma*100)+"%";}
 $("btnCerebro").addEventListener("click",function(){
-  if(!estado.jogando)return;garantirAudio();renderPainel();
+  if(!estado.jogando||estado.encontro)return;garantirAudio();renderPainel();
   $("fundoPainel").classList.add("mostrar");});
 $("btnFecharPainel").addEventListener("click",function(){
   $("fundoPainel").classList.remove("mostrar");});
 $("fundoPainel").addEventListener("click",function(e){
   if(e.target===$("fundoPainel"))$("fundoPainel").classList.remove("mostrar");});
+
+
+
+/* ---------- VIZINHOS E SEUS APRENDIZES ---------- */
+var CONFIG_DUPLAS={
+  lina:{humano:{pele:0xf6c79b,vestido:0xb79ce8,vestidoDetalhe:0xffffff,
+      cabelo:0xd9d9e3,oculos:true,sapato:0x8a5fb8,semSombra:true},
+    corSecundaria:0xff9ec4,artigo:"da",etiquetaRobo:"Mimo · da Dona Lina",
+    pontos:[[10.7,-9.2],[15.3,-9.2],[13,-14.1]],inicio:[11.6,-9.4],
+    velDono:0.85,velRobo:1.55,primeiraChamada:12,intervaloChamada:[27,36],pausa:[3.5,6]},
+  rafa:{humano:{pele:0xc98a5e,camisa:0xfff3d6,calca:0x5a6b8a,cabelo:0x2c2118,
+      bone:0xff8a1f,avental:0x3f9e57,aventalBolso:0x2f7d45,sapato:0x6b4429,semSombra:true},
+    corSecundaria:0xff6d4d,artigo:"do",etiquetaRobo:"Pingo · do Seu Rafa",
+    pontos:[[13.9,10.25],[18.1,10.25],[16,9.65]],inicio:[15,10.25],
+    velDono:1.15,velRobo:2.35,primeiraChamada:8,intervaloChamada:[19,26],pausa:[2,4]},
+  marina:{humano:{pele:0x8a5a3c,camisa:0xffd93d,calca:0x2e7fd9,cabelo:0x241812,
+      chapeu:0x2e7fd9,chapeuFita:0xffffff,tranca:true,sapato:0xff7d9c,semSombra:true},
+    corSecundaria:0xffd93d,artigo:"da",etiquetaRobo:"Bolha · da Marina",
+    pontos:[[16.6,15.6],[15.8,19.6],[16.9,23.8]],inicio:[16.4,17.8],
+    velDono:1,velRobo:1.95,primeiraChamada:17,intervaloChamada:[23,31],pausa:[3,5.5]}};
+function criarEtiqueta(texto,corBorda,largura){
+  var c=document.createElement("canvas");c.width=640;c.height=132;
+  var x=c.getContext("2d");
+  x.beginPath();
+  var r=58;x.moveTo(10+r,10);x.lineTo(630-r,10);x.quadraticCurveTo(630,10,630,10+r);
+  x.lineTo(630,122-r);x.quadraticCurveTo(630,122,630-r,122);x.lineTo(10+r,122);
+  x.quadraticCurveTo(10,122,10,122-r);x.lineTo(10,10+r);x.quadraticCurveTo(10,10,10+r,10);
+  x.closePath();
+  x.fillStyle="rgba(24,28,54,0.78)";x.fill();
+  x.lineWidth=7;x.strokeStyle=corBorda;x.stroke();
+  var tamanho=57;
+  x.font="900 "+tamanho+"px Trebuchet MS, sans-serif";
+  while(x.measureText(texto).width>580&&tamanho>30){
+    tamanho-=3;x.font="900 "+tamanho+"px Trebuchet MS, sans-serif";}
+  x.textAlign="center";x.textBaseline="middle";x.fillStyle="#ffffff";
+  x.fillText(texto,320,69);
+  var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  var sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,
+    transparent:true,depthWrite:false}));
+  sprite.scale.set(largura,largura*132/640,1);
+  return sprite;}
+var texSombraVizinho=texturaSprite(function(x){
+  var gr=x.createRadialGradient(64,64,6,64,64,62);
+  gr.addColorStop(0,"rgba(20,16,40,0.5)");gr.addColorStop(0.65,"rgba(20,16,40,0.24)");
+  gr.addColorStop(1,"rgba(20,16,40,0)");x.fillStyle=gr;x.fillRect(0,0,128,128);});
+function criarSombraVizinho(tamanho){
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(tamanho,tamanho),
+    new THREE.MeshBasicMaterial({map:texSombraVizinho,transparent:true,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.position.y=0.11;m.renderOrder=2;cena.add(m);return m;}
+var DUPLAS=VIZINHOS_APRENDIZ.map(function(perfil){
+  var cfg=CONFIG_DUPLAS[perfil.id];
+  var dono=criarMestre(cfg.humano);
+  dono.position.set(cfg.inicio[0],0,cfg.inicio[1]);
+  dono.rotation.y=perfil.id==="rafa"?Math.PI:perfil.id==="marina"?1.2:0.4;
+  cena.add(dono);
+  var robozinho=criarRobo({corDetalhe:perfil.corDetalhe,corOlhos:perfil.corOlhos,
+    corSecundaria:cfg.corSecundaria,acessorio:perfil.acessorio,
+    escala:0.82,semSombra:true});
+  robozinho.position.set(cfg.inicio[0]+1,0,cfg.inicio[1]+0.5);
+  robozinho.rotation.y=dono.rotation.y;
+  cena.add(robozinho);
+  var etiquetaDono=criarEtiqueta(perfil.vizinho,
+    "#"+new THREE.Color(perfil.corDetalhe).getHexString(),1.85);
+  etiquetaDono.position.set(0,2.62,0);dono.add(etiquetaDono);
+  var etiquetaRobo=criarEtiqueta(cfg.etiquetaRobo,
+    "#"+new THREE.Color(perfil.corOlhos).getHexString(),2.75);
+  etiquetaRobo.position.set(0,2.95,0);robozinho.add(etiquetaRobo);
+  var balaoDono=document.createElement("div");balaoDono.className="balaoVizinho";
+  document.body.appendChild(balaoDono);
+  var balaoRobo=document.createElement("div");balaoRobo.className="balaoVizinho robozinho";
+  document.body.appendChild(balaoRobo);
+  return {perfil:perfil,cfg:cfg,dono:dono,robozinho:robozinho,
+    etiquetaDono:etiquetaDono,etiquetaRobo:etiquetaRobo,
+    sombraDono:criarSombraVizinho(1.5),sombraRobo:criarSombraVizinho(1.45),
+    balaoDono:balaoDono,balaoRobo:balaoRobo,balaoDonoAte:0,balaoRoboAte:0,
+    modo:"rotina",pontoIdx:1,esperaAte:0,andandoDono:0,andandoRobo:0,
+    acaoRobo:null,acaoAte:0,expressao:perfil.id==="rafa"?"feliz":"curioso",
+    expressaoBase:perfil.id==="rafa"?"feliz":"curioso",expressaoAte:0,
+    proximaChamada:agora()+cfg.primeiraChamada,elogioEm:0,elogioAte:0,chamadas:0,
+    cumprimentoCooldown:0,cumprimentandoAte:0,alvoEncontro:null};});
+function duplaPorId(id){
+  for(var i=0;i<DUPLAS.length;i++)if(DUPLAS[i].perfil.id===id)return DUPLAS[i];
+  return null;}
+function falarVizinho(d,quem,texto,seg){
+  var el=quem==="robo"?d.balaoRobo:d.balaoDono;
+  el.textContent=texto;el.classList.add("mostrar");
+  if(quem==="robo")d.balaoRoboAte=agora()+(seg||2.6);
+  else d.balaoDonoAte=agora()+(seg||2.6);}
+var vetorBalaoVizinho=new THREE.Vector3();
+function posicionarBalaoVizinho(el,obj,altura,mostrar){
+  if(!mostrar){el.classList.remove("mostrar");return;}
+  obj.userData.cabeca.getWorldPosition(vetorBalaoVizinho);
+  vetorBalaoVizinho.y+=altura;vetorBalaoVizinho.project(camera);
+  if(vetorBalaoVizinho.z>1){el.style.opacity="0";return;}
+  el.style.opacity="";
+  var x=(vetorBalaoVizinho.x*0.5+0.5)*innerWidth;
+  var y=(-vetorBalaoVizinho.y*0.5+0.5)*innerHeight;
+  if(x<-30||x>innerWidth+30||y<30||y>innerHeight+30){
+    el.classList.remove("mostrar");return;}
+  el.style.left=Math.max(118,Math.min(innerWidth-118,x))+"px";
+  el.style.top=Math.max(92,Math.min(innerHeight-110,y))+"px";}
+function atualizarBaloesVizinhos(){
+  var ag=agora();
+  DUPLAS.forEach(function(d){
+    var perto=estado.jogando&&mestre.position.distanceTo(d.dono.position)<14;
+    posicionarBalaoVizinho(d.balaoDono,d.dono,1.05,perto&&ag<d.balaoDonoAte);
+    posicionarBalaoVizinho(d.balaoRobo,d.robozinho,0.95,perto&&ag<d.balaoRoboAte);});}
+function virarPara(obj,x,z,dt,vel){
+  var alvo=Math.atan2(x-obj.position.x,z-obj.position.z);
+  var diff=((alvo-obj.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
+  obj.rotation.y+=diff*Math.min(1,dt*(vel||4.5));
+  return diff;}
+function moverPara(obj,alvoX,alvoZ,vel,dt,raio){
+  var dx=alvoX-obj.position.x,dz=alvoZ-obj.position.z;
+  var dist=Math.hypot(dx,dz);
+  if(dist<0.07)return {dist:dist,andando:0};
+  var passo=Math.min(dist,vel*dt);
+  obj.position.x+=dx/dist*passo;obj.position.z+=dz/dist*passo;
+  resolverColisao(obj.position,raio);
+  virarPara(obj,alvoX,alvoZ,dt,5.5);
+  return {dist:Math.hypot(alvoX-obj.position.x,alvoZ-obj.position.z),
+    andando:Math.min(1,vel/1.9)};}
+function animarHumanoVizinho(d,dt,t){
+  var u=d.dono.userData,ag=agora(),andando=d.andandoDono;
+  u.fase+=dt*(2+andando*7);
+  var s=Math.sin(u.fase)*andando*0.72;
+  u.pernaE.rotation.x=s;u.pernaD.rotation.x=-s;
+  u.quadril.position.y=0.98+Math.abs(Math.sin(u.fase))*0.055*andando+
+    Math.sin(t*1.8+d.cfg.velDono*7)*0.012;
+  u.quadril.rotation.z=Math.sin(u.fase)*0.04*andando;
+  var k=Math.min(1,dt*7);
+  if(ag<d.cumprimentandoAte||d.acenando){
+    u.bracoD.rotation.z+=(2.45+Math.sin(t*6.2)*0.34-u.bracoD.rotation.z)*k;
+    u.bracoD.rotation.x+=(Math.sin(t*6.2)*0.16-u.bracoD.rotation.x)*k;
+    u.bracoE.rotation.z+=(-0.18-u.bracoE.rotation.z)*k;
+    u.bracoE.rotation.x+=(0.05-u.bracoE.rotation.x)*k;
+  }else if(ag<d.elogioAte){
+    var palmas=Math.sin(t*11)*0.24;
+    u.bracoE.rotation.z+=(-2.25+palmas-u.bracoE.rotation.z)*k;
+    u.bracoD.rotation.z+=(2.25-palmas-u.bracoD.rotation.z)*k;
+    u.bracoE.rotation.x+=(-0.3-u.bracoE.rotation.x)*k;
+    u.bracoD.rotation.x+=(-0.3-u.bracoD.rotation.x)*k;
+  }else{
+    u.bracoE.rotation.x=-s*0.85;u.bracoD.rotation.x=s*0.85;
+    u.bracoE.rotation.z+=(-0.1-u.bracoE.rotation.z)*k;
+    u.bracoD.rotation.z+=(0.1-u.bracoD.rotation.z)*k;}
+  u.cabeca.rotation.y=andando>0.15?Math.sin(t*0.6)*0.07:
+    Math.sin(t*0.45+d.cfg.velRobo*5)*0.3;
+  u.cabeca.rotation.z=Math.sin(t*0.9+d.cfg.velDono*9)*0.035;}
+function animarRobozinhoVizinho(d,dt,t){
+  var u=d.robozinho.userData,ag=agora();
+  var acao=ag<d.acaoAte?d.acaoRobo:null;
+  var andando=acao?0:d.andandoRobo;
+  var f=Math.min(1,dt*11),fLento=Math.min(1,dt*5);
+  function rumo(obj,prop,alvo,kk){obj[prop]+=(alvo-obj[prop])*(kk||f);}
+  u.fase+=dt*(2.2+andando*7.6);
+  var balanco=Math.sin(u.fase),balanco2=Math.cos(u.fase);
+  var escX=1,escY=1,escZ=1;
+  if(acao==="esperar"){ /* sentadinha esperando, que nem a Mimo */
+    u.corpo.position.y=-0.15+Math.sin(t*2.2)*0.012;
+    escY=0.96;escX=escZ=1.03;
+    rumo(u.corpo.rotation,"x",0.06);u.corpo.rotation.z=Math.sin(t*1.4)*0.045;
+    rumo(u.cabeca.rotation,"x",-0.06);
+    u.cabeca.rotation.z=0.14+Math.sin(t*0.9)*0.06;rumo(u.cabeca.rotation,"y",0,fLento);
+    rumo(u.bracoE.rotation,"z",-0.75);rumo(u.bracoD.rotation,"z",0.75);
+    rumo(u.bracoE.rotation,"x",0.5);rumo(u.bracoD.rotation,"x",0.5);
+    rumo(u.cotoveloE.rotation,"x",-0.2);rumo(u.cotoveloD.rotation,"x",-0.2);
+    rumo(u.pernaE.rotation,"x",-1.05);rumo(u.pernaD.rotation,"x",-0.9);
+    rumo(u.joelhoE.rotation,"x",0.45);rumo(u.joelhoD.rotation,"x",0.6);
+    rumo(u.peE.rotation,"x",0.4);rumo(u.peD.rotation,"x",0.4);
+  }else if(acao==="girar"){
+    u.corpo.rotation.y+=dt*8.5;
+    u.corpo.position.y=Math.abs(Math.sin(t*8))*0.13;
+    escY=1.03;escX=escZ=0.98;
+    rumo(u.corpo.rotation,"x",-0.04);rumo(u.corpo.rotation,"z",Math.sin(t*6)*0.05);
+    rumo(u.cabeca.rotation,"x",-0.1);u.cabeca.rotation.z=Math.sin(t*5)*0.12;
+    rumo(u.cabeca.rotation,"y",0);
+    rumo(u.bracoE.rotation,"z",-1.55);rumo(u.bracoD.rotation,"z",1.55);
+    rumo(u.bracoE.rotation,"x",0);rumo(u.bracoD.rotation,"x",0);
+    rumo(u.cotoveloE.rotation,"x",-0.15);rumo(u.cotoveloD.rotation,"x",-0.15);
+    u.pernaE.rotation.x=Math.sin(t*8.5)*0.3;u.pernaD.rotation.x=-Math.sin(t*8.5)*0.3;
+    u.joelhoE.rotation.x=0.35;u.joelhoD.rotation.x=0.35;
+  }else if(acao==="comemorar"){
+    var pulo=Math.abs(Math.sin(t*8.6));
+    u.corpo.position.y=pulo*0.34;
+    escY=1-(1-pulo)*0.12+pulo*0.05;escX=escZ=1+(1-pulo)*0.07;
+    u.corpo.rotation.y+=dt*6.4;
+    rumo(u.corpo.rotation,"x",-0.05);rumo(u.corpo.rotation,"z",Math.sin(t*8.6)*0.06);
+    rumo(u.cabeca.rotation,"x",-0.14);u.cabeca.rotation.z=Math.sin(t*4.3)*0.13;
+    rumo(u.cabeca.rotation,"y",0);
+    u.bracoE.rotation.z=-2.6+Math.sin(t*10)*0.28;
+    u.bracoD.rotation.z=2.6-Math.sin(t*10)*0.28;
+    u.bracoE.rotation.x=u.bracoD.rotation.x=Math.sin(t*10)*0.22;
+    u.cotoveloE.rotation.x=u.cotoveloD.rotation.x=-0.4-Math.abs(Math.sin(t*10))*0.35;
+    u.pernaE.rotation.x=Math.sin(t*8.6)*0.42;u.pernaD.rotation.x=-Math.sin(t*8.6)*0.42;
+    u.joelhoE.rotation.x=0.25+pulo*0.7;u.joelhoD.rotation.x=0.25+pulo*0.55;
+  }else if(acao==="acenar"){
+    u.corpo.position.y=Math.abs(Math.sin(t*6))*0.05;
+    rumo(u.corpo.rotation,"x",-0.02);u.corpo.rotation.z=Math.sin(t*6)*0.04;
+    rumo(u.cabeca.rotation,"x",-0.06);u.cabeca.rotation.z=0.16+Math.sin(t*3)*0.05;
+    rumo(u.cabeca.rotation,"y",0);
+    u.bracoD.rotation.z=2.5+Math.sin(t*9)*0.42;
+    u.bracoD.rotation.x=Math.sin(t*9)*0.14;
+    rumo(u.cotoveloD.rotation,"x",-0.25);
+    rumo(u.bracoE.rotation,"z",-0.35);rumo(u.bracoE.rotation,"x",0.15);
+    rumo(u.cotoveloE.rotation,"x",-0.45);
+    rumo(u.pernaE.rotation,"x",0.04);rumo(u.pernaD.rotation,"x",-0.04);
+    rumo(u.joelhoE.rotation,"x",0.1);rumo(u.joelhoD.rotation,"x",0.1);
+  }else if(acao==="olhar"){ /* apontando o bracinho, curiosa */
+    u.corpo.position.y=Math.abs(Math.sin(t*5))*0.03;
+    rumo(u.corpo.rotation,"x",-0.03);u.corpo.rotation.z=Math.sin(t*5)*0.03;
+    rumo(u.cabeca.rotation,"x",-0.08);rumo(u.cabeca.rotation,"z",0.1);
+    rumo(u.cabeca.rotation,"y",0);
+    rumo(u.bracoD.rotation,"x",-1.45);rumo(u.bracoD.rotation,"z",0.18);
+    rumo(u.cotoveloD.rotation,"x",-0.05);
+    rumo(u.bracoE.rotation,"z",-0.55);rumo(u.bracoE.rotation,"x",0.25);
+    rumo(u.cotoveloE.rotation,"x",-0.6);
+    rumo(u.pernaE.rotation,"x",0.05);rumo(u.pernaD.rotation,"x",-0.05);
+    rumo(u.joelhoE.rotation,"x",0.1);rumo(u.joelhoD.rotation,"x",0.1);
+  }else if(andando>0.12){ /* bamboleio fofo seguindo o dono */
+    var amp=Math.min(1,andando)*0.72;
+    u.corpo.position.y=Math.abs(balanco2)*0.07*andando;
+    escY=1+Math.sin(u.fase*2)*0.02*andando;escX=escZ=1-Math.sin(u.fase*2)*0.011*andando;
+    u.corpo.rotation.x=andando*0.09;
+    u.corpo.rotation.z=balanco*0.11*andando;
+    u.pernaE.rotation.x=balanco*amp;u.pernaD.rotation.x=-balanco*amp;
+    u.joelhoE.rotation.x=Math.max(0,balanco2)*amp+0.05;
+    u.joelhoD.rotation.x=Math.max(0,-balanco2)*amp+0.05;
+    u.peE.rotation.x=-balanco*amp*0.45;u.peD.rotation.x=balanco*amp*0.45;
+    u.bracoE.rotation.z=-(0.24+Math.sin(t*11)*0.05);
+    u.bracoD.rotation.z=(0.24-Math.sin(t*11)*0.05);
+    u.bracoE.rotation.x=-balanco*amp*0.85;u.bracoD.rotation.x=balanco*amp*0.85;
+    u.cotoveloE.rotation.x=-0.45-Math.max(0,balanco)*0.5;
+    u.cotoveloD.rotation.x=-0.45-Math.max(0,-balanco)*0.5;
+    u.cabeca.rotation.z=-balanco*0.07*andando;
+    u.cabeca.rotation.x=Math.sin(u.fase*2)*0.03*andando-0.03;
+    rumo(u.cabeca.rotation,"y",0,fLento);
+  }else{ /* parado: respirando e olhando o dono e o bairro */
+    var resp=Math.sin(t*2.1+d.cfg.velRobo*4);
+    u.corpo.position.y=resp*0.016;escY=1+resp*0.016;escX=escZ=1-resp*0.008;
+    rumo(u.corpo.rotation,"x",0.015,fLento);
+    u.corpo.rotation.z=Math.sin(t*0.85+d.cfg.velDono*6)*0.035;
+    u.cabeca.rotation.y=Math.sin(t*0.55+d.cfg.velRobo*7)*0.42;
+    u.cabeca.rotation.x=Math.sin(t*0.9+d.cfg.velDono*5)*0.08-0.02;
+    u.cabeca.rotation.z=Math.sin(t*0.7+d.cfg.velRobo*3)*0.07;
+    var balanca=Math.sin(t*2.1+d.cfg.velRobo*4)*0.07;
+    rumo(u.bracoE.rotation,"z",-0.2-balanca,fLento);
+    rumo(u.bracoD.rotation,"z",0.2+balanca,fLento);
+    rumo(u.bracoE.rotation,"x",balanca,fLento);
+    rumo(u.bracoD.rotation,"x",-balanca,fLento);
+    rumo(u.cotoveloE.rotation,"x",-0.38+Math.sin(t*1.7)*0.12,fLento);
+    rumo(u.cotoveloD.rotation,"x",-0.38-Math.sin(t*1.7)*0.12,fLento);
+    rumo(u.pernaE.rotation,"x",0.03,fLento);rumo(u.pernaD.rotation,"x",-0.03,fLento);
+    rumo(u.joelhoE.rotation,"x",0.07,fLento);rumo(u.joelhoD.rotation,"x",0.07,fLento);
+    u.peE.rotation.x=0;u.peD.rotation.x=Math.max(0,Math.sin(t*4.2+d.cfg.velRobo*9))*0.2;
+  }
+  if(acao!=="girar"&&acao!=="comemorar"){
+    var alvoGiro=Math.round(u.corpo.rotation.y/(Math.PI*2))*Math.PI*2;
+    u.corpo.rotation.y+=(alvoGiro-u.corpo.rotation.y)*Math.min(1,dt*7);}
+  u.corpo.scale.set(escX,escY,escZ);
+  u.antenaPivo.rotation.x=Math.sin(t*3.1+d.cfg.velRobo*6)*0.13-andando*0.32+
+    (acao==="olhar"?-0.22:0);
+  u.antenaPivo.rotation.z=balanco*0.15*andando+Math.sin(t*2.4)*0.05;
+  u.anelOrbital.rotation.z+=dt*(acao==="comemorar"?9:1.4);
+  u.anelOrbital.rotation.x=1.25+Math.sin(t*2.2)*0.16;
+  var pulso=1+Math.sin(t*3.4+d.cfg.velDono*8)*0.1;
+  u.coracao.scale.set(pulso,pulso,1);
+  u.coracaoMat.emissiveIntensity=1.5+Math.sin(t*3.4)*0.3;
+  var expressao=ag<d.expressaoAte?"feliz":d.expressaoBase;
+  aplicarExpressao(expressao,t,Math.sin(t*0.7+d.cfg.velRobo*5)*0.6,0.25,
+    d.robozinho,{vinculo:0.75,
+      comemorando:acao==="comemorar"||acao==="acenar"||d.modo==="brincando",
+      falando:ag<d.balaoRoboAte,ouvindo:false,luzBase:0.13});}
+function atualizarDupla(d,dt,t){
+  var ag=agora();
+  var distMestre=mestre.position.distanceTo(d.dono.position);
+  var distRobos=robo.position.distanceTo(d.robozinho.position);
+  d.etiquetaDono.visible=distMestre<26&&
+    camera.position.distanceTo(d.dono.position)>4.4;
+  d.etiquetaRobo.visible=distMestre<26&&
+    camera.position.distanceTo(d.robozinho.position)>4;
+  if(d.modo!=="rotina"){
+    d.andandoDono=0;
+    virarPara(d.dono,robo.position.x,robo.position.z,dt,3.5);
+    var enc=estado.encontro;
+    if(d.alvoEncontro&&enc&&(enc.fase==="aproximar"||enc.fase==="brincarAproximar")){
+      var mov=moverPara(d.robozinho,d.alvoEncontro.x,d.alvoEncontro.z,
+        d.cfg.velRobo*1.25,dt,0.36);
+      d.andandoRobo=mov.andando;
+    }else{
+      d.andandoRobo=0;
+      if(ag>=d.acaoAte)virarPara(d.robozinho,robo.position.x,robo.position.z,dt,4.5);}
+  }else{
+    /* dono chama, robozinho obedece, dono elogia: o estilo de cada dupla */
+    if(estado.jogando&&ag>=d.proximaChamada&&ag>=d.cumprimentandoAte){
+      if(distMestre<22){
+        falarVizinho(d,"dono",d.perfil.falaChamada,2.7);
+        var cmd=d.perfil.comandos[d.chamadas%d.perfil.comandos.length];
+        d.acaoRobo=cmd.acao;d.acaoAte=ag+2.7;d.expressaoAte=ag+3.4;
+        d.elogioEm=ag+2.95;d.chamadas++;
+        d.proximaChamada=ag+d.cfg.intervaloChamada[0]+
+          Math.random()*(d.cfg.intervaloChamada[1]-d.cfg.intervaloChamada[0]);
+      }else d.proximaChamada=ag+6;}
+    if(d.elogioEm&&ag>=d.elogioEm){
+      d.elogioEm=0;d.elogioAte=ag+1.7;d.expressaoAte=ag+2.2;
+      falarVizinho(d,"dono",d.perfil.falaElogio,2.4);
+      soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);}
+    /* percebeu o mestre e o aprendiz chegando: cumprimenta */
+    if(estado.jogando&&distMestre<7.5&&ag>d.cumprimentoCooldown&&
+       !estado.encontro&&!estado.conversando){
+      d.cumprimentoCooldown=ag+50;d.cumprimentandoAte=ag+3.1;
+      falarVizinho(d,"dono",d.perfil.falaCumprimento,3.4);
+      d.acaoRobo="acenar";d.acaoAte=ag+2.3;d.expressaoAte=ag+3;
+      d.elogioEm=0;
+      if(distRobos<8.5){reagir("feliz",1.7);
+        soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);}}
+    var ocupado=ag<d.acaoAte||ag<d.cumprimentandoAte||ag<d.elogioAte;
+    if(ocupado){
+      d.andandoDono=0;
+      if(ag<d.cumprimentandoAte)virarPara(d.dono,mestre.position.x,mestre.position.z,dt,4);
+      else virarPara(d.dono,d.robozinho.position.x,d.robozinho.position.z,dt,4);
+    }else if(ag<d.esperaAte){
+      d.andandoDono=0;
+    }else{
+      var ponto=d.cfg.pontos[d.pontoIdx];
+      var movDono=moverPara(d.dono,ponto[0],ponto[1],d.cfg.velDono,dt,0.42);
+      d.andandoDono=movDono.andando;
+      if(movDono.dist<0.45){
+        d.pontoIdx=(d.pontoIdx+1)%d.cfg.pontos.length;
+        d.esperaAte=ag+d.cfg.pausa[0]+
+          Math.random()*(d.cfg.pausa[1]-d.cfg.pausa[0]);}}
+    if(ag<d.acaoAte){
+      d.andandoRobo=0;
+      if(d.acaoRobo==="olhar")virarPara(d.robozinho,24,20,dt,4.5);
+      else if(d.acaoRobo!=="girar"&&d.acaoRobo!=="comemorar")
+        virarPara(d.robozinho,ag<d.cumprimentandoAte?robo.position.x:d.dono.position.x,
+          ag<d.cumprimentandoAte?robo.position.z:d.dono.position.z,dt,4.5);
+    }else{
+      var rot=d.dono.rotation.y;
+      var alvoX=d.dono.position.x+Math.cos(rot)*0.98-Math.sin(rot)*0.45;
+      var alvoZ=d.dono.position.z-Math.sin(rot)*0.98-Math.cos(rot)*0.45;
+      var distAlvo=Math.hypot(alvoX-d.robozinho.position.x,alvoZ-d.robozinho.position.z);
+      if(distAlvo>0.38){
+        var movRobo=moverPara(d.robozinho,alvoX,alvoZ,
+          d.cfg.velRobo*(distAlvo>3.2?1.55:1),dt,0.36);
+        d.andandoRobo=movRobo.andando;
+      }else{
+        d.andandoRobo=0;
+        virarPara(d.robozinho,d.dono.position.x,d.dono.position.z,dt,3.2);}}
+  }
+  d.acenando=d.modo!=="rotina"&&estado.encontro&&
+    estado.encontro.fase==="cumprimentar";
+  animarHumanoVizinho(d,dt,t);
+  animarRobozinhoVizinho(d,dt,t);
+  d.sombraDono.position.x=d.dono.position.x;
+  d.sombraDono.position.z=d.dono.position.z;
+  d.sombraRobo.position.x=d.robozinho.position.x;
+  d.sombraRobo.position.z=d.robozinho.position.z;
+  var alturaRobo=d.robozinho.userData.corpo.position.y;
+  var escSombra=1-Math.min(0.3,alturaRobo*0.5);
+  d.sombraRobo.scale.set(escSombra,escSombra,1);}
+function pontosDeEncontro(d){
+  var meioX=(mestre.position.x+d.dono.position.x)/2;
+  var meioZ=(mestre.position.z+d.dono.position.z)/2;
+  var eixoX=d.dono.position.x-mestre.position.x;
+  var eixoZ=d.dono.position.z-mestre.position.z;
+  var len=Math.hypot(eixoX,eixoZ)||1;eixoX/=len;eixoZ/=len;
+  var perpX=-eixoZ,perpZ=eixoX;
+  if(perpX*(robo.position.x-meioX)+perpZ*(robo.position.z-meioZ)<0){
+    perpX=-perpX;perpZ=-perpZ;}
+  return {jogador:{x:meioX+perpX*0.88,z:meioZ+perpZ*0.88},
+    vizinho:{x:meioX-perpX*0.88,z:meioZ-perpZ*0.88}};}
+function todosConhecidos(){
+  return VIZINHOS_APRENDIZ.every(function(p){
+    return estado.vizinhos.conhecidos[p.id];});}
+function apresentar(id){
+  var d=duplaPorId(id);
+  if(!d||!estado.jogando||estado.encontro||estado.conversando)return;
+  garantirAudio();
+  var registro=registrarEncontro(estado.vizinhos,id);
+  estado.vizinhos=registro.vizinhos;
+  if(!estado.dicaVizinhosVista){
+    estado.dicaVizinhosVista=true;
+    $("dicaVizinhos").classList.remove("mostrar");}
+  var pontos=pontosDeEncontro(d);
+  d.modo="apresentando";d.alvoEncontro=pontos.vizinho;
+  d.acaoRobo=null;d.acaoAte=0;d.elogioEm=0;d.cumprimentandoAte=0;
+  estado.apresentando=id;
+  estado.encontro={id:id,fase:"aproximar",ate:agora()+5.5,
+    alvoJogador:pontos.jogador,alvoVizinho:pontos.vizinho};
+  estado.chamadoAte=0;estado.esperandoAte=0;estado.dormindoAte=0;
+  estado.passosAte=0;estado.seguindoAte=0;
+  falarVizinho(d,"dono","Vem cá, "+d.perfil.robo+", faz um amigo! 💛",2.9);
+  bipRobo(true);
+  if(registro.novo){
+    mostrarSelinho("👋 Você conheceu "+d.perfil.vizinho+" e "+d.perfil.robo+"!");
+    if(todosConhecidos()){
+      objetivo("Você conheceu todos os vizinhos! 🎉",
+        "Mimo, Pingo e Bolha já são amigos do "+estado.nome);
+      somElogio();soltarCoracoes();soltarBrilhos(14);}}
+  salvar();}
+function encerrarEncontro(){
+  var enc=estado.encontro;
+  if(enc){var d=duplaPorId(enc.id);
+    if(d){d.modo="rotina";d.alvoEncontro=null;d.acaoRobo=null;d.acaoAte=0;
+      d.proximaChamada=Math.max(d.proximaChamada,agora()+11);
+      d.cumprimentoCooldown=Math.max(d.cumprimentoCooldown,agora()+18);}}
+  estado.encontro=null;estado.apresentando=null;estado.brincando=null;
+  $("fundoComparar").classList.remove("mostrar");}
+function elementoComparar(tag,classe,texto){
+  var el=document.createElement(tag);
+  if(classe)el.className=classe;
+  if(texto!==undefined)el.textContent=texto;
+  return el;}
+var TRACOS_ROTULO={curiosidade:"🔎 Curiosidade",alegria:"☀️ Alegria",calma:"🌙 Calma"};
+function preencherColuna(el,resumo,deQuem){
+  el.innerHTML="";
+  el.appendChild(elementoComparar("h3",null,resumo.nome));
+  el.appendChild(elementoComparar("div","deQuem",deQuem));
+  var linha=elementoComparar("div","linhaComparar");
+  linha.appendChild(elementoComparar("span",null,"Palavras"));
+  linha.appendChild(elementoComparar("b",null,String(resumo.palavras)));
+  el.appendChild(linha);
+  linha=elementoComparar("div","linhaComparar");
+  linha.appendChild(elementoComparar("span",null,"Favorita"));
+  linha.appendChild(elementoComparar("b",null,
+    resumo.favorita?"“"+resumo.favorita+"”":"—"));
+  el.appendChild(linha);
+  el.appendChild(elementoComparar("h4",null,"COMANDOS"));
+  if(resumo.comandos.length)resumo.comandos.forEach(function(cmd){
+    el.appendChild(elementoComparar("span","pilhaComparar",
+      "“"+cmd.forma+"” → "+ACOES_ROTULO[cmd.acao]));});
+  else el.appendChild(elementoComparar("div","semNadaComparar",
+    "Nenhum ainda — tá aprendendo 💛"));
+  el.appendChild(elementoComparar("h4",null,"LUGARES"));
+  if(resumo.lugares.length)resumo.lugares.forEach(function(l){
+    el.appendChild(elementoComparar("span","pilhaComparar",
+      "“"+l.forma+"” → "+LUGARES_ROTULO[l.lugar]));});
+  else el.appendChild(elementoComparar("div","semNadaComparar",
+    "Nenhum ainda — passeia que aprende 🌇"));
+  el.appendChild(elementoComparar("h4",null,"JEITINHO"));
+  var traco=elementoComparar("div","tracoComparar",
+    TRACOS_ROTULO[resumo.tracoForte.chave]+" é o forte");
+  var medidor=elementoComparar("div","medidor");
+  var barra=document.createElement("i");
+  barra.style.width=Math.round(resumo.tracoForte.valor*100)+"%";
+  barra.style.background="linear-gradient(90deg,#ff7d9c,#ffd166)";
+  medidor.appendChild(barra);traco.appendChild(medidor);
+  el.appendChild(traco);}
+function atualizarBotaoBrincar(d){
+  var btn=$("btnBrincar");
+  var amizade=estado.vizinhos.amizades[d.perfil.id];
+  var ultima=amizade?amizade.ultimaBrincadeira:0;
+  var restante=ultima?Math.ceil(COOLDOWN_BRINCADEIRA-(Date.now()/1000-ultima)):0;
+  if(restante>0){
+    btn.disabled=true;
+    var texto="💤 Descansando um pouquinho… ("+restante+"s)";
+    if(btn.textContent!==texto)btn.textContent=texto;
+  }else{
+    btn.disabled=false;
+    if(btn.textContent!=="🎉 BRINCAR JUNTOS")btn.textContent="🎉 BRINCAR JUNTOS";}}
+function abrirPainelComparar(d){
+  var comparacao=compararAprendizes(estado.nome,estado.cerebro,d.perfil.id);
+  if(!comparacao)return;
+  $("tituloComparar").textContent="👋 "+estado.nome+" e "+d.perfil.robo;
+  preencherColuna($("colunaJogador"),comparacao.jogador,"seu aprendiz 💛");
+  preencherColuna($("colunaVizinho"),comparacao.vizinho,
+    "aprendiz "+d.cfg.artigo+" "+d.perfil.vizinho);
+  var amizade=estado.vizinhos.amizades[d.perfil.id];
+  var nivel=amizade?amizade.nivel:0;
+  var caixa=$("amizadeComparar");caixa.innerHTML="";
+  caixa.appendChild(elementoComparar("div",null,nivel>0?
+    "💛 Amizade entre eles: "+Math.round(nivel*100)+"%":
+    "💛 Eles acabaram de se conhecer!"));
+  var medidor=elementoComparar("div","medidor");
+  var barra=document.createElement("i");barra.id="barraAmizade";
+  barra.style.width=Math.round(nivel*100)+"%";
+  medidor.appendChild(barra);caixa.appendChild(medidor);
+  atualizarBotaoBrincar(d);
+  $("fundoComparar").classList.add("mostrar");}
+function brincarJuntos(){
+  var enc=estado.encontro;
+  if(!enc||enc.fase!=="painel")return;
+  var d=duplaPorId(enc.id);if(!d)return;
+  garantirAudio();
+  var resultado=brincarComVizinho(
+    {vinculo:estado.vinculo,tracos:estado.cerebro.tracos,vizinhos:estado.vizinhos},
+    enc.id,Date.now()/1000);
+  if(!resultado.ok){
+    atualizarBotaoBrincar(d);
+    mostrarSelinho("💤 Eles estão descansando um pouquinho");
+    return;}
+  estado.vinculo=resultado.vinculo;
+  estado.cerebro.tracos=resultado.tracos;
+  estado.vizinhos=resultado.vizinhos;
+  estado.brincando=enc.id;
+  $("fundoComparar").classList.remove("mostrar");
+  var pontos=pontosDeEncontro(d);
+  d.modo="brincando";d.alvoEncontro=pontos.vizinho;
+  enc.fase="brincarAproximar";enc.ate=agora()+3;
+  enc.alvoJogador=pontos.jogador;enc.alvoVizinho=pontos.vizinho;
+  falarVizinho(d,"dono","Isso, vão brincar! 🎉",2.6);
+  atualizarHUD();salvar();}
+function finalizarBrincadeira(d){
+  var perfil=d.perfil;
+  estado.girandoAte=0;estado.comemorandoAte=0;
+  d.acaoRobo=null;d.acaoAte=0;
+  falarVizinho(d,"robo",perfil.palavraAssinatura+"!",2.7);
+  bipRobo(true);reagir("feliz",2.2);
+  soltarCoracoes();soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);
+  var ouvido=ouvirPalavraDoVizinho(estado.cerebro,
+    perfil.palavraAssinatura,perfil.lugar);
+  if(ouvido.nova)
+    mostrarSelinho("👂 ele ouviu “"+perfil.palavraAssinatura+"” "+
+      d.cfg.artigo+" "+perfil.robo+" 💛");
+  else mostrarSelinho("💛 Amizade com "+perfil.robo+" cresceu!");
+  if(todosConhecidos())
+    objetivo("Amigos pelo bairro inteiro! 🎉",
+      "continue ensinando e brincando com eles");
+  encerrarEncontro();
+  atualizarHUD();salvar();}
+function atualizarEncontro(dt,t){
+  var enc=estado.encontro;if(!enc)return;
+  var d=duplaPorId(enc.id);if(!d){encerrarEncontro();return;}
+  var ag=agora();
+  if(enc.fase==="aproximar"||enc.fase==="brincarAproximar"){
+    var distJogador=Math.hypot(enc.alvoJogador.x-robo.position.x,
+      enc.alvoJogador.z-robo.position.z);
+    var distVizinho=Math.hypot(enc.alvoVizinho.x-d.robozinho.position.x,
+      enc.alvoVizinho.z-d.robozinho.position.z);
+    if((distJogador<0.55&&distVizinho<0.55)||ag>enc.ate){
+      if(enc.fase==="aproximar"){
+        enc.fase="cumprimentar";enc.ate=ag+1.8;
+        d.acaoRobo="acenar";d.acaoAte=ag+1.7;d.expressaoAte=ag+2.4;
+        estado.comemorandoAte=ag+1.5;reagir("feliz",2);
+        falarVizinho(d,"dono","Que alegria conhecer vocês! 💛",2.7);
+        soltarCoracoes();soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);
+        soltarBrilhos(8);bipRobo(true);somElogio();
+      }else{
+        enc.fase="brincando";enc.inicioBrincadeira=ag;
+        enc.proximoEfeito=0;enc.elogiou1=false;enc.elogiou2=false;
+        reagir("feliz",2);bipRobo(true);}}
+  }else if(enc.fase==="cumprimentar"){
+    if(ag>enc.ate){enc.fase="painel";abrirPainelComparar(d);}
+  }else if(enc.fase==="painel"){
+    atualizarBotaoBrincar(d);
+  }else if(enc.fase==="brincando"){
+    var decorrido=ag-enc.inicioBrincadeira;
+    if(decorrido<1.7){
+      estado.girandoAte=ag+0.25;estado.comemorandoAte=0;
+      d.acaoRobo="girar";d.acaoAte=ag+0.25;
+    }else if(decorrido<3.4){
+      estado.girandoAte=0;estado.comemorandoAte=ag+0.25;
+      d.acaoRobo="comemorar";d.acaoAte=ag+0.25;
+    }else{
+      estado.girandoAte=0;estado.comemorandoAte=ag+0.25;
+      d.acaoRobo="girar";d.acaoAte=ag+0.25;}
+    d.expressaoAte=ag+0.4;
+    if(!enc.elogiou1&&decorrido>0.25){enc.elogiou1=true;
+      falarVizinho(d,"dono",d.perfil.falaElogio,2.4);d.elogioAte=ag+1.7;}
+    if(!enc.elogiou2&&decorrido>2.9){enc.elogiou2=true;
+      falarVizinho(d,"dono","Que fofura os dois! 💛",2.4);d.elogioAte=ag+1.7;}
+    if(ag>=enc.proximoEfeito){enc.proximoEfeito=ag+0.95;
+      soltarCoracoes();soltarBrilhos(7);
+      soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);
+      soltarBrilhos(7,d.robozinho.position.x,d.robozinho.position.z);
+      if(Math.random()<0.6)bipRobo(true);}
+    if(decorrido>=5.2)finalizarBrincadeira(d);}}
+function atualizarBotaoApresentar(){
+  var btn=$("btnApresentar");
+  var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !$("fundoPainel").classList.contains("mostrar")&&
+    !$("fundoComparar").classList.contains("mostrar");
+  var melhor=null,melhorDist=7;
+  if(pode)DUPLAS.forEach(function(d){
+    var dist=Math.min(mestre.position.distanceTo(d.dono.position),
+      mestre.position.distanceTo(d.robozinho.position));
+    if(dist<melhorDist){melhorDist=dist;melhor=d;}});
+  estado.duplaPerto=melhor?melhor.perfil.id:null;
+  if(melhor){
+    var texto="👋 APRESENTAR\n"+melhor.perfil.vizinho+" e "+melhor.perfil.robo;
+    if(btn.textContent!==texto)btn.textContent=texto;
+    btn.classList.add("mostrar");
+  }else btn.classList.remove("mostrar");}
+function atualizarVizinhos(dt,t){
+  DUPLAS.forEach(function(d){atualizarDupla(d,dt,t);});
+  atualizarEncontro(dt,t);
+  atualizarBotaoApresentar();
+  if(estado.jogando&&!estado.objetivoVizinhosMostrado&&!estado.encontro&&
+     agora()>estado.inicioJogo+8&&
+     (agora()>estado.inicioJogo+22||estado.habilidade>=0.3)){
+    estado.objetivoVizinhosMostrado=true;
+    if(!todosConhecidos())
+      objetivo("Conheça os vizinhos! 👋",
+        "praça, mercado e lagoa — chegue perto e aperte APRESENTAR");}}
+$("btnApresentar").addEventListener("click",function(){
+  if(estado.duplaPerto)apresentar(estado.duplaPerto);});
+$("btnBrincar").addEventListener("click",brincarJuntos);
+$("btnFecharComparar").addEventListener("click",encerrarEncontro);
+$("fundoComparar").addEventListener("click",function(e){
+  if(e.target===$("fundoComparar"))encerrarEncontro();});
+var dicaVizinhosTimer=null;
+$("btnDicaVizinhos").addEventListener("click",function(){
+  estado.dicaVizinhosVista=true;
+  $("dicaVizinhos").classList.remove("mostrar");
+  clearTimeout(dicaVizinhosTimer);salvar();});
+function mostrarDicaVizinhosSePreciso(){
+  if(!estado.jogando||estado.dicaVizinhosVista||estado.conversando||
+     estado.encontro)return;
+  $("dicaVizinhos").classList.add("mostrar");
+  clearTimeout(dicaVizinhosTimer);
+  dicaVizinhosTimer=setTimeout(function(){
+    $("dicaVizinhos").classList.remove("mostrar");},16000);}
 
 
 $("btnComecar").addEventListener("click",function(){
@@ -1592,7 +2528,10 @@ $("btnComecar").addEventListener("click",function(){
   if(!nome){nome=["Pipoca","Bolt","Lume","Tico","Nina"][Math.floor(Math.random()*5)];
     $("campoNome").value=nome;}
   estado.nome=nome;estado.jogando=true;
+  estado.inicioJogo=agora();
+  estado.objetivoVizinhosMostrado=todosConhecidos();
   estado.proximaPratica=agora()+16;
+  setTimeout(mostrarDicaVizinhosSePreciso,2800);
   var primeiroToken=tokenizar(nome)[0];
   if(primeiroToken&&!estado.cerebro.palavras[primeiroToken.chave]){
     ouvir(estado.cerebro,nome,{lugar:"oficina",emocao:"feliz"});
@@ -1880,12 +2819,19 @@ function atualizarRobo(dt,t){
   else if(agR<estado.olhandoAte)modo="procurar";
   else if(agR<estado.passosAte&&estado.alvoPasso&&dist<10)modo="passos";
   else if(agR<estado.seguindoAte&&dist>2.3)modo="seguir";
+  if(estado.encontro)modo="encontro";
   estado.modo=modo;
   var caido=agora()<estado.caidoAte;
   var comemorando=agora()<estado.comemorandoAte;
   var alvo=null,velMax=0;
   if(!caido&&!comemorando){
-    if(modo==="passos"){
+    if(modo==="encontro"&&estado.encontro){
+      alvo=new THREE.Vector3(estado.encontro.alvoJogador.x,0,
+        estado.encontro.alvoJogador.z);
+      velMax=2.5;
+      if(Math.hypot(alvo.x-robo.position.x,alvo.z-robo.position.z)<0.35)
+        alvo=null;
+    }else if(modo==="passos"){
       alvo=new THREE.Vector3(estado.alvoPasso.x,0,estado.alvoPasso.z);
       velMax=1.7;
       if(Math.hypot(alvo.x-robo.position.x,alvo.z-robo.position.z)<1.4)
@@ -1907,7 +2853,11 @@ function atualizarRobo(dt,t){
   resolverColisao(robo.position,0.42);
   roboAndando=Math.min(1,roboVel.length()/2.2);
   /* virar suave pro rumo (ou pro mestre quando pertinho) */
+  var duplaEncontro=estado.encontro?duplaPorId(estado.encontro.id):null;
   var rotAlvo=!estado.jogando?0.12:roboAndando>0.12?roboAlvoRot:
+    duplaEncontro?Math.atan2(
+      duplaEncontro.robozinho.position.x-robo.position.x,
+      duplaEncontro.robozinho.position.z-robo.position.z):
     agR<estado.apontandoAte?estado.apontarRot:
     Math.atan2(paraMestre.x,paraMestre.z);
   var diff=((rotAlvo-robo.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
@@ -1961,7 +2911,7 @@ function atualizarRobo(dt,t){
   /* prática sozinho + imitação do mestre (sutil, sem spam) */
   if(estado.jogando){
     var imitou=false;
-    if(estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
+    if(!estado.encontro&&estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
        agR>estado.proximaPratica-6&&!caido&&!comemorando&&
        agR>estado.dormindoAte&&Math.random()<0.3+estado.cerebro.tracos.curiosidade*0.4){
       imitou=true;
@@ -1972,7 +2922,7 @@ function atualizarRobo(dt,t){
     if(!imitou&&agR>estado.proximaPratica){
       var tr=estado.cerebro.tracos;
       estado.proximaPratica=agR+Math.max(9,25-tr.curiosidade*11-tr.alegria*5)+Math.random()*7;
-      var livre=(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
+      var livre=!estado.encontro&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
         !comemorando&&agR>estado.dormindoAte&&agR>estado.esperandoAte&&
         agR>estado.girandoAte&&agR>estado.falandoAte;
       if(livre){
@@ -2034,6 +2984,7 @@ function quadro(){
     mestreAndando=Math.min(1,mestreVel.length()/4);
     animarMestre(dt,t);
     atualizarRobo(dt,t);
+    atualizarVizinhos(dt,t);
     /* câmera suave atrás do mestre; antes de começar, enquadra os dois */
     if(estado.jogando&&mestreAndando>0.25&&!arrastando){
       var atras=mestre.rotation.y+Math.PI;
@@ -2070,6 +3021,7 @@ function quadro(){
       if(c.vida<=0)c.m.visible=false;}});
     if(bolhaAte&&agora()>bolhaAte){$("bolha").classList.remove("mostrar");bolhaAte=0;}
     atualizarBalao();
+    atualizarBaloesVizinhos();
     if(estado.corrigirAte&&agora()>estado.corrigirAte)esconderCorrigir();
     contaQuadros++;if(contaQuadros%2===0)renderer.shadowMap.needsUpdate=true;
     tempoSave+=dt;
