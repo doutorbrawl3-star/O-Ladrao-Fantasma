@@ -10,6 +10,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 - **Cérebro que aprende + conversa digitando**: o vocabulário nasce vazio (o nome dele é a primeira palavra). Ele aprende as suas palavras, associa com lugares e ações, balbucia no começo e depois responde só com palavras que aprendeu.
 - **Obediência aprendida**: nenhum comando vem pronto. Digite uma palavra e mostre a ação (ex.: digite `vem` e aperte **CHAMAR**); repetindo, ele passa a obedecer só pela palavra. **ELOGIAR** reforça, **CORRIGIR** enfraquece sem bronca.
 - Palavras de lugar, imitação, prática sozinho e traços de personalidade (curiosidade, alegria, calma) no painel 🧠.
+- **Vizinhos com os próprios aprendizes**: Dona Lina e Mimo (calma) na praça, Seu Rafa e Pingo (alegria) no mercado, Marina e Bolha (curiosidade) na lagoa. Cada dono treina do seu jeito — chegue perto, aperte **APRESENTAR**, compare os dois aprendizes lado a lado e aperte **BRINCAR JUNTOS** para eles brincarem, virarem amigos e o seu ouvir a palavra-assinatura do amiguinho.
 - Botões **CHAMAR**, **ELOGIAR** e **CONVERSAR**, medidor de vínculo/humor e save persistente no aparelho.
 - Joystick virtual no celular e WASD no teclado.
 
@@ -20,5 +21,6 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 3. Toque em **CONVERSAR** e digite palavras para ele.
 4. Para ensinar um comando: digite a palavra, mostre a ação (CHAMAR/ELOGIAR) e elogie. Repita até ele obedecer só pela palavra.
 5. Explore o bairro juntos e veja ele ficar cada vez mais confiante.
+6. Conheça os vizinhos na praça, no mercado e na lagoa: apresente seu aprendiz e deixe os robozinhos brincarem juntos.
 
-O progresso fica salvo neste aparelho. Fatias futuras trarão vizinhos com os próprios aprendizes e loja de melhorias — uma fatia grande e polida de cada vez.
+O progresso fica salvo neste aparelho. Fatias futuras trarão loja de melhorias e competições entre aprendizes — uma fatia grande e polida de cada vez.
