@@ -11,6 +11,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 - **Obediência aprendida**: nenhum comando vem pronto. Digite uma palavra e mostre a ação (ex.: digite `vem` e aperte **CHAMAR**); repetindo, ele passa a obedecer só pela palavra. **ELOGIAR** reforça, **CORRIGIR** enfraquece sem bronca.
 - Palavras de lugar, imitação, prática sozinho e traços de personalidade (curiosidade, alegria, calma) no painel 🧠.
 - **Vizinhos com os próprios aprendizes**: Dona Lina e Mimo (calma) na praça, Seu Rafa e Pingo (alegria) no mercado, Marina e Bolha (curiosidade) na lagoa. Cada dono treina do seu jeito — chegue perto, aperte **APRESENTAR**, compare os dois aprendizes lado a lado e aperte **BRINCAR JUNTOS** para eles brincarem, virarem amigos e o seu ouvir a palavra-assinatura do amiguinho.
+- **Ajudinhas e lojinha**: os vizinhos pedem ajudinhas pelo bairro (florzinha da praça até a oficina, caixinha do mercado até a praça, conchinhas na lagoa) e pagam **moedinhas**, sempre visíveis no HUD. Na banca do Seu Rafa dá para comprar melhorias de verdade: olhos de outra cor (10), anteninha luminosa que brilha ao aprender palavra nova (12), mochilinha que carrega o item da ajudinha (15), rodinhas que andam mais rápido e tropeçam menos (20) e capinha de herói que balança andando (25). Comprar nunca apaga o que ele aprendeu.
 - Botões **CHAMAR**, **ELOGIAR** e **CONVERSAR**, medidor de vínculo/humor e save persistente no aparelho.
 - Joystick virtual no celular e WASD no teclado.
 
@@ -22,5 +23,6 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 4. Para ensinar um comando: digite a palavra, mostre a ação (CHAMAR/ELOGIAR) e elogie. Repita até ele obedecer só pela palavra.
 5. Explore o bairro juntos e veja ele ficar cada vez mais confiante.
 6. Conheça os vizinhos na praça, no mercado e na lagoa: apresente seu aprendiz e deixe os robozinhos brincarem juntos.
+7. Faça ajudinhas para os vizinhos, junte moedinhas e compre melhorias na banca do Seu Rafa.
 
-O progresso fica salvo neste aparelho. Fatias futuras trarão loja de melhorias e competições entre aprendizes — uma fatia grande e polida de cada vez.
+O progresso fica salvo neste aparelho. Fatias futuras trarão competições entre aprendizes — uma fatia grande e polida de cada vez.
