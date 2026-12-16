@@ -104,7 +104,7 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
@@ -227,6 +227,17 @@ body.conversando #btnChutar,body.conversando #dicaBola{display:none!important}
 #btnDicaBola{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ff8a3d,#e84a6b);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
 #btnDicaBola:active{transform:scale(.95)}
 @media(max-width:560px){.medidor.mini{width:36px}}
+
+/* ===== fatia 8: nadar na lagoa ===== */
+#barraNadarHUD{background:linear-gradient(90deg,#22c3d6,#2e7fd9)}
+#barraNadar{background:linear-gradient(90deg,#22c3d6,#2e7fd9)}
+#dicaNadar{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #22c3d6;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaNadar.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaNadar b{color:#0d6d8a}
+#btnDicaNadar{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#22c3d6,#2e7fd9);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaNadar:active{transform:scale(.95)}
+body.conversando #dicaNadar{display:none!important}
+@media(max-width:560px){.medidor.mini{width:26px}}
 </style>
 </head>
 <body>
@@ -239,7 +250,7 @@ body.conversando #btnChutar,body.conversando #dicaBola{display:none!important}
     <div id="humor">sonolento…</div>
     <div class="linhaMedidor">💛 <div class="medidor"><i id="barraVinculo"></i></div><span id="txtVinculo">0</span></div>
     <div class="linhaMedidor">👣 <div class="medidor"><i id="barraAndar"></i></div><span id="txtAndar">aprendendo</span></div>
-    <div class="linhaMedidor">🏃 <div class="medidor mini"><i id="barraCorrerHUD"></i></div>⬆️ <div class="medidor mini"><i id="barraPularHUD"></i></div>⚽ <div class="medidor mini"><i id="barraBuscarHUD"></i></div></div>
+    <div class="linhaMedidor">🏃 <div class="medidor mini"><i id="barraCorrerHUD"></i></div>⬆️ <div class="medidor mini"><i id="barraPularHUD"></i></div>⚽ <div class="medidor mini"><i id="barraBuscarHUD"></i></div>🌊 <div class="medidor mini"><i id="barraNadarHUD"></i></div></div>
     <button id="btnCerebro" title="Ver o cérebro dele">🧠 0 palavras</button>
     <div><span id="moedas" title="Moedinhas"><span class="moeda">★</span><span id="txtMoedas">0</span></span></div>
   </div>
@@ -272,11 +283,13 @@ body.conversando #btnChutar,body.conversando #dicaBola{display:none!important}
 <button id="btnDicaMovimento">Entendi, bora correr! 🏃</button></div>
 <div id="dicaBola">⚽ <b>Novidade: bola na praça!</b> Chegue pertinho dela e aperte <b>CHUTAR</b> (ou tecla <b>Q</b>) — ele corre, busca e traz de volta. Pra ensinar uma palavra: digite, feche a conversa e chute 💛
 <button id="btnDicaBola">Entendi, bora chutar! ⚽</button></div>
+<div id="dicaNadar">🌊 <b>Novidade: nadar na lagoa!</b> Entre na água com ele, pertinho da <b>Marina e da Bolha</b> — no começo ele usa uma <b>boiazinha</b> e fica na beirinha. Pra ensinar uma palavra: digite, feche a conversa e entre na água com ele 💛
+<button id="btnDicaNadar">Entendi, bora nadar! 🌊</button></div>
 <div id="dicaLoja">🪙 <b>Novidade: ajudinhas!</b> Perto de um vizinho, aperte <b>AJUDAR</b> e leve o item com seu aprendiz. Você ganha <b>moedinhas</b> pra gastar na <b>banca do Seu Rafa</b>, no mercado 🛍️
 <button id="btnDicaLoja">Entendi, vou ajudar! 🤲</button></div>
 
 <div id="conversa">
-  <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → feche e mostre a ação (CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
+  <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → feche e mostre a ação (CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, entrar na lagoa 🌊 ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
   <div id="historico"></div>
   <div id="dicaRapida"></div>
   <form id="formConversa">
@@ -298,6 +311,8 @@ body.conversando #btnChutar,body.conversando #dicaBola{display:none!important}
     <div class="traco"><span>⬆️ Pular</span><div class="medidor"><i id="barraPular"></i></div><b id="painelPular">aprendendo</b></div>
     <div class="traco"><span>⚽ Buscar a bola</span><div class="medidor"><i id="barraBuscar"></i></div><b id="painelBuscar">aprendendo</b></div>
     <div class="linhaPainel"><span>Buscas completas ⚽</span><b id="painelBuscas">0</b></div>
+    <div class="traco"><span>🌊 Nadar na lagoa</span><div class="medidor"><i id="barraNadar"></i></div><b id="painelNadar">aprendendo</b></div>
+    <div class="linhaPainel"><span>Mergulhos 🌊</span><b id="painelMergulhos">0</b></div>
     <h3>Comandos que ele já obedece</h3>
     <div class="pilhas" id="painelComandos"></div>
     <h3>Lugares que ele conhece</h3>
@@ -341,7 +356,7 @@ body.conversando #btnChutar,body.conversando #dicaBola{display:none!important}
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -387,7 +402,7 @@ function vinculoAposElogio(vinculo,intensidade){
    Vocabulário nasce VAZIO. Ele só responde com palavras que ouviu do mestre
    (balbucio "♪ bip" é som, marcado, nunca palavra). Nenhum comando vem pronto:
    a ligação palavra→ação só nasce quando a palavra é dita junto da ação. */
-var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar","correr","pular","buscarBola"];
+var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar","correr","pular","buscarBola","nadar"];
 var LUGARES_APRENDIZ=["oficina","praca","lagoa","mercado","rua"];
 var LIMIAR_COMANDO=0.55,LIMIAR_LUGAR=0.5;
 var MAX_PALAVRAS=220,MAX_VIZINHAS=24,MAX_HISTORICO=16;
@@ -1174,6 +1189,115 @@ function passoFisicaBola(bola,dt,opcoes){
   saida.impacto=Math.round(impacto*10000)/10000;
   return saida;}
 
+/* ============ NADAR NA LAGOA (puro, testavel) ============
+   A lagoa vira area nadavel de verdade: entra e sai andando pela
+   beirinha rasa (sem colisor segurando ninguem), o corpo afunda
+   aos poucos conforme aprofunda e a habilidade de nadar (0 a 1,
+   nasce baixinha) sobe nadando junto do mestre, com retorno
+   decrescente. No comeco ele usa boiazinha e fica perto da borda;
+   com pratica vai mais fundo, mais rapido e um dia larga a boia.
+   A bola continua parando na beira (BOLA_LAGOA, fatia 7). */
+var LAGOA_NADO={x:24,z:20,raio:7.4,raioAreia:8.6};
+var LIMIAR_SEM_BOIA=0.6;
+function criarEstadoNadar(){
+  return {habilidade:0.04,dicaVista:false,mergulhos:0};}
+function validarNadarSave(bruto){
+  var n=criarEstadoNadar();
+  if(typeof bruto==="number"&&isFinite(bruto)){
+    n.habilidade=habilidadeValida(bruto,n.habilidade);return n;}
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return n;
+  n.habilidade=habilidadeValida(
+    bruto.habilidade!==undefined?bruto.habilidade:bruto.habilidadeNadar,
+    n.habilidade);
+  n.dicaVista=!!bruto.dicaVista;
+  var mergulhos=Math.floor(Number(bruto.mergulhos));
+  if(isFinite(mergulhos)&&mergulhos>0)n.mergulhos=Math.min(9999,mergulhos);
+  return n;}
+function habilidadeAposNadar(habilidade,segundosJuntos){
+  var atual=habilidadeValida(habilidade,0.04);
+  var seg=Math.max(0,Number(segundosJuntos)||0);
+  return Math.round(limitar(
+    atual+(1-atual)*(1-Math.exp(-seg*0.035)),0,1)*10000)/10000;}
+function parametrosNado(habilidade){
+  var h=habilidadeValida(habilidade,0.04);
+  /* comeca devagarinho e inseguro; craque nada rapido e confiante */
+  return {
+    velocidade:Math.round((1.15+h*1.55)*10000)/10000,
+    usaBoia:h<LIMIAR_SEM_BOIA,
+    /* o mais perto do centro que ele se anima a ir: comeca colado
+       na beirinha e aprofunda com a pratica */
+    raioMinimoConforto:Math.round(Math.max(0.6,5.6-h*5)*10000)/10000,
+    respingo:Math.round((1.45-h*0.85)*10000)/10000,
+    bracada:Math.round((7.5-h*2.6)*10000)/10000,
+    afundamento:Math.round((0.34+h*0.16)*10000)/10000,
+    confianca:Math.round(h*10000)/10000};}
+function distanciaDoCentroLagoa(x,z){
+  var px=Number(x),pz=Number(z);
+  if(!isFinite(px))px=LAGOA_NADO.x;
+  if(!isFinite(pz))pz=LAGOA_NADO.z;
+  return Math.hypot(px-LAGOA_NADO.x,pz-LAGOA_NADO.z);}
+function estaNaAgua(x,z){
+  return distanciaDoCentroLagoa(x,z)<LAGOA_NADO.raio;}
+/* 0 na areia/beirinha, 1 no meio da lagoa: o corpo afunda suave */
+function profundidadeLagoa(x,z){
+  var d=distanciaDoCentroLagoa(x,z);
+  var raso=LAGOA_NADO.raioAreia-0.2,fundo=LAGOA_NADO.raio-1.1;
+  if(d>=raso)return 0;
+  if(d<=fundo)return 1;
+  var k=(raso-d)/(raso-fundo);
+  return Math.round(k*k*(3-2*k)*10000)/10000;}
+/* segura o alvo dentro do conforto dele sem prender ninguem:
+   alvo fora da agua (sair) passa direto; alvo fundo demais para
+   no anel de conforto, olhando pro mestre */
+function limitarAlvoNado(x,z,habilidade){
+  var px=Number(x),pz=Number(z);
+  if(!isFinite(px)||!isFinite(pz))
+    return {x:LAGOA_NADO.x+LAGOA_NADO.raio+1.2,z:LAGOA_NADO.z};
+  var dx=px-LAGOA_NADO.x,dz=pz-LAGOA_NADO.z;
+  var d=Math.hypot(dx,dz);
+  if(d>=LAGOA_NADO.raio)return {x:px,z:pz}; /* sair e livre */
+  var minimo=parametrosNado(habilidade).raioMinimoConforto;
+  if(d>=minimo)return {x:px,z:pz};
+  if(d<0.001){dx=1;dz=0;d=1;}
+  return {x:Math.round((LAGOA_NADO.x+dx/d*minimo)*10000)/10000,
+          z:Math.round((LAGOA_NADO.z+dz/d*minimo)*10000)/10000};}
+/* ponto da beirinha mais perto, pra sair da agua sem travar */
+function pontoSaidaLagoa(x,z){
+  var px=Number(x),pz=Number(z);
+  if(!isFinite(px)||!isFinite(pz))
+    return {x:LAGOA_NADO.x+LAGOA_NADO.raio+1.4,z:LAGOA_NADO.z};
+  var dx=px-LAGOA_NADO.x,dz=pz-LAGOA_NADO.z;
+  var d=Math.hypot(dx,dz);
+  if(d<0.001){dx=-1;dz=0;d=1;}
+  var r=LAGOA_NADO.raio+1.4;
+  return {x:Math.round((LAGOA_NADO.x+dx/d*r)*10000)/10000,
+          z:Math.round((LAGOA_NADO.z+dz/d*r)*10000)/10000};}
+/* passo de quem nada/anda na beirinha: so os limites do bairro
+   seguram; a lagoa nao tem parede, entra e sai por qualquer lado */
+function passoNaLagoa(posicao,dirX,dirZ,velocidade,dt){
+  var pos=(posicao&&typeof posicao==="object")?posicao:{};
+  var x=numeroSano(pos.x,LAGOA_NADO.x+LAGOA_NADO.raio+1.4,-38,38);
+  var z=numeroSano(pos.z,LAGOA_NADO.z,-30,32);
+  var dx=Number(dirX),dz=Number(dirZ);
+  if(!isFinite(dx))dx=0;
+  if(!isFinite(dz))dz=0;
+  var len=Math.hypot(dx,dz);
+  var vel=numeroSano(velocidade,0,0,8);
+  var passo=numeroSano(dt,0,0,1);
+  if(len>0.001&&vel>0&&passo>0){
+    x+=dx/len*vel*passo;
+    z+=dz/len*vel*passo;}
+  x=Math.max(-38,Math.min(38,x));
+  z=Math.max(-30,Math.min(32,z));
+  return {x:Math.round(x*10000)/10000,z:Math.round(z*10000)/10000,
+    naAgua:estaNaAgua(x,z),
+    profundidade:profundidadeLagoa(x,z)};}
+/* amizade com a Bolha nadando juntos: pouquinho, retorno
+   decrescente (o cooldown mora no jogo, sem grind) */
+function ganhoAmizadeNado(nivel){
+  var n=limitar(nivel,0,1);
+  return Math.round((1-n)*0.09*10000)/10000;}
+
 function serializarSave(s){
   s=s||{};
   var nome=String(s.nome||"").trim().slice(0,16)||"Aprendiz";
@@ -1182,7 +1306,7 @@ function serializarSave(s){
   cerebro.historico=historico;
   var vizinhos=validarVizinhosSave(s.vizinhos);
   if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
-  return JSON.stringify({versao:6,nome:nome,
+  return JSON.stringify({versao:7,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
@@ -1190,7 +1314,8 @@ function serializarSave(s){
     vizinhos:vizinhos,dicaVizinhosVista:vizinhos.dicaVista,
     loja:validarLojaSave(s.loja),
     movimento:validarMovimentoSave(s.movimento),
-    bola:validarBolaSave(s.bola)});
+    bola:validarBolaSave(s.bola),
+    nadar:validarNadarSave(s.nadar)});
 }
 function validarSave(entrada){
   var o=entrada;
@@ -1209,9 +1334,10 @@ function validarSave(entrada){
     vizinhos:vizinhos,dicaVizinhosVista:vizinhos.dicaVista,
     loja:validarLojaSave(o.loja),
     movimento:validarMovimentoSave(o.movimento),
-    bola:validarBolaSave(o.bola)};
+    bola:validarBolaSave(o.bola),
+    nadar:validarNadarSave(o.nadar)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:6,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:7,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -1249,7 +1375,19 @@ window.__MEU_APRENDIZ_TEST__={versao:6,habilidadeAposPratica:habilidadeAposPrati
   habilidadeAposBuscar:habilidadeAposBuscar,
   parametrosBusca:parametrosBusca,
   chuteBola:chuteBola,
-  passoFisicaBola:passoFisicaBola};
+  passoFisicaBola:passoFisicaBola,
+  LAGOA_NADO:LAGOA_NADO,LIMIAR_SEM_BOIA:LIMIAR_SEM_BOIA,
+  criarEstadoNadar:criarEstadoNadar,
+  validarNadarSave:validarNadarSave,
+  habilidadeAposNadar:habilidadeAposNadar,
+  parametrosNado:parametrosNado,
+  distanciaDoCentroLagoa:distanciaDoCentroLagoa,
+  estaNaAgua:estaNaAgua,
+  profundidadeLagoa:profundidadeLagoa,
+  limitarAlvoNado:limitarAlvoNado,
+  pontoSaidaLagoa:pontoSaidaLagoa,
+  passoNaLagoa:passoNaLagoa,
+  ganhoAmizadeNado:ganhoAmizadeNado};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -1293,14 +1431,22 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   proximoUfa:0,
   bola:save?save.bola:validarBolaSave(null),
   buscaBola:null,bolaPendenteAte:0,ultimoChuteBola:-999,
-  chuteMestreAte:0,objetivoBola:0,avisoBolaAjudinhaAte:0};
+  chuteMestreAte:0,objetivoBola:0,avisoBolaAjudinhaAte:0,
+  nadar:save?save.nadar:validarNadarSave(null),
+  nadoComando:null,objetivoNadarMostrado:false,
+  mestreNaAgua:false,roboNaAgua:false,bolhaNaAgua:false,
+  mestreMolhadoAte:0,roboMolhadoAte:0,
+  mestreSacudindoAte:0,roboSacudindoAte:0,
+  marinaReagiuAte:0,marinaElogioNadoAte:0,
+  amizadeNadoCooldownAte:0,tempoNadoBolha:0,
+  avisoNadoAjudinhaAte:0};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
   {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
    cerebro:estado.cerebro,historico:estado.cerebro.historico,
    dicaVista:estado.dicaVista,vizinhos:estado.vizinhos,
    dicaVizinhosVista:estado.dicaVizinhosVista,
    loja:estado.loja,movimento:estado.movimento,
-   bola:estado.bola}));}catch(e){}}
+   bola:estado.bola,nadar:estado.nadar}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -1327,6 +1473,14 @@ function somChute(){tom(190,0.16,"triangle",0.14,0,72);
   tom(540,0.1,"sine",0.05,0.02,760);}
 function somQuiqueBola(forca){var f=Math.min(1,Math.max(0.25,(forca||2)/5));
   tom(240+f*160,0.11,"triangle",0.05+f*0.05,0,130);}
+var ultimoSomAgua=0;
+function somAgua(forca){
+  var ag=performance.now()/1000;
+  if(ag-ultimoSomAgua<0.35)return;
+  ultimoSomAgua=ag;
+  var f=Math.min(1,Math.max(0.3,forca||0.6));
+  tom(620+f*240,0.22,"sine",0.05+f*0.05,0,300);
+  tom(920+f*300,0.16,"triangle",0.03+f*0.03,0.05,520);}
 
 /* ---------- cena ---------- */
 var renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
@@ -1417,16 +1571,36 @@ function colisor(x,z,r){colisores.push({x:x,z:z,r:r});}
   caixa(3,0.05,9,0xe8d3a8,-4,0.03,-2).castShadow=false;
 })();
 
-/* lagoa */
-var agua;
-(function(){var areia=new THREE.Mesh(new THREE.CircleGeometry(8.6,30),mat(0xf0dcb0,1));
+/* lagoa nadavel (fatia 8): areia clara marcando a entrada, agua
+   rasa turquesa na beirinha e mais funda no meio, espuminha na
+   borda. SEM colisor: entra e sai andando por qualquer lado
+   (a bola continua parando na beira pela fisica dela). */
+var agua,aguaRasa,espumaLagoa;
+(function(){var areia=new THREE.Mesh(new THREE.CircleGeometry(8.6,34),mat(0xf0dcb0,1));
   areia.rotation.x=-Math.PI/2;areia.position.set(24,0.025,20);areia.receiveShadow=true;cena.add(areia);
-  agua=new THREE.Mesh(new THREE.CircleGeometry(7.4,30),
-    new THREE.MeshStandardMaterial({color:0x3fa8c9,roughness:0.18,metalness:0.1,transparent:true,opacity:0.92}));
-  agua.rotation.x=-Math.PI/2;agua.position.set(24,0.09,20);cena.add(agua);
-  for(var i=0;i<7;i++){var a=i/7*Math.PI*2;
-    esfera(0.35+Math.random()*0.3,0xb8b0a0,24+Math.cos(a)*8,0.16,20+Math.sin(a)*8).scale.y=0.6;}
-  colisor(24,20,7.6);})();
+  var areiaMolhada=new THREE.Mesh(new THREE.RingGeometry(7.35,8.6,34),mat(0xe2c491,1));
+  areiaMolhada.rotation.x=-Math.PI/2;areiaMolhada.position.set(24,0.04,20);
+  areiaMolhada.receiveShadow=true;cena.add(areiaMolhada);
+  aguaRasa=new THREE.Mesh(new THREE.CircleGeometry(7.9,34),
+    new THREE.MeshStandardMaterial({color:0x7fd8e8,roughness:0.22,metalness:0.05,transparent:true,opacity:0.55}));
+  aguaRasa.rotation.x=-Math.PI/2;aguaRasa.position.set(24,0.06,20);cena.add(aguaRasa);
+  agua=new THREE.Mesh(new THREE.CircleGeometry(7.4,34),
+    new THREE.MeshStandardMaterial({color:0x2e9fc9,roughness:0.16,metalness:0.1,transparent:true,opacity:0.9}));
+  agua.rotation.x=-Math.PI/2;agua.position.set(24,0.1,20);cena.add(agua);
+  var aguaFunda=new THREE.Mesh(new THREE.CircleGeometry(4.9,30),
+    new THREE.MeshStandardMaterial({color:0x1d7fb8,roughness:0.14,metalness:0.1,transparent:true,opacity:0.5}));
+  aguaFunda.rotation.x=-Math.PI/2;aguaFunda.position.set(24,0.115,20);cena.add(aguaFunda);
+  espumaLagoa=new THREE.Mesh(new THREE.RingGeometry(7.18,7.52,40),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.75,depthWrite:false}));
+  espumaLagoa.rotation.x=-Math.PI/2;espumaLagoa.position.set(24,0.13,20);
+  espumaLagoa.renderOrder=2;cena.add(espumaLagoa);
+  /* vitorias-regias pertinho da beira, sem atrapalhar o nado */
+  [[19.6,24.6],[28.9,16.2],[21.2,14.9]].forEach(function(pt){
+    var folha=new THREE.Mesh(new THREE.CircleGeometry(0.52,14),mat(0x3f9e57,1));
+    folha.rotation.x=-Math.PI/2;folha.position.set(pt[0],0.14,pt[1]);cena.add(folha);
+    esfera(0.13,0xff9ec4,pt[0]+0.12,0.22,pt[1]).scale.y=0.7;});
+  for(var i=0;i<7;i++){var a=i/7*Math.PI*2+0.4;
+    esfera(0.32+Math.random()*0.26,0xb8b0a0,24+Math.cos(a)*8.25,0.14,20+Math.sin(a)*8.25).scale.y=0.55;}})();
 
 function arvore(x,z,escala,corCopa){
   var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(escala||1);cena.add(g);
@@ -1525,7 +1699,7 @@ arvore(13,-11,1.35,0xff9ec4); /* cerejeira da praça */
 arvore(-22,-4,1.1);arvore(-10,-20,1.2);arvore(2,-22,1);arvore(32,-12,1.15);
 arvore(-30,4,1.2);arvore(14,22,1);arvore(33,14,1.1);arvore(-18,24,1.05);
 banco(10,-8.5,0.6);banco(16,-8.5,-0.6);banco(10,-13.5,2.6);banco(16,-13.5,-2.6);
-banco(18.5,16.5,2.2);
+banco(17,14.6,2.2);
 poste(-12,2.2);poste(4,2.2);poste(20,2.2);poste(-12,9.8);poste(12,9.8);
 poste(13,-4.5);poste(-14,-2);
 
@@ -1762,6 +1936,24 @@ function criarRobo(opcoes){
   bola(0.055,brilho(0xffc93d,0.8),-0.27,-0.02,0.62,capinha);
   bola(0.055,brilho(0xffc93d,0.8),0.27,-0.02,0.62,capinha);
   capinha.visible=false;
+  /* boiazinha de quem esta aprendendo a nadar (fatia 8): anel
+     laranja com listras brancas e cabecinha de patinho, bem
+     diferente da boia rosa da Bolha. So aparece na agua, e some
+     quando ele ja nada bem. */
+  var boiaNado=new THREE.Group();
+  boiaNado.position.set(0,0.62,0);corpoG.add(boiaNado);
+  var anelBoia=M(new THREE.TorusGeometry(0.48,0.155,14,36),
+    acetinado(0xff8a1f,0.32),0,0,0,boiaNado);
+  anelBoia.rotation.x=Math.PI/2;
+  for(var bbi=0;bbi<8;bbi++){var bba=bbi/8*Math.PI*2+0.39;
+    if(bbi%2===0)
+      bola(0.095,acetinado(0xffffff,0.35),
+        Math.cos(bba)*0.48,0.02,Math.sin(bba)*0.48,boiaNado,1,0.78,1);}
+  var patoCabeca=bola(0.14,acetinado(0xffd93d,0.35),0,0.16,0.5,boiaNado);
+  bola(0.075,acetinado(0xff8a1f,0.35),0,0.12,0.64,boiaNado,1.15,0.55,0.9);
+  bola(0.028,junta,-0.06,0.21,0.61,boiaNado);
+  bola(0.028,junta,0.06,0.21,0.61,boiaNado);
+  boiaNado.visible=false;
 
   /* ----- bracinhos com ombro e cotovelo ----- */
   function braco(lado){
@@ -1894,7 +2086,7 @@ function criarRobo(opcoes){
     coracaoMat:coracaoMat,bochechaMat:bochechaMat,
     mochilaBase:mochilaBase,mochilaNova:mochilaNova,
     rodinhas:pernaE.rodinhas.concat(pernaD.rodinhas),
-    capinha:capinha,capaPivo:capaPivo,anelAntena:anelAntena,
+    capinha:capinha,capaPivo:capaPivo,anelAntena:anelAntena,boiaNado:boiaNado,
     fase:0,olhar:0,antX:0,antZ:0,antVX:0,antVZ:0,giro:0};
   if(o.semSombra)g.traverse(function(m){if(m.isMesh)m.castShadow=false;});
   return g;}
@@ -1988,11 +2180,12 @@ function atualizarParticulas(dt,t){
       q.m.material.opacity=Math.sin(ciclo*Math.PI)*0.95;
       q.m.material.rotation=Math.sin(t*1.6+i)*0.14;}});
   anelBaseMat.emissiveIntensity=1.15+Math.sin(t*2.4)*0.45;
-  var altura=robo.userData.corpo.position.y+robo.position.y;
+  var altura=Math.max(0,robo.userData.corpo.position.y+robo.position.y);
   sombraContato.position.x=robo.position.x;sombraContato.position.z=robo.position.z;
   var escS=1-Math.min(0.35,altura*0.55);
   sombraContato.scale.set(escS,escS,1);
-  sombraContato.material.opacity=0.85-Math.min(0.4,altura*0.7);}
+  sombraContato.material.opacity=0.85-Math.min(0.4,altura*0.7);
+  atualizarAguaParticulas(dt);}
 
 /* coraçõezinhos ao elogiar */
 var coracoes=[];
@@ -2011,6 +2204,75 @@ function soltarCoracoes(px,pz){var n=0;
     c.m.visible=true;c.m.position.set(cx+(Math.random()-0.5)*0.9,
       1.9+Math.random()*0.3,cz+(Math.random()-0.5)*0.9);
     c.m.material.opacity=1;}});}
+
+/* gotinhas e ondinhas da lagoa (fatia 8): pools pequenos e
+   reaproveitados, sem efeito pesado */
+var texGota=texturaSprite(function(x){
+  var gr=x.createRadialGradient(52,46,4,64,64,58);
+  gr.addColorStop(0,"rgba(255,255,255,0.98)");
+  gr.addColorStop(0.45,"rgba(165,232,255,0.92)");
+  gr.addColorStop(1,"rgba(80,180,240,0)");
+  x.fillStyle=gr;x.beginPath();
+  x.moveTo(64,6);x.quadraticCurveTo(104,72,88,102);
+  x.quadraticCurveTo(76,122,64,122);
+  x.quadraticCurveTo(52,122,40,102);
+  x.quadraticCurveTo(24,72,64,6);x.fill();});
+var gotinhas=criarPool(texGota,0xbfeaff,26);
+function soltarGotinhas(x,y,z,n,forca){
+  var soltos=0,f=forca||1;
+  gotinhas.forEach(function(q){
+    if(q.vida<=0&&soltos<n){soltos++;
+      q.vida=q.vidaMax=0.5+Math.random()*0.45;
+      q.tam=0.13+Math.random()*0.13;
+      var a=Math.random()*Math.PI*2,r=(0.35+Math.random()*0.95)*f;
+      q.vx=Math.cos(a)*r;q.vz=Math.sin(a)*r;
+      q.vy=(0.7+Math.random()*1.5)*f;
+      q.m.position.set(x+(Math.random()-0.5)*0.7,y,
+        z+(Math.random()-0.5)*0.7);
+      q.m.visible=true;}});}
+function pingar(x,y,z){
+  var pingou=false;
+  gotinhas.forEach(function(q){
+    if(!pingou&&q.vida<=0){pingou=true;
+      q.vida=q.vidaMax=0.55+Math.random()*0.3;
+      q.tam=0.1+Math.random()*0.09;
+      q.vx=(Math.random()-0.5)*0.25;q.vz=(Math.random()-0.5)*0.25;
+      q.vy=-0.25;
+      q.m.position.set(x+(Math.random()-0.5)*0.65,y,
+        z+(Math.random()-0.5)*0.65);
+      q.m.visible=true;}});}
+var ondinhas=[];
+(function(){
+  for(var i=0;i<14;i++){
+    var m=new THREE.Mesh(new THREE.RingGeometry(0.4,0.5,26),
+      new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,
+        opacity:0,depthWrite:false}));
+    m.rotation.x=-Math.PI/2;m.position.y=0.14;m.renderOrder=3;
+    m.visible=false;cena.add(m);
+    ondinhas.push({m:m,vida:0,vidaMax:1});}})();
+function soltarOndinha(x,z,tamanho){
+  for(var i=0;i<ondinhas.length;i++){
+    var o=ondinhas[i];
+    if(o.vida<=0){
+      o.vida=o.vidaMax=1.05;
+      o.m.position.set(x,0.14,z);
+      o.m.scale.setScalar(tamanho||1);
+      o.m.visible=true;
+      return;}}}
+function atualizarAguaParticulas(dt){
+  gotinhas.forEach(function(q){if(q.vida>0){q.vida-=dt;
+    q.vy-=6.5*dt; /* gravidade da gotinha */
+    q.m.position.x+=q.vx*dt;q.m.position.y+=q.vy*dt;
+    q.m.position.z+=q.vz*dt;
+    q.m.scale.set(q.tam,q.tam*1.35,1);
+    q.m.material.opacity=Math.min(0.95,q.vida*2.6);
+    if(q.vida<=0||q.m.position.y<0.04)q.m.visible=false;}});
+  ondinhas.forEach(function(o){if(o.vida>0){o.vida-=dt;
+    var k=1-o.vida/o.vidaMax;
+    var esc=o.m.scale.x+dt*1.7;
+    o.m.scale.set(esc,esc,1);
+    o.m.material.opacity=0.62*(1-k);
+    if(o.vida<=0)o.m.visible=false;}});}
 
 /* ---------- expressões (olhos LED que mudam de forma) ---------- */
 var EXPRESSOES={
@@ -2132,6 +2394,8 @@ function rotuloPular(h){return h<0.2?"pulinhos baixinhos":h<0.45?"aprendendo":
   h<0.7?"pulando bem":h<0.92?"quase craque":"craque! 🏆";}
 function rotuloBuscar(h){return h<0.2?"primeiras buscas":h<0.45?"aprendendo":
   h<0.7?"buscando bem":h<0.92?"quase craque":"craque! 🏆";}
+function rotuloNadar(h){return h<0.2?"na boiazinha":h<0.45?"aprendendo":
+  h<0.6?"quase sem boia":h<0.92?"nadando bem":"craque! 🏆";}
 function atualizarHUD(){
   $("nomeRobo").textContent=estado.nome||"Meu aprendiz";
   $("humor").textContent=HUMORES[estado.expressao]||"curioso 👀";
@@ -2142,6 +2406,7 @@ function atualizarHUD(){
   $("barraCorrerHUD").style.width=Math.round(estado.movimento.correr*100)+"%";
   $("barraPularHUD").style.width=Math.round(estado.movimento.pular*100)+"%";
   $("barraBuscarHUD").style.width=Math.round(estado.bola.habilidade*100)+"%";
+  $("barraNadarHUD").style.width=Math.round(estado.nadar.habilidade*100)+"%";
   var nPalavras=Object.keys(estado.cerebro.palavras).length;
   $("btnCerebro").textContent="🧠 "+nPalavras+(nPalavras===1?" palavra":" palavras");
   $("txtMoedas").textContent=estado.loja.moedas;
@@ -2156,6 +2421,7 @@ function chamar(){if(!estado.jogando)return;
   if(estado.encontro){dizer("Um instantinho, ele está fazendo um amigo 💛",2.2);return;}
   garantirAudio();assobio();
   if(estado.buscaBola)cancelarBuscaBola("chamado");
+  if(estado.nadoComando)cancelarNadoComando("chamado");
   estado.chamadoAte=agora()+6;estado.esperandoAte=0;estado.dormindoAte=0;
   estado.habilidade=habilidadeAposPratica(estado.habilidade,0,1);
   dizer(estado.nome+"! Vem cá! 🎵",2);
@@ -2164,7 +2430,8 @@ function chamar(){if(!estado.jogando)return;
   atualizarHUD();salvar();}
 function elogiar(){if(!estado.jogando)return;garantirAudio();
   var d=mestre.position.distanceTo(robo.position);
-  if(d>7){dizer("Chegue pertinho pra elogiar 💛",2.2);return;}
+  if(d>(estado.roboNaAgua||estado.mestreNaAgua?9.5:7)){
+    dizer("Chegue pertinho pra elogiar 💛",2.2);return;}
   if(agora()-estado.ultimoElogio<1.2)return;
   estado.ultimoElogio=agora();somElogio();
   estado.vinculo=vinculoAposElogio(estado.vinculo,1);
@@ -2190,9 +2457,15 @@ function podeImitarMovimento(){
 function pularMestre(){
   if(!estado.jogando||estado.conversando||mestrePulo.noAr)return;
   garantirAudio();
-  mestrePulo.noAr=true;mestrePulo.vy=5.3;mestrePulo.y=0.001;
-  somPulo(440);
-  ensinarPalavraRecente("pular");
+  var naAgua=estaNaAgua(mestre.position.x,mestre.position.z);
+  mestrePulo.noAr=true;
+  mestrePulo.vy=naAgua?3.4:5.3; /* na agua vira mergulhinho */
+  mestrePulo.y=0.001;
+  if(naAgua){somAgua(0.9);
+    soltarGotinhas(mestre.position.x,0.35,mestre.position.z,9,1.05);
+    soltarOndinha(mestre.position.x,mestre.position.z,1.15);}
+  else somPulo(440);
+  ensinarPalavraRecente(naAgua?"nadar":"pular");
   /* ele tenta imitar com um atrasinho fofo, se estiver pertinho */
   var dist=mestre.position.distanceTo(robo.position);
   if(podeImitarMovimento()&&dist<9.5&&!roboPulo.noAr){
@@ -2205,7 +2478,11 @@ function iniciarPuloRobo(origem){
   roboPulo.noAr=true;roboPulo.inicio=agora();
   roboPulo.duracao=params.duracao;roboPulo.altura=params.altura;
   roboPulo.origem=origem||"comando";roboPulo.y=0;
-  somPulo(560);
+  if(estaNaAgua(robo.position.x,robo.position.z)){
+    somAgua(0.85);
+    soltarGotinhas(robo.position.x,0.4,robo.position.z,8,1);
+    soltarOndinha(robo.position.x,robo.position.z,1);
+  }else somPulo(560);
   return true;}
 /* botao CORRER de segurar + PULAR de tocar (polegar direito) */
 (function(){
@@ -2216,7 +2493,8 @@ function iniciarPuloRobo(origem){
     btnCorrerSegurando=true;
     btnCorrer.classList.add("apertado");
     try{btnCorrer.setPointerCapture(e.pointerId);}catch(err){}
-    ensinarPalavraRecente("correr");}
+    ensinarPalavraRecente(
+      estaNaAgua(mestre.position.x,mestre.position.z)?"nadar":"correr");}
   function soltarCorrer(){
     btnCorrerSegurando=false;
     btnCorrer.classList.remove("apertado");}
@@ -2279,11 +2557,247 @@ $("btnDicaMovimento").addEventListener("click",function(){
   clearTimeout(dicaMovimentoTimer);salvar();
   atualizarObjetivoMovimento();});
 
+
+/* ---------- nadar na lagoa (fatia 8) ---------- */
+var praticaNadoAcumulada=0,respingoMestreTimer=0,respingoRoboTimer=0,
+  respingoBolhaTimer=0,pingoMestreTimer=0,pingoRoboTimer=0,
+  ultimoAvisoBoia=0;
+function carregandoItemAjudinha(){
+  return !!(estado.loja.ajudinhaAtiva&&estado.ajudinhaFase==="entregar");}
+function podeNadarComando(){
+  return estado.jogando&&!estado.encontro&&!estado.brincando&&
+    !carregandoItemAjudinha();}
+function iniciarNadoComando(origem){
+  if(estado.nadoComando)return true;
+  if(!estado.jogando||estado.encontro||estado.brincando)return false;
+  if(carregandoItemAjudinha()){
+    if(agora()>estado.avisoNadoAjudinhaAte){
+      estado.avisoNadoAjudinhaAte=agora()+6;
+      dizer("Ele está carregando a ajudinha — termina ela primeiro 💛",2.8);}
+    return false;}
+  if(estado.buscaBola)cancelarBuscaBola("nadar");
+  var params=parametrosNado(estado.nadar.habilidade);
+  var dentro=estaNaAgua(robo.position.x,robo.position.z);
+  var angulo=Math.atan2(robo.position.x-LAGOA_NADO.x,
+    robo.position.z-LAGOA_NADO.z);
+  if(Math.hypot(robo.position.x-LAGOA_NADO.x,
+       robo.position.z-LAGOA_NADO.z)<0.5)
+    angulo=Math.atan2(mestre.position.x-LAGOA_NADO.x,
+      mestre.position.z-LAGOA_NADO.z);
+  estado.nadoComando={fase:dentro?"nadar":"ir",origem:origem||"comando",
+    inicio:agora(),ate:agora()+(dentro?5:22),
+    raioAlvo:Math.max(params.raioMinimoConforto,
+      Math.min(6.3,6.3-estado.nadar.habilidade*3.4)),
+    angulo:angulo};
+  estado.esperandoAte=0;estado.dormindoAte=0;estado.girandoAte=0;
+  estado.chamadoAte=0;estado.seguindoAte=0;estado.passosAte=0;
+  estado.corridinhaAte=0;
+  robo.userData.antVZ=5;robo.userData.antVX=-3.5;
+  reagir("determinado",2);
+  if(!estado.conversando)falarRobo("♪ bip bip!",1.8);
+  bipRobo(true);
+  if(!estado.loja.ajudinhaAtiva)
+    objetivo("Ele vai nadar! 🌊","elogie ele quando voltar 💛");
+  return true;}
+function cancelarNadoComando(motivo){
+  estado.nadoComando=null;}
+function comemorarMarcoNadar(antes,depois){
+  var marcos=[0.25,0.5,0.6,0.75,0.95];
+  for(var i=0;i<marcos.length;i++){
+    if(antes<marcos[i]&&depois>=marcos[i]){
+      var semBoia=marcos[i]===0.6;
+      mostrarSelinho(semBoia?
+        "🌊 ele largou a boiazinha! Já sabe nadar!":
+        marcos[i]>=0.95?"🏆 ele nada que nem peixinho!":
+        "🌊 ele está nadando melhor!");
+      soltarCoracoes();soltarBrilhos(14);somElogio();
+      falarRobo("♪ bip bip!",2.2);
+      estado.comemorandoAte=agora()+1.4;
+      var marina=duplaPorId("marina");
+      if(marina&&mestre.position.distanceTo(marina.dono.position)<17){
+        falarVizinho(marina,"dono",semBoia?
+          "Sem boiazinha! Que orgulho! 🌊💛":
+          "Isso! Ele está nadando melhor! 🌊",3.2);
+        marina.elogioAte=agora()+1.8;marina.expressaoAte=agora()+2.6;
+        marina.acaoRobo="comemorar";marina.acaoAte=agora()+1.4;}
+      salvar();
+      return true;}}
+  return false;}
+function atualizarObjetivoNadar(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.lojaAberta||estado.loja.ajudinhaAtiva||
+     estado.buscaBola||estado.nadoComando)return;
+  objetivo("Nadem na lagoa 🌊",
+    "entre na água com ele, pertinho da Marina e da Bolha");}
+var dicaNadarTimer=null;
+function mostrarDicaNadarSePreciso(){
+  if(!estado.jogando||estado.nadar.dicaVista||estado.conversando||
+     estado.encontro||estado.lojaAberta)return;
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaLoja").classList.contains("mostrar")||
+     $("dicaMovimento").classList.contains("mostrar")||
+     $("dicaBola").classList.contains("mostrar")){
+    dicaNadarTimer=setTimeout(mostrarDicaNadarSePreciso,8000);return;}
+  $("dicaNadar").classList.add("mostrar");
+  clearTimeout(dicaNadarTimer);
+  dicaNadarTimer=setTimeout(function(){
+    $("dicaNadar").classList.remove("mostrar");},20000);}
+$("btnDicaNadar").addEventListener("click",function(){
+  estado.nadar.dicaVista=true;
+  $("dicaNadar").classList.remove("mostrar");
+  clearTimeout(dicaNadarTimer);salvar();
+  atualizarObjetivoNadar();});
+function reagirMarinaNado(){
+  var ag=agora();
+  if(ag<estado.marinaReagiuAte)return;
+  estado.marinaReagiuAte=ag+30;
+  var marina=duplaPorId("marina");if(!marina)return;
+  if(mestre.position.distanceTo(marina.dono.position)>18)return;
+  var frases=["Isso! A água está uma delícia! 🌊",
+    "Vai com calma, a Bolha adora companhia! 👀💛",
+    "Que alegria ver vocês nadando! 🌊"];
+  falarVizinho(marina,"dono",
+    frases[Math.floor(Math.random()*frases.length)],3.2);
+  falarVizinho(marina,"robo","olha! 👀",2.2);
+  marina.elogioAte=ag+1.6;marina.expressaoAte=ag+2.6;}
+function subirAmizadeBolhaNado(){
+  var vizinhos=validarVizinhosSave(estado.vizinhos);
+  vizinhos.conhecidos.marina=true;
+  var a=vizinhos.amizades.marina||
+    {nivel:0,brincadeiras:0,ultimaBrincadeira:0};
+  a.nivel=Math.round(Math.min(1,
+    a.nivel+ganhoAmizadeNado(a.nivel))*10000)/10000;
+  vizinhos.amizades.marina=a;
+  estado.vizinhos=vizinhos;
+  mostrarSelinho("💛 Bolha e "+estado.nome+" nadando juntos!");
+  soltarCoracoes();
+  var marina=duplaPorId("marina");
+  if(marina)soltarCoracoes(marina.robozinho.position.x,
+    marina.robozinho.position.z);
+  salvar();}
+function atualizarNadar(dt,t){
+  var ag=agora();
+  var marina=duplaPorId("marina");
+  var mestreDentro=estado.jogando&&
+    estaNaAgua(mestre.position.x,mestre.position.z);
+  var roboDentro=estado.jogando&&
+    estaNaAgua(robo.position.x,robo.position.z);
+  var bolhaDentro=!!(marina&&estado.jogando&&
+    estaNaAgua(marina.robozinho.position.x,
+      marina.robozinho.position.z));
+  if(estado.jogando){
+    if(mestreDentro&&!estado.mestreNaAgua){ /* mestre entrou */
+      somAgua(0.85);
+      soltarGotinhas(mestre.position.x,0.35,mestre.position.z,10,1);
+      soltarOndinha(mestre.position.x,mestre.position.z,1.2);
+      if(roboDentro)ensinarPalavraRecente("nadar");
+      reagirMarinaNado();
+    }else if(!mestreDentro&&estado.mestreNaAgua){ /* saiu pingando */
+      estado.mestreMolhadoAte=ag+4.5;
+      estado.mestreSacudindoAte=ag+0.9;
+      soltarGotinhas(mestre.position.x,1.1,mestre.position.z,7,0.8);
+      somAgua(0.5);}
+    if(roboDentro&&!estado.roboNaAgua){ /* aprendiz entrou */
+      estado.nadar.mergulhos=Math.min(9999,estado.nadar.mergulhos+1);
+      var paramsEntrada=parametrosNado(estado.nadar.habilidade);
+      somAgua(paramsEntrada.respingo);
+      soltarGotinhas(robo.position.x,0.4,robo.position.z,
+        Math.round(7*paramsEntrada.respingo),paramsEntrada.respingo);
+      soltarOndinha(robo.position.x,robo.position.z,1.05);
+      ensinarPalavraRecente("nadar");
+      reagirMarinaNado();
+      if(paramsEntrada.usaBoia&&ag>ultimoAvisoBoia){
+        ultimoAvisoBoia=ag+24;
+        dizer(estado.nome+" entrou de boiazinha, pertinho da beira 🌊",2.8);}
+      salvar();
+    }else if(!roboDentro&&estado.roboNaAgua){ /* saiu molhado e se sacode */
+      estado.roboMolhadoAte=ag+4.5;
+      estado.roboSacudindoAte=ag+1.35;
+      soltarGotinhas(robo.position.x,1.15,robo.position.z,11,1.15);
+      reagir("feliz",2);
+      bipRobo(true);
+      somAgua(0.55);}
+  }
+  estado.mestreNaAgua=mestreDentro;
+  estado.roboNaAgua=roboDentro;
+  estado.bolhaNaAgua=bolhaDentro;
+  /* boiazinha so na agua/beirinha e so enquanto ele esta aprendendo */
+  var boia=robo.userData.boiaNado;
+  if(boia){
+    boia.visible=estado.jogando&&
+      parametrosNado(estado.nadar.habilidade).usaBoia&&
+      distanciaDoCentroLagoa(robo.position.x,robo.position.z)<
+        LAGOA_NADO.raioAreia+0.5;
+    if(boia.visible){
+      boia.rotation.z=Math.sin(t*3.1)*0.07;
+      boia.rotation.x=Math.cos(t*2.6)*0.06;
+      boia.position.y=0.62+Math.sin(t*3.4)*0.025;}}
+  if(!estado.jogando)return;
+  var distMR=mestre.position.distanceTo(robo.position);
+  /* pratica de verdade: nadando junto do mestre */
+  if(mestreDentro&&roboDentro&&distMR<10.5&&!estado.encontro){
+    praticaNadoAcumulada+=dt;
+    if(praticaNadoAcumulada>=0.5){
+      var antesNadar=estado.nadar.habilidade;
+      estado.nadar.habilidade=habilidadeAposNadar(
+        antesNadar,praticaNadoAcumulada);
+      praticaNadoAcumulada=0;
+      comemorarMarcoNadar(antesNadar,estado.nadar.habilidade);
+      atualizarHUD();}
+  }else praticaNadoAcumulada=0;
+  /* amizade com a Bolha nadando juntos, com descanso */
+  if(roboDentro&&bolhaDentro&&marina&&
+     robo.position.distanceTo(marina.robozinho.position)<7.5){
+    estado.tempoNadoBolha+=dt;
+    if(estado.tempoNadoBolha>=10&&
+       ag>=estado.amizadeNadoCooldownAte){
+      estado.tempoNadoBolha=0;
+      estado.amizadeNadoCooldownAte=ag+80;
+      subirAmizadeBolhaNado();}
+  }else estado.tempoNadoBolha=Math.max(0,estado.tempoNadoBolha-dt*0.5);
+  /* ondinhas e respingos de quem esta se mexendo na agua */
+  respingoMestreTimer-=dt;respingoRoboTimer-=dt;
+  respingoBolhaTimer-=dt;
+  if(mestreDentro&&mestreVel.length()>0.6&&respingoMestreTimer<=0){
+    respingoMestreTimer=0.34;
+    soltarOndinha(mestre.position.x,mestre.position.z,1.1);
+    soltarGotinhas(mestre.position.x,0.3,mestre.position.z,3,0.75);}
+  if(roboDentro&&roboVel.length()>0.35&&respingoRoboTimer<=0){
+    var pr=parametrosNado(estado.nadar.habilidade);
+    respingoRoboTimer=0.3;
+    soltarOndinha(robo.position.x,robo.position.z,0.95);
+    soltarGotinhas(robo.position.x,0.35,robo.position.z,
+      Math.max(2,Math.round(4*pr.respingo)),pr.respingo);}
+  if(bolhaDentro&&marina&&respingoBolhaTimer<=0){
+    respingoBolhaTimer=0.42;
+    soltarOndinha(marina.robozinho.position.x,
+      marina.robozinho.position.z,0.85);
+    if(Math.random()<0.6)
+      soltarGotinhas(marina.robozinho.position.x,0.32,
+        marina.robozinho.position.z,3,0.8);}
+  /* sair molhado: pingando por alguns segundos */
+  pingoMestreTimer-=dt;pingoRoboTimer-=dt;
+  if(ag<estado.mestreMolhadoAte&&!mestreDentro&&pingoMestreTimer<=0){
+    pingoMestreTimer=0.16;
+    pingar(mestre.position.x,1.15,mestre.position.z);}
+  if(ag<estado.roboMolhadoAte&&!roboDentro&&pingoRoboTimer<=0){
+    pingoRoboTimer=ag<estado.roboSacudindoAte?0.07:0.15;
+    pingar(robo.position.x,1.2,robo.position.z);
+    if(ag<estado.roboSacudindoAte&&Math.random()<0.55)
+      soltarGotinhas(robo.position.x,1.15,robo.position.z,2,0.95);}
+  /* objetivo gentil ao chegar perto da lagoa */
+  if(!estado.objetivoNadarMostrado&&
+     estado.nadar.habilidade<0.35&&!estado.loja.ajudinhaAtiva&&
+     !estado.encontro&&!estado.conversando&&
+     distanciaDoCentroLagoa(mestre.position.x,mestre.position.z)<14.5){
+    estado.objetivoNadarMostrado=true;
+    atualizarObjetivoNadar();}}
+
 /* ---------- conversa + cérebro no jogo ---------- */
 var ACOES_ROTULO={vir:"vir até você",seguir:"te seguir",esperar:"esperar",
   comemorar:"comemorar",girar:"girar",olhar:"olhar / procurar",
   dormir:"dormir",acordar:"acordar",correr:"correr",pular:"pular",
-  buscarBola:"buscar a bola"};
+  buscarBola:"buscar a bola",nadar:"nadar na lagoa"};
 var LUGARES_ROTULO={oficina:"a oficina",praca:"a praça",lagoa:"a lagoa",
   mercado:"o mercado",rua:"a rua"};
 var LUGARES_COORD={oficina:[-4,-8.5],praca:[13,-11],lagoa:[21.5,16.5],
@@ -2301,6 +2815,8 @@ function acaoAtual(){
   if(estado.buscaBola)return "buscarBola";
   if(ag-estado.ultimoChuteBola<4&&bolaFisica.velocidade>0.4)
     return "buscarBola";
+  if(estado.nadoComando)return "nadar";
+  if(estaNaAgua(robo.position.x,robo.position.z))return "nadar";
   if(roboPulo.noAr)return "pular";
   if(estado.roboCorrendo)return "correr";
   if(ag<estado.dormindoAte)return "dormir";
@@ -2379,9 +2895,10 @@ function executarAcao(acao){
     estado.corridinhaAte=ag+3;estado.esperandoAte=0;estado.dormindoAte=0;}
   else if(acao==="pular"){iniciarPuloRobo("comando");}
   else if(acao==="buscarBola"){iniciarBuscaBola("comando");}
+  else if(acao==="nadar"){iniciarNadoComando("comando");}
   bipRobo(acao!=="dormir");
   reagir(acao==="dormir"?"sonolento":acao==="olhar"||acao==="esperar"?"curioso":
-    acao==="correr"||acao==="buscarBola"?"determinado":"feliz",2);
+    acao==="correr"||acao==="buscarBola"||acao==="nadar"?"determinado":"feliz",2);
   atualizarHUD();}
 function apontarParaLugar(lugar,forca){
   var coord=LUGARES_COORD[lugar];if(!coord)return;
@@ -2433,6 +2950,8 @@ function corrigirEvento(){
   if(!ev)return;
   if(ev.acao==="buscarBola"&&estado.buscaBola)
     cancelarBuscaBola("corrigido");
+  if(ev.acao==="nadar"&&estado.nadoComando)
+    cancelarNadoComando("corrigido");
   corrigir(estado.cerebro,{palavras:ev.palavras,acao:ev.acao});
   estado.ultimoEvento=null;
   reagir("triste",1.8);bipRobo(false);
@@ -2525,11 +3044,12 @@ function enviarConversa(texto){
            lig.acao==="correr"?"segurando CORRER 🏃 e correndo com ele":
            lig.acao==="pular"?"apertando PULAR ⬆️ do ladinho dele":
            lig.acao==="buscarBola"?"chutando a bola ⚽ na praça e vendo ele buscar":
+           lig.acao==="nadar"?"entrando na lagoa 🌊 e nadando com ele":
            "a ação de "+ACOES_ROTULO[lig.acao])+" 💛");
       }else if(r.confuso){
         reagir("confuso",2.2);
         dicaRapida("Palavra nova pra ele! Mostre o que significa: "+
-          "CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, ELOGIAR 💛 ou perto de um lugar.");
+          "CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, entrar na lagoa 🌊, ELOGIAR 💛 ou perto de um lugar.");
       }else if(r.aprendeu.length){
         dicaRapida("Ele ouviu “"+r.aprendeu[0]+"” pela primeira vez 👂 "+
           "Repita e elogie pra ele guardar.");
@@ -2571,6 +3091,9 @@ function renderPainel(){
   $("barraBuscar").style.width=Math.round(estado.bola.habilidade*100)+"%";
   $("painelBuscar").textContent=rotuloBuscar(estado.bola.habilidade);
   $("painelBuscas").textContent=estado.bola.buscas;
+  $("barraNadar").style.width=Math.round(estado.nadar.habilidade*100)+"%";
+  $("painelNadar").textContent=rotuloNadar(estado.nadar.habilidade);
+  $("painelMergulhos").textContent=estado.nadar.mergulhos;
   var cmds=comandosAprendidos(c),caixaC=$("painelComandos");caixaC.innerHTML="";
   if(!cmds.length)caixaC.innerHTML='<span class="semNada">Nenhum ainda. Digite uma palavra e aperte CHAMAR 🎵 — repita pra ele aprender.</span>';
   cmds.forEach(function(cmd){
@@ -2762,7 +3285,28 @@ function animarRobozinhoVizinho(d,dt,t){
   u.fase+=dt*(2.2+andando*7.6);
   var balanco=Math.sin(u.fase),balanco2=Math.cos(u.fase);
   var escX=1,escY=1,escZ=1;
-  if(acao==="esperar"){ /* sentadinha esperando, que nem a Mimo */
+  var nadandoViz=estaNaAgua(d.robozinho.position.x,
+    d.robozinho.position.z);
+  if(nadandoViz&&acao!=="comemorar"){ /* boiando/nadando de boiazinha */
+    var ritmoNado=5.2+andando*2.4;
+    u.corpo.position.y=Math.sin(t*2.9+d.cfg.velRobo*5)*0.045;
+    escY=0.99;escX=escZ=1.01;
+    rumo(u.corpo.rotation,"x",0.14+andando*0.12);
+    u.corpo.rotation.z=Math.sin(t*2.4)*0.06;
+    rumo(u.cabeca.rotation,"x",-0.1);
+    u.cabeca.rotation.z=Math.sin(t*1.9)*0.08;
+    rumo(u.cabeca.rotation,"y",0,fLento);
+    var bracadaViz=Math.sin(t*ritmoNado);
+    u.bracoE.rotation.x=-0.55+bracadaViz*0.85;
+    u.bracoD.rotation.x=-0.55-bracadaViz*0.85;
+    u.bracoE.rotation.z=-0.62;u.bracoD.rotation.z=0.62;
+    u.cotoveloE.rotation.x=-0.35-Math.max(0,bracadaViz)*0.4;
+    u.cotoveloD.rotation.x=-0.35-Math.max(0,-bracadaViz)*0.4;
+    u.pernaE.rotation.x=Math.sin(t*8.4)*0.5;
+    u.pernaD.rotation.x=-Math.sin(t*8.4)*0.5;
+    u.joelhoE.rotation.x=0.45;u.joelhoD.rotation.x=0.45;
+    u.peE.rotation.x=u.peD.rotation.x=0.35;
+  }else if(acao==="esperar"){ /* sentadinha esperando, que nem a Mimo */
     u.corpo.position.y=-0.15+Math.sin(t*2.2)*0.012;
     escY=0.96;escX=escZ=1.03;
     rumo(u.corpo.rotation,"x",0.06);u.corpo.rotation.z=Math.sin(t*1.4)*0.045;
@@ -2896,6 +3440,29 @@ function atualizarDupla(d,dt,t){
     }else{
       d.andandoRobo=0;
       if(ag>=d.acaoAte)virarPara(d.robozinho,robo.position.x,robo.position.z,dt,4.5);}
+  }else if(d.perfil.id==="marina"&&estado.jogando&&
+      !estado.conversando&&(estado.mestreNaAgua||estado.roboNaAgua||
+      estado.nadoComando)){
+    /* Bolha entra com a boiazinha dela e nada pertinho, sem competir;
+       Marina fica na beirinha incentivando */
+    d.andandoDono=0;d.elogioEm=0;
+    virarPara(d.dono,robo.position.x,robo.position.z,dt,3.5);
+    var angBolha=Math.atan2(robo.position.x-LAGOA_NADO.x,
+      robo.position.z-LAGOA_NADO.z);
+    var alvoBolhaX=LAGOA_NADO.x+Math.sin(angBolha)*5.65+
+      Math.cos(angBolha)*1.75;
+    var alvoBolhaZ=LAGOA_NADO.z+Math.cos(angBolha)*5.65-
+      Math.sin(angBolha)*1.75;
+    var distBolhaAlvo=Math.hypot(alvoBolhaX-d.robozinho.position.x,
+      alvoBolhaZ-d.robozinho.position.z);
+    if(distBolhaAlvo>0.42){
+      var movBolha=moverPara(d.robozinho,alvoBolhaX,alvoBolhaZ,
+        estaNaAgua(d.robozinho.position.x,d.robozinho.position.z)?
+          1.55:1.95,dt,0.36);
+      d.andandoRobo=Math.max(0.4,movBolha.andando);
+    }else{
+      d.andandoRobo=0.35; /* boiando pertinho */
+      virarPara(d.robozinho,robo.position.x,robo.position.z,dt,3.5);}
   }else{
     /* dono chama, robozinho obedece, dono elogia: o estilo de cada dupla */
     if(estado.jogando&&ag>=d.proximaChamada&&ag>=d.cumprimentandoAte){
@@ -2956,6 +3523,8 @@ function atualizarDupla(d,dt,t){
   }
   d.acenando=d.modo!=="rotina"&&estado.encontro&&
     estado.encontro.fase==="cumprimentar";
+  d.robozinho.position.y=-0.44*profundidadeLagoa(
+    d.robozinho.position.x,d.robozinho.position.z);
   animarHumanoVizinho(d,dt,t);
   animarRobozinhoVizinho(d,dt,t);
   d.sombraDono.position.x=d.dono.position.x;
@@ -2997,6 +3566,7 @@ function apresentar(id){
   estado.chamadoAte=0;estado.esperandoAte=0;estado.dormindoAte=0;
   estado.passosAte=0;estado.seguindoAte=0;
   if(estado.buscaBola)cancelarBuscaBola("encontro");
+  if(estado.nadoComando)cancelarNadoComando("encontro");
   falarVizinho(d,"dono","Vem cá, "+d.perfil.robo+", faz um amigo! 💛",2.9);
   bipRobo(true);
   if(registro.novo){
@@ -3965,6 +4535,12 @@ $("btnComecar").addEventListener("click",function(){
   setTimeout(mostrarDicaBolaSePreciso,13500);
   if(estado.bola.habilidade<0.35)
     setTimeout(atualizarObjetivoBola,26000);
+  setTimeout(mostrarDicaNadarSePreciso,18500);
+  if(estado.nadar.habilidade<0.35)
+    setTimeout(function(){
+      if(!estado.objetivoNadarMostrado){
+        estado.objetivoNadarMostrado=true;
+        atualizarObjetivoNadar();}},34000);
   var primeiroToken=tokenizar(nome)[0];
   if(primeiroToken&&!estado.cerebro.palavras[primeiroToken.chave]){
     ouvir(estado.cerebro,nome,{lugar:"oficina",emocao:"feliz"});
@@ -4005,7 +4581,8 @@ function animarMestre(dt,t){
     u.cabeca.rotation.z=0.09+Math.sin(t*1.4)*0.04;
     u.cabeca.rotation.y=-0.35+Math.sin(t*0.8)*0.1;
     return;}
-  var correndo=mestreCorrendo&&mestreVel.length()>2.6;
+  var naAguaMestre=estaNaAgua(mestre.position.x,mestre.position.z);
+  var correndo=!naAguaMestre&&mestreCorrendo&&mestreVel.length()>2.6;
   u.fase+=dt*(2+mestreAndando*(correndo?11.5:7));
   var amp=Math.min(1,mestreAndando)*(correndo?1.32:1);
   var s=Math.sin(u.fase)*amp*0.75;
@@ -4018,6 +4595,18 @@ function animarMestre(dt,t){
     u.pernaD.rotation.x+=(0.4-u.pernaD.rotation.x)*Math.min(1,dt*10);
     u.quadril.rotation.x+=(-0.07-u.quadril.rotation.x)*Math.min(1,dt*8);
     u.quadril.position.y=0.98;
+  }else if(naAguaMestre){ /* nadando: bracadas suaves e balanco */
+    var ritmoMestre=2.3+mestreAndando*3.6;
+    var bracadaMestre=Math.sin(t*ritmoMestre);
+    u.bracoE.rotation.x=-0.65+bracadaMestre*0.95;
+    u.bracoD.rotation.x=-0.65-bracadaMestre*0.95;
+    u.bracoE.rotation.z=-0.58;u.bracoD.rotation.z=0.58;
+    u.pernaE.rotation.x=Math.sin(t*7.2)*0.38;
+    u.pernaD.rotation.x=-Math.sin(t*7.2)*0.38;
+    u.quadril.rotation.x+=(0.15+mestreAndando*0.16-
+      u.quadril.rotation.x)*Math.min(1,dt*6);
+    u.quadril.position.y=0.98+Math.sin(t*2.6)*0.05;
+    u.cabeca.rotation.x=-0.08;
   }else{
     u.pernaE.rotation.x=s;u.pernaD.rotation.x=-s;
     u.bracoE.rotation.x=-s*(correndo?1.05:0.85);
@@ -4045,6 +4634,11 @@ function animarMestre(dt,t){
   u.quadril.scale.set(1+squash*0.1,1-squash*0.16,1+squash*0.1);
   u.cabeca.rotation.z+=(0-u.cabeca.rotation.z)*Math.min(1,dt*6);
   u.quadril.rotation.z=Math.sin(u.fase)*(correndo?0.06:0.04)*mestreAndando;
+  if(!naAguaMestre&&agora()<estado.mestreSacudindoAte){
+    u.quadril.rotation.z+=Math.sin(t*27)*0.085;
+    u.cabeca.rotation.z+=Math.sin(t*29)*0.13;
+    u.bracoE.rotation.z+=Math.sin(t*25)*0.3-0.25;
+    u.bracoD.rotation.z+=Math.cos(t*25)*0.3+0.25;}
   u.cabeca.rotation.y=Math.sin(t*0.5)*0.08*(1-mestreAndando);}
 function animarRobo(dt,t){
   var u=robo.userData,ag=agora();
@@ -4152,6 +4746,53 @@ function animarRobo(dt,t){
     rumo(u.joelhoE.rotation,"x",1.25);
     rumo(u.joelhoD.rotation,"x",1.05);
     u.peE.rotation.x=u.peD.rotation.x=0.45;
+  }else if(ag<estado.roboSacudindoAte&&
+      !estaNaAgua(robo.position.x,robo.position.z)){
+    /* saiu molhado: se sacode todinho, gotinhas voando */
+    u.corpo.position.y=Math.abs(Math.sin(t*17))*0.055;
+    escY=1+Math.sin(t*34)*0.025;escX=escZ=1-Math.sin(t*34)*0.018;
+    rumo(u.corpo.rotation,"x",0.05);
+    u.corpo.rotation.z=Math.sin(t*29)*0.13;
+    rumo(u.cabeca.rotation,"x",-0.05);
+    u.cabeca.rotation.z=Math.sin(t*31)*0.2;
+    rumo(u.cabeca.rotation,"y",Math.sin(t*23)*0.24);
+    u.bracoE.rotation.z=-0.95+Math.sin(t*27)*0.42;
+    u.bracoD.rotation.z=0.95-Math.cos(t*27)*0.42;
+    u.bracoE.rotation.x=Math.sin(t*25)*0.4;
+    u.bracoD.rotation.x=-Math.sin(t*25)*0.4;
+    u.cotoveloE.rotation.x=u.cotoveloD.rotation.x=-0.3;
+    rumo(u.pernaE.rotation,"x",0.06);rumo(u.pernaD.rotation,"x",-0.06);
+    rumo(u.joelhoE.rotation,"x",0.16);rumo(u.joelhoD.rotation,"x",0.16);
+    u.peE.rotation.x=u.peD.rotation.x=0.1;
+  }else if(estaNaAgua(robo.position.x,robo.position.z)){
+    /* nadando/boiando: no comeco, de boiazinha, bracinhos
+       batendo desajeitados; com pratica, bracadas suaves */
+    var paramsNadoAnim=parametrosNado(estado.nadar.habilidade);
+    var inseguro=1-estado.nadar.habilidade;
+    if(girando)u.corpo.rotation.y+=dt*6.5;
+    u.corpo.position.y=Math.sin(t*3)*0.05+
+      Math.abs(Math.sin(t*paramsNadoAnim.bracada))*0.035*inseguro;
+    escY=0.99;escX=escZ=1.01;
+    rumo(u.corpo.rotation,"x",0.13+roboAndando*0.14);
+    u.corpo.rotation.z=Math.sin(t*(2.2+inseguro*2.4))*
+      (0.05+inseguro*0.09);
+    rumo(u.cabeca.rotation,"x",-0.12+inseguro*0.1);
+    u.cabeca.rotation.z=Math.sin(t*2.1)*(0.05+inseguro*0.08);
+    rumo(u.cabeca.rotation,"y",
+      Math.max(-0.5,Math.min(0.5,diffOlhar*0.55)),fLento);
+    var bracadaRobo=Math.sin(t*paramsNadoAnim.bracada);
+    var ampBracada=0.72+inseguro*0.5;
+    u.bracoE.rotation.x=-0.6+bracadaRobo*ampBracada;
+    u.bracoD.rotation.x=-0.6-bracadaRobo*ampBracada;
+    u.bracoE.rotation.z=-(0.55+inseguro*0.4);
+    u.bracoD.rotation.z=(0.55+inseguro*0.4);
+    u.cotoveloE.rotation.x=-0.3-Math.max(0,bracadaRobo)*0.5;
+    u.cotoveloD.rotation.x=-0.3-Math.max(0,-bracadaRobo)*0.5;
+    var chuteNado=6.5+inseguro*3.5;
+    u.pernaE.rotation.x=Math.sin(t*chuteNado)*0.52;
+    u.pernaD.rotation.x=-Math.sin(t*chuteNado)*0.52;
+    u.joelhoE.rotation.x=0.5;u.joelhoD.rotation.x=0.5;
+    u.peE.rotation.x=u.peD.rotation.x=0.4;
   }else if(estado.roboCorrendo&&roboAndando>0.12){
     /* correndo atras do mestre: inclinado, bracinhos e perninhas rapidas */
     var passoCorrida=Math.abs(balanco2);
@@ -4350,6 +4991,7 @@ function atualizarRobo(dt,t){
   else if(agR<estado.passosAte&&estado.alvoPasso&&dist<10)modo="passos";
   else if(agR<estado.seguindoAte&&dist>2.3)modo="seguir";
   if(estado.encontro)modo="encontro";
+  else if(estado.nadoComando)modo="nadar";
   estado.modo=modo;
   var caido=agora()<estado.caidoAte;
   var comemorando=agora()<estado.comemorandoAte;
@@ -4359,7 +5001,12 @@ function atualizarRobo(dt,t){
     estado.movimento.correr,estado.loja);
   var distBolaRobo=Math.hypot(bolaFisica.x-robo.position.x,
     bolaFisica.z-robo.position.z);
+  var roboNaAguaAgora=estaNaAgua(robo.position.x,robo.position.z);
+  var mestreNaAguaAgora=estaNaAgua(mestre.position.x,mestre.position.z);
+  var paramsNadoRobo=parametrosNado(estado.nadar.habilidade);
   if(busca&&estado.encontro){cancelarBuscaBola("encontro");busca=null;}
+  if(estado.nadoComando&&estado.encontro)
+    cancelarNadoComando("encontro");
   if(busca){
     if(busca.fase==="perceber"&&agR>=busca.ate)busca.fase="ir";
     if(busca.fase==="ir"){
@@ -4391,6 +5038,47 @@ function atualizarRobo(dt,t){
         alvo=mestre.position.clone();
         velMax=paramsBuscaRobo.velocidade*0.92;
         if(dist<2.3)velMax*=Math.max(0.4,(dist-1.1)/1.2);}
+    }else if(estado.nadoComando){
+      var nadoCmd=estado.nadoComando;
+      if(nadoCmd.fase==="ir"){
+        alvo=new THREE.Vector3(
+          LAGOA_NADO.x+Math.sin(nadoCmd.angulo)*nadoCmd.raioAlvo,0,
+          LAGOA_NADO.z+Math.cos(nadoCmd.angulo)*nadoCmd.raioAlvo);
+        velMax=roboNaAguaAgora?paramsNadoRobo.velocidade:
+          Math.max(2.2,parametrosMovimento(estado.habilidade,
+            estado.loja).velocidade*1.2);
+        if(roboNaAguaAgora&&
+           Math.hypot(alvo.x-robo.position.x,
+             alvo.z-robo.position.z)<1.3){
+          nadoCmd.fase="nadar";nadoCmd.ate=agR+5;}
+        else if(agR>nadoCmd.ate){
+          if(roboNaAguaAgora){nadoCmd.fase="nadar";nadoCmd.ate=agR+5;}
+          else{cancelarNadoComando("timeout");alvo=null;
+            reagir("confuso",2);
+            dizer("Ele se perdeu no caminho da lagoa 🌊 Chame ele e tente de novo",2.8);}}
+      }else if(nadoCmd.fase==="nadar"){
+        nadoCmd.angulo+=dt*(0.3+estado.nadar.habilidade*0.24);
+        alvo=new THREE.Vector3(
+          LAGOA_NADO.x+Math.sin(nadoCmd.angulo)*nadoCmd.raioAlvo,0,
+          LAGOA_NADO.z+Math.cos(nadoCmd.angulo)*nadoCmd.raioAlvo);
+        velMax=paramsNadoRobo.velocidade*0.92;
+        if(agR>=nadoCmd.ate){nadoCmd.fase="voltar";nadoCmd.ate=agR+18;}
+      }else{ /* voltar: sai da agua e vem pra perto do mestre */
+        alvo=mestre.position.clone();
+        velMax=roboNaAguaAgora?paramsNadoRobo.velocidade*1.14:
+          Math.max(2,parametrosMovimento(estado.habilidade,
+            estado.loja).velocidade*1.1);
+        if(dist<2.3)velMax*=Math.max(0.4,(dist-1.1)/1.2);
+        if((!roboNaAguaAgora&&dist<3.4)||dist<1.85||agR>nadoCmd.ate){
+          estado.nadoComando=null;alvo=null;
+          estado.comemorandoAte=agR+1.3;
+          reagir("feliz",2.4);
+          soltarCoracoes();soltarBrilhos(10);bipRobo(true);
+          dizer("Ele nadou e voltou! 🌊💛",2.6);
+          if(!estado.loja.ajudinhaAtiva)
+            objetivo("Ele nadou e voltou! 🌊","elogie ele 💛");
+          if(estado.ultimoEvento&&estado.ultimoEvento.acao==="nadar")
+            estado.ultimoEvento.quando=agR;}}
     }else if(modo==="encontro"&&estado.encontro){
       alvo=new THREE.Vector3(estado.encontro.alvoJogador.x,0,
         estado.encontro.alvoJogador.z);
@@ -4409,6 +5097,34 @@ function atualizarRobo(dt,t){
       if(dist<3.2)velMax*=Math.max(0.25,(dist-1.6)/1.6);
     }
   }
+  /* lagoa: conforto de profundidade, espera na beirinha com item
+     e sai atras do mestre (nunca fica preso nem sozinho boiando) */
+  if(alvo&&!estado.nadoComando&&!busca){
+    if((carregandoItemAjudinha()||carregandoBola())&&
+       estaNaAgua(alvo.x,alvo.z)&&!roboNaAguaAgora){
+      var angBeira=Math.atan2(alvo.x-LAGOA_NADO.x,
+        alvo.z-LAGOA_NADO.z);
+      alvo=new THREE.Vector3(
+        LAGOA_NADO.x+Math.sin(angBeira)*(LAGOA_NADO.raioAreia-0.1),0,
+        LAGOA_NADO.z+Math.cos(angBeira)*(LAGOA_NADO.raioAreia-0.1));
+      if(Math.hypot(alvo.x-robo.position.x,
+           alvo.z-robo.position.z)<0.55)alvo=null;
+      if(carregandoItemAjudinha()&&mestreNaAguaAgora&&
+         agR>estado.avisoNadoAjudinhaAte){
+        estado.avisoNadoAjudinhaAte=agR+14;
+        dizer(estado.nome+" espera na beirinha com o item da ajudinha 💛",2.8);}
+    }else if(estaNaAgua(alvo.x,alvo.z)){
+      var alvoLimitado=limitarAlvoNado(alvo.x,alvo.z,
+        estado.nadar.habilidade);
+      alvo.x=alvoLimitado.x;alvo.z=alvoLimitado.z;}}
+  if(roboNaAguaAgora&&!mestreNaAguaAgora&&!estado.nadoComando&&
+     !busca&&!estado.encontro&&agR>=estado.dormindoAte&&!caido){
+    alvo=mestre.position.clone();
+    velMax=paramsNadoRobo.velocidade*1.18;
+    if(dist<2.3)velMax*=Math.max(0.4,(dist-1.1)/1.2);}
+  if(roboNaAguaAgora&&alvo){
+    velMax=Math.min(velMax,paramsNadoRobo.velocidade*
+      (estaNaAgua(alvo.x,alvo.z)?(dist>7?1.3:1.05):1.2));}
   /* correr: imita o mestre correndo perto, ou corridinha comandada.
      Pausa em encontro/brincadeira; ajudinha carregada nao quebra. */
   var paramsCorrida=parametrosCorrida(estado.movimento.correr,
@@ -4420,6 +5136,7 @@ function atualizarRobo(dt,t){
   var buscaCorrendo=!!(busca&&(busca.fase==="ir"||busca.fase==="voltar")&&
     alvo);
   var querCorrer=podeImitarMovimento()&&!comemorando&&
+    !roboNaAguaAgora&&!estado.nadoComando&&
     agR>=estado.girandoAte&&
     (corridinha||mestreCorrendoPerto||buscaCorrendo)&&
     (!estado.precisaDescansar||corridinha||buscaCorrendo);
@@ -4463,8 +5180,13 @@ function atualizarRobo(dt,t){
       var origemPouso=roboPulo.origem;
       roboPulo.noAr=false;roboPulo.y=0;roboPulo.origem=null;
       roboPulo.pousoSquashAte=agR+0.24;
-      soltarPoeira(robo.position.x,0.12,robo.position.z,5,0.8);
-      somPouso();
+      if(estaNaAgua(robo.position.x,robo.position.z)){
+        soltarGotinhas(robo.position.x,0.4,robo.position.z,9,1.05);
+        soltarOndinha(robo.position.x,robo.position.z,1.05);
+        somAgua(0.9);
+      }else{
+        soltarPoeira(robo.position.x,0.12,robo.position.z,5,0.8);
+        somPouso();}
       var antesPular=estado.movimento.pular;
       estado.movimento.pular=habilidadeAposPular(antesPular,1);
       comemorarMarcoMovimento("pular",antesPular,estado.movimento.pular);
@@ -4478,7 +5200,8 @@ function atualizarRobo(dt,t){
             12000);}}
       /* no comeco pode cair sentado ao pousar; com pratica, nao */
       if(Math.random()<parametrosPulo(antesPular).chanceCair&&
-         !estado.encontro){
+         !estado.encontro&&
+         !estaNaAgua(robo.position.x,robo.position.z)){
         estado.caidoAte=agR+1.4;estado.levantandoAte=agR+1.95;
         estado.expressao="assustado";roboVel.set(0,0,0);
         estado.roboCorrendo=false;bipRobo(false);
@@ -4487,7 +5210,8 @@ function atualizarRobo(dt,t){
           dizer("Levanta, "+estado.nome+"! Você consegue 💪",2);},1500);}
     }else roboPulo.y=4*roboPulo.altura*pPuloFis*(1-pPuloFis);
   }else roboPulo.y=0;
-  robo.position.y=roboPulo.y;
+  robo.position.y=roboPulo.y-paramsNadoRobo.afundamento*
+    profundidadeLagoa(robo.position.x,robo.position.z);
   /* cansaco gentil, pratica de corrida e tropeco correndo */
   if(estado.roboCorrendo){
     estado.cansaco=atualizarCansaco(estado.cansaco,
@@ -4548,7 +5272,7 @@ function atualizarRobo(dt,t){
   robo.rotation.y+=diff*Math.min(1,dt*5);
 
   /* aprender andando acompanhado */
-  if(estado.jogando&&roboAndando>0.25&&dist<7&&!estado.roboCorrendo){
+  if(estado.jogando&&roboAndando>0.25&&dist<7&&!estado.roboCorrendo&&!roboNaAguaAgora){
     praticaAcumulada+=dt;
     if(praticaAcumulada>=1){var antes=estado.habilidade;
       estado.habilidade=habilidadeAposPratica(estado.habilidade,praticaAcumulada,0);
@@ -4563,7 +5287,7 @@ function atualizarRobo(dt,t){
             marco>=0.75?"praça, mercado e lagoa — ele te segue":"elogie ele quando conseguir 💛");
           salvar();}});}}
   /* tropeçar enquanto é desajeitado */
-  if(estado.jogando&&roboAndando>0.4&&!caido&&!estado.roboCorrendo&&!roboPulo.noAr){
+  if(estado.jogando&&roboAndando>0.4&&!caido&&!estado.roboCorrendo&&!roboPulo.noAr&&!roboNaAguaAgora){
     tropecoTimer-=dt*(1.6-estado.habilidade*1.45);
     if(tropecoTimer<=0){tropecoTimer=3.5+Math.random()*5;
       if(estado.habilidade<0.8&&Math.random()<
@@ -4579,6 +5303,10 @@ function atualizarRobo(dt,t){
   else if(agR<estado.reacaoAte)estado.expressao=estado.reacaoExpressao;
   else if(comemorando)estado.expressao="feliz";
   else if(roboPulo.noAr)estado.expressao="feliz";
+  else if(roboNaAguaAgora||estado.nadoComando)
+    estado.expressao=roboNaAguaAgora&&estado.nadar.habilidade<0.3&&
+      dist>3.5?"assustado":
+      roboNaAguaAgora&&estado.nadar.habilidade<0.55?"confuso":"feliz";
   else if(busca)estado.expressao=
     busca.fase==="voltar"?"feliz":"determinado";
   else if(!caido){
@@ -4591,9 +5319,9 @@ function atualizarRobo(dt,t){
   }
   /* falinhas de reação (sem spam) */
   if(estado.jogando&&agora()-ultimaFala>7&&agora()>estado.falandoAte&&!estado.conversando){
-    if(modo==="assustado"){ultimaFala=agora();
+    if(modo==="assustado"&&!roboNaAguaAgora){ultimaFala=agora();
       dizer(estado.nome+" ficou pra trás! 😳 Chame ele 🎵",2.8);}
-    else if(modo==="procurar"){ultimaFala=agora();
+    else if(modo==="procurar"&&!roboNaAguaAgora){ultimaFala=agora();
       dizer(estado.nome+" está te procurando… 👀",2.6);}
     else if(modo==="repouso"&&Math.random()<0.4){ultimaFala=agora();
       dizer(["Olha que bairro bonito! 🌇","O que é aquilo? 👀","Adoro passear com você 💛"]
@@ -4612,7 +5340,7 @@ function atualizarRobo(dt,t){
     if(!imitou&&agR>estado.proximaPratica){
       var tr=estado.cerebro.tracos;
       estado.proximaPratica=agR+Math.max(9,25-tr.curiosidade*11-tr.alegria*5)+Math.random()*7;
-      var livre=!estado.encontro&&!estado.buscaBola&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
+      var livre=!estado.encontro&&!estado.buscaBola&&!estado.nadoComando&&!roboNaAguaAgora&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
         !comemorando&&agR>estado.dormindoAte&&agR>estado.esperandoAte&&
         agR>estado.girandoAte&&agR>estado.falandoAte;
       if(livre){
@@ -4664,12 +5392,21 @@ function quadro(){
     var correndoAntes=mestreCorrendo;
     mestreCorrendo=querendo&&(btnCorrerSegurando||teclas["shift"]||
       Math.hypot(joy.x,joy.y)>0.92);
-    if(mestreCorrendo&&!correndoAntes)ensinarPalavraRecente("correr");
+    var mestreNaAguaQuadro=estaNaAgua(mestre.position.x,
+      mestre.position.z);
+    if(mestreCorrendo&&!correndoAntes)
+      ensinarPalavraRecente(mestreNaAguaQuadro?"nadar":"correr");
     if(querendo){mx/=Math.max(1,len);mz/=Math.max(1,len);
       var vel=mestreCorrendo?6.2:4.1;
+      /* na agua o movimento e mais lento e suave, entrando aos
+         poucos pela beirinha rasa */
+      var profMestre=profundidadeLagoa(mestre.position.x,
+        mestre.position.z);
+      vel*=1-profMestre*0.52;
       var sen=Math.sin(camYaw),cos=Math.cos(camYaw);
       var dx=(mx*cos+mz*sen)*vel,dz=(-mx*sen+mz*cos)*vel;
-      mestreVel.lerp(new THREE.Vector3(dx,0,dz),Math.min(1,dt*8));
+      mestreVel.lerp(new THREE.Vector3(dx,0,dz),
+        Math.min(1,dt*(profMestre>0.05?4.2:8)));
       var rotAlvo=Math.atan2(mestreVel.x,mestreVel.z);
       var diff=((rotAlvo-mestre.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
       mestre.rotation.y+=diff*Math.min(1,dt*10);
@@ -4682,16 +5419,24 @@ function quadro(){
       mestrePulo.vy-=13.5*dt;mestrePulo.y+=mestrePulo.vy*dt;
       if(mestrePulo.y<=0){mestrePulo.y=0;mestrePulo.noAr=false;
         mestrePulo.squashAte=agora()+0.22;
-        soltarPoeira(mestre.position.x,0.12,mestre.position.z,6,0.9);
-        somPouso();}}
-    mestre.position.y=mestrePulo.y;
-    if(mestreCorrendo&&!mestrePulo.noAr){
+        if(estaNaAgua(mestre.position.x,mestre.position.z)){
+          soltarGotinhas(mestre.position.x,0.4,mestre.position.z,11,1.15);
+          soltarOndinha(mestre.position.x,mestre.position.z,1.25);
+          somAgua(1);
+        }else{
+          soltarPoeira(mestre.position.x,0.12,mestre.position.z,6,0.9);
+          somPouso();}}}
+    mestre.position.y=mestrePulo.y-0.52*profundidadeLagoa(
+      mestre.position.x,mestre.position.z);
+    if(mestreCorrendo&&!mestrePulo.noAr&&
+       !estaNaAgua(mestre.position.x,mestre.position.z)){
       poeiraMestreTimer-=dt;
       if(poeiraMestreTimer<=0){poeiraMestreTimer=0.2;
         soltarPoeira(mestre.position.x,0.1,mestre.position.z,2,0.8);}}
     animarMestre(dt,t);
     atualizarRobo(dt,t);
     atualizarVizinhos(dt,t);
+    atualizarNadar(dt,t);
     atualizarLoja(dt,t);
     atualizarBola(dt,t);
     /* câmera suave atrás do mestre; antes de começar, enquadra os dois */
@@ -4717,6 +5462,10 @@ function quadro(){
       if(n.position.x>85)n.position.x=-85;});
     agua.material.opacity=0.88+Math.sin(t*1.6)*0.05;
     agua.scale.setScalar(1+Math.sin(t*0.9)*0.008);
+    aguaRasa.material.opacity=0.48+Math.sin(t*1.3+1)*0.09;
+    espumaLagoa.material.opacity=0.58+Math.sin(t*2.1)*0.2;
+    var pulsoEspuma=1+Math.sin(t*1.7)*0.012;
+    espumaLagoa.scale.set(pulsoEspuma,pulsoEspuma,1);
     borboletas.forEach(function(b){var u=b.userData;
       b.position.set(u.cx+Math.cos(t*0.5+u.fase)*u.raio,
         1.3+Math.sin(t*1.7+u.fase)*0.45,u.cz+Math.sin(t*0.7+u.fase)*u.raio);
