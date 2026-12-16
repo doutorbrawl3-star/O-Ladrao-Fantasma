@@ -2,7 +2,7 @@
 // A versão 104 substitui o cache do jogo anterior neste repositório.
 // Estratégia cache-first para o app shell, com melhor esforço por arquivo.
 // O save do jogador fica em localStorage e nunca é tocado aqui.
-const VERSAO = 111;
+const VERSAO = 112;
 const CACHE = "meu-aprendiz-v" + VERSAO;
 
 const NUCLEO = [
