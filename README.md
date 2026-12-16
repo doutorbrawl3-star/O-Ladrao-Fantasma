@@ -14,6 +14,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 - **Ajudinhas e lojinha**: os vizinhos pedem ajudinhas pelo bairro (florzinha da praça até a oficina, caixinha do mercado até a praça, conchinhas na lagoa) e pagam **moedinhas**, sempre visíveis no HUD. Na banca do Seu Rafa dá para comprar melhorias de verdade: olhos de outra cor (10), anteninha luminosa que brilha ao aprender palavra nova (12), mochilinha que carrega o item da ajudinha (15), rodinhas que andam mais rápido e tropeçam menos (20) e capinha de herói que balança andando (25). Comprar nunca apaga o que ele aprendeu.
 - **Correr e pular**: segure **CORRER** (ou Shift) e toque **PULAR** (ou Espaço) — o aprendiz imita você, tropeça e cai sentado no começo, melhora com a prática, cansa um pouquinho ("ufa…") e comemora cada marco. Dá pra ensinar uma palavra sua pra ele correr/pular, igual aos outros comandos.
 - **Bola na praça**: uma bola colorida mora na praça — chegue perto e aperte **CHUTAR** (ou tecla Q). Ela rola e quica de verdade, o aprendiz corre atrás, busca e traz de volta: no começo erra o caminho e passa do ponto, e vai melhorando a cada busca. Os robozinhos vizinhos devolvem a bola de leve, e dá pra ensinar uma palavra sua pra ele buscar a bola. Sem placar: é brincadeira livre.
+- **Nadar na lagoa**: a lagoa virou área nadável — entre andando por qualquer ponto da beira. O mestre nada com braçadas e respingos (PULAR vira mergulhinho) e sai pingando; o aprendiz começa inseguro de boiazinha de patinho pertinho da beira, pratica junto, vai mais fundo e larga a boia quando aprende. A Bolha entra pra nadar junto e a Marina incentiva da beirinha. Dá pra ensinar uma palavra sua pra ele ir nadar.
 - Botões **CHAMAR**, **ELOGIAR** e **CONVERSAR**, medidor de vínculo/humor e save persistente no aparelho.
 - Joystick virtual no celular e WASD no teclado.
 
@@ -28,5 +29,6 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 7. Faça ajudinhas para os vizinhos, junte moedinhas e compre melhorias na banca do Seu Rafa.
 8. Segure **CORRER** e toque **PULAR** perto dele: ele imita, aprende praticando e cansa um pouquinho — descanse junto e elogie os marcos.
 9. Na praça, chegue perto da bola e aperte **CHUTAR**: ele corre, busca e traz de volta, melhorando a cada vez. Ensine uma palavra pra ele buscar a bola só ouvindo você.
+10. Vá até a lagoa e entre na água: ele entra de boiazinha, aprende nadando junto e um dia larga a boia. Ensine uma palavra pra ele ir nadar só ouvindo você.
 
 O progresso fica salvo neste aparelho. Uma fatia grande e polida de cada vez.
