@@ -104,7 +104,7 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho,body:not(.jogando) #btnMoto,body:not(.jogando) #dicaMoto,body:not(.jogando) #dicaFeira{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho,body:not(.jogando) #btnMoto,body:not(.jogando) #dicaMoto,body:not(.jogando) #dicaFeira,body:not(.jogando) #dicaFesta{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
@@ -358,6 +358,19 @@ body.conversando #btnMoto,body.conversando #dicaMoto{display:none!important}
 #btnDicaFeira{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#e63950,#ff8a1f);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
 #btnDicaFeira:active{transform:scale(.95)}
 body.conversando #dicaFeira{display:none!important}
+
+/* ===== fatia 15: festa do aprendiz na praça ===== */
+#btnFesta{background:linear-gradient(160deg,#ff7d9c,#c95cff)}
+#dicaFesta{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #ff7d9c;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaFesta.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaFesta b{color:#b84a8b}
+#btnDicaFesta{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ff7d9c,#c95cff);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaFesta:active{transform:scale(.95)}
+body.conversando #dicaFesta{display:none!important}
+.fotoFesta{background:#fff;border:1.5px solid #f3c6d3;border-radius:14px;padding:12px 13px 10px;margin:8px 0 4px;box-shadow:0 8px 20px rgba(160,60,120,.18);transform:rotate(-.6deg)}
+.fotoFesta .fotoTitulo{font-size:15px;font-weight:900;color:#b84a8b;text-align:center;margin-bottom:7px}
+.fotoFesta .fotoLinha{font-size:13.5px;line-height:1.5;color:#5a3358;font-weight:700;margin-top:7px}
+.fotoFesta .pilhasDiario{margin-top:5px}
 </style>
 </head>
 <body>
@@ -399,6 +412,8 @@ SUBIR NA MOTO</button>
 <button id="btnCorrigir">↩ CORRIGIR</button>
 <button id="btnApresentar">👋 APRESENTAR</button>
 <div id="contexto">
+  <button class="btnContexto" id="btnFesta">🎉 FESTA
+na praça 🌸</button>
   <button class="btnContexto" id="btnDesafiar">🏁 DESAFIAR</button>
   <button class="btnContexto" id="btnLojinha">🛍️ LOJINHA</button>
   <button class="btnContexto" id="btnTrabalho">🧺 TRABALHO</button>
@@ -426,6 +441,8 @@ SUBIR NA MOTO</button>
 <button id="btnDicaMoto">Entendi, bora passear! 🏍️</button></div>
 <div id="dicaFeira">🎪 <b>Novidade: a feirinha do bairro!</b> Desça a <b>travessa depois do mercado</b>: tem barraca de <b>frutas, flores, brinquedos e pastel</b> 🍎🌸🧸🥟 A <b>Dona Marta</b> às vezes pede uma ajudinha com a cestinha de frutas 🧺 E os vizinhos passeiam por lá com seus aprendizes!
 <button id="btnDicaFeira">Entendi, bora pra feirinha! 🎪</button></div>
+<div id="dicaFesta">🎉 <b>Novidade: festa do aprendiz!</b> Na <b>praça</b> 🌸 aparece o botão <b>🎉 FESTA</b>: tem mesinha com bolo, bandeirinhas, balões e confete — e os <b>vizinhos vêm comemorar</b> com Mimo, Pingo e Bolha. A foto da festa fica guardada no <b>📖 DIÁRIO</b> 💛
+<button id="btnDicaFesta">Entendi, bora comemorar! 🎉</button></div>
 <div id="contagemCompeticao"></div>
 
 <div id="conversa">
@@ -460,6 +477,7 @@ SUBIR NA MOTO</button>
     <div class="linhaPainel"><span>Trabalhos concluídos 🧺</span><b id="painelTrabalhos">0</b></div>
     <div class="linhaPainel"><span>Competições 🏁</span><b id="painelCompeticoes">0 disputadas · 0 vitórias</b></div>
     <div class="linhaPainel"><span>Visitas à feirinha 🎪</span><b id="painelFeira">0</b></div>
+    <div class="linhaPainel"><span>Festas na praça 🎉</span><b id="painelFesta">0</b></div>
     <h3>Comandos que ele já obedece</h3>
     <div class="pilhas" id="painelComandos"></div>
     <h3>Lugares que ele conhece</h3>
@@ -525,7 +543,7 @@ SUBIR NA MOTO</button>
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🏍️ Na rua fica a moto do mestre: suba (T) e ele vai de capacetinho na garupa · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 🎪 Descendo a travessa fica a <b>feirinha do bairro</b> — frutas, flores, brinquedos e pastel · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🏍️ Na rua fica a moto do mestre: suba (T) e ele vai de capacetinho na garupa · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 🎪 Descendo a travessa fica a <b>feirinha do bairro</b> — frutas, flores, brinquedos e pastel · 🎉 Na praça, aperte <b>FESTA</b> pra comemorar com os vizinhos e os aprendizes · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -1988,6 +2006,177 @@ function rotuloAmizadeDiario(nivel,conhecido){
   if(n<0.3)return "amiguinhos";
   if(n<0.6)return "bons amigos";
   return "melhores amigos 💛";}
+/* ============ FESTA DO APRENDIZ (puro, testável) ============
+   Festinha na praça: os três vizinhos vêm comemorar com seus
+   aprendizes, bolo, bandeirinhas, balões e confete. Completar
+   a festa guarda uma foto de lembrança no diário com dados
+   REAIS (amigos presentes, palavras e comandos do cérebro de
+   verdade) e sobe um pouquinho o vínculo e as amizades — com
+   descanso longo pra não virar farm: dentro do cooldown é só
+   comemoração, sem recompensa e sem punição. */
+var FESTA_PRACA={x:13,z:-11};
+var FESTA_CENTRO={x:13,z:-8.7};
+var DURACAO_FESTA_SEGUNDOS=80;
+var MINIMO_FESTA_SEGUNDOS=40;
+var COOLDOWN_FESTA_SEGUNDOS=1800;
+function criarEstadoFesta(){
+  return {dicaVista:false,festas:0,ultimaRecompensa:0,foto:null};}
+/* foto guardada no save: só ids/formas reais, saneados */
+function validarFotoFesta(bruto){
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return null;
+  var festas=Math.floor(Number(bruto.festas));
+  if(!isFinite(festas)||festas<1)return null;
+  var amigos=[];
+  if(Array.isArray(bruto.amigos))bruto.amigos.forEach(function(id){
+    if(perfilVizinho(id)&&amigos.indexOf(id)<0)amigos.push(id);});
+  var palavras=[];
+  if(Array.isArray(bruto.palavras))bruto.palavras.forEach(function(p){
+    if(typeof p==="string"&&p.trim()&&palavras.length<24)
+      palavras.push(p.trim().slice(0,24));});
+  var totalPalavras=Math.floor(Number(bruto.totalPalavras));
+  if(!isFinite(totalPalavras)||totalPalavras<palavras.length)
+    totalPalavras=palavras.length;
+  var comandos=[];
+  if(Array.isArray(bruto.comandos))bruto.comandos.forEach(function(c){
+    if(c&&typeof c==="object"&&typeof c.forma==="string"&&
+       c.forma.trim()&&ACOES_APRENDIZ.indexOf(c.acao)>=0&&
+       comandos.length<24)
+      comandos.push({forma:c.forma.trim().slice(0,24),acao:c.acao});});
+  return {amigos:amigos,palavras:palavras,
+    totalPalavras:Math.min(999,totalPalavras),comandos:comandos,
+    festas:Math.min(9999,festas)};}
+function validarFestaSave(bruto){
+  var f=criarEstadoFesta();
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return f;
+  f.dicaVista=!!bruto.dicaVista;
+  var festas=Math.floor(Number(bruto.festas));
+  if(isFinite(festas)&&festas>0)f.festas=Math.min(9999,festas);
+  var ultima=Number(bruto.ultimaRecompensa);
+  if(isFinite(ultima)&&ultima>0)
+    f.ultimaRecompensa=Math.min(ultima,9999999999);
+  f.foto=validarFotoFesta(bruto.foto);
+  /* foto só existe se a festa aconteceu de verdade */
+  if(f.foto)f.festas=Math.max(f.festas,f.foto.festas);
+  if(f.festas<1)f.foto=null;
+  return f;}
+/* guardas limpas: nunca abandona entrega, veículo, nado ou
+   competição pra começar a festa; feedback gentil por motivo */
+function podeComecarFesta(contexto){
+  var c=(contexto&&typeof contexto==="object")?contexto:{};
+  if(!c.jogando)return {ok:false,motivo:"naoJogando"};
+  if(c.festaAtiva)return {ok:false,motivo:"jaTemFesta"};
+  if(c.conversando)return {ok:false,motivo:"conversando"};
+  if(c.encontro)return {ok:false,motivo:"encontro"};
+  if(c.competicao)return {ok:false,motivo:"competicao"};
+  if(c.tarefaAtiva)return {ok:false,motivo:"tarefa"};
+  if(c.montadoBike)return {ok:false,motivo:"bike"};
+  if(c.montadoMoto)return {ok:false,motivo:"moto"};
+  if(c.nadando)return {ok:false,motivo:"nadando"};
+  if(c.buscaBola)return {ok:false,motivo:"bola"};
+  var distRobo=Number(c.distanciaRobo);
+  if(isFinite(distRobo)&&distRobo>13)
+    return {ok:false,motivo:"roboLonge"};
+  var distPraca=Number(c.distanciaPraca);
+  if(!isFinite(distPraca)||distPraca>9)
+    return {ok:false,motivo:"longe"};
+  return {ok:true,motivo:"ok"};}
+/* festa curtinha encerrada cedo não conta (sem punição);
+   depois do tempo mínimo, encerrar conta como completa */
+function podeConcluirFesta(segundosDecorridos){
+  var s=Number(segundosDecorridos);
+  return isFinite(s)&&s>=MINIMO_FESTA_SEGUNDOS;}
+function restanteCooldownFesta(festa,agoraSeg){
+  var f=validarFestaSave(festa);
+  var agora=Number(agoraSeg);
+  if(!isFinite(agora)||!f.ultimaRecompensa)return 0;
+  return Math.max(0,Math.ceil(
+    f.ultimaRecompensa+COOLDOWN_FESTA_SEGUNDOS-agora));}
+function recompensaFestaDisponivel(festa,agoraSeg){
+  var agora=Number(agoraSeg);
+  if(!isFinite(agora)||agora<0)return false;
+  return restanteCooldownFesta(festa,agora)<=0;}
+/* foto a partir do estado real: amigos presentes (ou, sem lista,
+   os amigos já conhecidos), palavras e comandos do cérebro */
+function montarFotoFesta(estadoPuro,amigosPresentes){
+  var e=(estadoPuro&&typeof estadoPuro==="object"&&
+    !Array.isArray(estadoPuro))?estadoPuro:{};
+  var cerebro=validarCerebro(e.cerebro);
+  var vizinhos=validarVizinhosSave(e.vizinhos);
+  var festa=validarFestaSave(e.festa);
+  var ids=[];
+  if(Array.isArray(amigosPresentes))
+    amigosPresentes.forEach(function(id){
+      if(perfilVizinho(id)&&ids.indexOf(id)<0)ids.push(id);});
+  else VIZINHOS_APRENDIZ.forEach(function(p){
+    if(vizinhos.conhecidos[p.id])ids.push(p.id);});
+  var amigos=ids.map(function(id){
+    var perfil=perfilVizinho(id);
+    var amizade=vizinhos.amizades[id]||{nivel:0,brincadeiras:0};
+    var conhecido=!!vizinhos.conhecidos[id];
+    return {id:id,robo:perfil.robo,vizinho:perfil.vizinho,
+      conhecido:conhecido,
+      nivel:Math.round(limitar(amizade.nivel,0,1)*100),
+      rotulo:rotuloAmizadeDiario(amizade.nivel,conhecido)};});
+  var palavras=Object.keys(cerebro.palavras).map(function(k){
+      var w=cerebro.palavras[k];
+      return {forma:w.forma,vezes:w.vezes,confianca:w.confianca};})
+    .sort(function(a,b){
+      return b.confianca-a.confianca||b.vezes-a.vezes||
+        (a.forma<b.forma?-1:1);});
+  return {amigos:amigos,
+    palavras:palavras.slice(0,24).map(function(p){return p.forma;}),
+    totalPalavras:palavras.length,
+    comandos:comandosAprendidos(cerebro).map(function(cmd){
+      return {forma:cmd.forma,acao:cmd.acao,
+        rotulo:ACOES_ROTULO[cmd.acao]||cmd.acao};}),
+    festas:festa.festas};}
+/* completa a festa uma vez só: conta, guarda a foto real e,
+   fora do cooldown, sobe vínculo e amizades um pouquinho */
+function concluirFesta(estadoPuro,agoraSeg,amigosPresentes){
+  var e=(estadoPuro&&typeof estadoPuro==="object"&&
+    !Array.isArray(estadoPuro))?estadoPuro:{};
+  var festa=validarFestaSave(e.festa);
+  var vizinhos=validarVizinhosSave(e.vizinhos);
+  var vinculo=limitar(e.vinculo,0,1);
+  var bonus=limitar(e.bonusVinculo===undefined?1:e.bonusVinculo,0.5,2);
+  var agora=Number(agoraSeg);
+  if(!isFinite(agora)||agora<0)
+    return {ok:false,festa:festa,vizinhos:vizinhos,vinculo:vinculo,
+      recompensou:false,foto:null,ganhoVinculo:0};
+  var recompensou=recompensaFestaDisponivel(festa,agora);
+  festa.festas=Math.min(9999,festa.festas+1);
+  var foto=montarFotoFesta({cerebro:e.cerebro,vizinhos:vizinhos,
+    festa:festa},amigosPresentes);
+  festa.foto={amigos:foto.amigos.map(function(a){return a.id;}),
+    palavras:foto.palavras,totalPalavras:foto.totalPalavras,
+    comandos:foto.comandos.map(function(c){
+      return {forma:c.forma,acao:c.acao};}),
+    festas:festa.festas};
+  var ganhoVinculo=0;
+  if(recompensou){
+    festa.ultimaRecompensa=agora;
+    var antes=vinculo;
+    vinculo=Math.round(limitar(
+      vinculo+(1-vinculo)*0.06*bonus,0,1)*10000)/10000;
+    ganhoVinculo=Math.round((vinculo-antes)*10000)/10000;
+    foto.amigos.forEach(function(amigo){
+      var a=vizinhos.amizades[amigo.id]||
+        {nivel:0,brincadeiras:0,ultimaBrincadeira:0};
+      a.nivel=Math.round(
+        (a.nivel+(1-a.nivel)*0.08)*10000)/10000;
+      vizinhos.amizades[amigo.id]=a;
+      vizinhos.conhecidos[amigo.id]=true;});
+    /* foto reflete a amizade já crescida */
+    foto=montarFotoFesta({cerebro:e.cerebro,vizinhos:vizinhos,
+      festa:festa},amigosPresentes);
+  }else{
+    foto.amigos.forEach(function(amigo){
+      vizinhos.conhecidos[amigo.id]=true;});
+    foto=montarFotoFesta({cerebro:e.cerebro,vizinhos:vizinhos,
+      festa:festa},amigosPresentes);}
+  return {ok:true,festa:festa,vizinhos:vizinhos,vinculo:vinculo,
+    recompensou:recompensou,foto:foto,ganhoVinculo:ganhoVinculo};}
+
 /* monta o diário a partir do estado salvo (formato do save).
    Tudo saneado pelos validadores das fatias anteriores. */
 function montarDiario(estadoPuro){
@@ -2004,6 +2193,25 @@ function montarDiario(estadoPuro){
   var competicoes=validarCompeticoesSave(e.competicoes);
   var cantinho=validarCantinhoSave(e.cantinho);
   var feira=validarFeiraSave(e.feira);
+  var festa=validarFestaSave(e.festa);
+  /* foto da festa: snapshot real guardado, amigos com a
+     amizade de verdade; sem festa, foto é null (honesto) */
+  var fotoFesta=null;
+  if(festa.foto){
+    fotoFesta={amigos:festa.foto.amigos.map(function(id){
+        var perfil=perfilVizinho(id);
+        var amizade=vizinhos.amizades[id]||{nivel:0,brincadeiras:0};
+        var conhecido=!!vizinhos.conhecidos[id];
+        return {id:id,robo:perfil.robo,vizinho:perfil.vizinho,
+          conhecido:conhecido,
+          nivel:Math.round(limitar(amizade.nivel,0,1)*100),
+          rotulo:rotuloAmizadeDiario(amizade.nivel,conhecido)};}),
+      palavras:festa.foto.palavras,
+      totalPalavras:festa.foto.totalPalavras,
+      comandos:festa.foto.comandos.map(function(c){
+        return {forma:c.forma,acao:c.acao,
+          rotulo:ACOES_ROTULO[c.acao]||c.acao};}),
+      festas:festa.foto.festas};}
   var habilidadeAndar=habilidadeValida(e.habilidadeAndar,0.04);
   var vinculo=limitar(e.vinculo,0,1);
   var palavras=Object.keys(cerebro.palavras).map(function(k){
@@ -2113,7 +2321,12 @@ function montarDiario(estadoPuro){
      feito:(loja.concluidas.feira||0)>0,
      detalhe:(loja.concluidas.feira||0)?
        vezes(loja.concluidas.feira,"cestinha entregue",
-         "cestinhas entregues"):"ainda não"}];
+         "cestinhas entregues"):"ainda não"},
+    {id:"festa",emoji:"🎉",rotulo:"Fazer uma festa na praça",
+     feito:festa.festas>0,
+     detalhe:festa.festas?
+       vezes(festa.festas,"festa na praça","festas na praça")+
+       " com os vizinhos":"ainda não"}];
   var algumaConquista=conquistas.some(function(c){return c.feito;});
   return {
     nome:(typeof e.nome==="string"&&e.nome.trim())?
@@ -2135,6 +2348,7 @@ function montarDiario(estadoPuro){
     competicoes:{disputadas:competicoes.disputadas,
       vitorias:competicoes.vitorias},
     cantinho:cantinho,feira:feira,
+    festa:{dicaVista:festa.dicaVista,festas:festa.festas,foto:fotoFesta},
     ajudinhaFeiraTotal:loja.concluidas.feira||0,
     habilidades:{andar:habilidadeAndar,correr:movimento.correr,
       pular:movimento.pular,buscar:bola.habilidade,
@@ -2151,7 +2365,7 @@ function serializarSave(s){
   cerebro.historico=historico;
   var vizinhos=validarVizinhosSave(s.vizinhos);
   if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
-  return JSON.stringify({versao:13,nome:nome,
+  return JSON.stringify({versao:14,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
@@ -2165,7 +2379,8 @@ function serializarSave(s){
     moto:validarMotoSave(s.moto),
     competicoes:validarCompeticoesSave(s.competicoes),
     cantinho:validarCantinhoSave(s.cantinho),
-    feira:validarFeiraSave(s.feira)});
+    feira:validarFeiraSave(s.feira),
+    festa:validarFestaSave(s.festa)});
 }
 function validarSave(entrada){
   var o=entrada;
@@ -2190,9 +2405,10 @@ function validarSave(entrada){
     moto:validarMotoSave(o.moto),
     competicoes:validarCompeticoesSave(o.competicoes),
     cantinho:validarCantinhoSave(o.cantinho),
-    feira:validarFeiraSave(o.feira)};
+    feira:validarFeiraSave(o.feira),
+    festa:validarFestaSave(o.festa)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:13,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:14,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -2292,7 +2508,20 @@ window.__MEU_APRENDIZ_TEST__={versao:13,habilidadeAposPratica:habilidadeAposPrat
   registrarBarracaFeira:registrarBarracaFeira,
   ajudinhaFeiraDisponivel:ajudinhaFeiraDisponivel,
   aceitarAjudinhaFeira:aceitarAjudinhaFeira,
-  entregarAjudinhaFeira:entregarAjudinhaFeira};
+  entregarAjudinhaFeira:entregarAjudinhaFeira,
+  FESTA_PRACA:FESTA_PRACA,FESTA_CENTRO:FESTA_CENTRO,
+  DURACAO_FESTA_SEGUNDOS:DURACAO_FESTA_SEGUNDOS,
+  MINIMO_FESTA_SEGUNDOS:MINIMO_FESTA_SEGUNDOS,
+  COOLDOWN_FESTA_SEGUNDOS:COOLDOWN_FESTA_SEGUNDOS,
+  criarEstadoFesta:criarEstadoFesta,
+  validarFotoFesta:validarFotoFesta,
+  validarFestaSave:validarFestaSave,
+  podeComecarFesta:podeComecarFesta,
+  podeConcluirFesta:podeConcluirFesta,
+  restanteCooldownFesta:restanteCooldownFesta,
+  recompensaFestaDisponivel:recompensaFestaDisponivel,
+  montarFotoFesta:montarFotoFesta,
+  concluirFesta:concluirFesta};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -2353,7 +2582,8 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   competicoes:save?save.competicoes:criarEstadoCompeticoes(),
   competicao:null,duplaPertoDesafio:null,desafioAberto:null,
   cantinho:save?save.cantinho:criarEstadoCantinho(),
-  feira:save?save.feira:criarEstadoFeira(),pertoFeirante:false};
+  feira:save?save.feira:criarEstadoFeira(),pertoFeirante:false,
+  festa:save?save.festa:criarEstadoFesta(),festaAgora:false};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
   {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
    cerebro:estado.cerebro,historico:estado.cerebro.historico,
@@ -2363,7 +2593,8 @@ function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
    bola:estado.bola,nadar:estado.nadar,
    bicicleta:estado.bicicleta,moto:estado.moto,
    competicoes:estado.competicoes,
-   cantinho:estado.cantinho,feira:estado.feira}));}catch(e){}}
+   cantinho:estado.cantinho,feira:estado.feira,
+   festa:estado.festa}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -2393,6 +2624,8 @@ function somQuiqueBola(forca){var f=Math.min(1,Math.max(0.25,(forca||2)/5));
 var ultimoSomAgua=0;
 function somCampainha(){tom(2093,0.28,"triangle",0.09,0);
   tom(2637,0.34,"triangle",0.07,0.09);}
+function somFesta(){[523,659,784,1047,784,1047,1319].forEach(
+  function(f,i){tom(f,0.26,"triangle",0.1,i*0.13);});}
 function somGrau(){tom(520,0.42,"sine",0.09,0,1180);
   tom(1040,0.3,"triangle",0.06,0.14,1560);}
 function somAgua(forca){
@@ -3334,7 +3567,8 @@ addEventListener("keydown",function(e){
     chutarBola("tecla");
   if(e.key.toLowerCase()==="r"&&!e.repeat)alternarBike("tecla");
   if(e.key.toLowerCase()==="t"&&!e.repeat)alternarMoto("tecla");
-  if(e.key.toLowerCase()==="g"&&!e.repeat)apertarGrau();});
+  if(e.key.toLowerCase()==="g"&&!e.repeat)apertarGrau();
+  if(e.key.toLowerCase()==="p"&&!e.repeat)iniciarFesta();});
 addEventListener("keyup",function(e){teclas[e.key.toLowerCase()]=false;
   if(e.key.toLowerCase()==="g")soltarGrau();});
 var camYaw=0,camAlvoYaw=0,arrastando=null;
@@ -3394,6 +3628,13 @@ function objetivo(titulo,sub){var o=$("objetivo");o.textContent=titulo;
 /* ---------- interações ---------- */
 function agora(){return performance.now()/1000;}
 function chamar(){if(!estado.jogando)return;
+  if(typeof festaRT!=="undefined"&&festaRT.ativa){
+    garantirAudio();assobio();
+    encerrarFesta("chamado");
+    estado.chamadoAte=agora()+6;estado.esperandoAte=0;
+    estado.dormindoAte=0;
+    ensinarPalavraRecente("vir");
+    atualizarHUD();salvar();return;}
   if(typeof cancelarCantinho==="function")cancelarCantinho("chamado");
   if(estado.encontro){dizer("Um instantinho, ele está fazendo um amigo 💛",2.2);return;}
   if(estado.competicao)cancelarCompeticao("chamado");
@@ -3441,6 +3682,7 @@ var roboPulo={y:0,noAr:false,inicio:0,duracao:0.5,altura:0.3,
   origem:null,pousoSquashAte:0};
 function podeImitarMovimento(){
   return estado.jogando&&!estado.encontro&&!estado.brincando&&
+    !estado.festaAgora&&
     agora()>=estado.dormindoAte&&agora()>=estado.esperandoAte&&
     agora()>=estado.caidoAte;}
 function pularMestre(){
@@ -4125,6 +4367,8 @@ function renderPainel(){
     (estado.competicoes.disputadas===1?" disputada":" disputadas")+
     " · "+estado.competicoes.vitorias+
     (estado.competicoes.vitorias===1?" vitória":" vitórias");
+  $("painelFesta").textContent=estado.festa.festas+
+    (estado.festa.festas===1?" festa":" festas");
   $("painelFeira").textContent=estado.feira.visitas+
     ((estado.loja.concluidas.feira||0)?
       " · "+estado.loja.concluidas.feira+
@@ -4469,6 +4713,29 @@ function atualizarDupla(d,dt,t){
     d.andandoDono=0;
     virarPara(d.dono,d.robozinho.position.x,d.robozinho.position.z,dt,3.5);
     /* robozinho controlado por atualizarCompeticao */
+  }else if(d.modo==="festa"&&d.festaSpotDono&&d.festaSpotRobo){
+    /* festa na praça: dono e robozinho vêm andando até os
+       lugares deles; chegando, dono acena/palma e o robozinho
+       dança no rodízio que atualizarFesta comanda */
+    var movDonoFesta=moverPara(d.dono,d.festaSpotDono.x,
+      d.festaSpotDono.z,2.3,dt,0.42);
+    d.andandoDono=movDonoFesta.dist<0.5?0:movDonoFesta.andando;
+    d.festaChegouDono=movDonoFesta.dist<0.85;
+    if(d.festaChegouDono){
+      d.andandoDono=0;
+      virarPara(d.dono,FESTA_CENTRO.x,FESTA_CENTRO.z,dt,3.5);}
+    if(ag<d.acaoAte){
+      d.andandoRobo=0;d.festaChegouRobo=true;
+      if(d.acaoRobo!=="girar"&&d.acaoRobo!=="comemorar")
+        virarPara(d.robozinho,FESTA_CENTRO.x,FESTA_CENTRO.z,dt,4.5);
+    }else{
+      var movRoboFesta=moverPara(d.robozinho,d.festaSpotRobo.x,
+        d.festaSpotRobo.z,d.cfg.velRobo*1.55,dt,0.36);
+      d.andandoRobo=movRoboFesta.dist<0.45?0:movRoboFesta.andando;
+      d.festaChegouRobo=movRoboFesta.dist<0.7;
+      if(d.festaChegouRobo){
+        d.andandoRobo=0;
+        virarPara(d.robozinho,FESTA_CENTRO.x,FESTA_CENTRO.z,dt,4.5);}}
   }else if(d.modo!=="rotina"){
     d.andandoDono=0;
     virarPara(d.dono,robo.position.x,robo.position.z,dt,3.5);
@@ -4580,8 +4847,9 @@ function atualizarDupla(d,dt,t){
         d.andandoRobo=0;
         virarPara(d.robozinho,d.dono.position.x,d.dono.position.z,dt,3.2);}}
   }
-  d.acenando=d.modo!=="rotina"&&estado.encontro&&
-    estado.encontro.fase==="cumprimentar";
+  d.acenando=(d.modo!=="rotina"&&estado.encontro&&
+    estado.encontro.fase==="cumprimentar")||
+    (d.modo==="festa"&&d.festaChegouDono&&ag>=d.elogioAte);
   d.robozinho.position.y=-0.44*profundidadeLagoa(
     d.robozinho.position.x,d.robozinho.position.z);
   animarHumanoVizinho(d,dt,t);
@@ -4610,7 +4878,7 @@ function todosConhecidos(){
 function apresentar(id){
   var d=duplaPorId(id);
   if(!d||!estado.jogando||estado.encontro||estado.conversando||
-     estado.competicao)return;
+     estado.competicao||estado.festaAgora)return;
   garantirAudio();
   var registro=registrarEncontro(estado.vizinhos,id);
   estado.vizinhos=registro.vizinhos;
@@ -4808,6 +5076,7 @@ function atualizarEncontro(dt,t){
 function atualizarBotaoApresentar(){
   var btn=$("btnApresentar");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&
     !bikeRuntime.montado&&!motoRuntime.montado&&
     !estado.competicao&&!estado.desafioAberto&&
     !$("fundoPainel").classList.contains("mostrar")&&
@@ -5403,6 +5672,7 @@ function atualizarBotoesLoja(){
   var btnAjudar=$("btnAjudar"),btnLojinha=$("btnLojinha"),
     btnTrabalho=$("btnTrabalho");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&
     !estado.lojaAberta&&!estado.competicao&&!estado.desafioAberto&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar");
@@ -5553,7 +5823,7 @@ function atualizarLoja(dt,t){
     else if(estado.ajudinhaFase==="entregar")
       posicionarItemCarregado(itensCarregados[ativa],t,false);}
   if(!estado.jogando||estado.conversando||estado.encontro||
-     estado.lojaAberta)return;
+     estado.festaAgora||estado.lojaAberta)return;
   DUPLAS.forEach(function(d){
     var dist=mestre.position.distanceTo(d.dono.position);
     if(dist>7)return;
@@ -6062,6 +6332,400 @@ function atualizarFeira(dt,t){
         " se encontraram na feirinha! 🎪💛",2.8);
       salvar();}});}
 
+/* ---------- FESTA DO APRENDIZ NA PRAÇA (fatia 15) ----------
+   Botão 🎉 FESTA pertinho da praça: mesinha com bolo,
+   bandeirinhas, balões e confete low-poly (sem sombra dinâmica
+   nova), os três vizinhos vêm andando comemorar com Mimo,
+   Pingo e Bolha, e o aprendiz dança no centro recebendo
+   carinho. Dura um tempinho gentil; CHAMAR ou se afastar
+   encerra limpo e o bairro volta ao normal. Completar guarda
+   a foto real no diário e sobe vínculo/amizades com cooldown
+   longo (concluirFesta, na lógica pura). */
+var festaGrupo=new THREE.Group();cena.add(festaGrupo);
+festaGrupo.visible=false;
+var festaBaloes=[];
+var festaConfete=null,festaConfeteParticulas=[];
+var festaDummy=new THREE.Object3D();
+var festaColisorMesinha={x:15.1,z:-6.5,r:0.95};
+(function(){
+  /* mesinha com toalha, bolo de camadas, cerejinhas e copinhos */
+  var mesa=new THREE.Group();
+  mesa.position.set(15.1,0,-6.5);mesa.rotation.y=-0.5;
+  festaGrupo.add(mesa);
+  caixa(1.9,0.1,1.1,0x9a6a42,0,0.78,0,mesa);
+  caixa(2.02,0.07,1.22,0xffd9ec,0,0.86,0,mesa);
+  [[-0.82,-0.44],[0.82,-0.44],[-0.82,0.44],[0.82,0.44]].forEach(
+    function(p){cilindro(0.05,0.06,0.78,0x7a5230,p[0],0.39,p[1],mesa);});
+  cilindro(0.56,0.6,0.06,0xffffff,0,0.93,0,mesa,22);
+  cilindro(0.46,0.48,0.3,0xff9ec4,0,1.11,0,mesa,22);
+  cilindro(0.48,0.46,0.09,0xfff6e8,0,1.3,0,mesa,22);
+  cilindro(0.31,0.33,0.24,0xff7d9c,0,1.46,0,mesa,22);
+  cilindro(0.33,0.31,0.08,0xfff6e8,0,1.62,0,mesa,22);
+  for(var i=0;i<7;i++){var angC=i/7*Math.PI*2;
+    esfera(0.075,0xe63950,Math.cos(angC)*0.24,1.7,
+      Math.sin(angC)*0.24,mesa);}
+  cilindro(0.035,0.035,0.3,0x2ec4a6,0,1.82,0,mesa,10);
+  var chama=esfera(0.075,0xffd93d,0,2.04,0,mesa);
+  chama.material=new THREE.MeshStandardMaterial({color:0xffd93d,
+    emissive:0xffb84d,emissiveIntensity:1.8});
+  chama.scale.y=1.45;
+  [[-0.72,0.32,0x2ec4a6],[0.72,0.3,0xff8a1f],
+   [-0.7,-0.34,0xc95cff],[0.74,-0.32,0x2e7fd9]].forEach(function(p){
+    cilindro(0.09,0.07,0.18,p[2],p[0],0.99,p[1],mesa,12);
+    cilindro(0.16,0.16,0.035,0xffffff,p[0],0.91,p[1],mesa,14);});
+  /* bandeirinhas em X sobre o centro da festa */
+  var cantos=[[9.3,-12.3],[16.7,-12.3],[9.3,-5.3],[16.7,-5.3]];
+  cantos.forEach(function(p){
+    cilindro(0.045,0.06,3.0,0x7a5230,p[0],1.5,p[1],festaGrupo);
+    esfera(0.11,0xffd93d,p[0],3.08,p[1],festaGrupo);});
+  var coresFesta=[0xe63950,0xffd93d,0x2ec4a6,0xff7d9c,0x2e7fd9,
+    0xff8a1f,0xc95cff];
+  var formaFlag=new THREE.Shape();
+  formaFlag.moveTo(-0.27,0);formaFlag.lineTo(0.27,0);
+  formaFlag.lineTo(0,-0.64);formaFlag.closePath();
+  var porCorda=11;
+  var instFlags=new THREE.InstancedMesh(
+    new THREE.ShapeGeometry(formaFlag),
+    new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),
+    porCorda*2);
+  var corFlag=new THREE.Color(),idxFlag=0;
+  [[cantos[0],cantos[3]],[cantos[1],cantos[2]]].forEach(
+    function(corda,ci){
+      var a=corda[0],b=corda[1],pontos=[];
+      for(var j=0;j<=20;j++){var f=j/20;
+        pontos.push(new THREE.Vector3(
+          a[0]+(b[0]-a[0])*f,
+          2.98-0.38*(1-Math.pow(2*f-1,2)),
+          a[1]+(b[1]-a[1])*f));}
+      festaGrupo.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(pontos),
+        new THREE.LineBasicMaterial({color:0xfff3d6})));
+      var rotFlag=Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI/2;
+      for(var k=0;k<porCorda;k++){
+        var ff=0.07+0.86*k/(porCorda-1);
+        festaDummy.position.set(
+          a[0]+(b[0]-a[0])*ff,
+          2.96-0.38*(1-Math.pow(2*ff-1,2)),
+          a[1]+(b[1]-a[1])*ff);
+        festaDummy.rotation.set(0,rotFlag,0);
+        festaDummy.scale.setScalar(1);
+        festaDummy.updateMatrix();
+        instFlags.setMatrixAt(idxFlag,festaDummy.matrix);
+        instFlags.setColorAt(idxFlag,
+          corFlag.setHex(coresFesta[(k+ci*3)%coresFesta.length]));
+        idxFlag++;}});
+  festaGrupo.add(instFlags);
+  /* balões coloridos balançando pertinho da mesinha e do centro */
+  [[14.2,-5.8,0xff7d9c,2.15],[16,-5.9,0x2ec4a6,2.45],
+   [15.9,-6.4,0xffd93d,2.3],[9.9,-10.9,0xc95cff,2.4],
+   [16.1,-11,0xff8a1f,2.15],[13,-12.6,0x2e7fd9,2.55]].forEach(
+    function(p,i){
+      var g=new THREE.Group();g.position.set(p[0],0,p[1]);
+      festaGrupo.add(g);
+      var balao=esfera(0.34,p[2],0,p[3],0,g);
+      balao.scale.y=1.18;
+      esfera(0.1,0xffffff,-0.12,p[3]+0.16,0.26,g).scale.set(0.7,1,0.4);
+      cilindro(0.012,0.012,p[3]-0.42,0xfff3d6,0,(p[3]-0.42)/2+0.1,0,g,6);
+      festaBaloes.push({grupo:g,fase:i*1.37,baseY:p[3]});});
+  /* confete: uma InstancedMesh só, poucas pecinhas leves */
+  var totalConfete=70;
+  festaConfete=new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(0.15,0.1),
+    new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),
+    totalConfete);
+  var corConfete=new THREE.Color();
+  for(var c=0;c<totalConfete;c++){
+    festaConfete.setColorAt(c,
+      corConfete.setHex(coresFesta[c%coresFesta.length]));
+    festaConfeteParticulas.push({x:0,y:-5,z:0,vy:0.8,rot:0,vr:2,
+      fase:Math.random()*9});}
+  if(festaConfete.instanceColor)
+    festaConfete.instanceColor.needsUpdate=true;
+  festaGrupo.add(festaConfete);
+  /* nada da festa projeta sombra dinâmica nova */
+  festaGrupo.traverse(function(m){
+    if(m.isMesh){m.castShadow=false;m.receiveShadow=true;}});
+})();
+function reiniciarConfeteFesta(noTopo){
+  festaConfeteParticulas.forEach(function(p){
+    p.x=FESTA_CENTRO.x+(Math.random()-0.5)*6.4;
+    p.z=FESTA_CENTRO.z+(Math.random()-0.5)*6.4;
+    p.y=noTopo?3.4+Math.random()*1.4:0.4+Math.random()*3.8;
+    p.vy=0.55+Math.random()*0.75;
+    p.rot=Math.random()*Math.PI*2;
+    p.vr=1.6+Math.random()*3.4;});}
+var SPOTS_FESTA={
+  lina:{dono:[10.8,-12.1],robo:[11.8,-9.8],
+    danca:["acenar","comemorar","esperar","comemorar"]},
+  rafa:{dono:[15.2,-12.2],robo:[14.3,-9.8],
+    danca:["girar","comemorar","girar","acenar"]},
+  marina:{dono:[16.6,-10.6],robo:[13,-7.4],
+    danca:["olhar","comemorar","girar","acenar"]}};
+var festaRT={ativa:false,inicio:0,proximaDanca:0,proximaFala:0,
+  proximoEfeito:0,passoDanca:0,falaIdx:0,concluida:false,
+  chegaram:{}};
+function motivoNaoFestaAgora(){
+  return podeComecarFesta({
+    jogando:estado.jogando,festaAtiva:festaRT.ativa,
+    conversando:estado.conversando,encontro:!!estado.encontro,
+    competicao:!!estado.competicao,tarefaAtiva:!!tarefaAtiva(),
+    montadoBike:bikeRuntime.montado,montadoMoto:motoRuntime.montado,
+    nadando:estado.mestreNaAgua||estado.roboNaAgua||
+      !!estado.nadoComando,
+    buscaBola:!!estado.buscaBola,
+    distanciaRobo:mestre.position.distanceTo(robo.position),
+    distanciaPraca:Math.hypot(FESTA_PRACA.x-mestre.position.x,
+      FESTA_PRACA.z-mestre.position.z)});}
+function feedbackNaoFesta(motivo){
+  if(motivo==="tarefa")
+    dizer("Termina a entrega primeiro, depois a gente faz a festa 🎉💛",3);
+  else if(motivo==="bike")
+    dizer("Desce da bicicleta pra fazer a festa 🚲🎉",2.8);
+  else if(motivo==="moto")
+    dizer("Desce da moto pra fazer a festa 🏍️🎉",2.8);
+  else if(motivo==="nadando")
+    dizer("Sai da lagoa pra festa na praça 🌊🎉",2.8);
+  else if(motivo==="competicao")
+    dizer("Termina a competição primeiro 🏁🎉",2.8);
+  else if(motivo==="bola")
+    dizer("Espera ele trazer a bola primeiro ⚽🎉",2.8);
+  else if(motivo==="roboLonge")
+    dizer("Chame "+estado.nome+" pra pertinho primeiro 🎵🎉",2.8);
+  else if(motivo==="longe")
+    dizer("A festa é na praça 🌸 Chegue pertinho dela 🎉",2.8);
+  else if(motivo==="jaTemFesta")
+    dizer("A festa já está rolando! 🎉💛",2.4);}
+function atualizarBotaoFesta(){
+  var btn=$("btnFesta");
+  var mostrar=estado.jogando&&!festaRT.ativa&&!estado.conversando&&
+    !estado.encontro&&!estado.lojaAberta&&!estado.desafioAberto&&
+    !$("fundoPainel").classList.contains("mostrar")&&
+    !$("fundoComparar").classList.contains("mostrar")&&
+    Math.hypot(FESTA_PRACA.x-mestre.position.x,
+      FESTA_PRACA.z-mestre.position.z)<8.2;
+  btn.classList.toggle("mostrar",!!mostrar);}
+function iniciarFesta(){
+  var guarda=motivoNaoFestaAgora();
+  if(!guarda.ok){feedbackNaoFesta(guarda.motivo);return false;}
+  garantirAudio();
+  if(typeof cancelarCantinho==="function")cancelarCantinho("festa");
+  estado.festa=validarFestaSave(estado.festa);
+  estado.festa.dicaVista=true;
+  $("dicaFesta").classList.remove("mostrar");
+  clearTimeout(dicaFestaTimer);
+  festaRT.ativa=true;festaRT.inicio=agora();
+  festaRT.proximaDanca=agora()+2.2;
+  festaRT.proximaFala=agora()+5;
+  festaRT.proximoEfeito=agora()+0.8;
+  festaRT.passoDanca=0;festaRT.falaIdx=0;
+  festaRT.concluida=false;festaRT.chegaram={};
+  estado.festaAgora=true;
+  estado.chamadoAte=0;estado.esperandoAte=0;estado.dormindoAte=0;
+  estado.seguindoAte=0;estado.passosAte=0;estado.olhandoAte=0;
+  festaGrupo.visible=true;
+  reiniciarConfeteFesta(false);
+  if(colisores.indexOf(festaColisorMesinha)<0)
+    colisores.push(festaColisorMesinha);
+  DUPLAS.forEach(function(d){
+    var spot=SPOTS_FESTA[d.perfil.id];
+    d.modo="festa";d.passeioFeira=null;
+    d.festaSpotDono={x:spot.dono[0],z:spot.dono[1]};
+    d.festaSpotRobo={x:spot.robo[0],z:spot.robo[1]};
+    d.festaChegouDono=false;d.festaChegouRobo=false;
+    d.acaoRobo=null;d.acaoAte=0;d.elogioEm=0;
+    d.cumprimentandoAte=0;d.alvoEncontro=null;});
+  somFesta();bipRobo(true);
+  soltarCoracoes();soltarBrilhos(14);
+  dizer("Festa do "+estado.nome+"! 🎉 Os vizinhos estão vindo!",3.2);
+  objetivo("Festa do "+estado.nome+"! 🎉",
+    "fique pertinho e elogie 💛 · CHAMAR encerra a festa");
+  atualizarBotaoFesta();salvar();
+  return true;}
+function encerrarFesta(motivo){
+  if(!festaRT.ativa)return;
+  var decorrido=agora()-festaRT.inicio;
+  var completa=motivo==="fim"||podeConcluirFesta(decorrido);
+  var resultado=null,primeira=false;
+  if(completa&&!festaRT.concluida){
+    festaRT.concluida=true; /* uma vez só, sem recompensa duplicada */
+    resultado=concluirFesta(
+      {festa:estado.festa,vizinhos:estado.vizinhos,
+       vinculo:estado.vinculo,cerebro:estado.cerebro,
+       bonusVinculo:multiplicadorVinculo(estado.loja)},
+      Date.now()/1000,["lina","rafa","marina"]);
+    if(resultado.ok){
+      estado.festa=resultado.festa;
+      estado.vizinhos=resultado.vizinhos;
+      estado.vinculo=resultado.vinculo;
+      primeira=estado.festa.festas===1;}}
+  festaRT.ativa=false;estado.festaAgora=false;
+  festaGrupo.visible=false;
+  var idxColisor=colisores.indexOf(festaColisorMesinha);
+  if(idxColisor>=0)colisores.splice(idxColisor,1);
+  DUPLAS.forEach(function(d){
+    d.modo="rotina";d.festaSpotDono=null;d.festaSpotRobo=null;
+    d.festaChegouDono=false;d.festaChegouRobo=false;
+    d.acaoRobo=null;d.acaoAte=0;d.elogioEm=0;
+    d.proximaChamada=Math.max(d.proximaChamada,agora()+16);
+    d.cumprimentoCooldown=Math.max(d.cumprimentoCooldown,agora()+35);
+    d.esperaAte=agora()+1.2;});
+  feiraRuntime.proximoPasseio=Math.max(
+    feiraRuntime.proximoPasseio||0,agora()+75);
+  estado.girandoAte=0;
+  if(resultado&&resultado.ok){
+    estado.comemorandoAte=agora()+1.6;reagir("feliz",2.4);
+    somFesta();soltarCoracoes();soltarBrilhos(14);bipRobo(true);
+    if(primeira)mostrarSelinho("🎉 Primeira festa do "+estado.nome+"!");
+    dizer(resultado.recompensou?
+      "Que festa linda! 💛 Vínculo e amizades cresceram — foto no 📖 DIÁRIO":
+      "Que festa linda! 🎉 Foto atualizada no 📖 DIÁRIO",3.6);
+    objetivo("Que festa linda! 🎉",
+      "abra o 📖 DIÁRIO pra ver a foto de lembrança");
+  }else{
+    dizer("A festa acabou por agora 🎉 Pode fazer outra quando quiser",3);
+    atualizarObjetivoFesta();}
+  atualizarBotaoFesta();atualizarHUD();salvar();}
+function falasFestaDono(d){
+  var nome=estado.nome;
+  if(d.perfil.id==="lina")return [
+    "Que festa mais fofa! 🌸",
+    "Mimo, dança com seu amigo! 💛",
+    nome+" merece essa festa! 🎉"];
+  if(d.perfil.id==="rafa")return [
+    "Isso aí, festa boa é assim! 🎉",
+    "Pingo, gira pra gente ver! 🎉",
+    "Parabéns, "+nome+"! 🎂"];
+  return ["Que alegria comemorar juntos! 👀💛",
+    "Bolha, olha que festa linda! 👀",
+    nome+" está radiante! 🎉"];}
+function atualizarFesta(dt,t){
+  atualizarBotaoFesta();
+  if(!festaRT.ativa)return;
+  var ag=agora(),decorrido=ag-festaRT.inicio;
+  if(decorrido>=DURACAO_FESTA_SEGUNDOS){encerrarFesta("fim");return;}
+  if(Math.hypot(FESTA_PRACA.x-mestre.position.x,
+       FESTA_PRACA.z-mestre.position.z)>16){
+    encerrarFesta("afastou");return;}
+  var titulo="Festa do "+estado.nome+"! 🎉";
+  var sub="fique pertinho e elogie 💛 · CHAMAR encerra a festa";
+  if($("objetivo").textContent!==titulo+sub)objetivo(titulo,sub);
+  /* balões balançando e confete caindo devagarinho */
+  festaBaloes.forEach(function(b){
+    b.grupo.position.y=Math.sin(t*1.7+b.fase)*0.14;
+    b.grupo.rotation.z=Math.sin(t*1.3+b.fase)*0.07;});
+  festaConfeteParticulas.forEach(function(p,i){
+    p.y-=p.vy*dt;p.rot+=p.vr*dt;
+    p.x+=Math.sin(t*2.1+p.fase)*dt*0.4;
+    if(p.y<0.08){
+      p.y=3.6+Math.random()*1.2;
+      p.x=FESTA_CENTRO.x+(Math.random()-0.5)*6.4;
+      p.z=FESTA_CENTRO.z+(Math.random()-0.5)*6.4;}
+    festaDummy.position.set(p.x,p.y,p.z);
+    festaDummy.rotation.set(p.rot,p.rot*0.7,p.fase);
+    festaDummy.scale.setScalar(1);
+    festaDummy.updateMatrix();
+    festaConfete.setMatrixAt(i,festaDummy.matrix);});
+  festaConfete.instanceMatrix.needsUpdate=true;
+  /* chegada de cada dupla: cumprimento e coraçõezinhos */
+  DUPLAS.forEach(function(d){
+    if(!festaRT.chegaram[d.perfil.id]&&
+       d.festaChegouDono&&d.festaChegouRobo){
+      festaRT.chegaram[d.perfil.id]=true;
+      falarVizinho(d,"dono",
+        "Chegamos pra festa do "+estado.nome+"! 🎉",3.2);
+      d.elogioAte=ag+1.8;d.expressaoAte=ag+3;
+      soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);
+      bipRobo(true);}});
+  /* dança em rodízio, cada um com seu jeitinho */
+  if(ag>=festaRT.proximaDanca){
+    festaRT.proximaDanca=ag+3.4;
+    var passo=festaRT.passoDanca++;
+    var distCentro=Math.hypot(FESTA_CENTRO.x-robo.position.x,
+      FESTA_CENTRO.z-robo.position.z);
+    if(distCentro<1.3&&ag>=estado.caidoAte){
+      var acaoJogador=["comemorar","girar","comemorar","pular"]
+        [passo%4];
+      if(acaoJogador==="pular"){
+        estado.comemorandoAte=0;estado.girandoAte=0;
+        iniciarPuloRobo("festa");
+      }else if(acaoJogador==="girar"){
+        estado.comemorandoAte=0;estado.girandoAte=ag+3.1;
+      }else{
+        estado.girandoAte=0;estado.comemorandoAte=ag+3.1;}
+      reagir("feliz",2);}
+    DUPLAS.forEach(function(d,i){
+      if(!d.festaChegouRobo)return;
+      var danca=SPOTS_FESTA[d.perfil.id].danca;
+      d.acaoRobo=danca[(passo+i)%danca.length];
+      d.acaoAte=ag+3.1;d.expressaoAte=ag+3.3;
+      if(d.festaChegouDono&&(passo+i)%2===0)
+        d.elogioAte=ag+1.7;});}
+  /* balões de fala de comemoração, sem spam */
+  if(ag>=festaRT.proximaFala){
+    festaRT.proximaFala=ag+7.5;
+    var vez=festaRT.falaIdx++;
+    if(vez%4===3){
+      var fav=palavraFavorita(estado.cerebro);
+      falarRobo(fav&&Object.keys(estado.cerebro.palavras).length>1?
+        fav.forma+"! 🎉":"♪ bip bip! 🎉",2.4);
+      bipRobo(true);
+    }else{
+      var d=DUPLAS[vez%3];
+      if(d.festaChegouDono){
+        var falas=falasFestaDono(d);
+        falarVizinho(d,"dono",
+          falas[Math.floor(vez/3)%falas.length],3.2);
+        if(d.festaChegouRobo&&vez%2===0)
+          setTimeout(function(){
+            if(festaRT.ativa)
+              falarVizinho(d,"robo",
+                d.perfil.palavraAssinatura+"! 🎉",2.4);},1500);}}}
+  if(ag>=festaRT.proximoEfeito){
+    festaRT.proximoEfeito=ag+1.15;
+    soltarCoracoes();
+    var dEfeito=DUPLAS[Math.floor(Math.random()*3)];
+    if(dEfeito.festaChegouRobo)
+      soltarCoracoes(dEfeito.robozinho.position.x,
+        dEfeito.robozinho.position.z);
+    if(Math.random()<0.55)soltarBrilhos(7);}}
+$("btnFesta").addEventListener("click",iniciarFesta);
+function atualizarObjetivoFesta(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.lojaAberta||tarefaAtiva()||estado.buscaBola||
+     estado.nadoComando||estado.competicao||festaRT.ativa)return;
+  objetivo("Faça uma festinha na praça 🎉",
+    "chegue na praça 🌸 e aperte 🎉 FESTA — os vizinhos vêm comemorar");}
+var dicaFestaTimer=null;
+function mostrarDicaFestaSePreciso(){
+  if(!estado.jogando||estado.festa.dicaVista||estado.conversando||
+     estado.encontro||estado.lojaAberta||estado.competicao||
+     festaRT.ativa)return;
+  if(estado.festa.festas>0){
+    estado.festa.dicaVista=true;salvar();return;}
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaLoja").classList.contains("mostrar")||
+     $("dicaMovimento").classList.contains("mostrar")||
+     $("dicaBola").classList.contains("mostrar")||
+     $("dicaNadar").classList.contains("mostrar")||
+     $("dicaBicicleta").classList.contains("mostrar")||
+     $("dicaTrabalho").classList.contains("mostrar")||
+     $("dicaCompeticao").classList.contains("mostrar")||
+     $("dicaCantinho").classList.contains("mostrar")||
+     $("dicaMoto").classList.contains("mostrar")||
+     $("dicaFeira").classList.contains("mostrar")){
+    dicaFestaTimer=setTimeout(mostrarDicaFestaSePreciso,8000);
+    return;}
+  $("dicaFesta").classList.add("mostrar");
+  clearTimeout(dicaFestaTimer);
+  dicaFestaTimer=setTimeout(function(){
+    $("dicaFesta").classList.remove("mostrar");},22000);}
+$("btnDicaFesta").addEventListener("click",function(){
+  estado.festa=validarFestaSave(estado.festa);
+  estado.festa.dicaVista=true;
+  $("dicaFesta").classList.remove("mostrar");
+  clearTimeout(dicaFestaTimer);salvar();
+  atualizarObjetivoFesta();});
+
 /* ---------- CANTINHO DO APRENDIZ + DIÁRIO (fatia 12) ----------
    Pertinho da oficina: caminha com luzinha quente, brinquedinhos
    e uma representação visível de cada item comprado na lojinha.
@@ -6339,6 +7003,7 @@ var CANTINHO_SPOTS={
   bolinha:{x:0.3,z:0.55},caminhaOlhar:{x:-0.75,z:-0.72}};
 function cantinhoLivre(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&
     !estado.brincando&&!estado.buscaBola&&!estado.competicao&&
     !estado.nadoComando&&!estado.bikeComando&&!bikeRuntime.montado&&
     !estado.motoComando&&!motoRuntime.montado&&
@@ -6648,7 +7313,8 @@ function renderDiario(){
     movimento:estado.movimento,bola:estado.bola,nadar:estado.nadar,
     bicicleta:estado.bicicleta,moto:estado.moto,
     competicoes:estado.competicoes,
-    cantinho:estado.cantinho,feira:estado.feira});
+    cantinho:estado.cantinho,feira:estado.feira,
+    festa:estado.festa});
   $("diarioTitulo").textContent="📖 Diário do "+d.nome;
   $("diarioFrase").textContent=d.vazio?
     "Quase em branco ainda — ele acabou de acordar. Ensine a primeira palavra e veja este caderninho encher 💛":
@@ -6732,6 +7398,58 @@ function renderDiario(){
         (d.ajudinhaFeiraTotal===1?" cestinha entregue pra Marta":
          " cestinhas entregues pra Marta"):"");
     conteudo.appendChild(feiraLinha);}
+  secao("🎉 Festa na praça");
+  if(d.festa.foto){
+    var foto=d.festa.foto;
+    var cartaoFoto=document.createElement("div");
+    cartaoFoto.className="fotoFesta";
+    var tituloFoto=document.createElement("div");
+    tituloFoto.className="fotoTitulo";
+    tituloFoto.textContent="📸 Foto da festa do "+d.nome;
+    cartaoFoto.appendChild(tituloFoto);
+    var linhaFoto=document.createElement("div");
+    linhaFoto.className="fotoLinha";
+    linhaFoto.textContent="🎉 "+d.festa.festas+
+      (d.festa.festas===1?" festa":" festas")+" na praça 🌸";
+    cartaoFoto.appendChild(linhaFoto);
+    if(foto.amigos.length){
+      var amigosFoto=document.createElement("div");
+      amigosFoto.className="pilhasDiario";
+      foto.amigos.forEach(function(a){
+        var s=document.createElement("span");
+        s.className="pilhaDiario";
+        s.textContent=a.robo;
+        var sm=document.createElement("small");
+        sm.textContent=" com "+a.vizinho+" · "+
+          (a.conhecido?a.rotulo+" · "+a.nivel+"%":a.rotulo);
+        s.appendChild(sm);amigosFoto.appendChild(s);});
+      cartaoFoto.appendChild(amigosFoto);}
+    var palavrasFoto=document.createElement("div");
+    palavrasFoto.className="fotoLinha";
+    palavrasFoto.textContent=foto.totalPalavras?
+      "💬 Na foto ele já sabia "+foto.totalPalavras+
+      (foto.totalPalavras===1?" palavra":" palavras")+": "+
+      foto.palavras.map(function(p){return "“"+p+"”";}).join(", ")+
+      (foto.totalPalavras>foto.palavras.length?
+        " e mais "+(foto.totalPalavras-foto.palavras.length):""):
+      "💬 Na foto ele ainda não sabia nenhuma palavra.";
+    cartaoFoto.appendChild(palavrasFoto);
+    var comandosFoto=document.createElement("div");
+    comandosFoto.className="fotoLinha";
+    comandosFoto.textContent=foto.comandos.length?
+      "🎵 Comandos que ele já obedecia: "+
+      foto.comandos.map(function(c){
+        return "“"+c.forma+"” → "+c.rotulo;}).join(" · "):
+      "🎵 Na foto ele ainda não obedecia nenhum comando.";
+    cartaoFoto.appendChild(comandosFoto);
+    conteudo.appendChild(cartaoFoto);
+  }else{
+    var semFesta=document.createElement("div");
+    semFesta.className="semNadaDiario";
+    semFesta.textContent="Ainda não teve festa. Chegue na praça 🌸 "+
+      "e aperte 🎉 FESTA — os vizinhos vêm comemorar com ele, "+
+      "e a foto fica guardada aqui 💛";
+    conteudo.appendChild(semFesta);}
   secao("⭐ Conquistas");
   d.conquistas.forEach(function(c){
     var linha=document.createElement("div");
@@ -6932,6 +7650,7 @@ $("btnDicaBola").addEventListener("click",function(){
   atualizarObjetivoBola();});
 function podeChutarBola(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&
     !estado.lojaAberta&&!carregandoBola()&&!bikeRuntime.montado&&
     !motoRuntime.montado&&
     !estado.competicao&&!estado.desafioAberto&&
@@ -6940,6 +7659,7 @@ function podeChutarBola(){
     distanciaDaBola(mestre)<=2.45;}
 function chutarBola(origem){
   if(!estado.jogando||estado.conversando||estado.encontro||
+     estado.festaAgora||
      estado.lojaAberta||carregandoBola()||estado.competicao||
      bikeRuntime.montado||motoRuntime.montado)
     return false;
@@ -7321,6 +8041,7 @@ function pontoAoLadoBike(){
   return melhor;}
 function podeMontarBike(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&
     !estado.lojaAberta&&!bikeRuntime.montado&&!bikeRuntime.transicao&&
     !motoRuntime.montado&&
     !$("fundoPainel").classList.contains("mostrar")&&
@@ -7944,6 +8665,7 @@ function pontoAoLadoMoto(){
   return melhor;}
 function podeMontarMoto(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&
     !estado.lojaAberta&&!motoRuntime.montado&&!motoRuntime.transicao&&
     !bikeRuntime.montado&&
     !$("fundoPainel").classList.contains("mostrar")&&
@@ -8354,6 +9076,7 @@ var ACEITES_COMPETICAO={
 function atualizarBotaoDesafiar(){
   var btn=$("btnDesafiar");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&
     !estado.competicao&&!estado.desafioAberto&&!estado.lojaAberta&&
     !bikeRuntime.montado&&!motoRuntime.montado&&
     !$("fundoPainel").classList.contains("mostrar")&&
@@ -8371,6 +9094,7 @@ function atualizarBotaoDesafiar(){
   }else btn.classList.remove("mostrar");}
 function motivoNaoDesafiar(){
   if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.festaAgora||
      estado.lojaAberta||estado.competicao||estado.desafioAberto||
      estado.brincando)return "ocupado";
   if(tarefaAtiva())return "tarefa";
@@ -8952,6 +9676,10 @@ $("btnComecar").addEventListener("click",function(){
   setTimeout(mostrarDicaCantinhoSePreciso,38500);
   setTimeout(mostrarDicaMotoSePreciso,43500);
   setTimeout(mostrarDicaFeiraSePreciso,48500);
+  setTimeout(mostrarDicaFestaSePreciso,53500);
+  if(estado.festa.festas===0)
+    setTimeout(function(){
+      if(estado.festa.festas===0)atualizarObjetivoFesta();},59000);
   feiraRuntime.proximoPasseio=agora()+80;
   if(estado.feira.visitas===0)
     setTimeout(function(){
@@ -9533,6 +10261,7 @@ function atualizarRobo(dt,t){
   else if(agR<estado.passosAte&&estado.alvoPasso&&dist<10)modo="passos";
   else if(agR<estado.seguindoAte&&dist>2.3)modo="seguir";
   if(estado.competicao)modo="competicao";
+  else if(estado.festaAgora)modo="festa";
   else if(estado.encontro)modo="encontro";
   else if(estado.nadoComando)modo="nadar";
   else if(motoRuntime.roboNaGarupa||motoRuntime.roboSubindo||
@@ -9729,6 +10458,15 @@ function atualizarRobo(dt,t){
         alvo.z-robo.position.z);
       if(distAlvoCantinho<1.1)
         velMax*=Math.max(0.32,distAlvoCantinho/1.1);
+    }else if(modo==="festa"){
+      /* centro da festa: vai andando (desviando do banco da
+         praça) e fica recebendo carinho */
+      var viaBanco=robo.position.x<10.4&&robo.position.z<-7.2;
+      alvo=viaBanco?new THREE.Vector3(10,0,-6.5):
+        new THREE.Vector3(FESTA_CENTRO.x,0,FESTA_CENTRO.z);
+      velMax=2.6;
+      if(!viaBanco&&Math.hypot(alvo.x-robo.position.x,
+           alvo.z-robo.position.z)<0.35)alvo=null;
     }else if(modo==="encontro"&&estado.encontro){
       alvo=new THREE.Vector3(estado.encontro.alvoJogador.x,0,
         estado.encontro.alvoJogador.z);
@@ -9967,6 +10705,9 @@ function atualizarRobo(dt,t){
     duplaEncontro?Math.atan2(
       duplaEncontro.robozinho.position.x-robo.position.x,
       duplaEncontro.robozinho.position.z-robo.position.z):
+    estado.festaAgora?Math.atan2(
+      mestre.position.x-robo.position.x,
+      mestre.position.z-robo.position.z):
     agR<estado.apontandoAte?estado.apontarRot:
     Math.atan2(paraMestre.x,paraMestre.z);
   var diff=((rotAlvo-robo.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
@@ -9988,7 +10729,7 @@ function atualizarRobo(dt,t){
             marco>=0.75?"praça, mercado e lagoa — ele te segue":"elogie ele quando conseguir 💛");
           salvar();}});}}
   /* tropeçar enquanto é desajeitado */
-  if(estado.jogando&&roboAndando>0.4&&!caido&&!estado.roboCorrendo&&!roboPulo.noAr&&!roboNaAguaAgora&&!compRobo){
+  if(estado.jogando&&roboAndando>0.4&&!caido&&!estado.roboCorrendo&&!roboPulo.noAr&&!roboNaAguaAgora&&!compRobo&&!estado.festaAgora){
     tropecoTimer-=dt*(1.6-estado.habilidade*1.45);
     if(tropecoTimer<=0){tropecoTimer=3.5+Math.random()*5;
       if(estado.habilidade<0.8&&Math.random()<
@@ -10008,6 +10749,7 @@ function atualizarRobo(dt,t){
     estado.expressao=roboNaAguaAgora&&estado.nadar.habilidade<0.3&&
       dist>3.5?"assustado":
       roboNaAguaAgora&&estado.nadar.habilidade<0.55?"confuso":"feliz";
+  else if(estado.festaAgora)estado.expressao="feliz";
   else if(compRobo)estado.expressao=
     compRobo.fase==="resultado"?"feliz":"determinado";
   else if(busca)estado.expressao=
@@ -10045,7 +10787,7 @@ function atualizarRobo(dt,t){
   /* prática sozinho + imitação do mestre (sutil, sem spam) */
   if(estado.jogando){
     var imitou=false;
-    if(!estado.encontro&&!estado.buscaBola&&!estado.competicao&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
+    if(!estado.encontro&&!estado.festaAgora&&!estado.buscaBola&&!estado.competicao&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
        agR>estado.proximaPratica-6&&!caido&&!comemorando&&
        agR>estado.dormindoAte&&Math.random()<0.3+estado.cerebro.tracos.curiosidade*0.4){
       imitou=true;
@@ -10056,7 +10798,7 @@ function atualizarRobo(dt,t){
     if(!imitou&&agR>estado.proximaPratica){
       var tr=estado.cerebro.tracos;
       estado.proximaPratica=agR+Math.max(9,25-tr.curiosidade*11-tr.alegria*5)+Math.random()*7;
-      var livre=!estado.encontro&&!estado.buscaBola&&!estado.competicao&&!estado.nadoComando&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&!roboNaAguaAgora&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
+      var livre=!estado.encontro&&!estado.festaAgora&&!estado.buscaBola&&!estado.competicao&&!estado.nadoComando&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&!roboNaAguaAgora&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
         !comemorando&&agR>estado.dormindoAte&&agR>estado.esperandoAte&&
         agR>estado.girandoAte&&agR>estado.falandoAte;
       if(livre){
@@ -10226,6 +10968,7 @@ function quadro(){
     atualizarNadar(dt,t);
     atualizarLoja(dt,t);
     atualizarFeira(dt,t);
+    atualizarFesta(dt,t);
     atualizarBola(dt,t);
     atualizarBicicleta(dt,t);
     atualizarMoto(dt,t);
