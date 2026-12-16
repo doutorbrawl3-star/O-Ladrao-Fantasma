@@ -104,7 +104,7 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho,body:not(.jogando) #btnMoto,body:not(.jogando) #dicaMoto,body:not(.jogando) #dicaFeira,body:not(.jogando) #dicaFesta{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho,body:not(.jogando) #btnMoto,body:not(.jogando) #dicaMoto,body:not(.jogando) #dicaFeira,body:not(.jogando) #dicaFesta,body:not(.jogando) #dicaBatalha,body:not(.jogando) #batalhaHUD,body:not(.jogando) #batalhaBotoes{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
@@ -371,6 +371,66 @@ body.conversando #dicaFesta{display:none!important}
 .fotoFesta .fotoTitulo{font-size:15px;font-weight:900;color:#b84a8b;text-align:center;margin-bottom:7px}
 .fotoFesta .fotoLinha{font-size:13.5px;line-height:1.5;color:#5a3358;font-weight:700;margin-top:7px}
 .fotoFesta .pilhasDiario{margin-top:5px}
+
+/* ===== fatia 16: batalha de robozinhos na areninha ===== */
+#btnBatalhar{background:linear-gradient(160deg,#e63950,#7c2d8b)}
+#dicaBatalha{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #e63950;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaBatalha.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaBatalha b{color:#b81e4a}
+#btnDicaBatalha{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#e63950,#7c2d8b);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaBatalha:active{transform:scale(.95)}
+body.conversando #dicaBatalha{display:none!important}
+#fundoBatalha{position:fixed;inset:0;z-index:13;background:rgba(10,14,36,.52);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:12px}
+#fundoBatalha.mostrar{display:flex}
+#painelBatalha{width:min(404px,96vw);max-height:90dvh;overflow-y:auto;background:linear-gradient(170deg,rgba(84,24,52,.97),rgba(36,24,76,.97));border:1px solid rgba(255,125,156,.65);border-radius:26px;padding:16px 15px 14px;box-shadow:0 24px 64px rgba(0,0,20,.55);color:#fff2f6;text-align:center}
+#painelBatalha h2{margin:0;font-size:21px}
+#painelBatalha .sub{opacity:.92;font-size:13.5px;margin:5px 0 13px;line-height:1.45}
+.btnRivalBatalha{display:block;width:100%;border:0;border-radius:19px;padding:12px 14px;margin:9px 0;color:#fff;font-weight:900;font-size:17px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.16)}
+.btnRivalBatalha small{display:block;font-size:12.5px;font-weight:700;opacity:.94;margin-top:2px;line-height:1.4}
+.btnRivalBatalha .perto{display:inline-block;background:rgba(255,255,255,.28);border-radius:99px;padding:1px 9px;font-size:11.5px;margin-left:7px;vertical-align:2px}
+.btnRivalBatalha:active{transform:scale(.97)}
+#btnRivalMimo{background:linear-gradient(160deg,#d977c9,#8a4fb8)}
+#btnRivalPingo{background:linear-gradient(160deg,#ffa51f,#e85d3d)}
+#btnRivalBolha{background:linear-gradient(160deg,#1fb6a6,#2e7fd9)}
+#batalhaNota{font-size:13px;font-weight:800;color:#ffd9ec;margin:10px 2px 2px;line-height:1.45;min-height:19px}
+#btnFecharBatalha{width:100%;margin-top:9px;border:1px solid rgba(255,255,255,.4);border-radius:17px;padding:11px;background:rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:14.5px;cursor:pointer}
+#batalhaHUD{position:fixed;z-index:6;left:50%;top:calc(96px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-12px);width:min(452px,calc(100vw - 20px));background:rgba(24,20,54,.68);backdrop-filter:blur(8px);border:1px solid rgba(255,158,196,.55);border-radius:20px;padding:9px 13px 8px;box-shadow:0 12px 32px rgba(0,0,20,.45);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#batalhaHUD.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
+#batalhaBarras{display:flex;align-items:flex-start;gap:10px}
+.ladoBatalha{flex:1;min-width:0}
+.ladoBatalha .nomeLutador{font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.ladoBatalha.direita{text-align:right}
+.barraVida{height:15px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);overflow:hidden;margin-top:4px}
+.barraVida>i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#57b368,#9be15d);transition:width .22s ease}
+.barraVida>i.baixa{background:linear-gradient(90deg,#e63950,#ff8a5c)}
+.ladoBatalha.direita .barraVida>i{margin-left:auto}
+.barraEspecial{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.barraEspecial>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffc93d,#ff7d9c);transition:width .15s ease}
+.ladoBatalha.direita .barraEspecial>i{margin-left:auto}
+#batalhaRelogio{flex:0 0 auto;text-align:center;font-size:19px;font-weight:900;line-height:1.15;padding-top:2px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#batalhaRelogio small{display:block;font-size:16px}
+#batalhaObjetivo{text-align:center;font-size:12.5px;font-weight:800;color:#ffe9f2;margin-top:6px;line-height:1.35}
+#batalhaBotoes{position:fixed;z-index:6;right:14px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;grid-template-columns:84px 84px;gap:8px}
+body.batalhando #batalhaBotoes{display:grid}
+body.conversando #batalhaBotoes{display:none!important}
+.btnBatalha{position:relative;height:62px;border:0;border-radius:20px;color:#fff;font-weight:900;font-size:13px;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:none;-webkit-touch-callout:none;overflow:hidden}
+.btnBatalha span{font-size:21px;line-height:1}
+.btnBatalha:active,.btnBatalha.apertado{transform:scale(.92);filter:brightness(1.25)}
+#btnSoco{background:linear-gradient(160deg,#ff8a5c,#e63950)}
+#btnChuteBatalha{background:linear-gradient(160deg,#c95cff,#7c2d8b)}
+#btnDefesa{background:linear-gradient(160deg,#2e9fc9,#2e5fd9)}
+#btnEspecial{background:linear-gradient(160deg,#8a8fb5,#5a5f8a)}
+#btnEspecial .cargaEspecial{position:absolute;left:0;bottom:0;height:6px;width:0;background:linear-gradient(90deg,#ffc93d,#ff7d9c);border-radius:99px}
+#btnEspecial.cheio{background:linear-gradient(160deg,#ffc93d,#ff6d8a);color:#5c2400;animation:pulsoEspecial .7s ease-in-out infinite alternate}
+@keyframes pulsoEspecial{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.07);filter:brightness(1.3)}}
+body.batalhando #contexto,body.batalhando #btnApresentar,body.batalhando #movimento,body.batalhando #btnChutar,body.batalhando #btnBike,body.batalhando #btnGrau,body.batalhando #btnMoto,body.batalhando #btnCorrigir{display:none!important}
+body.batalhando #humor,body.batalhando .linhaMedidor,body.batalhando #linhaBotoesHUD,body.batalhando #objetivo{display:none!important}
+body.batalhando #acoes{flex-direction:row;gap:8px;right:14px;bottom:calc(154px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));top:auto;transform:none}
+body.batalhando .acao{width:80px;height:52px;font-size:11.5px;border-radius:17px}
+body.batalhando .acao span{font-size:17px}
+body.batalhando.conversando #acoes{top:calc(196px + env(safe-area-inset-top,0px));bottom:auto;transform:scale(.92);transform-origin:top right}
+@media(max-width:560px){#batalhaHUD{top:calc(92px + env(safe-area-inset-top,0px))}.ladoBatalha .nomeLutador{font-size:13px}#batalhaRelogio{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#btnEspecial.cheio{animation:none}}
 </style>
 </head>
 <body>
@@ -414,6 +474,7 @@ SUBIR NA MOTO</button>
 <div id="contexto">
   <button class="btnContexto" id="btnFesta">🎉 FESTA
 na praça 🌸</button>
+  <button class="btnContexto" id="btnBatalhar">⚔️ BATALHAR</button>
   <button class="btnContexto" id="btnDesafiar">🏁 DESAFIAR</button>
   <button class="btnContexto" id="btnLojinha">🛍️ LOJINHA</button>
   <button class="btnContexto" id="btnTrabalho">🧺 TRABALHO</button>
@@ -443,7 +504,27 @@ na praça 🌸</button>
 <button id="btnDicaFeira">Entendi, bora pra feirinha! 🎪</button></div>
 <div id="dicaFesta">🎉 <b>Novidade: festa do aprendiz!</b> Na <b>praça</b> 🌸 aparece o botão <b>🎉 FESTA</b>: tem mesinha com bolo, bandeirinhas, balões e confete — e os <b>vizinhos vêm comemorar</b> com Mimo, Pingo e Bolha. A foto da festa fica guardada no <b>📖 DIÁRIO</b> 💛
 <button id="btnDicaFesta">Entendi, bora comemorar! 🎉</button></div>
+<div id="dicaBatalha">⚔️ <b>Novidade: batalha de robozinhos!</b> Na <b>praça</b> tem uma <b>areninha</b> — perto de uma dupla, aperte <b>⚔️ BATALHAR</b> e escolha Mimo, Pingo ou Bolha. Na luta: joystick move, <b>SOCO</b>, <b>CHUTE</b>, <b>DEFESA</b> (segurar) e <b>ESPECIAL</b> quando acender. Comandos que ele já obedece valem na luta pela conversa 💬 Ninguém quebra: é brincadeira de amigo 💛
+<button id="btnDicaBatalha">Entendi, bora batalhar! ⚔️</button></div>
 <div id="contagemCompeticao"></div>
+<div id="batalhaHUD">
+  <div id="batalhaBarras">
+    <div class="ladoBatalha"><div class="nomeLutador" id="nomeLutadorJogador">Aprendiz</div>
+      <div class="barraVida"><i id="vidaJogador"></i></div>
+      <div class="barraEspecial"><i id="especialJogador"></i></div></div>
+    <div id="batalhaRelogio"><small>⚔️</small><span id="tempoBatalha">80</span></div>
+    <div class="ladoBatalha direita"><div class="nomeLutador" id="nomeLutadorRival">Rival</div>
+      <div class="barraVida"><i id="vidaRival"></i></div>
+      <div class="barraEspecial"><i id="especialRival"></i></div></div>
+  </div>
+  <div id="batalhaObjetivo">⚔️ Batalha de robozinhos!</div>
+</div>
+<div id="batalhaBotoes">
+  <button class="btnBatalha" id="btnSoco"><span>👊</span>SOCO</button>
+  <button class="btnBatalha" id="btnChuteBatalha"><span>🦶</span>CHUTE</button>
+  <button class="btnBatalha" id="btnDefesa"><span>🛡️</span>DEFESA</button>
+  <button class="btnBatalha" id="btnEspecial"><span>⭐</span>ESPECIAL<i class="cargaEspecial" id="cargaEspecialBtn"></i></button>
+</div>
 
 <div id="conversa">
   <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → feche e mostre a ação (CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, entrar na lagoa 🌊, subir na bicicleta 🚲, subir na moto 🏍️ ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
@@ -478,6 +559,7 @@ na praça 🌸</button>
     <div class="linhaPainel"><span>Competições 🏁</span><b id="painelCompeticoes">0 disputadas · 0 vitórias</b></div>
     <div class="linhaPainel"><span>Visitas à feirinha 🎪</span><b id="painelFeira">0</b></div>
     <div class="linhaPainel"><span>Festas na praça 🎉</span><b id="painelFesta">0</b></div>
+    <div class="linhaPainel"><span>Batalhas na areninha ⚔️</span><b id="painelBatalha">0 disputadas · 0 vitórias</b></div>
     <h3>Comandos que ele já obedece</h3>
     <div class="pilhas" id="painelComandos"></div>
     <h3>Lugares que ele conhece</h3>
@@ -528,6 +610,18 @@ na praça 🌸</button>
   </div>
 </div>
 
+<div id="fundoBatalha">
+  <div id="painelBatalha">
+    <h2 id="tituloBatalha">⚔️ Batalha de robozinhos</h2>
+    <p class="sub" id="subBatalha">Na areninha da praça 🌸 Ninguém quebra — no fim, todo mundo se abraça 💛</p>
+    <button class="btnRivalBatalha" id="btnRivalMimo"></button>
+    <button class="btnRivalBatalha" id="btnRivalPingo"></button>
+    <button class="btnRivalBatalha" id="btnRivalBolha"></button>
+    <div id="batalhaNota"></div>
+    <button id="btnFecharBatalha">Agora não, obrigado</button>
+  </div>
+</div>
+
 <div id="fundoDiario">
   <div id="painelDiario">
     <button id="btnFecharDiarioX" title="Fechar o diário">✕</button>
@@ -543,7 +637,7 @@ na praça 🌸</button>
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🏍️ Na rua fica a moto do mestre: suba (T) e ele vai de capacetinho na garupa · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 🎪 Descendo a travessa fica a <b>feirinha do bairro</b> — frutas, flores, brinquedos e pastel · 🎉 Na praça, aperte <b>FESTA</b> pra comemorar com os vizinhos e os aprendizes · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🏍️ Na rua fica a moto do mestre: suba (T) e ele vai de capacetinho na garupa · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 🎪 Descendo a travessa fica a <b>feirinha do bairro</b> — frutas, flores, brinquedos e pastel · 🎉 Na praça, aperte <b>FESTA</b> pra comemorar com os vizinhos e os aprendizes · ⚔️ Na areninha da praça tem <b>batalha de robozinhos</b>: perto de uma dupla, aperte <b>BATALHAR</b> e lute com Mimo, Pingo ou Bolha — ninguém quebra, é brincadeira de amigo · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -2177,6 +2271,214 @@ function concluirFesta(estadoPuro,agoraSeg,amigosPresentes){
   return {ok:true,festa:festa,vizinhos:vizinhos,vinculo:vinculo,
     recompensou:recompensou,foto:foto,ganhoVinculo:ganhoVinculo};}
 
+/* ============ BATALHA DE ROBOZINHOS (puro, testável) ============
+   Areninha na praça: luta gentil entre aprendizes, ninguém quebra
+   de verdade. O desempenho do aprendiz do mestre vem do que ele
+   aprendeu de verdade (habilidades, comandos, itens, vínculo e
+   amizade); cada rival luta do jeitinho dele. recargaEspecial é o
+   tempo (segundos) pra barra do especial encher sozinha — bater,
+   apanhar e defender enchem bem mais rápido no jogo.
+   defesa é a fração do dano bloqueada ao defender (0 a 1). */
+var COOLDOWN_BATALHA=180;
+var PAGAMENTO_BATALHA_VITORIA=5;
+var PAGAMENTO_BATALHA_PARTICIPAR=2;
+var DURACAO_BATALHA_SEGUNDOS=80;
+var ARENA_BATALHA={x:7.9,z:-11,raio:3.1};
+var PERFIS_BATALHA={
+  mimo:{id:"mimo",nome:"Mimo",vizinhoId:"lina",dono:"Dona Lina",
+    estilo:"calma e defensiva 🌸",
+    descricao:"Defende muito e bate devagar, mas forte. Tenha paciência!",
+    vida:140,danoSoco:3.1,danoChute:4.3,danoEspecial:8.5,
+    velocidade:2.0,defesa:0.55,agressividade:0.35,
+    recargaEspecial:30,imprevisibilidade:0.1},
+  pingo:{id:"pingo",nome:"Pingo",vizinhoId:"rafa",dono:"Seu Rafa",
+    estilo:"rápido e afobado 🎉",
+    descricao:"Bate rápido e defende pouco — e cansa se atacar sem parar.",
+    vida:115,danoSoco:2.3,danoChute:3.2,danoEspecial:6.5,
+    velocidade:3.3,defesa:0.18,agressividade:0.85,
+    recargaEspecial:24,imprevisibilidade:0.35},
+  bolha:{id:"bolha",nome:"Bolha",vizinhoId:"marina",dono:"Marina",
+    estilo:"curiosa e imprevisível 👀",
+    descricao:"Mistura os golpes e às vezes gira ou pula sem aviso!",
+    vida:125,danoSoco:2.6,danoChute:3.8,danoEspecial:7.8,
+    velocidade:2.6,defesa:0.35,agressividade:0.55,
+    recargaEspecial:27,imprevisibilidade:0.9}};
+function perfilBatalha(id){
+  return (typeof id==="string"&&PERFIS_BATALHA[id])?
+    PERFIS_BATALHA[id]:null;}
+function criarEstadoBatalha(){
+  return {dicaVista:false,disputadas:0,vitorias:0,recompensas:{}};}
+function validarBatalhaSave(bruto){
+  var b=criarEstadoBatalha();
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return b;
+  b.dicaVista=!!bruto.dicaVista;
+  var disputadas=Math.floor(Number(bruto.disputadas));
+  if(isFinite(disputadas)&&disputadas>0)
+    b.disputadas=Math.min(9999,disputadas);
+  var vitorias=Math.floor(Number(bruto.vitorias));
+  if(isFinite(vitorias)&&vitorias>0)
+    b.vitorias=Math.min(b.disputadas,Math.min(9999,vitorias));
+  ["mimo","pingo","bolha"].forEach(function(id){
+    var quando=Number(bruto.recompensas&&bruto.recompensas[id]);
+    if(isFinite(quando)&&quando>0)
+      b.recompensas[id]=Math.min(quando,9999999999);});
+  return b;}
+/* parâmetros do rival; id inválido devolve null (sem crash) */
+function parametrosBatalhaRival(id){
+  var p=perfilBatalha(id);
+  if(!p)return null;
+  return {id:p.id,nome:p.nome,vizinhoId:p.vizinhoId,dono:p.dono,
+    estilo:p.estilo,descricao:p.descricao,
+    vida:p.vida,danoSoco:p.danoSoco,danoChute:p.danoChute,
+    danoEspecial:p.danoEspecial,velocidade:p.velocidade,
+    defesa:p.defesa,agressividade:p.agressividade,
+    recargaEspecial:p.recargaEspecial,
+    imprevisibilidade:p.imprevisibilidade};}
+/* força dos comandos aprendidos (0 a 1): aceita o cérebro real, um
+   mapa {acao:true}, uma lista de comandos ou um número de comandos */
+function forcaComandosBatalha(entrada){
+  var e=(entrada&&typeof entrada==="object")?entrada:{};
+  var cmds=e.comandos;
+  if(cmds&&typeof cmds==="object"&&!Array.isArray(cmds)){
+    var n=Object.keys(cmds).filter(function(k){return !!cmds[k];}).length;
+    return limitar(n/6,0,1);}
+  if(Array.isArray(cmds)){
+    var soma=0;
+    cmds.forEach(function(c){
+      soma+=c&&typeof c==="object"?limitar(c.forca,0,1)||0.7:0.7;});
+    return limitar(soma/5,0,1);}
+  if(e.cerebro&&typeof e.cerebro==="object"){
+    var aprendidos=comandosAprendidos(e.cerebro);
+    var total=0;
+    aprendidos.forEach(function(c){total+=limitar(c.forca,0,1);});
+    return limitar(total/5,0,1);}
+  var numero=Number(e.comandosAprendidos);
+  if(isFinite(numero)&&numero>0)return limitar(numero/6,0,1);
+  return 0;}
+/* parâmetros reais do aprendiz do mestre: novinho é fraquinho e
+   lento; treinado, com itens e vínculo, luta de igual ou ganha.
+   Aceita o estado do save (movimento/loja/cérebro) ou campos soltos
+   (habilidadeAndar/Correr/Pular, comandos, loja ou itens). */
+function parametrosBatalhaJogador(estado){
+  var e=(estado&&typeof estado==="object"&&!Array.isArray(estado))?
+    estado:{};
+  var mov=(e.movimento&&typeof e.movimento==="object")?e.movimento:{};
+  var ha=habilidadeValida(
+    e.habilidadeAndar===undefined?e.habilidade:e.habilidadeAndar,0.04);
+  var hc=habilidadeValida(
+    e.habilidadeCorrer===undefined?mov.correr:e.habilidadeCorrer,0.04);
+  var hp=habilidadeValida(
+    e.habilidadePular===undefined?mov.pular:e.habilidadePular,0.04);
+  var vinculo=limitar(e.vinculo,0,1);
+  var amizade=limitar(e.amizade,0,1);
+  var comandos=forcaComandosBatalha(e);
+  var loja=validarLojaSave(e.loja);
+  var itens=loja.itens;
+  if(e.itens&&typeof e.itens==="object"&&!Array.isArray(e.itens))
+    ITENS_LOJA.forEach(function(item){
+      if(e.itens[item.id])itens[item.id]=true;});
+  function arred(v){return Math.round(v*10000)/10000;}
+  var vida=95+ha*12+hc*10+hp*8+vinculo*10+amizade*5+
+    (itens.capacetezinho?16:0)+(itens.corpinho?18:0);
+  var danoSoco=1.9+ha*0.7+hc*0.5+comandos*0.6+vinculo*0.25+
+    (itens.bracinhos?1.15:0);
+  var danoChute=danoSoco*1.45+hp*0.5;
+  var danoEspecial=6+comandos*2+vinculo*1.3+
+    (itens.capinha?1.3:0)+(itens.bracinhos?0.9:0);
+  var velocidade=1.9+ha*0.7+hc*0.9+amizade*0.1+
+    (itens.rodinhas?0.45:0);
+  var defesa=Math.min(0.62,0.16+ha*0.08+hp*0.06+vinculo*0.06+
+    (itens.capacetezinho?0.14:0));
+  var recargaEspecial=Math.max(20,44-comandos*7-vinculo*5-
+    (itens.capinha?12:0));
+  return {vida:arred(vida),danoSoco:arred(danoSoco),
+    danoChute:arred(danoChute),danoEspecial:arred(danoEspecial),
+    velocidade:arred(velocidade),defesa:arred(defesa),
+    agressividade:arred(limitar(0.35+hc*0.3+comandos*0.2,0,1)),
+    recargaEspecial:arred(recargaEspecial),
+    imprevisibilidade:arred(0.15+hp*0.2)};}
+/* dano de um golpe: soco < chute < especial pro mesmo atacante;
+   defendendo reduz de verdade (pela defesa do defensor, se vier no
+   4º argumento; sem ela, redução fixa de metade). Tipo inválido: 0. */
+function danoBatalha(tipo,paramsAtacante,defendendo,paramsDefensor){
+  if(tipo!=="soco"&&tipo!=="chute"&&tipo!=="especial"&&
+     tipo!=="girar")return 0;
+  var p=(paramsAtacante&&typeof paramsAtacante==="object")?
+    paramsAtacante:{};
+  function danoValido(v,padrao){
+    v=Number(v);return isFinite(v)&&v>0?Math.min(v,999):padrao;}
+  var soco=danoValido(p.danoSoco,6);
+  var chute=danoValido(p.danoChute,soco*1.5);
+  if(chute<=soco)chute=soco*1.5;
+  var especial=danoValido(p.danoEspecial,chute*1.8);
+  if(especial<=chute)especial=chute*1.8;
+  var dano=tipo==="soco"?soco:tipo==="chute"?chute:
+    tipo==="especial"?especial:chute*0.9;
+  if(defendendo){
+    var defesaDefensor=(paramsDefensor&&
+      typeof paramsDefensor==="object")?
+      limitar(paramsDefensor.defesa,0,0.85):0.5;
+    dano*=1-defesaDefensor;}
+  return Math.round(Math.max(0,dano)*10000)/10000;}
+/* guardas gentis: nunca abandona entrega, veículo, nado, competição
+   ou festa pra batalhar; motivo em pt-BR, pronto pra mostrar */
+function podeComecarBatalha(contexto){
+  var c=(contexto&&typeof contexto==="object"&&
+    !Array.isArray(contexto))?contexto:{};
+  if(c.jogando===false)
+    return {ok:false,motivo:"Acorda seu aprendiz primeiro ☀️"};
+  if(c.batalhaAtiva||c.batalhando)
+    return {ok:false,motivo:"A batalha já está rolando ⚔️💛"};
+  if(c.tarefaAtiva||c.tarefa||c.carregando||c.ajudinhaAtiva||
+     c.trabalhoAtivo)
+    return {ok:false,motivo:"Termina a entrega primeiro, depois a gente batalha 💛"};
+  if(c.competicao)
+    return {ok:false,motivo:"Termina a competição primeiro 🏁⚔️"};
+  if(c.festa||c.festaAtiva)
+    return {ok:false,motivo:"A festa está rolando 🎉 Batalha depois da comemoração!"};
+  if(c.bike||c.montadoBike||c.deBike||c.bicicleta)
+    return {ok:false,motivo:"Desce da bicicleta pra batalhar 🚲⚔️"};
+  if(c.moto||c.montadoMoto||c.deMoto)
+    return {ok:false,motivo:"Desce da moto pra batalhar 🏍️⚔️"};
+  if(c.nadando||c.naAgua)
+    return {ok:false,motivo:"Sai da lagoa pra batalhar na areninha 🌊⚔️"};
+  if(c.encontro||c.apresentando)
+    return {ok:false,motivo:"Um instantinho, ele está fazendo um amigo 💛"};
+  if(c.conversando)
+    return {ok:false,motivo:"Termina a conversa primeiro 💬⚔️"};
+  if(c.buscaBola||c.bola)
+    return {ok:false,motivo:"Espera ele trazer a bola primeiro ⚽💛"};
+  if(c.ocupado)
+    return {ok:false,motivo:"Ele está ocupado agora — já já dá pra batalhar 💛"};
+  var distRobo=Number(c.distanciaRobo);
+  if(isFinite(distRobo)&&distRobo>15)
+    return {ok:false,motivo:"Chame ele pra pertinho primeiro 🎵⚔️"};
+  return {ok:true,motivo:"ok"};}
+function restanteCooldownBatalha(estadoBatalha,rivalId,agoraSegundos){
+  var b=validarBatalhaSave(estadoBatalha);
+  var agora=Number(agoraSegundos);
+  if(!perfilBatalha(rivalId)||!isFinite(agora))return 0;
+  var ultima=b.recompensas[rivalId]||0;
+  if(!ultima)return 0;
+  return Math.max(0,Math.ceil(ultima+COOLDOWN_BATALHA-agora));}
+/* registra a batalha completa (disputadas sempre sobe, vitória só
+   vencendo) e paga uma vez só fora do descanso de 3 min por rival;
+   dentro do descanso batalha por diversão, sem pagar. Retorna um
+   estado novo, sem mutar o de entrada. Rival inválido não conta. */
+function recompensaBatalha(estadoBatalha,rivalId,venceu,agoraSegundos){
+  var b=validarBatalhaSave(estadoBatalha);
+  var agora=Number(agoraSegundos);
+  if(!perfilBatalha(rivalId)||!isFinite(agora)||agora<0)
+    return {estado:b,moedas:0,pagou:false};
+  b.disputadas=Math.min(9999,b.disputadas+1);
+  if(venceu)b.vitorias=Math.min(b.disputadas,b.vitorias+1);
+  var ultima=b.recompensas[rivalId]||0;
+  var pagou=!ultima||agora-ultima>=COOLDOWN_BATALHA;
+  var moedas=pagou?(venceu?PAGAMENTO_BATALHA_VITORIA:
+    PAGAMENTO_BATALHA_PARTICIPAR):0;
+  if(pagou)b.recompensas[rivalId]=agora;
+  return {estado:b,moedas:moedas,pagou:pagou};}
+
 /* monta o diário a partir do estado salvo (formato do save).
    Tudo saneado pelos validadores das fatias anteriores. */
 function montarDiario(estadoPuro){
@@ -2194,6 +2496,7 @@ function montarDiario(estadoPuro){
   var cantinho=validarCantinhoSave(e.cantinho);
   var feira=validarFeiraSave(e.feira);
   var festa=validarFestaSave(e.festa);
+  var batalha=validarBatalhaSave(e.batalha);
   /* foto da festa: snapshot real guardado, amigos com a
      amizade de verdade; sem festa, foto é null (honesto) */
   var fotoFesta=null;
@@ -2326,7 +2629,13 @@ function montarDiario(estadoPuro){
      feito:festa.festas>0,
      detalhe:festa.festas?
        vezes(festa.festas,"festa na praça","festas na praça")+
-       " com os vizinhos":"ainda não"}];
+       " com os vizinhos":"ainda não"},
+    {id:"batalha",emoji:"⚔️",rotulo:"Batalhar na areninha da praça",
+     feito:batalha.disputadas>0,
+     detalhe:batalha.disputadas?
+       vezes(batalha.disputadas,"batalha disputada",
+         "batalhas disputadas")+" · "+
+       vezes(batalha.vitorias,"vitória","vitórias"):"ainda não"}];
   var algumaConquista=conquistas.some(function(c){return c.feito;});
   return {
     nome:(typeof e.nome==="string"&&e.nome.trim())?
@@ -2349,6 +2658,8 @@ function montarDiario(estadoPuro){
       vitorias:competicoes.vitorias},
     cantinho:cantinho,feira:feira,
     festa:{dicaVista:festa.dicaVista,festas:festa.festas,foto:fotoFesta},
+    batalha:{dicaVista:batalha.dicaVista,
+      disputadas:batalha.disputadas,vitorias:batalha.vitorias},
     ajudinhaFeiraTotal:loja.concluidas.feira||0,
     habilidades:{andar:habilidadeAndar,correr:movimento.correr,
       pular:movimento.pular,buscar:bola.habilidade,
@@ -2365,7 +2676,7 @@ function serializarSave(s){
   cerebro.historico=historico;
   var vizinhos=validarVizinhosSave(s.vizinhos);
   if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
-  return JSON.stringify({versao:14,nome:nome,
+  return JSON.stringify({versao:15,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
@@ -2380,7 +2691,8 @@ function serializarSave(s){
     competicoes:validarCompeticoesSave(s.competicoes),
     cantinho:validarCantinhoSave(s.cantinho),
     feira:validarFeiraSave(s.feira),
-    festa:validarFestaSave(s.festa)});
+    festa:validarFestaSave(s.festa),
+    batalha:validarBatalhaSave(s.batalha)});
 }
 function validarSave(entrada){
   var o=entrada;
@@ -2406,9 +2718,10 @@ function validarSave(entrada){
     competicoes:validarCompeticoesSave(o.competicoes),
     cantinho:validarCantinhoSave(o.cantinho),
     feira:validarFeiraSave(o.feira),
-    festa:validarFestaSave(o.festa)};
+    festa:validarFestaSave(o.festa),
+    batalha:validarBatalhaSave(o.batalha)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:14,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:15,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -2521,7 +2834,21 @@ window.__MEU_APRENDIZ_TEST__={versao:14,habilidadeAposPratica:habilidadeAposPrat
   restanteCooldownFesta:restanteCooldownFesta,
   recompensaFestaDisponivel:recompensaFestaDisponivel,
   montarFotoFesta:montarFotoFesta,
-  concluirFesta:concluirFesta};
+  concluirFesta:concluirFesta,
+  COOLDOWN_BATALHA:COOLDOWN_BATALHA,
+  PAGAMENTO_BATALHA_VITORIA:PAGAMENTO_BATALHA_VITORIA,
+  PAGAMENTO_BATALHA_PARTICIPAR:PAGAMENTO_BATALHA_PARTICIPAR,
+  DURACAO_BATALHA_SEGUNDOS:DURACAO_BATALHA_SEGUNDOS,
+  ARENA_BATALHA:ARENA_BATALHA,
+  PERFIS_BATALHA:PERFIS_BATALHA,perfilBatalha:perfilBatalha,
+  criarEstadoBatalha:criarEstadoBatalha,
+  validarBatalhaSave:validarBatalhaSave,
+  parametrosBatalhaRival:parametrosBatalhaRival,
+  parametrosBatalhaJogador:parametrosBatalhaJogador,
+  danoBatalha:danoBatalha,
+  podeComecarBatalha:podeComecarBatalha,
+  recompensaBatalha:recompensaBatalha,
+  restanteCooldownBatalha:restanteCooldownBatalha};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -2583,7 +2910,9 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   competicao:null,duplaPertoDesafio:null,desafioAberto:null,
   cantinho:save?save.cantinho:criarEstadoCantinho(),
   feira:save?save.feira:criarEstadoFeira(),pertoFeirante:false,
-  festa:save?save.festa:criarEstadoFesta(),festaAgora:false};
+  festa:save?save.festa:criarEstadoFesta(),festaAgora:false,
+  batalha:save?save.batalha:criarEstadoBatalha(),
+  batalhaAgora:null,duplaPertoBatalha:null,batalhaAberta:null};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
   {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
    cerebro:estado.cerebro,historico:estado.cerebro.historico,
@@ -2594,7 +2923,7 @@ function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
    bicicleta:estado.bicicleta,moto:estado.moto,
    competicoes:estado.competicoes,
    cantinho:estado.cantinho,feira:estado.feira,
-   festa:estado.festa}));}catch(e){}}
+   festa:estado.festa,batalha:estado.batalha}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -2626,6 +2955,15 @@ function somCampainha(){tom(2093,0.28,"triangle",0.09,0);
   tom(2637,0.34,"triangle",0.07,0.09);}
 function somFesta(){[523,659,784,1047,784,1047,1319].forEach(
   function(f,i){tom(f,0.26,"triangle",0.1,i*0.13);});}
+function somSocoBatalha(){tom(210,0.13,"triangle",0.16,0,80);
+  tom(720,0.07,"sine",0.05,0.01,420);}
+function somChuteBatalha(){tom(160,0.18,"triangle",0.17,0,64);
+  tom(520,0.1,"sine",0.05,0.02,300);}
+function somDefesaBatalha(){tom(1180,0.14,"sine",0.09,0,1560);
+  tom(1760,0.1,"triangle",0.05,0.03);}
+function somEspecialBatalha(){[523,784,1047,1568].forEach(
+  function(f,i){tom(f,0.2,"triangle",0.1,i*0.07);});
+  tom(240,0.34,"sawtooth",0.045,0.05,90);}
 function somGrau(){tom(520,0.42,"sine",0.09,0,1180);
   tom(1040,0.3,"triangle",0.06,0.14,1560);}
 function somAgua(forca){
@@ -3568,7 +3906,14 @@ addEventListener("keydown",function(e){
   if(e.key.toLowerCase()==="r"&&!e.repeat)alternarBike("tecla");
   if(e.key.toLowerCase()==="t"&&!e.repeat)alternarMoto("tecla");
   if(e.key.toLowerCase()==="g"&&!e.repeat)apertarGrau();
-  if(e.key.toLowerCase()==="p"&&!e.repeat)iniciarFesta();});
+  if(e.key.toLowerCase()==="p"&&!e.repeat)iniciarFesta();
+  if(estado.batalhaAgora&&!e.repeat){
+    if(e.key.toLowerCase()==="j")golpeJogadorBatalha("soco");
+    else if(e.key.toLowerCase()==="k")golpeJogadorBatalha("chute");
+    else if(e.key.toLowerCase()==="u")golpeJogadorBatalha("especial");
+    else if(e.key.toLowerCase()==="l")defesaJogadorBatalha(true);}});
+addEventListener("keyup",function(e){
+  if(e.key.toLowerCase()==="l")defesaJogadorBatalha(false);});
 addEventListener("keyup",function(e){teclas[e.key.toLowerCase()]=false;
   if(e.key.toLowerCase()==="g")soltarGrau();});
 var camYaw=0,camAlvoYaw=0,arrastando=null;
@@ -3628,6 +3973,13 @@ function objetivo(titulo,sub){var o=$("objetivo");o.textContent=titulo;
 /* ---------- interações ---------- */
 function agora(){return performance.now()/1000;}
 function chamar(){if(!estado.jogando)return;
+  if(estado.batalhaAgora){garantirAudio();assobio();
+    if(estado.conversando)fecharConversa();
+    cancelarBatalha("chamado");
+    estado.chamadoAte=agora()+6;estado.esperandoAte=0;
+    estado.dormindoAte=0;
+    ensinarPalavraRecente("vir");
+    atualizarHUD();salvar();return;}
   if(typeof festaRT!=="undefined"&&festaRT.ativa){
     garantirAudio();assobio();
     encerrarFesta("chamado");
@@ -3652,6 +4004,16 @@ function chamar(){if(!estado.jogando)return;
   ensinarPalavraRecente("vir");
   atualizarHUD();salvar();}
 function elogiar(){if(!estado.jogando)return;garantirAudio();
+  if(estado.batalhaAgora&&estado.batalhaAgora.fase!=="resultado"){
+    if(agora()-estado.ultimoElogio<1.2)return;
+    estado.ultimoElogio=agora();somElogio();
+    soltarCoracoes();soltarBrilhos(8);bipRobo(true);
+    estado.batalhaAgora.jogador.carga=Math.min(1,
+      estado.batalhaAgora.jogador.carga+0.03);
+    dizer("Vai, "+estado.nome+"! Você consegue! ⚔️💛",2.2);
+    if(!ensinarPalavraRecente("comemorar",true))
+      reforcarEventoRecente();
+    return;}
   if(estado.competicao&&estado.competicao.fase!=="resultado"){
     if(agora()-estado.ultimoElogio<1.2)return;
     estado.ultimoElogio=agora();somElogio();
@@ -3682,11 +4044,12 @@ var roboPulo={y:0,noAr:false,inicio:0,duracao:0.5,altura:0.3,
   origem:null,pousoSquashAte:0};
 function podeImitarMovimento(){
   return estado.jogando&&!estado.encontro&&!estado.brincando&&
-    !estado.festaAgora&&
+    !estado.festaAgora&&!estado.batalhaAgora&&
     agora()>=estado.dormindoAte&&agora()>=estado.esperandoAte&&
     agora()>=estado.caidoAte;}
 function pularMestre(){
-  if(!estado.jogando||estado.conversando||mestrePulo.noAr)return;
+  if(!estado.jogando||estado.conversando||mestrePulo.noAr||
+     estado.batalhaAgora)return;
   if(bikeRuntime.montado){
     dizer("De bicicleta não dá pra pular 🚲",2);return;}
   if(motoRuntime.montado){
@@ -3708,7 +4071,8 @@ function pularMestre(){
     estado.puloOrigem="imitacao";}}
 function iniciarPuloRobo(origem){
   if(!estado.jogando||roboPulo.noAr||agora()<estado.caidoAte||
-     estado.encontro||agora()<estado.dormindoAte)return false;
+     estado.encontro||agora()<estado.dormindoAte||
+     (estado.batalhaAgora&&origem!=="batalha"))return false;
   var params=parametrosPulo(estado.movimento.pular);
   roboPulo.noAr=true;roboPulo.inicio=agora();
   roboPulo.duracao=params.duracao;roboPulo.altura=params.altura;
@@ -4050,6 +4414,7 @@ function lugarAtual(){
   return "rua";}
 function acaoAtual(){
   var ag=agora();
+  if(estado.batalhaAgora)return null;
   if(estado.buscaBola)return "buscarBola";
   if(ag-estado.ultimoChuteBola<4&&bolaFisica.velocidade>0.4)
     return "buscarBola";
@@ -4119,6 +4484,7 @@ function atualizarBalao(){
   el.style.top=Math.max(96,Math.min(innerHeight-120,y))+"px";}
 
 function executarAcao(acao){
+  if(estado.batalhaAgora){comandoNaBatalha(acao);return;}
   if(typeof cancelarCantinho==="function")cancelarCantinho("comando");
   var ag=agora();
   if(acao==="vir"){estado.chamadoAte=ag+6;estado.esperandoAte=0;estado.dormindoAte=0;
@@ -4228,6 +4594,8 @@ function abrirConversa(){
   soltarGrau();
   if(estado.encontro){dizer("Um instantinho, ele está fazendo um amigo 💛",2.2);return;}
   if(estado.competicao){dizer("Torce por ele primeiro 🏁 Depois vocês conversam 💛",2.4);return;}
+  if(estado.batalhaAgora&&estado.batalhaAgora.fase==="resultado"){
+    dizer("Comemora primeiro ⚔️💛 Depois vocês conversam",2.4);return;}
   garantirAudio();estado.conversando=true;
   btnCorrerSegurando=false;$("btnCorrer").classList.remove("apertado");
   document.body.classList.add("conversando");
@@ -4367,6 +4735,10 @@ function renderPainel(){
     (estado.competicoes.disputadas===1?" disputada":" disputadas")+
     " · "+estado.competicoes.vitorias+
     (estado.competicoes.vitorias===1?" vitória":" vitórias");
+  $("painelBatalha").textContent=estado.batalha.disputadas+
+    (estado.batalha.disputadas===1?" disputada":" disputadas")+
+    " · "+estado.batalha.vitorias+
+    (estado.batalha.vitorias===1?" vitória":" vitórias");
   $("painelFesta").textContent=estado.festa.festas+
     (estado.festa.festas===1?" festa":" festas");
   $("painelFeira").textContent=estado.feira.visitas+
@@ -4401,7 +4773,11 @@ function renderPainel(){
   $("barraAlegria").style.width=Math.round(c.tracos.alegria*100)+"%";
   $("barraCalma").style.width=Math.round(c.tracos.calma*100)+"%";}
 $("btnCerebro").addEventListener("click",function(){
-  if(!estado.jogando||estado.encontro)return;garantirAudio();renderPainel();
+  if(!estado.jogando||estado.encontro)return;
+  if(estado.batalhaAgora){
+    dizer("Torce por ele primeiro ⚔️💛 Depois você vê o cérebro",2.4);
+    return;}
+  garantirAudio();renderPainel();
   $("fundoPainel").classList.add("mostrar");});
 $("btnFecharPainel").addEventListener("click",function(){
   $("fundoPainel").classList.remove("mostrar");});
@@ -4558,6 +4934,17 @@ function animarHumanoVizinho(d,dt,t){
   u.cabeca.rotation.z=Math.sin(t*0.9+d.cfg.velDono*9)*0.035;}
 function animarRobozinhoVizinho(d,dt,t){
   var u=d.robozinho.userData,ag=agora();
+  if(d.modo==="batalha"&&estado.batalhaAgora&&
+     estado.batalhaAgora.fase!=="posicionar"){
+    aplicarPoseBatalha(u,estado.batalhaAgora.poseRival,dt,t);
+    var exprBatalha=estado.batalhaAgora.fase==="resultado"?
+      (estado.batalhaAgora.vencedor==="vizinho"?"feliz":"curioso"):
+      "determinado";
+    aplicarExpressao(exprBatalha,t,0,0.3,d.robozinho,
+      {vinculo:0.75,
+       comemorando:estado.batalhaAgora.poseRival.tipo==="comemorar",
+       falando:ag<d.balaoRoboAte,ouvindo:false,luzBase:0.13});
+    return;}
   var acao=ag<d.acaoAte?d.acaoRobo:null;
   var andando=acao?0:d.andandoRobo;
   var f=Math.min(1,dt*11),fLento=Math.min(1,dt*5);
@@ -4709,7 +5096,12 @@ function atualizarDupla(d,dt,t){
     camera.position.distanceTo(d.dono.position)>4.4;
   d.etiquetaRobo.visible=distMestre<26&&
     camera.position.distanceTo(d.robozinho.position)>4;
-  if(d.modo==="competicao"){
+  if(d.modo==="batalha"){
+    /* dono e robozinho controlados por atualizarBatalha */
+    if(estado.batalhaAgora&&estado.batalhaAgora.fase!=="posicionar")
+      virarPara(d.dono,d.robozinho.position.x,
+        d.robozinho.position.z,dt,3.5);
+  }else if(d.modo==="competicao"){
     d.andandoDono=0;
     virarPara(d.dono,d.robozinho.position.x,d.robozinho.position.z,dt,3.5);
     /* robozinho controlado por atualizarCompeticao */
@@ -4878,7 +5270,7 @@ function todosConhecidos(){
 function apresentar(id){
   var d=duplaPorId(id);
   if(!d||!estado.jogando||estado.encontro||estado.conversando||
-     estado.competicao||estado.festaAgora)return;
+     estado.competicao||estado.festaAgora||estado.batalhaAgora)return;
   garantirAudio();
   var registro=registrarEncontro(estado.vizinhos,id);
   estado.vizinhos=registro.vizinhos;
@@ -5076,7 +5468,7 @@ function atualizarEncontro(dt,t){
 function atualizarBotaoApresentar(){
   var btn=$("btnApresentar");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
-    !estado.festaAgora&&
+    !estado.festaAgora&&!estado.batalhaAgora&&!estado.batalhaAberta&&
     !bikeRuntime.montado&&!motoRuntime.montado&&
     !estado.competicao&&!estado.desafioAberto&&
     !$("fundoPainel").classList.contains("mostrar")&&
@@ -5672,7 +6064,7 @@ function atualizarBotoesLoja(){
   var btnAjudar=$("btnAjudar"),btnLojinha=$("btnLojinha"),
     btnTrabalho=$("btnTrabalho");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
-    !estado.festaAgora&&
+    !estado.festaAgora&&!estado.batalhaAgora&&!estado.batalhaAberta&&
     !estado.lojaAberta&&!estado.competicao&&!estado.desafioAberto&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar");
@@ -6499,6 +6891,7 @@ function atualizarBotaoFesta(){
   var btn=$("btnFesta");
   var mostrar=estado.jogando&&!festaRT.ativa&&!estado.conversando&&
     !estado.encontro&&!estado.lojaAberta&&!estado.desafioAberto&&
+    !estado.batalhaAgora&&!estado.batalhaAberta&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar")&&
     Math.hypot(FESTA_PRACA.x-mestre.position.x,
@@ -7003,7 +7396,7 @@ var CANTINHO_SPOTS={
   bolinha:{x:0.3,z:0.55},caminhaOlhar:{x:-0.75,z:-0.72}};
 function cantinhoLivre(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
-    !estado.festaAgora&&
+    !estado.festaAgora&&!estado.batalhaAgora&&
     !estado.brincando&&!estado.buscaBola&&!estado.competicao&&
     !estado.nadoComando&&!estado.bikeComando&&!bikeRuntime.montado&&
     !estado.motoComando&&!motoRuntime.montado&&
@@ -7314,7 +7707,7 @@ function renderDiario(){
     bicicleta:estado.bicicleta,moto:estado.moto,
     competicoes:estado.competicoes,
     cantinho:estado.cantinho,feira:estado.feira,
-    festa:estado.festa});
+    festa:estado.festa,batalha:estado.batalha});
   $("diarioTitulo").textContent="📖 Diário do "+d.nome;
   $("diarioFrase").textContent=d.vazio?
     "Quase em branco ainda — ele acabou de acordar. Ensine a primeira palavra e veja este caderninho encher 💛":
@@ -7469,6 +7862,8 @@ function renderDiario(){
   conteudo.appendChild(rodape);}
 function abrirDiario(){
   if(!estado.jogando||estado.encontro)return;
+  if(estado.batalhaAgora){
+    dizer("Torce por ele primeiro ⚔️💛 O diário espera",2.4);return;}
   garantirAudio();renderDiario();
   $("fundoDiario").classList.add("mostrar");bipRobo(true);}
 function fecharDiario(){$("fundoDiario").classList.remove("mostrar");}
@@ -9076,7 +9471,7 @@ var ACEITES_COMPETICAO={
 function atualizarBotaoDesafiar(){
   var btn=$("btnDesafiar");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
-    !estado.festaAgora&&
+    !estado.festaAgora&&!estado.batalhaAgora&&!estado.batalhaAberta&&
     !estado.competicao&&!estado.desafioAberto&&!estado.lojaAberta&&
     !bikeRuntime.montado&&!motoRuntime.montado&&
     !$("fundoPainel").classList.contains("mostrar")&&
@@ -9454,7 +9849,7 @@ function atualizarCompeticao(dt,t){
     /* torcida do dono vizinho, com palmas */
     if(ag>=comp.torcidaAte){
       comp.torcidaAte=ag+3.1;
-      d.elogioAte=ag+1.4;d.expressaoAte=ag+1.8;
+      d.elogioAte=agora()+1.4;d.expressaoAte=agora()+1.8;
       falarVizinho(d,"dono",
         Math.random()<0.5?"Vai, "+d.perfil.robo+"! 🎉":
           d.perfil.falaElogio,2.2);}
@@ -9651,6 +10046,1084 @@ $("btnDicaCompeticao").addEventListener("click",function(){
   clearTimeout(dicaCompeticaoTimer);salvar();
   atualizarObjetivoCompeticao();});
 
+/* ---------- BATALHA DE ROBOZINHOS na areninha (fatia 16) ----------
+   Perto de uma dupla, ⚔️ BATALHAR abre a escolha do rival (Mimo,
+   Pingo ou Bolha, cada um com seu jeitinho). Os dois robozinhos vão
+   andando até a areninha da praça, contagem 3-2-1-LUTEM e luta de
+   verdade no mundo 3D: joystick move o aprendiz, SOCO/CHUTE/
+   DEFESA (segurar)/ESPECIAL nos botões (teclas J/K/L/U no
+   computador), comandos que ele já obedece valem pela conversa e o
+   rival tem IA própria pelo estilo. Ninguém quebra: quem perde cai
+   sentado, recebe consolo, a amizade sobe e o bairro volta ao
+   normal. CHAMAR cancela sem recompensa. */
+/* relogio da batalha: avanca com o dt do jogo (igual ao movimento),
+   pra luta ter o mesmo ritmo em qualquer aparelho, mesmo se o quadro
+   cair — golpe, cooldown e contagem nao correm na frente do mundo */
+var relogioBatalha=0;
+function agoraBatalha(){return relogioBatalha;}
+var grupoArena=new THREE.Group();cena.add(grupoArena);
+(function construirArena(){
+  var chaoArena=new THREE.Mesh(new THREE.CircleGeometry(
+    ARENA_BATALHA.raio,36),mat(0xf2dfae,1));
+  chaoArena.rotation.x=-Math.PI/2;
+  chaoArena.position.set(ARENA_BATALHA.x,0.055,ARENA_BATALHA.z);
+  chaoArena.receiveShadow=true;grupoArena.add(chaoArena);
+  var borda=new THREE.Mesh(new THREE.RingGeometry(
+    ARENA_BATALHA.raio-0.3,ARENA_BATALHA.raio,40),mat(0xe63950,1));
+  borda.rotation.x=-Math.PI/2;
+  borda.position.set(ARENA_BATALHA.x,0.07,ARENA_BATALHA.z);
+  borda.receiveShadow=true;grupoArena.add(borda);
+  var anelMeio=new THREE.Mesh(new THREE.RingGeometry(0.92,1.05,32),
+    mat(0xffffff,1));
+  anelMeio.rotation.x=-Math.PI/2;
+  anelMeio.position.set(ARENA_BATALHA.x,0.07,ARENA_BATALHA.z);
+  grupoArena.add(anelMeio);
+  /* postezinhos com bandeirinhas ao redor, sem sombra dinamica */
+  var coresArena=[0xe63950,0xffd93d,0x2ec4a6,0xc95cff];
+  var formaFlagArena=new THREE.Shape();
+  formaFlagArena.moveTo(0,0);formaFlagArena.lineTo(0.52,-0.16);
+  formaFlagArena.lineTo(0,-0.34);formaFlagArena.closePath();
+  for(var i=0;i<8;i++){
+    var ang=i/8*Math.PI*2+Math.PI/8;
+    var px=ARENA_BATALHA.x+Math.cos(ang)*(ARENA_BATALHA.raio+0.32);
+    var pz=ARENA_BATALHA.z+Math.sin(ang)*(ARENA_BATALHA.raio+0.32);
+    var posteArena=cilindro(0.045,0.06,0.95,0x7a5230,px,0.47,pz,
+      grupoArena);
+    posteArena.castShadow=false;
+    esfera(0.09,coresArena[i%4],px,1.0,pz,grupoArena)
+      .castShadow=false;
+    var flag=new THREE.Mesh(new THREE.ShapeGeometry(formaFlagArena),
+      new THREE.MeshLambertMaterial({color:coresArena[(i+1)%4],
+        side:THREE.DoubleSide}));
+    flag.position.set(px,0.94,pz);
+    flag.rotation.y=-ang+Math.PI/2;
+    grupoArena.add(flag);
+    colisor(px,pz,0.17);}
+  /* plaquinha da areninha no fundo, legivel de longe */
+  cilindro(0.06,0.07,2.5,0x7c2d8b,6.1,1.25,-14.7,grupoArena)
+    .castShadow=false;
+  cilindro(0.06,0.07,2.5,0x7c2d8b,9.7,1.25,-14.7,grupoArena)
+    .castShadow=false;
+  colisor(6.1,-14.7,0.2);colisor(9.7,-14.7,0.2);
+  var placaArena=criarEtiqueta("⚔️ ARENINHA","#ff7d9c",3.3);
+  placaArena.position.set(ARENA_BATALHA.x,2.55,-14.7);
+  grupoArena.add(placaArena);
+  grupoArena.traverse(function(m){
+    if(m.isMesh)m.castShadow=false;});})();
+/* confete leve da vitoria (uma InstancedMesh so, reaproveitada) */
+var confeteBatalha=null,confeteBatalhaParticulas=[];
+var confeteBatalhaDummy=new THREE.Object3D();
+(function(){
+  var cores=[0xe63950,0xffd93d,0x2ec4a6,0xff7d9c,0x2e7fd9,0xc95cff];
+  confeteBatalha=new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(0.16,0.11),
+    new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),56);
+  var corTmp=new THREE.Color();
+  for(var c=0;c<56;c++){
+    confeteBatalha.setColorAt(c,corTmp.setHex(cores[c%cores.length]));
+    confeteBatalhaParticulas.push({x:0,y:-5,z:0,vy:0.8,rot:0,vr:2,
+      fase:Math.random()*9});}
+  if(confeteBatalha.instanceColor)
+    confeteBatalha.instanceColor.needsUpdate=true;
+  confeteBatalha.visible=false;
+  cena.add(confeteBatalha);})();
+function soltarConfeteBatalha(){
+  confeteBatalhaParticulas.forEach(function(p){
+    p.x=ARENA_BATALHA.x+(Math.random()-0.5)*5.2;
+    p.z=ARENA_BATALHA.z+(Math.random()-0.5)*5.2;
+    p.y=3.2+Math.random()*1.6;
+    p.vy=0.55+Math.random()*0.75;
+    p.rot=Math.random()*Math.PI*2;
+    p.vr=1.6+Math.random()*3.4;});
+  confeteBatalha.visible=true;}
+function atualizarConfeteBatalha(dt,t){
+  if(!confeteBatalha.visible)return;
+  confeteBatalhaParticulas.forEach(function(p,i){
+    p.y-=p.vy*dt;p.rot+=p.vr*dt;
+    p.x+=Math.sin(t*2.1+p.fase)*dt*0.4;
+    if(p.y<0.08)p.y=3.4+Math.random()*1.2;
+    confeteBatalhaDummy.position.set(p.x,p.y,p.z);
+    confeteBatalhaDummy.rotation.set(p.rot,p.rot*0.7,p.fase);
+    confeteBatalhaDummy.scale.setScalar(1);
+    confeteBatalhaDummy.updateMatrix();
+    confeteBatalha.setMatrixAt(i,confeteBatalhaDummy.matrix);});
+  confeteBatalha.instanceMatrix.needsUpdate=true;}
+
+/* pose de luta compartilhada (aprendiz e rival): guarda quicando,
+   soco/chute com o membro esticando, especial giratorio, defesa com
+   bracinhos cruzados, apanhando piscando, caido sentado tonto,
+   comemorando e provocando */
+function aplicarPoseBatalha(u,pose,dt,t){
+  var tipo=pose.tipo||"guarda";
+  var p=pose.progresso===undefined?0:
+    Math.max(0,Math.min(1,pose.progresso));
+  var andando=pose.andando||0;
+  var f=Math.min(1,dt*13),fLento=Math.min(1,dt*6);
+  function rumo(obj,prop,alvo,k){obj[prop]+=(alvo-obj[prop])*(k||f);}
+  u.fase+=dt*(2.4+andando*8);
+  var balanco=Math.sin(u.fase),balanco2=Math.cos(u.fase);
+  var escX=1,escY=1,escZ=1;
+  var puloY=pose.puloY||0;
+  /* guarda: quicando de leve, punhos na frente do visor */
+  function guarda(quique){
+    var q=Math.abs(Math.sin(t*7.5))*quique;
+    u.corpo.position.y=q+puloY;
+    escY=1-q*0.35;escX=escZ=1+q*0.18;
+    rumo(u.corpo.rotation,"x",0.14);
+    u.corpo.rotation.z=balanco*0.05*(0.4+andando);
+    rumo(u.cabeca.rotation,"x",0.05);
+    u.cabeca.rotation.z=Math.sin(t*3.1)*0.04;
+    rumo(u.cabeca.rotation,"y",0,fLento);
+    var sobeDesce=Math.sin(t*7.5)*0.09;
+    rumo(u.bracoE.rotation,"x",-0.95+sobeDesce);
+    rumo(u.bracoD.rotation,"x",-0.95-sobeDesce);
+    rumo(u.bracoE.rotation,"z",-0.34);
+    rumo(u.bracoD.rotation,"z",0.34);
+    rumo(u.cotoveloE.rotation,"x",-1.55);
+    rumo(u.cotoveloD.rotation,"x",-1.55);
+    var amp=Math.min(1,andando)*0.62;
+    u.pernaE.rotation.x=0.24+balanco*amp;
+    u.pernaD.rotation.x=-0.24-balanco*amp;
+    u.joelhoE.rotation.x=0.34+Math.max(0,balanco2)*amp;
+    u.joelhoD.rotation.x=0.34+Math.max(0,-balanco2)*amp;
+    u.peE.rotation.x=-balanco*amp*0.4;
+    u.peD.rotation.x=balanco*amp*0.4;}
+  if(tipo==="caido"){ /* sentado, olhos girando, sem quebrar */
+    u.corpo.position.y=-0.3+Math.sin(t*2.2)*0.015;
+    escY=0.94;escX=escZ=1.05;
+    rumo(u.corpo.rotation,"x",-0.3,fLento);
+    u.corpo.rotation.z=Math.sin(t*3.4)*0.06;
+    rumo(u.cabeca.rotation,"x",0.3,fLento);
+    u.cabeca.rotation.z=Math.sin(t*5.6)*0.2;
+    u.cabeca.rotation.y=Math.sin(t*4.3)*0.24;
+    rumo(u.bracoE.rotation,"z",-0.95);rumo(u.bracoD.rotation,"z",0.95);
+    rumo(u.bracoE.rotation,"x",0.55);rumo(u.bracoD.rotation,"x",0.55);
+    rumo(u.cotoveloE.rotation,"x",-0.15);
+    rumo(u.cotoveloD.rotation,"x",-0.15);
+    rumo(u.pernaE.rotation,"x",-1.3);rumo(u.pernaD.rotation,"x",-1.12);
+    rumo(u.joelhoE.rotation,"x",0.32);rumo(u.joelhoD.rotation,"x",0.5);
+    rumo(u.peE.rotation,"x",0.5);rumo(u.peD.rotation,"x",0.5);
+  }else if(tipo==="comemorar"){
+    var puloC=Math.abs(Math.sin(t*8.6));
+    u.corpo.position.y=puloC*0.36;
+    escY=1-(1-puloC)*0.12+puloC*0.05;escX=escZ=1+(1-puloC)*0.07;
+    u.corpo.rotation.y+=dt*6.2;
+    rumo(u.corpo.rotation,"x",-0.05);
+    u.corpo.rotation.z=Math.sin(t*8.6)*0.06;
+    rumo(u.cabeca.rotation,"x",-0.14);
+    u.cabeca.rotation.z=Math.sin(t*4.3)*0.13;
+    rumo(u.cabeca.rotation,"y",0);
+    u.bracoE.rotation.z=-2.6+Math.sin(t*10)*0.28;
+    u.bracoD.rotation.z=2.6-Math.sin(t*10)*0.28;
+    u.bracoE.rotation.x=u.bracoD.rotation.x=Math.sin(t*10)*0.22;
+    u.cotoveloE.rotation.x=u.cotoveloD.rotation.x=
+      -0.4-Math.abs(Math.sin(t*10))*0.35;
+    u.pernaE.rotation.x=Math.sin(t*8.6)*0.42;
+    u.pernaD.rotation.x=-Math.sin(t*8.6)*0.42;
+    u.joelhoE.rotation.x=0.25+puloC*0.7;
+    u.joelhoD.rotation.x=0.25+puloC*0.55;
+  }else if(tipo==="especial"||tipo==="girar"){
+    /* golpe giratorio: duas voltas com os bracinhos abertos */
+    u.corpo.rotation.y+=dt*(tipo==="especial"?15:11);
+    u.corpo.position.y=Math.sin(p*Math.PI)*(tipo==="especial"?0.42:0.2);
+    escY=1.04;escX=escZ=0.97;
+    rumo(u.corpo.rotation,"x",-0.06);
+    u.corpo.rotation.z=Math.sin(t*9)*0.05;
+    rumo(u.cabeca.rotation,"x",-0.12);
+    u.cabeca.rotation.z=Math.sin(t*7)*0.1;
+    rumo(u.cabeca.rotation,"y",0);
+    rumo(u.bracoE.rotation,"z",-1.6);rumo(u.bracoD.rotation,"z",1.6);
+    rumo(u.bracoE.rotation,"x",-0.2);rumo(u.bracoD.rotation,"x",-0.2);
+    rumo(u.cotoveloE.rotation,"x",-0.1);
+    rumo(u.cotoveloD.rotation,"x",-0.1);
+    u.pernaE.rotation.x=Math.sin(t*11)*0.4;
+    u.pernaD.rotation.x=-Math.sin(t*11)*0.4;
+    u.joelhoE.rotation.x=0.4;u.joelhoD.rotation.x=0.4;
+  }else if(tipo==="soco"){
+    guarda(0.035);
+    var estica=Math.sin(Math.min(1,p*1.12)*Math.PI);
+    var bracoGolpe=pose.lado<0?u.bracoE:u.bracoD;
+    var cotoveloGolpe=pose.lado<0?u.cotoveloE:u.cotoveloD;
+    bracoGolpe.rotation.x=-0.95-estica*0.75;
+    bracoGolpe.rotation.z=(pose.lado<0?-1:1)*(0.34-estica*0.22);
+    cotoveloGolpe.rotation.x=-1.55+estica*1.5;
+    u.corpo.rotation.y=pose.lado*estica*0.34;
+    u.corpo.rotation.x=0.14+estica*0.17;
+    u.corpo.position.y+=estica*0.03;
+    escY*=1+estica*0.03;
+  }else if(tipo==="chute"){
+    guarda(0.03);
+    var esticaChute=Math.sin(Math.min(1,p*1.08)*Math.PI);
+    var pernaGolpe=pose.lado<0?u.pernaE:u.pernaD;
+    var joelhoGolpe=pose.lado<0?u.joelhoE:u.joelhoD;
+    var peGolpe=pose.lado<0?u.peE:u.peD;
+    pernaGolpe.rotation.x=-1.42*esticaChute;
+    joelhoGolpe.rotation.x=0.34+Math.sin(Math.min(1,p*1.6)*Math.PI)*0.9-
+      esticaChute*0.3;
+    peGolpe.rotation.x=0.5*esticaChute;
+    u.corpo.rotation.x=0.14-esticaChute*0.24;
+    u.corpo.rotation.z=pose.lado*esticaChute*0.2;
+    u.corpo.position.y+=esticaChute*0.09;
+    u.bracoE.rotation.z=-0.34-esticaChute*0.75;
+    u.bracoD.rotation.z=0.34+esticaChute*0.75;
+    rumo(u.cabeca.rotation,"x",-0.08);
+  }else if(tipo==="defesa"){
+    /* bracinhos cruzados na frente, encolhidinho */
+    u.corpo.position.y=-0.07+Math.sin(t*5)*0.012+puloY;
+    escY=0.93;escX=escZ=1.06;
+    rumo(u.corpo.rotation,"x",0.24);
+    u.corpo.rotation.z=Math.sin(t*4)*0.03;
+    rumo(u.cabeca.rotation,"x",0.26);
+    u.cabeca.rotation.z=Math.sin(t*3)*0.05;
+    rumo(u.cabeca.rotation,"y",0,fLento);
+    rumo(u.bracoE.rotation,"x",-1.08);
+    rumo(u.bracoD.rotation,"x",-1.08);
+    rumo(u.bracoE.rotation,"z",0.38);
+    rumo(u.bracoD.rotation,"z",-0.38);
+    rumo(u.cotoveloE.rotation,"x",-1.95);
+    rumo(u.cotoveloD.rotation,"x",-1.95);
+    rumo(u.pernaE.rotation,"x",0.3);rumo(u.pernaD.rotation,"x",-0.3);
+    rumo(u.joelhoE.rotation,"x",0.5);rumo(u.joelhoD.rotation,"x",0.5);
+  }else if(tipo==="apanhando"){
+    /* piscando e inclinando pra tras com o impacto */
+    var tremor=Math.sin(t*46)*0.02;
+    u.corpo.position.y=0.02+puloY;
+    u.corpo.position.x=tremor;
+    escY=0.92+Math.sin(t*30)*0.03;escX=escZ=1.07;
+    rumo(u.corpo.rotation,"x",-0.26);
+    u.corpo.rotation.z=Math.sin(t*19)*0.09;
+    rumo(u.cabeca.rotation,"x",0.22);
+    u.cabeca.rotation.z=Math.sin(t*23)*0.16;
+    rumo(u.cabeca.rotation,"y",0);
+    rumo(u.bracoE.rotation,"z",-1.25);
+    rumo(u.bracoD.rotation,"z",1.25);
+    rumo(u.bracoE.rotation,"x",0.35);
+    rumo(u.bracoD.rotation,"x",0.35);
+    rumo(u.cotoveloE.rotation,"x",-0.3);
+    rumo(u.cotoveloD.rotation,"x",-0.3);
+    rumo(u.pernaE.rotation,"x",0.34);rumo(u.pernaD.rotation,"x",-0.2);
+    rumo(u.joelhoE.rotation,"x",0.45);rumo(u.joelhoD.rotation,"x",0.3);
+    u.luzinha.material.opacity=0.75;
+  }else if(tipo==="provocar"){
+    var puloP=Math.abs(Math.sin(t*7.6));
+    u.corpo.position.y=puloP*0.2+puloY;
+    escY=1-(1-puloP)*0.08;escX=escZ=1+(1-puloP)*0.05;
+    rumo(u.corpo.rotation,"x",-0.06);
+    u.corpo.rotation.z=Math.sin(t*7.6)*0.08;
+    rumo(u.cabeca.rotation,"x",-0.16);
+    u.cabeca.rotation.z=0.2+Math.sin(t*5)*0.08;
+    rumo(u.cabeca.rotation,"y",0);
+    u.bracoE.rotation.z=-2.5+Math.sin(t*11)*0.4;
+    u.bracoD.rotation.z=2.5-Math.sin(t*11)*0.4;
+    u.bracoE.rotation.x=u.bracoD.rotation.x=Math.sin(t*11)*0.3;
+    u.cotoveloE.rotation.x=u.cotoveloD.rotation.x=-0.5;
+    u.pernaE.rotation.x=Math.sin(t*7.6)*0.35;
+    u.pernaD.rotation.x=-Math.sin(t*7.6)*0.35;
+    u.joelhoE.rotation.x=0.3+puloP*0.5;
+    u.joelhoD.rotation.x=0.3+puloP*0.4;
+  }else if(tipo==="contagem"){
+    guarda(0.11);
+    u.bracoE.rotation.z=-0.34-Math.abs(Math.sin(t*7.5))*0.5;
+    u.bracoD.rotation.z=0.34+Math.abs(Math.cos(t*7.5))*0.5;
+  }else guarda(0.055);
+  if(tipo!=="apanhando")u.corpo.position.x=0;
+  if(tipo!=="soco"&&tipo!=="especial"&&tipo!=="girar"&&
+     tipo!=="comemorar"){
+    var alvoGiro=Math.round(u.corpo.rotation.y/(Math.PI*2))*Math.PI*2;
+    u.corpo.rotation.y+=(alvoGiro-u.corpo.rotation.y)*
+      Math.min(1,dt*8);}
+  u.corpo.scale.set(escX,escY,escZ);
+  u.antenaPivo.rotation.x=-0.2+Math.sin(t*3.4)*0.09-andando*0.2;
+  u.antenaPivo.rotation.z=Math.sin(t*2.7)*0.08;
+  u.anelOrbital.rotation.z+=dt*(tipo==="especial"?12:2.4);
+  u.anelOrbital.rotation.x=1.25+Math.sin(t*2.2)*0.16;
+  var pulsoCoracao=1+Math.sin(t*4.4)*0.12;
+  u.coracao.scale.set(pulsoCoracao,pulsoCoracao,1);
+  u.coracaoMat.emissiveIntensity=1.7+Math.sin(t*4.4)*0.35;}
+
+var ACEITES_BATALHA={
+  lina:"Uma batalha de brincadeira? Mimo topa, com calma 🌸",
+  rafa:"Aí sim! Pingo já está pulando de animação 🎉",
+  marina:"Oba! Bolha adora uma batalha de brincadeira 👀💛"};
+var RIVAL_POR_DUPLA={lina:"mimo",rafa:"pingo",marina:"bolha"};
+var DUPLA_POR_RIVAL={mimo:"lina",pingo:"rafa",bolha:"marina"};
+function contextoBatalha(){
+  return {jogando:estado.jogando,
+    batalhaAtiva:!!estado.batalhaAgora,
+    tarefaAtiva:!!tarefaAtiva(),carregando:carregandoItem(),
+    competicao:!!estado.competicao,festa:festaRT.ativa,
+    bike:bikeRuntime.montado,moto:motoRuntime.montado,
+    nadando:estado.mestreNaAgua||estado.roboNaAgua||
+      !!estado.nadoComando,
+    encontro:!!estado.encontro,conversando:estado.conversando,
+    buscaBola:!!estado.buscaBola,
+    ocupado:estado.lojaAberta||!!estado.desafioAberto||
+      !!estado.bikeComando||!!estado.motoComando,
+    distanciaRobo:mestre.position.distanceTo(robo.position)};}
+function feedbackNaoBatalhar(motivo,d){
+  dizer(motivo,3);
+  if(d)falarVizinho(d,"dono",
+    "Sem pressa! A gente batalha já já ⚔️💛",3);}
+function atualizarBotaoBatalhar(){
+  var btn=$("btnBatalhar");
+  var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.festaAgora&&!estado.batalhaAgora&&!estado.batalhaAberta&&
+    !estado.competicao&&!estado.desafioAberto&&!estado.lojaAberta&&
+    !$("fundoPainel").classList.contains("mostrar")&&
+    !$("fundoComparar").classList.contains("mostrar")&&
+    !$("fundoDiario").classList.contains("mostrar");
+  var melhor=null,melhorDist=7;
+  if(pode)DUPLAS.forEach(function(d){
+    var dist=Math.min(mestre.position.distanceTo(d.dono.position),
+      mestre.position.distanceTo(d.robozinho.position));
+    if(dist<melhorDist){melhorDist=dist;melhor=d;}});
+  estado.duplaPertoBatalha=melhor?melhor.perfil.id:null;
+  if(melhor){
+    var texto="⚔️ BATALHAR\n"+melhor.perfil.robo;
+    if(btn.textContent!==texto)btn.textContent=texto;
+    btn.classList.add("mostrar");
+  }else btn.classList.remove("mostrar");}
+function abrirEscolhaBatalha(duplaId){
+  var d=duplaPorId(duplaId);if(!d)return;
+  garantirAudio();
+  var guarda=podeComecarBatalha(contextoBatalha());
+  if(!guarda.ok){feedbackNaoBatalhar(guarda.motivo,d);return;}
+  estado.batalhaAberta=duplaId;
+  $("tituloBatalha").textContent="⚔️ Batalha de robozinhos";
+  $("subBatalha").textContent=estado.nome+" na areninha da praça 🌸 "+
+    "Escolha o rival — ninguém quebra, no fim todo mundo se abraça 💛";
+  ["mimo","pingo","bolha"].forEach(function(rivalId){
+    var perfil=perfilBatalha(rivalId);
+    var btn=$("btnRival"+perfil.nome);
+    btn.innerHTML="";
+    btn.appendChild(document.createTextNode(
+      "⚔️ "+perfil.nome+" · "+perfil.estilo));
+    if(DUPLA_POR_RIVAL[rivalId]===duplaId){
+      var perto=document.createElement("span");
+      perto.className="perto";perto.textContent="pertinho de você";
+      btn.appendChild(perto);}
+    var detalhe=document.createElement("small");
+    var restante=restanteCooldownBatalha(estado.batalha,rivalId,
+      Date.now()/1000);
+    detalhe.textContent=perfil.descricao+
+      " (aprendiz "+(rivalId==="pingo"?"do":"da")+" "+perfil.dono+")"+
+      (restante>0?" · 🪙 moedinhas descansando ("+restante+"s)":"");
+    btn.appendChild(detalhe);});
+  $("batalhaNota").textContent="🪙 Vencer paga "+
+    PAGAMENTO_BATALHA_VITORIA+" moedinhas, participar paga "+
+    PAGAMENTO_BATALHA_PARTICIPAR+" — e a amizade sobe dos dois "+
+    "jeitos 💛 O que você ensinou conta na luta!";
+  $("fundoBatalha").classList.add("mostrar");
+  bipRobo(true);}
+function fecharEscolhaBatalha(){
+  estado.batalhaAberta=null;
+  $("fundoBatalha").classList.remove("mostrar");}
+function novoLutadorBatalha(params){
+  return {params:params,vida:params.vida,vidaMax:params.vida,
+    carga:0.15,golpe:null,cooldownAte:0,defendendo:false,
+    defendendoAte:0,apanhandoAte:0,atordoadoAte:0,
+    provocandoAte:0,aproximarAte:0,empurraoX:0,empurraoZ:0,
+    andando:0,ladoGolpe:1,ataquesSeguidos:0,cansadoAte:0,
+    modoIA:"aproximar",proximaDecisao:0,sentidoOrbita:1,
+    puloY:0,puloVy:0};}
+function definirObjetivoBatalha(titulo,sub){
+  $("batalhaObjetivo").textContent=titulo+(sub?" · "+sub:"");
+  objetivo(titulo,sub||"");}
+function atualizarHUDbatalha(){
+  var b=estado.batalhaAgora;if(!b)return;
+  var pj=Math.max(0,b.jogador.vida/b.jogador.vidaMax*100);
+  var pr=Math.max(0,b.rival.vida/b.rival.vidaMax*100);
+  $("vidaJogador").style.width=pj+"%";
+  $("vidaRival").style.width=pr+"%";
+  $("vidaJogador").classList.toggle("baixa",pj<30);
+  $("vidaRival").classList.toggle("baixa",pr<30);
+  $("especialJogador").style.width=
+    Math.round(b.jogador.carga*100)+"%";
+  $("especialRival").style.width=
+    Math.round(b.rival.carga*100)+"%";
+  $("cargaEspecialBtn").style.width=
+    Math.round(b.jogador.carga*100)+"%";
+  $("btnEspecial").classList.toggle("cheio",
+    b.jogador.carga>=1&&b.fase==="luta");
+  var tempo=Math.max(0,Math.ceil(b.tempoRestante));
+  if($("tempoBatalha").textContent!==String(tempo))
+    $("tempoBatalha").textContent=tempo;}
+function iniciarBatalha(rivalId){
+  var perfil=perfilBatalha(rivalId);
+  if(!perfil)return false;
+  var d=duplaPorId(perfil.vizinhoId);
+  fecharEscolhaBatalha();
+  if(!d)return false;
+  var guarda=podeComecarBatalha(contextoBatalha());
+  if(!guarda.ok){feedbackNaoBatalhar(guarda.motivo,d);return false;}
+  garantirAudio();
+  if(typeof cancelarCantinho==="function")cancelarCantinho("batalha");
+  var registro=registrarEncontro(estado.vizinhos,perfil.vizinhoId);
+  estado.vizinhos=registro.vizinhos;
+  estado.batalha=validarBatalhaSave(estado.batalha);
+  estado.batalha.dicaVista=true;
+  $("dicaBatalha").classList.remove("mostrar");
+  clearTimeout(dicaBatalhaTimer);
+  var amizade=(estado.vizinhos.amizades[perfil.vizinhoId]||{}).nivel||0;
+  var paramsJogador=parametrosBatalhaJogador({
+    habilidadeAndar:estado.habilidade,
+    movimento:estado.movimento,vinculo:estado.vinculo,
+    amizade:amizade,cerebro:estado.cerebro,loja:estado.loja});
+  estado.batalhaAgora={
+    id:perfil.vizinhoId,rivalId:rivalId,fase:"posicionar",
+    inicio:agoraBatalha(),ate:agoraBatalha()+18,contagemEtapa:-1,
+    inicioContagem:0,inicioLuta:0,inicioResultado:0,
+    tempoRestante:DURACAO_BATALHA_SEGUNDOS,
+    jogador:novoLutadorBatalha(paramsJogador),
+    rival:novoLutadorBatalha(parametrosBatalhaRival(rivalId)),
+    pontoJogador:{x:ARENA_BATALHA.x-1.7,z:ARENA_BATALHA.z},
+    pontoRival:{x:ARENA_BATALHA.x+1.7,z:ARENA_BATALHA.z},
+    pontoMestre:{x:4.6,z:-7.3},
+    pontoDono:{x:11.3,z:-14.5},
+    alvoJogador:null,velJogador:0,
+    poseJogador:{tipo:"guarda"},poseRival:{tipo:"guarda"},
+    vencedor:null,recompensado:false,pagamento:0,
+    esconderContagemAte:0,efeitoAte:0,torcidaAte:0,
+    ultimoAvisoDesvio:0,ultimaFalaLuta:0};
+  var b=estado.batalhaAgora;
+  d.modo="batalha";d.passeioFeira=null;d.alvoEncontro=null;
+  d.acaoRobo=null;d.acaoAte=0;d.elogioEm=0;d.cumprimentandoAte=0;
+  d.proximaChamada=Math.max(d.proximaChamada,agora()+40);
+  estado.chamadoAte=0;estado.esperandoAte=0;estado.dormindoAte=0;
+  estado.girandoAte=0;estado.passosAte=0;estado.seguindoAte=0;
+  estado.corridinhaAte=0;estado.puloAgendadoPara=0;
+  estado.comemorandoAte=0;estado.olhandoAte=0;
+  document.body.classList.add("batalhando");
+  $("nomeLutadorJogador").textContent="⭐ "+estado.nome;
+  $("nomeLutadorRival").textContent=perfil.nome+" ⚔️";
+  $("batalhaHUD").classList.add("mostrar");
+  falarVizinho(d,"dono",ACEITES_BATALHA[perfil.vizinhoId],3.4);
+  falarVizinho(d,"robo",d.perfil.palavraAssinatura+"!",2.2);
+  reagir("determinado",2.4);bipRobo(true);
+  if(registro.novo)
+    mostrarSelinho("👋 Você conheceu "+d.perfil.vizinho+" e "+
+      d.perfil.robo+"!");
+  definirObjetivoBatalha("⚔️ Indo pra areninha…",
+    estado.nome+" e "+perfil.nome+" se posicionando 🌸");
+  atualizarHUDbatalha();
+  salvar();
+  return true;}
+function limparBatalha(){
+  var b=estado.batalhaAgora;if(!b)return;
+  var d=duplaPorId(b.id);
+  if(d){d.modo="rotina";d.alvoEncontro=null;d.acaoRobo=null;
+    d.acaoAte=0;d.andandoRobo=0;d.andandoDono=0;
+    d.proximaChamada=Math.max(d.proximaChamada,agora()+12);
+    d.cumprimentoCooldown=Math.max(d.cumprimentoCooldown,agora()+16);
+    d.esperaAte=agora()+1;}
+  confeteBatalha.visible=false;
+  $("contagemCompeticao").classList.remove("mostrar");
+  $("batalhaHUD").classList.remove("mostrar");
+  $("btnDefesa").classList.remove("apertado");
+  $("btnEspecial").classList.remove("cheio");
+  document.body.classList.remove("batalhando");
+  estado.batalhaAgora=null;
+  estado.comemorandoAte=0;estado.girandoAte=0;estado.esperandoAte=0;
+  if(agora()<estado.caidoAte){
+    estado.caidoAte=0;estado.levantandoAte=agora()+0.55;}
+  roboVel.set(0,0,0);
+  tropecoTimer=Math.max(tropecoTimer,2.5);
+  tropecoCorridaTimer=Math.max(tropecoCorridaTimer,2.5);}
+function cancelarBatalha(motivo){
+  var b=estado.batalhaAgora;if(!b)return;
+  if(b.fase==="resultado"){encerrarBatalha();return;}
+  limparBatalha();
+  mostrarSelinho("⚔️ Batalha cancelada — sem problema 💛");
+  objetivo("Tudo bem! 💛","batalhe de novo quando quiser ⚔️");
+  salvar();}
+function encerrarBatalha(){
+  limparBatalha();
+  objetivo("Que batalha boa! ⚔️",
+    "treine, ensine comandos e desafie outro amigo 💛");
+  atualizarHUD();salvar();}
+function aplicarRecompensaBatalha(b){
+  if(b.recompensado)return;
+  b.recompensado=true;
+  var venceu=b.vencedor==="jogador";
+  var r=recompensaBatalha(estado.batalha,b.rivalId,venceu,
+    Date.now()/1000);
+  estado.batalha=r.estado;
+  b.pagamento=r.moedas;
+  if(r.moedas>0){
+    estado.loja.moedas=Math.min(TETO_MOEDAS,
+      estado.loja.moedas+r.moedas);
+    pulsarMoedas();somMoedas();}
+  subirAmizade(b.id); /* amizade sobe vencendo, perdendo ou empatando */
+  estado.vinculo=Math.round(limitar(estado.vinculo+
+    (1-estado.vinculo)*0.03*multiplicadorVinculo(estado.loja),
+    0,1)*10000)/10000;
+  atualizarHUD();salvar();}
+function entrarResultadoBatalha(b,vencedor,porTempo){
+  var d=duplaPorId(b.id);
+  var perfil=perfilBatalha(b.rivalId);
+  b.vencedor=vencedor;b.fase="resultado";
+  b.inicioResultado=agoraBatalha();b.efeitoAte=0;
+  b.jogador.golpe=null;b.rival.golpe=null;
+  b.jogador.defendendo=false;b.rival.defendendo=false;
+  b.alvoJogador=null;b.velJogador=0;
+  aplicarRecompensaBatalha(b);
+  var textoMoedas=b.pagamento>0?
+    " · +"+b.pagamento+" moedinhas 🪙":" · amizade subiu 💛";
+  if(vencedor==="jogador"){
+    mostrarSelinho("🏆 "+estado.nome+" venceu a batalha contra "+
+      perfil.nome+"!");
+    definirObjetivoBatalha("🏆 "+estado.nome+" venceu!",
+      "amizade com "+perfil.nome+" subiu 💛"+textoMoedas);
+    dizer("Isso, "+estado.nome+"! Você conseguiu! 🏆💛",3.2);
+    falarVizinho(d,"dono","Parabéns, "+estado.nome+
+      "! Que batalha boa! 🎉",3.6);
+    falarVizinho(d,"robo","♪ bip… foi bem! 💛",2.8);
+    falarRobo("♪ bip bip!",2.2);
+    estado.comemorandoAte=agora()+4.6;
+    soltarConfeteBatalha();
+    somElogio();
+  }else if(vencedor==="empate"){
+    mostrarSelinho("💛 Empate gentil entre "+estado.nome+" e "+
+      perfil.nome+"!");
+    definirObjetivoBatalha("💛 Empate gentil!",
+      "os dois foram ótimos"+textoMoedas);
+    dizer("Empate! Os dois foram incríveis! 💛",3.2);
+    falarVizinho(d,"dono","Que empate fofo! Os dois venceram! 🎉",3.6);
+    falarVizinho(d,"robo",d.perfil.palavraAssinatura+"! 💛",2.6);
+    falarRobo("♪ bip bip!",2.2);
+    estado.comemorandoAte=agora()+4.6;
+    d.acaoRobo="comemorar";d.acaoAte=agora()+4.6;
+    soltarConfeteBatalha();
+    somElogio();
+  }else{
+    mostrarSelinho("💛 "+perfil.nome+" venceu — "+estado.nome+
+      " foi muito bem!");
+    definirObjetivoBatalha("Que batalha boa! 💛",
+      estado.nome+" quase! Treine e tente de novo"+textoMoedas);
+    dizer("Quase, "+estado.nome+"! Você foi muito bem 💛",3.2);
+    falarVizinho(d,"dono","Boa, "+perfil.nome+"! E "+estado.nome+
+      " foi ótimo também, foi bem! 💛",3.8);
+    falarVizinho(d,"robo","♪ bip! foi bem! 💛",2.8);
+    falarRobo("♪ bip…",2);
+    d.acaoRobo="comemorar";d.acaoAte=agora()+4.6;
+    somElogio();}
+  d.elogioAte=agora()+2.4;d.expressaoAte=agora()+3.6;
+  reagir(vencedor==="vizinho"?"confuso":"feliz",3);
+  bipRobo(true);
+  soltarCoracoes();soltarBrilhos(14);
+  soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);
+  soltarBrilhos(12,d.robozinho.position.x,d.robozinho.position.z);
+  atualizarHUDbatalha();}
+var GOLPES_BATALHA={
+  soco:{duracao:0.36,cooldown:0.58,alcance:1.5},
+  chute:{duracao:0.52,cooldown:0.92,alcance:1.7},
+  especial:{duracao:0.85,cooldown:1.05,alcance:2.1},
+  girar:{duracao:0.6,cooldown:0.85,alcance:1.85}};
+function comecarGolpeBatalha(b,quem,tipo){
+  var lutador=quem==="jogador"?b.jogador:b.rival;
+  var ag=agoraBatalha();
+  if(b.fase!=="luta"||lutador.golpe||ag<lutador.cooldownAte||
+     ag<lutador.atordoadoAte||ag<lutador.provocandoAte)return false;
+  if(ag<lutador.provocandoAte)return false;
+  if(tipo==="especial"){
+    if(lutador.carga<1)return false;
+    lutador.carga=0;}
+  lutador.ladoGolpe*=-1;
+  lutador.golpe={tipo:tipo,inicio:ag,
+    duracao:GOLPES_BATALHA[tipo].duracao,acertou:false};
+  var multCooldown=quem==="rival"?
+    (b.rivalId==="pingo"?0.78:b.rivalId==="mimo"?1.3:1):1;
+  lutador.cooldownAte=ag+GOLPES_BATALHA[tipo].cooldown*multCooldown;
+  if(tipo==="especial"){
+    somEspecialBatalha();
+    var pos=quem==="jogador"?robo.position:
+      duplaPorId(b.id).robozinho.position;
+    soltarBrilhos(14,pos.x,pos.z);}
+  return true;}
+function golpeJogadorBatalha(tipo){
+  var b=estado.batalhaAgora;
+  if(!b||estado.conversando)return;
+  garantirAudio();
+  if(b.fase!=="luta")return;
+  if(tipo==="especial"&&b.jogador.carga<1){
+    dizer("O especial ainda está carregando ⭐ Bate e defende pra encher!",2.2);
+    bipRobo(false);return;}
+  if(comecarGolpeBatalha(b,"jogador",tipo)){
+    /* rival tenta defender pelo jeitinho dele */
+    var d=duplaPorId(b.id);
+    var dist=robo.position.distanceTo(d.robozinho.position);
+    var chanceDefesa=b.rival.params.defesa*
+      (b.rivalId==="mimo"?1.25:b.rivalId==="pingo"?0.8:1);
+    if(dist<2.1&&agoraBatalha()>=b.rival.atordoadoAte&&
+       Math.random()<chanceDefesa)
+      b.rival.defendendoAte=Math.max(b.rival.defendendoAte,
+        agoraBatalha()+0.6);}}
+function defesaJogadorBatalha(segurando){
+  var b=estado.batalhaAgora;
+  $("btnDefesa").classList.toggle("apertado",
+    !!(segurando&&b&&b.fase==="luta"));
+  if(!b)return;
+  b.jogador.defendendo=!!segurando&&b.fase==="luta"&&
+    !estado.conversando;}
+function comandoNaBatalha(acao){
+  var b=estado.batalhaAgora;if(!b)return;
+  var ag=agoraBatalha();
+  if(b.fase!=="luta"){
+    bipRobo(true);reagir("determinado",1.6);return;}
+  if(acao==="pular"){
+    if(iniciarPuloRobo("batalha"))reagir("feliz",1.4);
+  }else if(acao==="girar"){
+    if(!comecarGolpeBatalha(b,"jogador","girar"))bipRobo(false);
+    else reagir("determinado",1.6);
+  }else if(acao==="esperar"){
+    b.jogador.defendendoAte=ag+1.3;
+    reagir("curioso",1.6);bipRobo(true);
+    dizer("🛡️ "+estado.nome+" obedeceu: defendendo!",2);
+  }else if(acao==="comemorar"){
+    b.jogador.provocandoAte=ag+1.1;
+    b.jogador.carga=Math.min(1,b.jogador.carga+0.25);
+    estado.comemorandoAte=0;
+    soltarCoracoes();soltarBrilhos(9);
+    reagir("feliz",1.8);bipRobo(true);
+    dizer("⭐ Provocou e carregou o especial!",2.2);
+  }else if(acao==="vir"||acao==="seguir"||acao==="correr"){
+    b.jogador.aproximarAte=ag+(acao==="correr"?0.95:1.45);
+    reagir("determinado",1.6);bipRobo(true);
+  }else if(acao==="olhar"){
+    b.jogador.carga=Math.min(1,b.jogador.carga+0.05);
+    reagir("curioso",1.6);bipRobo(true);
+  }else{
+    reagir("confuso",1.6);bipRobo(false);
+    dizer("Agora não, tá na batalha! ⚔️💛",2.2);}
+  atualizarHUDbatalha();}
+function limitarArenaBatalha(pos){
+  var dx=pos.x-ARENA_BATALHA.x,dz=pos.z-ARENA_BATALHA.z;
+  var dist=Math.hypot(dx,dz),maximo=ARENA_BATALHA.raio-0.38;
+  if(dist>maximo&&dist>0.001){
+    pos.x=ARENA_BATALHA.x+dx/dist*maximo;
+    pos.z=ARENA_BATALHA.z+dz/dist*maximo;}}
+function resolverGolpeBatalha(b,quem){
+  var d=duplaPorId(b.id);
+  var atacante=quem==="jogador"?b.jogador:b.rival;
+  var defensor=quem==="jogador"?b.rival:b.jogador;
+  var posAtacante=quem==="jogador"?robo.position:d.robozinho.position;
+  var posDefensor=quem==="jogador"?d.robozinho.position:robo.position;
+  var golpe=atacante.golpe;
+  var dist=Math.hypot(posDefensor.x-posAtacante.x,
+    posDefensor.z-posAtacante.z);
+  var alcance=GOLPES_BATALHA[golpe.tipo].alcance;
+  if(dist>alcance)return;
+  /* pulo desvia de verdade */
+  var alturaDefensor=quem==="jogador"?b.rival.puloY:roboPulo.y;
+  if(alturaDefensor>0.32){
+    if(agoraBatalha()>b.ultimoAvisoDesvio){
+      b.ultimoAvisoDesvio=agoraBatalha()+5;
+      dizer(quem==="jogador"?
+        perfilBatalha(b.rivalId).nome+" desviou pulando! 👀":
+        estado.nome+" desviou pulando! ⭐",2.2);}
+    soltarBrilhos(5,posDefensor.x,posDefensor.z);
+    return;}
+  var defendendo=defensor.defendendo||
+    agoraBatalha()<defensor.defendendoAte;
+  var dano=danoBatalha(golpe.tipo,atacante.params,defendendo,
+    defensor.params);
+  defensor.vida=Math.max(0,defensor.vida-dano);
+  var ag=agoraBatalha();
+  var ux=(posDefensor.x-posAtacante.x)/(dist||1);
+  var uz=(posDefensor.z-posAtacante.z)/(dist||1);
+  var empurrao=(golpe.tipo==="especial"?3.4:
+    golpe.tipo==="chute"?2.1:1.5)*(defendendo?0.45:1);
+  defensor.empurraoX+=ux*empurrao;
+  defensor.empurraoZ+=uz*empurrao;
+  soltarBrilhos(golpe.tipo==="especial"?16:9,
+    posDefensor.x,posDefensor.z);
+  soltarPoeira(posDefensor.x,0.16,posDefensor.z,4,0.8);
+  if(defendendo){
+    somDefesaBatalha();
+    defensor.carga=Math.min(1,defensor.carga+0.08);
+    atacante.carga=Math.min(1,atacante.carga+0.04);
+    defensor.apanhandoAte=ag+0.16;
+  }else{
+    if(golpe.tipo==="chute"||golpe.tipo==="girar")
+      somChuteBatalha();else somSocoBatalha();
+    defensor.apanhandoAte=ag+0.34;
+    defensor.atordoadoAte=ag+(golpe.tipo==="especial"?0.55:0.24);
+    if(defensor.golpe&&defensor.golpe.tipo!=="especial")
+      defensor.golpe=null; /* golpe interrompido */
+    defensor.provocandoAte=0;
+    if(golpe.tipo!=="especial")
+      atacante.carga=Math.min(1,atacante.carga+0.08);
+    defensor.carga=Math.min(1,defensor.carga+0.05);
+    bipRobo(false);}
+  atualizarHUDbatalha();
+  if(defensor.vida<=0)
+    entrarResultadoBatalha(b,quem,false);}
+function poseDoLutadorBatalha(b,lutador,quem){
+  var ag=agoraBatalha();
+  var pose={tipo:"guarda",andando:lutador.andando,
+    puloY:quem==="rival"?lutador.puloY:0,lado:lutador.ladoGolpe};
+  if(b.fase==="contagem"){pose.tipo="contagem";return pose;}
+  if(b.fase==="resultado"){
+    var venceu=b.vencedor===quem||b.vencedor==="empate";
+    pose.tipo=venceu?"comemorar":"caido";
+    return pose;}
+  if(lutador.golpe){
+    pose.tipo=lutador.golpe.tipo;
+    pose.progresso=(ag-lutador.golpe.inicio)/lutador.golpe.duracao;
+    return pose;}
+  if(ag<lutador.apanhandoAte){pose.tipo="apanhando";return pose;}
+  if(ag<lutador.provocandoAte){pose.tipo="provocar";return pose;}
+  if(lutador.defendendo||ag<lutador.defendendoAte){
+    pose.tipo="defesa";return pose;}
+  return pose;}
+function iaRivalBatalha(b,dt){
+  var d=duplaPorId(b.id);
+  var rival=b.rival,ag=agoraBatalha();
+  var pos=d.robozinho.position;
+  var dx=robo.position.x-pos.x,dz=robo.position.z-pos.z;
+  var dist=Math.hypot(dx,dz);
+  var ux=dx/(dist||1),uz=dz/(dist||1);
+  rival.defendendo=ag<rival.defendendoAte;
+  /* pulinho da Bolha (e desvio) */
+  if(rival.puloY>0||rival.puloVy>0){
+    rival.puloVy-=11*dt;
+    rival.puloY=Math.max(0,rival.puloY+rival.puloVy*dt);
+    if(rival.puloY<=0)rival.puloVy=0;}
+  if(estado.conversando){
+    /* rival espera o mestre falar: guarda e distancia */
+    rival.andando=0;
+    if(dist<1.7){
+      var movEspera=moverPara(d.robozinho,
+        pos.x-ux*1.2,pos.z-uz*1.2,1.4,dt,0.36);
+      rival.andando=movEspera.andando;}
+    virarPara(d.robozinho,robo.position.x,robo.position.z,dt,5);
+    return;}
+  if(ag<rival.atordoadoAte||rival.defendendo){
+    rival.andando=0;
+    virarPara(d.robozinho,robo.position.x,robo.position.z,dt,5);
+    return;}
+  if(rival.golpe){
+    /* passinho pra dentro durante o golpe */
+    if(dist>1.05){
+      var movGolpe=moverPara(d.robozinho,robo.position.x,
+        robo.position.z,rival.params.velocidade*0.85,dt,0.36);
+      rival.andando=movGolpe.andando;
+    }else rival.andando=0;
+    virarPara(d.robozinho,robo.position.x,robo.position.z,dt,7);
+    return;}
+  /* decisao pelo jeitinho de cada um */
+  if(ag>=rival.proximaDecisao){
+    var imp=rival.params.imprevisibilidade;
+    rival.proximaDecisao=ag+0.45-rival.params.agressividade*0.22+
+      Math.random()*0.25;
+    if(ag<rival.cansadoAte)rival.modoIA="cansado";
+    else if(dist<1.62&&ag>=rival.cooldownAte){
+      if(rival.carga>=1&&(dist<2.1||Math.random()<imp*0.5))
+        comecarGolpeBatalha(b,"rival","especial");
+      else if(Math.random()<imp*0.22)
+        comecarGolpeBatalha(b,"rival","girar");
+      else if(Math.random()<imp*0.16&&rival.puloY<=0){
+        rival.puloVy=3.6; /* pulinho surpresa */
+        somPulo(700);
+        rival.modoIA="aproximar";}
+      else{
+        var chanceChute=b.rivalId==="mimo"?0.42:
+          b.rivalId==="pingo"?0.3:0.45;
+        if(comecarGolpeBatalha(b,"rival",
+             Math.random()<chanceChute?"chute":"soco")){
+          rival.ataquesSeguidos++;
+          if(b.rivalId==="pingo"&&rival.ataquesSeguidos>=3){
+            rival.cansadoAte=ag+1.7;
+            rival.ataquesSeguidos=0;
+            falarVizinho(d,"dono","Respira, Pingo! 🎉",2.2);}}}
+      if(rival.golpe)return;
+    }else if(dist>2.5)rival.modoIA="aproximar";
+    else{
+      var sorteio=Math.random();
+      var agress=rival.params.agressividade;
+      if(sorteio<agress*0.75)rival.modoIA="aproximar";
+      else if(sorteio<agress*0.75+0.28){
+        rival.modoIA="circular";
+        if(Math.random()<0.4+imp*0.4)rival.sentidoOrbita*=-1;}
+      else rival.modoIA="recuar";
+      if(Math.random()<imp*0.18&&rival.puloY<=0){
+        rival.puloVy=3.4;somPulo(700);}}}
+  var alvoX,alvoZ,vel=rival.params.velocidade;
+  if(rival.modoIA==="cansado"){
+    alvoX=pos.x-ux*2;alvoZ=pos.z-uz*2;vel*=0.62;
+    rival.defendendo=Math.random()<0.5;
+  }else if(rival.modoIA==="recuar"){
+    alvoX=ARENA_BATALHA.x+(pos.x-ARENA_BATALHA.x)*1.25-ux*0.6;
+    alvoZ=ARENA_BATALHA.z+(pos.z-ARENA_BATALHA.z)*1.25-uz*0.6;
+    vel*=0.85;
+    if(dist>2.6)rival.modoIA="circular";
+  }else if(rival.modoIA==="circular"){
+    var raioOrbita=1.75;
+    alvoX=robo.position.x-ux*raioOrbita+
+      (-uz)*rival.sentidoOrbita*1.5;
+    alvoZ=robo.position.z-uz*raioOrbita+
+      ux*rival.sentidoOrbita*1.5;
+    vel*=0.82;
+  }else{ /* aproximar ate o alcance do golpe */
+    alvoX=robo.position.x-ux*1.12;
+    alvoZ=robo.position.z-uz*1.12;}
+  var mov=moverPara(d.robozinho,alvoX,alvoZ,vel,dt,0.36);
+  rival.andando=mov.andando;
+  virarPara(d.robozinho,robo.position.x,robo.position.z,dt,6);}
+function atualizarBatalha(dt,t,mx,mz){
+  relogioBatalha+=dt;
+  atualizarBotaoBatalhar();
+  var b=estado.batalhaAgora;
+  if(!b)return;
+  var d=duplaPorId(b.id);
+  if(!d){limparBatalha();return;}
+  var ag=agoraBatalha();
+  if(b.esconderContagemAte&&ag>b.esconderContagemAte){
+    b.esconderContagemAte=0;
+    $("contagemCompeticao").classList.remove("mostrar");}
+  /* mestre e dono vao pra beirinha da arena torcer */
+  var movMestre=moverPara(mestre,b.pontoMestre.x,b.pontoMestre.z,
+    4.3,dt,0.45);
+  mestreAndando=movMestre.dist<0.5?0:movMestre.andando;
+  mestreVel.set(0,0,0);
+  if(movMestre.dist<0.7)
+    virarPara(mestre,ARENA_BATALHA.x,ARENA_BATALHA.z,dt,4);
+  var movDono=moverPara(d.dono,b.pontoDono.x,b.pontoDono.z,3.1,dt,0.42);
+  d.andandoDono=movDono.dist<0.5?0:movDono.andando;
+  if(b.fase==="posicionar"){
+    b.alvoJogador=alvoDesviando(robo.position,b.pontoJogador);
+    b.velJogador=3.4;
+    var alvoRival=alvoDesviando(d.robozinho.position,b.pontoRival);
+    var movRival=moverPara(d.robozinho,alvoRival.x,alvoRival.z,
+      3.2,dt,0.36);
+    d.andandoRobo=movRival.andando;
+    b.rival.andando=movRival.andando;
+    b.jogador.andando=roboAndando;
+    var distJogador=Math.hypot(b.pontoJogador.x-robo.position.x,
+      b.pontoJogador.z-robo.position.z);
+    var dentroArena=function(pos){
+      return Math.hypot(pos.x-ARENA_BATALHA.x,
+        pos.z-ARENA_BATALHA.z)<ARENA_BATALHA.raio+0.7;};
+    if((distJogador<0.55&&movRival.dist<0.55)||
+       (ag>b.ate&&dentroArena(robo.position)&&
+        dentroArena(d.robozinho.position))){
+      b.fase="contagem";b.inicioContagem=ag;b.contagemEtapa=-1;
+      b.alvoJogador=null;b.velJogador=0;
+      d.andandoRobo=0;b.rival.andando=0;b.jogador.andando=0;
+      falarVizinho(d,"dono","Preparar… ⚔️",2.4);
+      definirObjetivoBatalha("⚔️ Preparar…",
+        estado.nome+" contra "+perfilBatalha(b.rivalId).nome);
+    }else if(ag>b.inicio+32){
+      cancelarBatalha("demorou");
+      dizer("Eles se perderam no caminho da areninha 🌸 "+
+        "Tenta de novo pertinho da praça",3);
+      return;}
+  }else if(b.fase==="contagem"){
+    b.alvoJogador=null;b.velJogador=0;
+    d.andandoRobo=0.3;
+    virarPara(d.robozinho,robo.position.x,robo.position.z,dt,6);
+    var etapa=Math.floor((ag-b.inicioContagem)/0.78);
+    if(etapa!==b.contagemEtapa&&etapa<4){
+      b.contagemEtapa=etapa;
+      var rotulos=["3","2","1","LUTEM! ⚔️"];
+      var el=$("contagemCompeticao");
+      el.textContent=rotulos[etapa];
+      el.classList.remove("mostrar");void el.offsetWidth;
+      el.classList.add("mostrar");
+      if(etapa<3){tom(660,0.16,"triangle",0.11);
+        falarVizinho(d,"dono",rotulos[etapa]+"…",0.9);
+        falarVizinho(d,"robo","♪ bip!",0.9);
+      }else{tom(1046,0.32,"triangle",0.13,0,1568);somElogio();
+        falarVizinho(d,"dono","Vai, "+d.perfil.robo+"! 🎉",2.4);
+        falarRobo("♪ bip bip!",1.8);
+        b.esconderContagemAte=ag+0.9;}}
+    if(etapa>=4){
+      var elLutem=$("contagemCompeticao");
+      elLutem.textContent="LUTEM! ⚔️";
+      elLutem.classList.add("mostrar");
+      b.esconderContagemAte=ag+0.9;
+      b.fase="luta";b.inicioLuta=ag;
+      b.torcidaAte=ag+3;
+      reagir("determinado",2.4);
+      definirObjetivoBatalha("⚔️ Vença "+perfilBatalha(b.rivalId).nome+"!",
+        "SOCO · CHUTE · DEFESA segurar · ESPECIAL quando acender");
+      dizer("LUTEM! ⚔️💛",2);}
+  }else if(b.fase==="luta"){
+    /* tempo e carga do especial (pausa enquanto conversa) */
+    if(!estado.conversando){
+      b.tempoRestante-=dt;
+      [b.jogador,b.rival].forEach(function(lutador){
+        lutador.carga=Math.min(1,lutador.carga+
+          dt/Math.max(4,lutador.params.recargaEspecial));});}
+    /* torcida do dono rival */
+    if(ag>=b.torcidaAte){
+      b.torcidaAte=ag+3.4;
+      d.elogioAte=agora()+1.4;d.expressaoAte=agora()+1.8;
+      falarVizinho(d,"dono",Math.random()<0.5?
+        "Vai, "+d.perfil.robo+"! 🎉":d.perfil.falaElogio,2.2);}
+    /* movimento do aprendiz: joystick/teclas, relativo a camera */
+    var jogador=b.jogador;
+    var defendendoJogador=jogador.defendendo||
+      ag<jogador.defendendoAte;
+    var distLutadores=robo.position.distanceTo(d.robozinho.position);
+    if(estado.conversando||ag<jogador.atordoadoAte||
+       ag<jogador.provocandoAte||defendendoJogador){
+      b.alvoJogador=null;b.velJogador=0;
+    }else if(jogador.golpe){
+      if(distLutadores>1.05){
+        b.alvoJogador={x:d.robozinho.position.x,
+          z:d.robozinho.position.z};
+        b.velJogador=Math.min(3.6,jogador.params.velocidade)*0.9;
+      }else{b.alvoJogador=null;b.velJogador=0;}
+    }else if(ag<jogador.aproximarAte){
+      b.alvoJogador={x:d.robozinho.position.x,
+        z:d.robozinho.position.z};
+      b.velJogador=Math.min(3.8,jogador.params.velocidade*1.35);
+      if(distLutadores<1.15){b.alvoJogador=null;b.velJogador=0;}
+    }else{
+      var lenInput=Math.hypot(mx,mz);
+      if(lenInput>0.12){
+        var sen=Math.sin(camYaw),cos=Math.cos(camYaw);
+        var dirX=(mx*cos+mz*sen)/Math.max(1,lenInput);
+        var dirZ=(-mx*sen+mz*cos)/Math.max(1,lenInput);
+        b.alvoJogador={x:robo.position.x+dirX*2.2,
+          z:robo.position.z+dirZ*2.2};
+        b.velJogador=Math.min(3.6,jogador.params.velocidade)*
+          Math.min(1,lenInput);
+      }else{b.alvoJogador=null;b.velJogador=0;}}
+    jogador.andando=roboAndando;
+    iaRivalBatalha(b,dt);
+    d.andandoRobo=b.rival.andando;
+    /* golpes: impacto no meio da animacao */
+    ["jogador","rival"].forEach(function(quem){
+      var lutador=quem==="jogador"?b.jogador:b.rival;
+      if(!lutador.golpe)return;
+      var progresso=(ag-lutador.golpe.inicio)/lutador.golpe.duracao;
+      if(progresso>=0.45&&!lutador.golpe.acertou){
+        lutador.golpe.acertou=true;
+        resolverGolpeBatalha(b,quem);}
+      if(progresso>=1)lutador.golpe=null;});
+    if(b.fase!=="luta")return; /* KO no meio do quadro */
+    /* empurrao do impacto + separacao + limite da arena */
+    [[b.jogador,robo.position],[b.rival,d.robozinho.position]]
+      .forEach(function(par){
+        var lutador=par[0],pos=par[1];
+        pos.x+=lutador.empurraoX*dt;
+        pos.z+=lutador.empurraoZ*dt;
+        lutador.empurraoX*=Math.max(0,1-dt*7);
+        lutador.empurraoZ*=Math.max(0,1-dt*7);
+        limitarArenaBatalha(pos);});
+    var distAgora=robo.position.distanceTo(d.robozinho.position);
+    if(distAgora<0.92&&distAgora>0.001){
+      var empurra=(0.92-distAgora)/2;
+      var sx=(robo.position.x-d.robozinho.position.x)/distAgora;
+      var sz=(robo.position.z-d.robozinho.position.z)/distAgora;
+      robo.position.x+=sx*empurra;robo.position.z+=sz*empurra;
+      d.robozinho.position.x-=sx*empurra;
+      d.robozinho.position.z-=sz*empurra;
+      limitarArenaBatalha(robo.position);
+      limitarArenaBatalha(d.robozinho.position);}
+    if(b.tempoRestante<=0){
+      var fracJogador=b.jogador.vida/b.jogador.vidaMax;
+      var fracRival=b.rival.vida/b.rival.vidaMax;
+      entrarResultadoBatalha(b,
+        Math.abs(fracJogador-fracRival)<0.01?"empate":
+        fracJogador>fracRival?"jogador":"vizinho",true);
+      return;}
+    atualizarHUDbatalha();
+  }else if(b.fase==="resultado"){
+    b.alvoJogador=null;b.velJogador=0;
+    d.andandoRobo=0;
+    atualizarConfeteBatalha(dt,t);
+    if(ag>=b.efeitoAte){
+      b.efeitoAte=ag+0.95;
+      soltarCoracoes();soltarBrilhos(7);
+      soltarCoracoes(d.robozinho.position.x,
+        d.robozinho.position.z);
+      soltarBrilhos(7,d.robozinho.position.x,
+        d.robozinho.position.z);
+      d.elogioAte=agora()+0.9; /* dono aplaudindo os dois */
+      if(Math.random()<0.55)bipRobo(true);}
+    if(ag-b.inicioResultado>5.2){encerrarBatalha();return;}}
+  b.poseJogador=poseDoLutadorBatalha(b,b.jogador,"jogador");
+  b.poseRival=poseDoLutadorBatalha(b,b.rival,"rival");}
+function atualizarObjetivoBatalha(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.lojaAberta||tarefaAtiva()||estado.buscaBola||
+     estado.nadoComando||estado.competicao||estado.batalhaAgora||
+     festaRT.ativa)return;
+  objetivo("Batalhe na areninha da praça ⚔️",
+    "perto de uma dupla, aperte ⚔️ BATALHAR: Mimo, Pingo ou Bolha");}
+var dicaBatalhaTimer=null;
+function mostrarDicaBatalhaSePreciso(){
+  if(!estado.jogando||estado.batalha.dicaVista||
+     estado.conversando||estado.encontro||estado.lojaAberta||
+     estado.competicao||estado.batalhaAgora||festaRT.ativa)return;
+  if(estado.batalha.disputadas>0){
+    estado.batalha.dicaVista=true;salvar();return;}
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaLoja").classList.contains("mostrar")||
+     $("dicaMovimento").classList.contains("mostrar")||
+     $("dicaBola").classList.contains("mostrar")||
+     $("dicaNadar").classList.contains("mostrar")||
+     $("dicaBicicleta").classList.contains("mostrar")||
+     $("dicaTrabalho").classList.contains("mostrar")||
+     $("dicaCompeticao").classList.contains("mostrar")||
+     $("dicaCantinho").classList.contains("mostrar")||
+     $("dicaMoto").classList.contains("mostrar")||
+     $("dicaFeira").classList.contains("mostrar")||
+     $("dicaFesta").classList.contains("mostrar")){
+    dicaBatalhaTimer=setTimeout(mostrarDicaBatalhaSePreciso,8000);
+    return;}
+  $("dicaBatalha").classList.add("mostrar");
+  clearTimeout(dicaBatalhaTimer);
+  dicaBatalhaTimer=setTimeout(function(){
+    $("dicaBatalha").classList.remove("mostrar");},24000);}
+$("btnDicaBatalha").addEventListener("click",function(){
+  estado.batalha=validarBatalhaSave(estado.batalha);
+  estado.batalha.dicaVista=true;
+  $("dicaBatalha").classList.remove("mostrar");
+  clearTimeout(dicaBatalhaTimer);salvar();
+  atualizarObjetivoBatalha();});
+$("btnBatalhar").addEventListener("click",function(){
+  if(estado.duplaPertoBatalha)
+    abrirEscolhaBatalha(estado.duplaPertoBatalha);});
+["mimo","pingo","bolha"].forEach(function(rivalId){
+  $("btnRival"+perfilBatalha(rivalId).nome)
+    .addEventListener("click",function(){
+      iniciarBatalha(rivalId);});});
+$("btnFecharBatalha").addEventListener("click",fecharEscolhaBatalha);
+$("fundoBatalha").addEventListener("click",function(e){
+  if(e.target===$("fundoBatalha"))fecharEscolhaBatalha();});
+function ligarBotaoGolpeBatalha(id,tipo){
+  var btn=$(id),ultimoToque=0;
+  btn.addEventListener("pointerdown",function(e){
+    e.preventDefault();ultimoToque=Date.now();
+    btn.classList.add("apertado");
+    golpeJogadorBatalha(tipo);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(
+    function(ev){btn.addEventListener(ev,function(){
+      btn.classList.remove("apertado");});});
+  btn.addEventListener("click",function(){
+    if(Date.now()-ultimoToque>500)golpeJogadorBatalha(tipo);});
+  btn.addEventListener("contextmenu",function(e){
+    e.preventDefault();});}
+ligarBotaoGolpeBatalha("btnSoco","soco");
+ligarBotaoGolpeBatalha("btnChuteBatalha","chute");
+ligarBotaoGolpeBatalha("btnEspecial","especial");
+(function(){
+  var btn=$("btnDefesa");
+  btn.addEventListener("pointerdown",function(e){
+    e.preventDefault();garantirAudio();
+    try{btn.setPointerCapture(e.pointerId);}catch(err){}
+    defesaJogadorBatalha(true);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(
+    function(ev){btn.addEventListener(ev,function(){
+      defesaJogadorBatalha(false);});});
+  addEventListener("blur",function(){defesaJogadorBatalha(false);});
+  btn.addEventListener("contextmenu",function(e){
+    e.preventDefault();});})();
+
 $("btnComecar").addEventListener("click",function(){
   garantirAudio();
   var nome=$("campoNome").value.trim().slice(0,16);
@@ -9677,6 +11150,11 @@ $("btnComecar").addEventListener("click",function(){
   setTimeout(mostrarDicaMotoSePreciso,43500);
   setTimeout(mostrarDicaFeiraSePreciso,48500);
   setTimeout(mostrarDicaFestaSePreciso,53500);
+  setTimeout(mostrarDicaBatalhaSePreciso,59000);
+  if(estado.batalha.disputadas===0)
+    setTimeout(function(){
+      if(estado.batalha.disputadas===0)
+        atualizarObjetivoBatalha();},65000);
   if(estado.festa.festas===0)
     setTimeout(function(){
       if(estado.festa.festas===0)atualizarObjetivoFesta();},59000);
@@ -9856,7 +11334,28 @@ function animarRobo(dt,t){
     olharX=Math.sin(t*0.65)*0.75;olharY=Math.sin(t*0.9)*0.35;}
   var escX=1,escY=1,escZ=1;
 
-  if(dormindo){ /* dormindo na basezinha, respirando devagar */
+  if(estado.batalhaAgora&&estado.batalhaAgora.fase!=="posicionar"){
+    /* luta na areninha: pose cuidada pela batalha (golpes, defesa,
+       apanhando, caido sentado, comemorando) */
+    var poseB=estado.batalhaAgora.poseJogador;
+    aplicarPoseBatalha(u,poseB,dt,t);
+    escX=u.corpo.scale.x;escY=u.corpo.scale.y;escZ=u.corpo.scale.z;
+    if(poseB.tipo!=="especial"&&poseB.tipo!=="girar"&&
+       poseB.tipo!=="comemorar"){
+      var alvoGiroB=Math.round(u.corpo.rotation.y/(Math.PI*2))*
+        Math.PI*2;
+      u.corpo.rotation.y+=(alvoGiroB-u.corpo.rotation.y)*
+        Math.min(1,dt*7);}
+    u.antenaPivo.rotation.x=-0.18+Math.sin(t*3.4)*0.08;
+    u.antenaPivo.rotation.z=Math.sin(t*2.7)*0.07;
+    u.anelOrbital.rotation.z+=dt*(poseB.tipo==="especial"?11:2.2);
+    u.anelOrbital.rotation.x=1.25+Math.sin(t*2.2)*0.16;
+    var pulsoB=1+Math.sin(t*4.2)*0.12;
+    u.coracao.scale.set(pulsoB,pulsoB,1);
+    u.coracaoMat.emissiveIntensity=1.7+Math.sin(t*4.2)*0.35;
+    aplicarExpressao(estado.expressao,t,0,0.3);
+    return;
+  }else if(dormindo){ /* dormindo na basezinha, respirando devagar */
     var resp=Math.sin(t*1.25);
     var naCaminha=typeof cantinhoRT!=="undefined"&&
       cantinhoRT.fase==="descansar";
@@ -10260,7 +11759,8 @@ function atualizarRobo(dt,t){
   else if(agR<estado.olhandoAte)modo="procurar";
   else if(agR<estado.passosAte&&estado.alvoPasso&&dist<10)modo="passos";
   else if(agR<estado.seguindoAte&&dist>2.3)modo="seguir";
-  if(estado.competicao)modo="competicao";
+  if(estado.batalhaAgora)modo="batalha";
+  else if(estado.competicao)modo="competicao";
   else if(estado.festaAgora)modo="festa";
   else if(estado.encontro)modo="encontro";
   else if(estado.nadoComando)modo="nadar";
@@ -10304,8 +11804,14 @@ function atualizarRobo(dt,t){
       else if(agR-busca.inicio>16&&!busca.corrigiu){
         busca.corrigiu=true;busca.erroAng=0;busca.erroDist=0;}}}
   var compRobo=estado.competicao;
-  if(!caido&&(!comemorando||(compRobo&&compRobo.fase!=="resultado"))){
-    if(compRobo){
+  var batalhaRobo=estado.batalhaAgora;
+  if(!caido&&(!comemorando||(compRobo&&compRobo.fase!=="resultado")||
+     (batalhaRobo&&batalhaRobo.fase!=="resultado"))){
+    if(batalhaRobo){
+      alvo=batalhaRobo.alvoJogador?new THREE.Vector3(
+        batalhaRobo.alvoJogador.x,0,batalhaRobo.alvoJogador.z):null;
+      velMax=batalhaRobo.velJogador||0;
+    }else if(compRobo){
       alvo=compRobo.alvoJogador?new THREE.Vector3(
         compRobo.alvoJogador.x,0,compRobo.alvoJogador.z):null;
       velMax=compRobo.velJogador||0;
@@ -10491,7 +11997,7 @@ function atualizarRobo(dt,t){
      e sai atras do mestre (nunca fica preso nem sozinho boiando) */
   if(alvo&&!estado.nadoComando&&!busca&&!bikeRuntime.montado&&
      !estado.bikeComando&&!motoRuntime.montado&&
-     !estado.motoComando&&!estado.competicao){
+     !estado.motoComando&&!estado.competicao&&!batalhaRobo){
     if((carregandoItem()||carregandoBola())&&
        estaNaAgua(alvo.x,alvo.z)&&!roboNaAguaAgora){
       var angBeira=Math.atan2(alvo.x-LAGOA_NADO.x,
@@ -10512,7 +12018,7 @@ function atualizarRobo(dt,t){
   if(roboNaAguaAgora&&!mestreNaAguaAgora&&!estado.nadoComando&&
      !busca&&!estado.encontro&&!bikeRuntime.montado&&
      !motoRuntime.montado&&
-     !estado.competicao&&
+     !estado.competicao&&!batalhaRobo&&
      agR>=estado.dormindoAte&&!caido){
     alvo=mestre.position.clone();
     velMax=paramsNadoRobo.velocidade*1.18;
@@ -10531,7 +12037,7 @@ function atualizarRobo(dt,t){
   var buscaCorrendo=!!(busca&&(busca.fase==="ir"||busca.fase==="voltar")&&
     alvo);
   var competicaoCorrendo=!!(compRobo&&compRobo.fase==="disputa"&&alvo);
-  var querCorrer=podeImitarMovimento()&&
+  var querCorrer=!batalhaRobo&&podeImitarMovimento()&&
     (!comemorando||competicaoCorrendo)&&
     !roboNaAguaAgora&&!estado.nadoComando&&
     !bikeRuntime.roboNaCestinha&&!bikeRuntime.roboSubindo&&
@@ -10621,7 +12127,7 @@ function atualizarRobo(dt,t){
             12000);}}
       /* no comeco pode cair sentado ao pousar; com pratica, nao */
       if(Math.random()<parametrosPulo(antesPular).chanceCair&&
-         !estado.encontro&&
+         !estado.encontro&&!batalhaRobo&&
          !estaNaAgua(robo.position.x,robo.position.z)){
         estado.caidoAte=agR+1.4;estado.levantandoAte=agR+1.95;
         estado.expressao="assustado";roboVel.set(0,0,0);
@@ -10655,7 +12161,8 @@ function atualizarRobo(dt,t){
          estado.corridaJuntosSegundos>=4){
         estado.objetivoMovimento=2;atualizarObjetivoMovimento();}}
     tropecoCorridaTimer-=dt;
-    if(tropecoCorridaTimer<=0&&!compRobo){tropecoCorridaTimer=3.2;
+    if(tropecoCorridaTimer<=0&&!compRobo&&!batalhaRobo){
+      tropecoCorridaTimer=3.2;
       var chanceTropecoAgora=buscaCorrendo?
         Math.max(paramsCorrida.chanceTropeco,
           paramsBuscaRobo.chanceTropeco*0.85):
@@ -10694,6 +12201,11 @@ function atualizarRobo(dt,t){
         bikeGrupo.position.z-robo.position.z):
     busca&&busca.fase==="perceber"?Math.atan2(
       bolaFisica.x-robo.position.x,bolaFisica.z-robo.position.z):
+    batalhaRobo&&batalhaRobo.fase!=="posicionar"?Math.atan2(
+      duplaPorId(batalhaRobo.id).robozinho.position.x-
+        robo.position.x,
+      duplaPorId(batalhaRobo.id).robozinho.position.z-
+        robo.position.z):
     roboAndando>0.12?roboAlvoRot:
     compRobo?Math.atan2(
       (compRobo.fase==="resultado"?
@@ -10729,7 +12241,7 @@ function atualizarRobo(dt,t){
             marco>=0.75?"praça, mercado e lagoa — ele te segue":"elogie ele quando conseguir 💛");
           salvar();}});}}
   /* tropeçar enquanto é desajeitado */
-  if(estado.jogando&&roboAndando>0.4&&!caido&&!estado.roboCorrendo&&!roboPulo.noAr&&!roboNaAguaAgora&&!compRobo&&!estado.festaAgora){
+  if(estado.jogando&&roboAndando>0.4&&!caido&&!estado.roboCorrendo&&!roboPulo.noAr&&!roboNaAguaAgora&&!compRobo&&!batalhaRobo&&!estado.festaAgora){
     tropecoTimer-=dt*(1.6-estado.habilidade*1.45);
     if(tropecoTimer<=0){tropecoTimer=3.5+Math.random()*5;
       if(estado.habilidade<0.8&&Math.random()<
@@ -10750,6 +12262,11 @@ function atualizarRobo(dt,t){
       dist>3.5?"assustado":
       roboNaAguaAgora&&estado.nadar.habilidade<0.55?"confuso":"feliz";
   else if(estado.festaAgora)estado.expressao="feliz";
+  else if(batalhaRobo)estado.expressao=
+    batalhaRobo.fase==="resultado"?
+      (batalhaRobo.vencedor==="jogador"?"feliz":
+       batalhaRobo.vencedor==="empate"?"feliz":"confuso"):
+      agR<batalhaRobo.jogador.apanhandoAte?"assustado":"determinado";
   else if(compRobo)estado.expressao=
     compRobo.fase==="resultado"?"feliz":"determinado";
   else if(busca)estado.expressao=
@@ -10787,7 +12304,7 @@ function atualizarRobo(dt,t){
   /* prática sozinho + imitação do mestre (sutil, sem spam) */
   if(estado.jogando){
     var imitou=false;
-    if(!estado.encontro&&!estado.festaAgora&&!estado.buscaBola&&!estado.competicao&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
+    if(!estado.encontro&&!estado.festaAgora&&!estado.buscaBola&&!estado.competicao&&!estado.batalhaAgora&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
        agR>estado.proximaPratica-6&&!caido&&!comemorando&&
        agR>estado.dormindoAte&&Math.random()<0.3+estado.cerebro.tracos.curiosidade*0.4){
       imitou=true;
@@ -10798,7 +12315,7 @@ function atualizarRobo(dt,t){
     if(!imitou&&agR>estado.proximaPratica){
       var tr=estado.cerebro.tracos;
       estado.proximaPratica=agR+Math.max(9,25-tr.curiosidade*11-tr.alegria*5)+Math.random()*7;
-      var livre=!estado.encontro&&!estado.festaAgora&&!estado.buscaBola&&!estado.competicao&&!estado.nadoComando&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&!roboNaAguaAgora&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
+      var livre=!estado.encontro&&!estado.festaAgora&&!estado.buscaBola&&!estado.competicao&&!estado.batalhaAgora&&!estado.nadoComando&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&!roboNaAguaAgora&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
         !comemorando&&agR>estado.dormindoAte&&agR>estado.esperandoAte&&
         agR>estado.girandoAte&&agR>estado.falandoAte;
       if(livre){
@@ -10845,7 +12362,8 @@ function quadro(){
     if(teclas["a"]||teclas["arrowleft"])mx-=1;
     if(teclas["d"]||teclas["arrowright"])mx+=1;
     var len=Math.hypot(mx,mz);
-    var querendo=estado.jogando&&!estado.conversando&&len>0.12;
+    var querendo=estado.jogando&&!estado.conversando&&
+      !estado.batalhaAgora&&len>0.12;
     /* correr de verdade: botao segurado, Shift ou joystick no talo */
     var correndoAntes=mestreCorrendo;
     mestreCorrendo=querendo&&!bikeRuntime.montado&&
@@ -10962,6 +12480,7 @@ function quadro(){
       if(poeiraMestreTimer<=0){poeiraMestreTimer=0.2;
         soltarPoeira(mestre.position.x,0.1,mestre.position.z,2,0.8);}}
     animarMestre(dt,t);
+    atualizarBatalha(dt,t,mx,mz);
     atualizarCompeticao(dt,t);
     atualizarRobo(dt,t);
     atualizarVizinhos(dt,t);
@@ -10973,7 +12492,10 @@ function quadro(){
     atualizarBicicleta(dt,t);
     atualizarMoto(dt,t);
     /* câmera suave atrás do mestre; antes de começar, enquadra os dois */
-    if(estado.jogando&&mestreAndando>0.25&&!arrastando){
+    if(estado.batalhaAgora&&!arrastando){
+      var dYawB=((-0.62-camAlvoYaw+Math.PI*3)%(Math.PI*2))-Math.PI;
+      camAlvoYaw+=dYawB*Math.min(1,dt*1.6);}
+    else if(estado.jogando&&mestreAndando>0.25&&!arrastando){
       var atras=mestre.rotation.y+Math.PI;
       var dYaw=((atras-camAlvoYaw+Math.PI*3)%(Math.PI*2))-Math.PI;
       camAlvoYaw+=dYaw*Math.min(1,
@@ -10982,13 +12504,23 @@ function quadro(){
     camYaw+=(((camAlvoYaw-camYaw+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*4);
     var naIntro=!estado.jogando||agora()<estado.introAte;
     var retrato=innerWidth<innerHeight;
+    var duplaBatalhaCam=estado.batalhaAgora?
+      duplaPorId(estado.batalhaAgora.id):null;
     var foco=naIntro?
       new THREE.Vector3((mestre.position.x+robo.position.x)/2-(retrato?0.15:0.35),0,
         (mestre.position.z+robo.position.z)/2):
+      duplaBatalhaCam?
+        new THREE.Vector3(
+          (robo.position.x+duplaBatalhaCam.robozinho.position.x+
+           ARENA_BATALHA.x*1.2)/3.2,0,
+          (robo.position.z+duplaBatalhaCam.robozinho.position.z+
+           ARENA_BATALHA.z*1.2)/3.2):
       mestre.position;
     var distCam=naIntro?(retrato?8.4:5.7):
+      duplaBatalhaCam?(retrato?10.8:9.8):
       motoRuntime.montado?10.4:bikeRuntime.montado?9.8:8.7;
     var alturaCam=naIntro?(retrato?2.7:2.05):
+      duplaBatalhaCam?(retrato?6.4:5.6):
       motoRuntime.montado?5.4:bikeRuntime.montado?5.1:4.7;
     var camAlvo=new THREE.Vector3(
       foco.x+Math.sin(camYaw)*distCam,alturaCam,foco.z+Math.cos(camYaw)*distCam);
