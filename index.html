@@ -34,7 +34,7 @@ button,input{font:inherit;min-height:44px}
 #barraAndar{background:linear-gradient(90deg,#4fd8c4,#9be15d)}
 #objetivo{max-width:46vw;text-align:right;font-size:13.5px;line-height:1.35;font-weight:700}
 #objetivo small{display:block;font-weight:600;opacity:.85;margin-top:2px}
-#bolha{top:118px;left:50%;transform:translateX(-50%) translateY(-6px);background:#fff8ec;color:#33305e;font-weight:800;font-size:15px;padding:8px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+#bolha{top:calc(262px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%) translateY(-6px);background:#fff8ec;color:#33305e;font-weight:800;font-size:15px;padding:8px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
 #bolha.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
 #acoes{right:14px;bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:12px;pointer-events:auto}
 .acao{width:88px;height:60px;border:0;border-radius:20px;color:#fff;font-weight:900;font-size:14px;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
@@ -104,7 +104,7 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
@@ -114,7 +114,7 @@ body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,b
 #btnApresentar.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
 #btnApresentar:active{transform:translateX(-50%) scale(.95)}
 body.conversando #btnApresentar,body.conversando #contexto,body.conversando #movimento{display:none!important}
-#dicaVizinhos{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.96);color:#33305e;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaVizinhos{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.96);color:#33305e;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaVizinhos.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaVizinhos b{color:#b84a8b}
 #btnDicaVizinhos{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ffb35c,#ff6d4d);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -162,7 +162,7 @@ body.conversando #btnApresentar,body.conversando #contexto,body.conversando #mov
 #btnAjudar{background:linear-gradient(160deg,#2ec4a6,#1d8fbf)}
 #btnAjudar.entregar{background:linear-gradient(160deg,#ffb35c,#ff6d8a)}
 #btnLojinha{background:linear-gradient(160deg,#ffc93d,#ff8a3d);color:#5c3800}
-#dicaLoja{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #ffc93d;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaLoja{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #ffc93d;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaLoja.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaLoja b{color:#b86a00}
 #btnDicaLoja{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ffc93d,#ff8a3d);color:#5c3800;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -190,7 +190,7 @@ body.conversando #btnApresentar,body.conversando #contexto,body.conversando #mov
 #btnFecharLoja{width:100%;margin-top:9px;border:1px solid rgba(255,255,255,.4);border-radius:17px;padding:11px;background:rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:14.5px;cursor:pointer}
 @media(max-width:560px){#contexto{left:calc(50% + 26px);bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.btnContexto{width:150px;max-width:40vw;font-size:14px;padding:9px 8px}#moedas{font-size:14px;padding:3px 11px 3px 8px}}
 @media(prefers-reduced-motion:reduce){#moedas.pulso{animation:none}}
-@media(max-width:560px){#btnApresentar{left:calc(50% + 26px);width:150px;max-width:40vw;font-size:14px;padding:10px 8px}#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:132px}.acao{width:78px;height:56px;font-size:12.5px}.acao span{font-size:18px}#historico{max-height:104px}body.conversando #acoes{top:calc(188px + env(safe-area-inset-top,0px))}body.conversando #btnCorrigir{top:calc(362px + env(safe-area-inset-top,0px))}#btnCorrigir{bottom:calc(298px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(max-width:560px){#btnApresentar{left:calc(50% + 26px);width:150px;max-width:40vw;font-size:14px;padding:10px 8px}#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:calc(262px + env(safe-area-inset-top,0px))}.acao{width:78px;height:56px;font-size:12.5px}.acao span{font-size:18px}#historico{max-height:104px}body.conversando #acoes{top:calc(188px + env(safe-area-inset-top,0px))}body.conversando #btnCorrigir{top:calc(362px + env(safe-area-inset-top,0px))}#btnCorrigir{bottom:calc(298px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 
 /* ===== fatia 6: correr e pular ===== */
 #movimento{position:fixed;z-index:6;right:14px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:10px;pointer-events:auto}
@@ -206,7 +206,7 @@ body.conversando #btnApresentar,body.conversando #contexto,body.conversando #mov
 #barraCorrer{background:linear-gradient(90deg,#2ec4a6,#7dffb0)}
 #barraPular{background:linear-gradient(90deg,#ffb35c,#ff7d9c)}
 .traco b{color:#ffd166;font-size:12.5px;white-space:nowrap}
-#dicaMovimento{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #2ec4a6;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaMovimento{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #2ec4a6;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaMovimento.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaMovimento b{color:#0d7d68}
 #btnDicaMovimento{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#2ec4a6,#1d8fbf);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -221,7 +221,7 @@ body.conversando #btnApresentar,body.conversando #contexto,body.conversando #mov
 #btnChutar.mostrar{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 #btnChutar:active{transform:scale(.93)}
 body.conversando #btnChutar,body.conversando #dicaBola{display:none!important}
-#dicaBola{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #ff8a3d;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaBola{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #ff8a3d;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaBola.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaBola b{color:#c24a1e}
 #btnDicaBola{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ff8a3d,#e84a6b);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -231,7 +231,7 @@ body.conversando #btnChutar,body.conversando #dicaBola{display:none!important}
 /* ===== fatia 8: nadar na lagoa ===== */
 #barraNadarHUD{background:linear-gradient(90deg,#22c3d6,#2e7fd9)}
 #barraNadar{background:linear-gradient(90deg,#22c3d6,#2e7fd9)}
-#dicaNadar{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #22c3d6;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaNadar{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #22c3d6;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaNadar.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaNadar b{color:#0d6d8a}
 #btnDicaNadar{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#22c3d6,#2e7fd9);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -252,7 +252,7 @@ body.conversando #dicaNadar{display:none!important}
 #btnGrau.apertado{transform:scale(.9);filter:brightness(1.22)}
 #btnGrau.travado{filter:grayscale(.55) brightness(.88)}
 body.conversando #btnBike,body.conversando #btnGrau,body.conversando #dicaBicicleta{display:none!important}
-#dicaBicicleta{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #e84a6b;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaBicicleta{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #e84a6b;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaBicicleta.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaBicicleta b{color:#b81e4a}
 #btnDicaBicicleta{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#e84a6b,#c95cff);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -262,7 +262,7 @@ body.conversando #btnBike,body.conversando #btnGrau,body.conversando #dicaBicicl
 /* ===== fatia 10: trabalhos da vizinhanca + itens novos ===== */
 #btnTrabalho{background:linear-gradient(160deg,#ffb35c,#e84a6b)}
 #btnTrabalho.entregar{background:linear-gradient(160deg,#2ec4a6,#1d8fbf)}
-#dicaTrabalho{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #e84a6b;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaTrabalho{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #e84a6b;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaTrabalho.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaTrabalho b{color:#b81e4a}
 #btnDicaTrabalho{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ffb35c,#e84a6b);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -272,7 +272,7 @@ body.conversando #dicaTrabalho{display:none!important}
 /* ===== fatia 11: competicoes amigaveis (sem luta) ===== */
 #btnDesafiar{background:linear-gradient(160deg,#7c4dff,#e84a9b)}
 #competicoesHUD{display:inline-flex;align-items:center;gap:4px;margin-left:7px;background:rgba(124,77,255,.55);border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 11px;font-size:14px;font-weight:900;vertical-align:top;margin-top:7px}
-#dicaCompeticao{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #7c4dff;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaCompeticao{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #7c4dff;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaCompeticao.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaCompeticao b{color:#5e35c9}
 #btnDicaCompeticao{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#7c4dff,#e84a9b);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
@@ -294,6 +294,48 @@ body.conversando #dicaCompeticao{display:none!important}
 #contagemCompeticao.mostrar{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform .18s ease,opacity .15s ease}
 @media(max-width:560px){#contagemCompeticao{font-size:72px}#competicoesHUD{font-size:13px;padding:3px 9px}}
 @media(prefers-reduced-motion:reduce){#contagemCompeticao.mostrar{transition:none}}
+
+/* diário do que aprendeu + cantinho (fatia 12) */
+#linhaBotoesHUD{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#linhaBotoesHUD #btnCerebro{margin-top:0}
+#btnDiario{pointer-events:auto;border:1px solid rgba(255,209,102,.65);background:linear-gradient(160deg,rgba(255,179,92,.85),rgba(232,90,107,.85));color:#fff8ec;border-radius:99px;padding:5px 12px;min-height:34px;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(232,90,107,.4)}
+#btnDiario:active{transform:scale(.95)}
+#fundoDiario{position:fixed;inset:0;z-index:12;background:rgba(10,14,36,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:12px}
+#fundoDiario.mostrar{display:flex}
+#painelDiario{position:relative;width:min(400px,96vw);max-height:88dvh;overflow-y:auto;color:#3a3358;border-radius:10px 22px 22px 10px;padding:18px 18px 16px 34px;box-shadow:0 24px 64px rgba(0,0,20,.55);
+background:
+ radial-gradient(circle at 14px 26px,#d8c9a8 4.5px,transparent 5.5px),
+ radial-gradient(circle at 14px 78px,#d8c9a8 4.5px,transparent 5.5px),
+ radial-gradient(circle at 14px 130px,#d8c9a8 4.5px,transparent 5.5px),
+ radial-gradient(circle at 14px 182px,#d8c9a8 4.5px,transparent 5.5px),
+ radial-gradient(circle at 14px 234px,#d8c9a8 4.5px,transparent 5.5px),
+ radial-gradient(circle at 14px 286px,#d8c9a8 4.5px,transparent 5.5px),
+ radial-gradient(circle at 14px 338px,#d8c9a8 4.5px,transparent 5.5px),
+ linear-gradient(90deg,transparent 25px,rgba(232,90,107,.45) 25px,rgba(232,90,107,.45) 27px,transparent 27px),
+ repeating-linear-gradient(180deg,#fff8ec 0,#fff8ec 27px,#f3e3c2 28px)}
+#painelDiario h2{margin:0 34px 2px 0;font-size:22px;color:#c24a1e}
+#painelDiario .sub{font-size:13.5px;line-height:1.45;margin:2px 0 4px;color:#6a5a3a;font-weight:700}
+#painelDiario h3{margin:14px 0 6px;font-size:14.5px;color:#b84a8b}
+#btnFecharDiarioX{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#e85a6b;color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(232,90,107,.45)}
+#btnFecharDiarioX:active{transform:scale(.92)}
+.diarioResumo{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+.diarioResumo span{background:#fff;border:1.5px solid #f0d9ae;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:900;color:#7a5a00}
+.pilhasDiario{display:flex;flex-wrap:wrap;gap:6px}
+.pilhaDiario{background:#fff;border:1.5px solid #f3c6d3;border-radius:99px;padding:5px 11px;font-size:13.5px;font-weight:800;color:#5a3358;overflow-wrap:anywhere}
+.pilhaDiario small{opacity:.75;font-weight:700}
+.semNadaDiario{font-size:13.5px;line-height:1.5;color:#8a7a5a;font-weight:700}
+.conquistaDiario{display:flex;gap:9px;align-items:flex-start;padding:4px 0;font-size:14px;font-weight:800;line-height:1.35}
+.conquistaDiario .marca{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;background:#e8e0cc;color:#a08c5a}
+.conquistaDiario.feita .marca{background:#57b368;color:#fff}
+.conquistaDiario small{display:block;font-weight:700;color:#8a7a5a;font-size:12.5px}
+.conquistaDiario:not(.feita){color:#9a8a6a}
+#btnFecharDiario{width:100%;margin-top:16px;border:0;border-radius:16px;padding:12px;background:linear-gradient(160deg,#ffb35c,#e85a6b);color:#fff;font-weight:900;font-size:15px;cursor:pointer}
+#dicaCantinho{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #ff9ec4;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaCantinho.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaCantinho b{color:#b84a8b}
+#btnDicaCantinho{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ff9ec4,#e85a6b);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaCantinho:active{transform:scale(.95)}
+body.conversando #dicaCantinho{display:none!important}
 </style>
 </head>
 <body>
@@ -307,7 +349,7 @@ body.conversando #dicaCompeticao{display:none!important}
     <div class="linhaMedidor">💛 <div class="medidor"><i id="barraVinculo"></i></div><span id="txtVinculo">0</span></div>
     <div class="linhaMedidor">👣 <div class="medidor"><i id="barraAndar"></i></div><span id="txtAndar">aprendendo</span></div>
     <div class="linhaMedidor">🏃 <div class="medidor mini"><i id="barraCorrerHUD"></i></div>⬆️ <div class="medidor mini"><i id="barraPularHUD"></i></div>⚽ <div class="medidor mini"><i id="barraBuscarHUD"></i></div>🌊 <div class="medidor mini"><i id="barraNadarHUD"></i></div>🚲 <div class="medidor mini"><i id="barraBicicletaHUD"></i></div></div>
-    <button id="btnCerebro" title="Ver o cérebro dele">🧠 0 palavras</button>
+    <div id="linhaBotoesHUD"><button id="btnCerebro" title="Ver o cérebro dele">🧠 0 palavras</button><button id="btnDiario" title="Diário do que ele aprendeu">📖 DIÁRIO</button></div>
     <div><span id="moedas" title="Moedinhas"><span class="moeda">★</span><span id="txtMoedas">0</span></span><span id="competicoesHUD" title="Competições disputadas">🏁 <span id="txtCompeticoes">0</span></span></div>
   </div>
   <div class="cartao" id="objetivo">Ele está acordando…<small>chegue pertinho dele</small></div>
@@ -354,6 +396,8 @@ SUBIR NA BIKE</button>
 <button id="btnDicaTrabalho">Entendi, bora trabalhar! 🧺</button></div>
 <div id="dicaCompeticao">🏁 <b>Novidade: competições amigáveis!</b> Perto de um vizinho, aperte <b>DESAFIAR</b>: corrida até a bandeirinha ou quem traz a bola primeiro — <b>sem luta</b>, só diversão. Quanto mais você ensinar seu aprendiz, melhor ele compete 💛
 <button id="btnDicaCompeticao">Entendi, bora desafiar! 🏁</button></div>
+<div id="dicaCantinho">🏡 <b>Novidade: o cantinho dele!</b> Pertinho da oficina tem uma <b>caminha com luzinha quente</b> e brinquedinhos — quando ele estiver ocioso ou cansado, vai descansar e brincar lá. O que você comprar na lojinha aparece no cantinho! E o botão <b>📖 DIÁRIO</b> mostra tudo que ele já aprendeu 💛
+<button id="btnDicaCantinho">Entendi, que fofo! 🏡</button></div>
 <div id="contagemCompeticao"></div>
 
 <div id="conversa">
@@ -435,11 +479,22 @@ SUBIR NA BIKE</button>
   </div>
 </div>
 
+<div id="fundoDiario">
+  <div id="painelDiario">
+    <button id="btnFecharDiarioX" title="Fechar o diário">✕</button>
+    <h2 id="diarioTitulo">📖 Diário</h2>
+    <p class="sub" id="diarioFrase"></p>
+    <div class="diarioResumo" id="diarioResumo"></div>
+    <div id="diarioConteudo"></div>
+    <button id="btnFecharDiario">Voltar pro bairro</button>
+  </div>
+</div>
+
 <div id="inicio">
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -1666,6 +1721,207 @@ function recompensaCompeticao(competicoes,loja,id,venceu,agoraSeg){
   return {ok:true,competicoes:c,loja:s,pagamento:pagamento,
     pagou:podePagar};}
 
+/* ============ CANTINHO + DIÁRIO (puro, testável) ============
+   O cantinho fica pertinho da oficina: caminha, brinquedinhos e
+   uma representação visível de cada item comprado na lojinha
+   (item não comprado NÃO aparece). O diário lê só o estado real
+   salvo — nenhum número inventado: o que ele ainda não fez
+   aparece como "ainda não", nunca como feito. */
+var CANTINHO_POS={x:2.6,z:-7.3};      /* do ladinho da oficina */
+var CANTINHO_BOLA={x:4.35,z:-7.05};   /* onde a bola fica guardada */
+var ACOES_ROTULO={vir:"vir até você",seguir:"te seguir",esperar:"esperar",
+  comemorar:"comemorar",girar:"girar",olhar:"olhar / procurar",
+  dormir:"dormir",acordar:"acordar",correr:"correr",pular:"pular",
+  buscarBola:"buscar a bola",nadar:"nadar na lagoa",
+  bicicleta:"passear de bicicleta"};
+var LUGARES_ROTULO={oficina:"a oficina",praca:"a praça",lagoa:"a lagoa",
+  mercado:"o mercado",rua:"a rua"};
+var TRACOS_INFO={
+  curiosidade:{rotulo:"curioso",emoji:"🔎",
+    frase:"Ele quer ver tudo de pertinho: no cantinho, olha cada coisinha uma por uma 👀"},
+  alegria:{rotulo:"alegre",emoji:"☀️",
+    frase:"Ele transborda alegria: no cantinho pula, gira e brinca sem parar 🎉"},
+  calma:{rotulo:"calmo",emoji:"🌙",
+    frase:"Ele é da paz: no cantinho se aconchega na caminha e descansa sem pressa 💤"}};
+/* aceita o cérebro inteiro ou só os traços; empate fica com o
+   primeiro da ordem curiosidade → alegria → calma */
+function tracoMaisForte(cerebroOuTracos){
+  var t=(cerebroOuTracos&&typeof cerebroOuTracos==="object")?
+    (cerebroOuTracos.tracos&&typeof cerebroOuTracos.tracos==="object"?
+      cerebroOuTracos.tracos:cerebroOuTracos):{};
+  var padrao={curiosidade:0.45,alegria:0.4,calma:0.35};
+  var forte=null;
+  ["curiosidade","alegria","calma"].forEach(function(k){
+    var valor=limitar(t[k]===undefined?padrao[k]:t[k],0,1);
+    if(!forte||valor>forte.valor)
+      forte={chave:k,valor:Math.round(valor*10000)/10000,
+        rotulo:TRACOS_INFO[k].rotulo,emoji:TRACOS_INFO[k].emoji,
+        frase:TRACOS_INFO[k].frase};});
+  return forte;}
+var REPRESENTACAO_CANTINHO={
+  olhos:"quadrinho com os olhinhos dele",
+  anteninha:"luminária de anteninha acesa",
+  mochilinha:"mochilinha pendurada no cabideiro",
+  rodinhas:"rodinhas encostadas no baú",
+  capinha:"capinha de herói no cabide",
+  capacetezinho:"capacetezinho em cima do baú",
+  bracinhos:"halteres de brinquedo no tapete",
+  corpinho:"casquinha brilhante de reserva no baú"};
+/* só os itens comprados de verdade ganham lugar no cantinho */
+function itensDoCantinho(loja){
+  var s=validarLojaSave(loja);
+  return ITENS_LOJA.filter(function(item){return !!s.itens[item.id];})
+    .map(function(item){return {id:item.id,nome:item.nome,
+      representacao:REPRESENTACAO_CANTINHO[item.id]||item.nome};});}
+function criarEstadoCantinho(){
+  return {dicaVista:false,descansos:0,brincadeiras:0,
+    bolasGuardadas:0};}
+function validarCantinhoSave(bruto){
+  var c=criarEstadoCantinho();
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return c;
+  c.dicaVista=!!bruto.dicaVista;
+  ["descansos","brincadeiras","bolasGuardadas"].forEach(function(k){
+    var n=Math.floor(Number(bruto[k]));
+    if(isFinite(n)&&n>0)c[k]=Math.min(9999,n);});
+  return c;}
+function rotuloAmizadeDiario(nivel,conhecido){
+  if(!conhecido)return "ainda não se conheceram";
+  var n=limitar(nivel,0,1);
+  if(n<=0)return "se conheceram agora";
+  if(n<0.3)return "amiguinhos";
+  if(n<0.6)return "bons amigos";
+  return "melhores amigos 💛";}
+/* monta o diário a partir do estado salvo (formato do save).
+   Tudo saneado pelos validadores das fatias anteriores. */
+function montarDiario(estadoPuro){
+  var e=(estadoPuro&&typeof estadoPuro==="object"&&
+    !Array.isArray(estadoPuro))?estadoPuro:{};
+  var cerebro=validarCerebro(e.cerebro);
+  var loja=validarLojaSave(e.loja);
+  var vizinhos=validarVizinhosSave(e.vizinhos);
+  var movimento=validarMovimentoSave(e.movimento);
+  var bola=validarBolaSave(e.bola);
+  var nadar=validarNadarSave(e.nadar);
+  var bicicleta=validarBicicletaSave(e.bicicleta);
+  var competicoes=validarCompeticoesSave(e.competicoes);
+  var cantinho=validarCantinhoSave(e.cantinho);
+  var habilidadeAndar=habilidadeValida(e.habilidadeAndar,0.04);
+  var vinculo=limitar(e.vinculo,0,1);
+  var palavras=Object.keys(cerebro.palavras).map(function(k){
+      var w=cerebro.palavras[k];
+      return {chave:k,forma:w.forma,vezes:w.vezes,
+        confianca:w.confianca};})
+    .sort(function(a,b){
+      return b.confianca-a.confianca||b.vezes-a.vezes||
+        (a.forma<b.forma?-1:1);});
+  var fav=palavraFavorita(cerebro);
+  var comandos=comandosAprendidos(cerebro).map(function(cmd){
+    return {forma:cmd.forma,acao:cmd.acao,
+      rotulo:ACOES_ROTULO[cmd.acao]||cmd.acao};});
+  var lugares=lugaresAprendidos(cerebro).map(function(l){
+    return {forma:l.forma,lugar:l.lugar,
+      rotulo:LUGARES_ROTULO[l.lugar]||l.lugar};});
+  var amigos=VIZINHOS_APRENDIZ.map(function(p){
+    var conhecido=!!vizinhos.conhecidos[p.id];
+    var amizade=vizinhos.amizades[p.id]||{nivel:0,brincadeiras:0};
+    return {id:p.id,robo:p.robo,vizinho:p.vizinho,
+      conhecido:conhecido,
+      nivel:Math.round(limitar(amizade.nivel,0,1)*100),
+      brincadeiras:amizade.brincadeiras||0,
+      rotulo:rotuloAmizadeDiario(amizade.nivel,conhecido)};});
+  var ajudinhasTotal=0;
+  AJUDINHAS.forEach(function(a){
+    ajudinhasTotal+=loja.concluidas[a.id]||0;});
+  var trabalhosTotal=totalTrabalhosConcluidos(loja);
+  function pct(h){return Math.round(h*100)+"%";}
+  function vezes(n,um,muitos){return n+" "+(n===1?um:muitos);}
+  var conquistas=[
+    {id:"andar",emoji:"👣",rotulo:"Aprender a andar",
+     feito:habilidadeAndar>0.045,
+     detalhe:habilidadeAndar>0.045?"habilidade "+pct(habilidadeAndar):"ainda não"},
+    {id:"comando",emoji:"💬",rotulo:"Obedecer uma palavra sua",
+     feito:comandos.length>0,
+     detalhe:comandos.length?
+       vezes(comandos.length,"comando aprendido","comandos aprendidos"):
+       "ainda não"},
+    {id:"amigo",emoji:"👋",rotulo:"Fazer um amigo no bairro",
+     feito:amigos.some(function(a){return a.nivel>0;}),
+     detalhe:amigos.some(function(a){return a.nivel>0;})?
+       amigos.filter(function(a){return a.nivel>0;})
+         .map(function(a){return a.robo;}).join(", "):"ainda não"},
+    {id:"ajudinha",emoji:"🤲",rotulo:"Completar uma ajudinha",
+     feito:ajudinhasTotal>0,
+     detalhe:ajudinhasTotal?
+       vezes(ajudinhasTotal,"ajudinha feita","ajudinhas feitas"):
+       "ainda não"},
+    {id:"correr",emoji:"🏃",rotulo:"Aprender a correr",
+     feito:movimento.correr>0.045,
+     detalhe:movimento.correr>0.045?"habilidade "+pct(movimento.correr):"ainda não"},
+    {id:"pular",emoji:"⬆️",rotulo:"Aprender a pular",
+     feito:movimento.pular>0.045,
+     detalhe:movimento.pular>0.045?"habilidade "+pct(movimento.pular):"ainda não"},
+    {id:"bola",emoji:"⚽",rotulo:"Buscar a bola e trazer de volta",
+     feito:bola.buscas>0,
+     detalhe:bola.buscas?
+       vezes(bola.buscas,"busca completa","buscas completas"):"ainda não"},
+    {id:"nadar",emoji:"🌊",rotulo:"Nadar na lagoa",
+     feito:nadar.mergulhos>0,
+     detalhe:nadar.mergulhos?
+       vezes(nadar.mergulhos,"mergulho","mergulhos"):"ainda não"},
+    {id:"bicicleta",emoji:"🚲",rotulo:"Passear de bicicleta",
+     feito:bicicleta.passeios>0,
+     detalhe:bicicleta.passeios?
+       vezes(bicicleta.passeios,"passeio","passeios"):"ainda não"},
+    {id:"grau",emoji:"⬆️🚲",rotulo:"Dar grau na bicicleta",
+     feito:bicicleta.graus>0,
+     detalhe:bicicleta.graus?
+       vezes(bicicleta.graus,"grau","graus"):"ainda não"},
+    {id:"trabalho",emoji:"🧺",rotulo:"Completar um trabalho da vizinhança",
+     feito:trabalhosTotal>0,
+     detalhe:trabalhosTotal?
+       vezes(trabalhosTotal,"trabalho feito","trabalhos feitos"):
+       "ainda não"},
+    {id:"competir",emoji:"🏁",rotulo:"Competir com um aprendiz vizinho",
+     feito:competicoes.disputadas>0,
+     detalhe:competicoes.disputadas?
+       vezes(competicoes.disputadas,"competição disputada",
+         "competições disputadas"):"ainda não"},
+    {id:"vencer",emoji:"🏆",rotulo:"Vencer uma competição",
+     feito:competicoes.vitorias>0,
+     detalhe:competicoes.vitorias?
+       vezes(competicoes.vitorias,"vitória","vitórias"):"ainda não"},
+    {id:"cantinho",emoji:"🏡",rotulo:"Descansar no cantinho dele",
+     feito:cantinho.descansos>0,
+     detalhe:cantinho.descansos?
+       vezes(cantinho.descansos,"descanso na caminha",
+         "descansos na caminha"):"ainda não"}];
+  var algumaConquista=conquistas.some(function(c){return c.feito;});
+  return {
+    nome:(typeof e.nome==="string"&&e.nome.trim())?
+      e.nome.trim().slice(0,16):"Aprendiz",
+    moedas:loja.moedas,
+    vinculo:Math.round(vinculo*100),
+    humor:(typeof e.humor==="string"&&e.humor.trim())?
+      e.humor.trim().slice(0,40):null,
+    traco:tracoMaisForte(cerebro),
+    tracos:{curiosidade:Math.round(cerebro.tracos.curiosidade*100),
+      alegria:Math.round(cerebro.tracos.alegria*100),
+      calma:Math.round(cerebro.tracos.calma*100)},
+    palavras:palavras,totalPalavras:palavras.length,
+    palavraFavorita:fav?fav.forma:null,
+    comandos:comandos,lugares:lugares,amigos:amigos,
+    itens:itensDoCantinho(loja),
+    itensFaltam:ITENS_LOJA.length-itensDoCantinho(loja).length,
+    ajudinhasTotal:ajudinhasTotal,trabalhosTotal:trabalhosTotal,
+    competicoes:{disputadas:competicoes.disputadas,
+      vitorias:competicoes.vitorias},
+    cantinho:cantinho,
+    habilidades:{andar:habilidadeAndar,correr:movimento.correr,
+      pular:movimento.pular,buscar:bola.habilidade,
+      nadar:nadar.habilidade,bicicleta:bicicleta.habilidade},
+    conquistas:conquistas,
+    vazio:palavras.length<=1&&!algumaConquista};}
+
 function serializarSave(s){
   s=s||{};
   var nome=String(s.nome||"").trim().slice(0,16)||"Aprendiz";
@@ -1674,7 +1930,7 @@ function serializarSave(s){
   cerebro.historico=historico;
   var vizinhos=validarVizinhosSave(s.vizinhos);
   if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
-  return JSON.stringify({versao:10,nome:nome,
+  return JSON.stringify({versao:11,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
@@ -1685,7 +1941,8 @@ function serializarSave(s){
     bola:validarBolaSave(s.bola),
     nadar:validarNadarSave(s.nadar),
     bicicleta:validarBicicletaSave(s.bicicleta),
-    competicoes:validarCompeticoesSave(s.competicoes)});
+    competicoes:validarCompeticoesSave(s.competicoes),
+    cantinho:validarCantinhoSave(s.cantinho)});
 }
 function validarSave(entrada){
   var o=entrada;
@@ -1707,9 +1964,10 @@ function validarSave(entrada){
     bola:validarBolaSave(o.bola),
     nadar:validarNadarSave(o.nadar),
     bicicleta:validarBicicletaSave(o.bicicleta),
-    competicoes:validarCompeticoesSave(o.competicoes)};
+    competicoes:validarCompeticoesSave(o.competicoes),
+    cantinho:validarCantinhoSave(o.cantinho)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:10,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:11,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -1785,7 +2043,12 @@ window.__MEU_APRENDIZ_TEST__={versao:10,habilidadeAposPratica:habilidadeAposPrat
   parametrosCompeticaoJogador:parametrosCompeticaoJogador,
   parametrosCompeticaoVizinho:parametrosCompeticaoVizinho,
   restanteCooldownCompeticao:restanteCooldownCompeticao,
-  recompensaCompeticao:recompensaCompeticao};
+  recompensaCompeticao:recompensaCompeticao,
+  CANTINHO_POS:CANTINHO_POS,CANTINHO_BOLA:CANTINHO_BOLA,
+  tracoMaisForte:tracoMaisForte,itensDoCantinho:itensDoCantinho,
+  criarEstadoCantinho:criarEstadoCantinho,
+  validarCantinhoSave:validarCantinhoSave,
+  montarDiario:montarDiario};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -1842,7 +2105,8 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   bicicleta:save?save.bicicleta:validarBicicletaSave(null),
   bikeComando:null,objetivoBicicletaMostrado:false,
   competicoes:save?save.competicoes:criarEstadoCompeticoes(),
-  competicao:null,duplaPertoDesafio:null,desafioAberto:null};
+  competicao:null,duplaPertoDesafio:null,desafioAberto:null,
+  cantinho:save?save.cantinho:criarEstadoCantinho()};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
   {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
    cerebro:estado.cerebro,historico:estado.cerebro.historico,
@@ -1851,7 +2115,8 @@ function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
    loja:estado.loja,movimento:estado.movimento,
    bola:estado.bola,nadar:estado.nadar,
    bicicleta:estado.bicicleta,
-   competicoes:estado.competicoes}));}catch(e){}}
+   competicoes:estado.competicoes,
+   cantinho:estado.cantinho}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -2877,6 +3142,7 @@ function objetivo(titulo,sub){var o=$("objetivo");o.textContent=titulo;
 /* ---------- interações ---------- */
 function agora(){return performance.now()/1000;}
 function chamar(){if(!estado.jogando)return;
+  if(typeof cancelarCantinho==="function")cancelarCantinho("chamado");
   if(estado.encontro){dizer("Um instantinho, ele está fazendo um amigo 💛",2.2);return;}
   if(estado.competicao)cancelarCompeticao("chamado");
   garantirAudio();assobio();
@@ -3273,13 +3539,7 @@ function atualizarNadar(dt,t){
     atualizarObjetivoNadar();}}
 
 /* ---------- conversa + cérebro no jogo ---------- */
-var ACOES_ROTULO={vir:"vir até você",seguir:"te seguir",esperar:"esperar",
-  comemorar:"comemorar",girar:"girar",olhar:"olhar / procurar",
-  dormir:"dormir",acordar:"acordar",correr:"correr",pular:"pular",
-  buscarBola:"buscar a bola",nadar:"nadar na lagoa",
-  bicicleta:"passear de bicicleta"};
-var LUGARES_ROTULO={oficina:"a oficina",praca:"a praça",lagoa:"a lagoa",
-  mercado:"o mercado",rua:"a rua"};
+/* ACOES_ROTULO e LUGARES_ROTULO moram na lógica pura (diário) */
 var LUGARES_COORD={oficina:[-4,-8.5],praca:[13,-11],lagoa:[21.5,16.5],
   mercado:[16,12.8],rua:[0,6]};
 function lugarAtual(){
@@ -3359,6 +3619,7 @@ function atualizarBalao(){
   el.style.top=Math.max(96,Math.min(innerHeight-120,y))+"px";}
 
 function executarAcao(acao){
+  if(typeof cancelarCantinho==="function")cancelarCantinho("comando");
   var ag=agora();
   if(acao==="vir"){estado.chamadoAte=ag+6;estado.esperandoAte=0;estado.dormindoAte=0;
     estado.habilidade=habilidadeAposPratica(estado.habilidade,0,1);}
@@ -4368,7 +4629,9 @@ function aplicarItensComprados(){
   u.anelAntena.visible=!!itens.anteninha;
   u.capacetezinho.visible=!!itens.capacetezinho;
   u.bracinhosFortes.forEach(function(m){m.visible=!!itens.bracinhos;});
-  u.corpinhoNovo.visible=!!itens.corpinho;}
+  u.corpinhoNovo.visible=!!itens.corpinho;
+  if(typeof atualizarItensCantinho==="function")
+    atualizarItensCantinho();}
 function pulsarMoedas(){
   var el=$("moedas");el.classList.remove("pulso");
   void el.offsetWidth;el.classList.add("pulso");}
@@ -4999,6 +5262,723 @@ function atualizarLoja(dt,t){
       falarVizinho(d,"dono",AJUDINHA_MUNDO[id].descanso,3);
       estado.balaoPedidoAte[id]=ag+30;}});}
 aplicarItensComprados();
+
+/* ---------- CANTINHO DO APRENDIZ + DIÁRIO (fatia 12) ----------
+   Pertinho da oficina: caminha com luzinha quente, brinquedinhos
+   e uma representação visível de cada item comprado na lojinha.
+   Ocioso ou cansado perto da oficina, ele usa o cantinho de
+   verdade (descansa, brinca, explora, guarda a bola) — sempre
+   interrompível na hora por CHAMAR/conversa/tarefa/competição/
+   bicicleta/nadar, sem abandonar entrega nenhuma. */
+var cantinhoGrupo=new THREE.Group();
+cantinhoGrupo.position.set(CANTINHO_POS.x,0,CANTINHO_POS.z);
+cantinhoGrupo.rotation.y=-0.12;cena.add(cantinhoGrupo);
+var cantinhoItensVisuais={};
+var cantinhoLuzMat=null,cantinhoHaloMat=null,cantinhoOlhosMat=null;
+var cantinhoBolinha=null,cantinhoPiao=null;
+var cantinhoBolinhaVel={x:0,z:0};
+var CANTINHO_BOLINHA_CASA={x:0.3,z:0.95};
+function pontoCantinho(x,z){
+  cantinhoGrupo.updateMatrixWorld();
+  var v=cantinhoGrupo.localToWorld(new THREE.Vector3(x,0,z));
+  return {x:v.x,z:v.z};}
+(function construirCantinho(){
+  var g=cantinhoGrupo;
+  function semSombra(m){m.castShadow=false;return m;}
+  /* tapete redondo em camadas */
+  semSombra(cilindro(1.98,1.98,0.05,0x7fd8c9,0,0.025,0,g,36));
+  semSombra(cilindro(1.58,1.58,0.06,0xffc9d9,0,0.03,0,g,36));
+  semSombra(cilindro(1.08,1.08,0.065,0xfff3d6,0,0.033,0,g,32));
+  /* cercadinho baixinho atrás */
+  for(var i=0;i<7;i++){var a=Math.PI+i/6*Math.PI;
+    var px=Math.cos(a)*2.12,pz=Math.sin(a)*2.12;
+    cilindro(0.045,0.045,0.55,0xffffff,px,0.28,pz,g,8);
+    esfera(0.075,i%2?0xff9ec4:0xffd93d,px,0.6,pz,g);}
+  /* caminha: base, colchão, almofadinha e cobertorzinho */
+  var cama=new THREE.Group();cama.position.set(-0.75,0,-0.62);g.add(cama);
+  cilindro(0.74,0.8,0.2,0xff8a6b,0,0.13,0,cama,26).scale.z=0.82;
+  cilindro(0.62,0.64,0.15,0xfff8ec,0,0.27,0,cama,26).scale.z=0.82;
+  esfera(0.3,0xffd93d,-0.26,0.38,-0.14,cama).scale.set(1.15,0.45,0.8);
+  var cobertor=caixa(0.8,0.07,0.64,0x12a5b4,0.2,0.36,0.1,cama);
+  cobertor.rotation.set(0.04,0.16,0.05);
+  caixa(0.8,0.075,0.15,0xfff3d6,0.2,0.365,0.32,cama).rotation.y=0.16;
+  esfera(0.09,0xff7d9c,0.42,0.42,-0.18,cama).scale.y=0.6; /* coraçãozinho */
+  /* arco com luzinhas sobre a caminha */
+  var arco=new THREE.Mesh(new THREE.TorusGeometry(0.88,0.045,8,26,Math.PI),
+    mat(0xb07a45));
+  arco.position.set(-0.75,0.1,-0.72);arco.rotation.y=0.45;
+  arco.castShadow=true;g.add(arco);
+  var luzinhaMat=new THREE.MeshStandardMaterial({color:0xffd98a,
+    emissive:0xffb84d,emissiveIntensity:1.5,roughness:0.4});
+  for(var li=0;li<7;li++){var la=li/6*Math.PI;
+    var lx=Math.cos(la)*0.88,ly=Math.sin(la)*0.88;
+    var lz=-0.72-Math.cos(la)*0.88*Math.sin(0.45);
+    var lxx=-0.75+lx*Math.cos(0.45);
+    var bolinhaLuz=esfera(0.055,0xffd98a,lxx,0.1+ly,lz,g);
+    bolinhaLuz.material=luzinhaMat;bolinhaLuz.castShadow=false;}
+  /* luzinha quente no postinho (a cor muda com o jeitinho dele) */
+  cilindro(0.05,0.07,1.5,0x7a5230,-1.75,0.75,-1.05,g,10);
+  cilindro(0.22,0.26,0.07,0x9a6a42,-1.75,0.04,-1.05,g,14);
+  cantinhoLuzMat=new THREE.MeshStandardMaterial({color:0xffd98a,
+    emissive:0xffb84d,emissiveIntensity:1.7,roughness:0.35});
+  var lampada=esfera(0.17,0xffd98a,-1.75,1.62,-1.05,g);
+  lampada.material=cantinhoLuzMat;lampada.castShadow=false;
+  cantinhoHaloMat=new THREE.MeshBasicMaterial({color:0xffc37a,
+    transparent:true,opacity:0.2,depthWrite:false});
+  var halo=esfera(0.36,0xffc37a,-1.75,1.62,-1.05,g);
+  halo.material=cantinhoHaloMat;halo.castShadow=false;
+  /* plaquinha do cantinho */
+  var placaG=new THREE.Group();placaG.position.set(-1.95,0,0.9);
+  placaG.rotation.y=0.55;g.add(placaG);
+  cilindro(0.04,0.04,0.85,0x7a5230,-0.42,0.42,0,placaG,8);
+  cilindro(0.04,0.04,0.85,0x7a5230,0.42,0.42,0,placaG,8);
+  var cp=document.createElement("canvas");cp.width=384;cp.height=112;
+  var ctxp=cp.getContext("2d");
+  ctxp.fillStyle="#e85a6b";ctxp.fillRect(0,0,384,112);
+  ctxp.fillStyle="#fff8ec";ctxp.font="900 54px Trebuchet MS, sans-serif";
+  ctxp.textAlign="center";ctxp.textBaseline="middle";
+  ctxp.fillText("CANTINHO ♥",192,58);
+  var texP=new THREE.CanvasTexture(cp);texP.colorSpace=THREE.SRGBColorSpace;
+  var placa=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.36,0.06),
+    new THREE.MeshStandardMaterial({map:texP,roughness:0.7}));
+  placa.position.y=0.88;placa.castShadow=true;placaG.add(placa);
+  /* baú dos tesouros dele */
+  caixa(1.5,0.55,0.62,0xb07a45,0.62,0.3,-1.42,g);
+  caixa(1.56,0.1,0.66,0x9a6a42,0.62,0.62,-1.42,g);
+  caixa(0.14,0.56,0.64,0x7a5230,0.62,0.3,-1.42,g);
+  esfera(0.07,0xffd93d,0.62,0.42,-1.08,g).scale.z=0.5;
+  colisor(CANTINHO_POS.x+0.62,CANTINHO_POS.z-1.42,0.5);
+  /* cabideiro */
+  cilindro(0.05,0.06,1.7,0x7a5230,1.6,0.85,-1.2,g,10);
+  cilindro(0.3,0.34,0.07,0x9a6a42,1.6,0.04,-1.2,g,14);
+  esfera(0.08,0xffd93d,1.6,1.76,-1.2,g);
+  [-0.85,0.85].forEach(function(rz){
+    var galho=cilindro(0.035,0.035,0.55,0x7a5230,
+      1.6+Math.sin(rz)*0.2,1.52,-1.2,g,8);
+    galho.rotation.z=rz;});
+  colisor(CANTINHO_POS.x+1.6,CANTINHO_POS.z-1.2,0.3);
+  /* tapetinho onde a bola fica guardada */
+  semSombra(cilindro(0.56,0.56,0.05,0xffc9d9,1.8,0.028,0.1,g,24));
+  var anelGuarda=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.035,8,30),
+    mat(0x12a5b4));
+  anelGuarda.rotation.x=Math.PI/2;anelGuarda.position.set(1.8,0.06,0.1);
+  g.add(anelGuarda);
+  /* brinquedinhos: bolinha, cubinhos de letras, patinho e pião */
+  cantinhoBolinha=new THREE.Group();
+  cantinhoBolinha.position.set(CANTINHO_BOLINHA_CASA.x,0.24,
+    CANTINHO_BOLINHA_CASA.z);g.add(cantinhoBolinha);
+  esfera(0.22,0xff7a5c,0,0,0,cantinhoBolinha);
+  var faixaBolinha=new THREE.Mesh(new THREE.TorusGeometry(0.215,0.045,8,24),
+    mat(0xfff8ec));
+  faixaBolinha.rotation.x=Math.PI/2.6;cantinhoBolinha.add(faixaBolinha);
+  esfera(0.07,0x12a5b4,0,0.19,0.08,cantinhoBolinha).scale.y=0.6;
+  var letras=[["A","#ff8a3d"],["B","#12a5b4"],["C","#e85a6b"]];
+  letras.forEach(function(par,i){
+    var cc=document.createElement("canvas");cc.width=cc.height=96;
+    var cx=cc.getContext("2d");cx.fillStyle=par[1];cx.fillRect(0,0,96,96);
+    cx.strokeStyle="#fff8ec";cx.lineWidth=6;cx.strokeRect(7,7,82,82);
+    cx.fillStyle="#fff8ec";cx.font="900 56px Trebuchet MS, sans-serif";
+    cx.textAlign="center";cx.textBaseline="middle";
+    cx.fillText(par[0],48,52);
+    var texC=new THREE.CanvasTexture(cc);
+    texC.colorSpace=THREE.SRGBColorSpace;
+    var cubo=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.34,0.34),
+      new THREE.MeshStandardMaterial({map:texC,roughness:0.8}));
+    cubo.position.set(1.02+(i===2?0.05:i*0.37),i===2?0.52:0.18,
+      0.88+(i===2?-0.02:0));
+    cubo.rotation.y=0.3-i*0.22;cubo.castShadow=true;g.add(cubo);});
+  var patinho=new THREE.Group();patinho.position.set(-1.35,0,0.55);
+  patinho.rotation.y=0.7;g.add(patinho);
+  esfera(0.24,0xffd93d,0,0.22,0,patinho).scale.set(1,0.85,1.15);
+  esfera(0.16,0xffd93d,0,0.46,0.16,patinho);
+  var bico=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.2,10),
+    mat(0xff8a3d));
+  bico.position.set(0,0.44,0.36);bico.rotation.x=Math.PI/2;
+  patinho.add(bico);
+  esfera(0.035,0x2c2c34,-0.08,0.52,0.28,patinho);
+  esfera(0.035,0x2c2c34,0.08,0.52,0.28,patinho);
+  cantinhoPiao=new THREE.Group();cantinhoPiao.position.set(-0.5,0,1.08);
+  g.add(cantinhoPiao);
+  var conePiao=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.34,16),
+    mat(0xc95cff));
+  conePiao.position.y=0.19;conePiao.rotation.x=Math.PI;
+  conePiao.castShadow=true;cantinhoPiao.add(conePiao);
+  cilindro(0.035,0.035,0.22,0x7a5230,0,0.44,0,cantinhoPiao,8);
+  esfera(0.07,0xffd93d,0,0.58,0,cantinhoPiao);
+  /* vasinhos com florzinhas */
+  [[-2.05,-0.5],[2.15,-0.65],[-0.15,-1.95]].forEach(function(pt){
+    cilindro(0.16,0.12,0.24,0xd96a4a,pt[0],0.12,pt[1],g,12);
+    esfera(0.17,0x57b368,pt[0],0.36,pt[1],g).scale.y=0.8;
+    esfera(0.07,0xff9ec4,pt[0]+0.1,0.48,pt[1]+0.05,g);
+    esfera(0.06,0xffd93d,pt[0]-0.11,0.45,pt[1]-0.04,g);});
+
+  /* --- representações dos itens comprados (só aparecem se comprou) --- */
+  function grupoItem(id,x,y,z,rotY){
+    var gr=new THREE.Group();gr.position.set(x,y,z);
+    if(rotY)gr.rotation.y=rotY;gr.visible=false;g.add(gr);
+    cantinhoItensVisuais[id]=gr;return gr;}
+  /* olhos: quadrinho no cavalete com os olhinhos da cor escolhida */
+  var qOlhos=grupoItem("olhos",-1.55,0,-0.35,0.5);
+  [-0.2,0.2].forEach(function(lx){
+    var perna=cilindro(0.03,0.03,0.95,0x7a5230,lx,0.45,-0.05,qOlhos,8);
+    perna.rotation.x=0.16;});
+  caixa(0.56,0.46,0.05,0x9a6a42,0,0.78,0,qOlhos).rotation.x=-0.1;
+  caixa(0.47,0.37,0.03,0x26305e,0,0.78,0.03,qOlhos).rotation.x=-0.1;
+  cantinhoOlhosMat=new THREE.MeshStandardMaterial({color:0x22d3ee,
+    emissive:0x22d3ee,emissiveIntensity:1.4,roughness:0.35});
+  [-0.11,0.11].forEach(function(lx){
+    var olho=esfera(0.055,0x22d3ee,lx,0.84,0.06,qOlhos);
+    olho.material=cantinhoOlhosMat;olho.scale.z=0.45;
+    olho.castShadow=false;});
+  var bocaQ=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.018,8,16,Math.PI),
+    cantinhoOlhosMat);
+  bocaQ.position.set(0,0.72,0.06);bocaQ.rotation.z=Math.PI;qOlhos.add(bocaQ);
+  /* anteninha: luminária acesa em cima do baú */
+  var qAntena=grupoItem("anteninha",0.62,0.67,-1.58,0);
+  cilindro(0.11,0.14,0.07,0x2e8b8b,0,0.04,0,qAntena,12);
+  var haste=cilindro(0.025,0.025,0.42,0x2b3350,0.06,0.26,0,qAntena,8);
+  haste.rotation.z=-0.3;
+  var globo=esfera(0.11,0xffd98a,0.13,0.5,0,qAntena);
+  globo.material=luzinhaMat;globo.castShadow=false;
+  var haloA=esfera(0.2,0xffc37a,0.13,0.5,0,qAntena);
+  haloA.material=new THREE.MeshBasicMaterial({color:0xffc37a,
+    transparent:true,opacity:0.22,depthWrite:false});
+  haloA.castShadow=false;
+  /* mochilinha pendurada no cabideiro */
+  var qMochila=grupoItem("mochilinha",1.3,0.92,-1.06,0.45);
+  caixa(0.42,0.52,0.24,0xff8a3d,0,0,0,qMochila);
+  caixa(0.44,0.16,0.26,0xe85a6b,0,0.22,0,qMochila);
+  caixa(0.26,0.24,0.08,0xffd93d,0,-0.08,0.15,qMochila);
+  var alcaM=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.03,8,18,Math.PI),
+    mat(0xe85a6b));
+  alcaM.position.y=0.3;qMochila.add(alcaM);
+  /* capinha de herói no cabide */
+  var qCapinha=grupoItem("capinha",1.9,0.98,-1.32,-0.35);
+  cilindro(0.025,0.025,0.5,0x7a5230,0,0.42,0,qCapinha,8).rotation.z=Math.PI/2;
+  var capaCone=new THREE.Mesh(new THREE.ConeGeometry(0.36,0.9,14),
+    mat(0xe84a6b));
+  capaCone.position.y=-0.05;capaCone.scale.z=0.36;
+  capaCone.castShadow=true;qCapinha.add(capaCone);
+  var gola=new THREE.Mesh(new THREE.TorusGeometry(0.14,0.04,8,18),
+    mat(0xffd93d));
+  gola.position.y=0.4;gola.rotation.x=Math.PI/2;qCapinha.add(gola);
+  esfera(0.09,0xffd93d,0,0.02,0.12,qCapinha).scale.z=0.4;
+  /* rodinhas encostadas no baú */
+  var qRodinhas=grupoItem("rodinhas",1.42,0,-0.92,0.3);
+  [[-0.16,0],[0.18,0.1]].forEach(function(pt){
+    var roda=new THREE.Mesh(new THREE.TorusGeometry(0.25,0.09,10,22),
+      mat(0x2c2c34));
+    roda.position.set(pt[0],0.3,pt[1]);roda.rotation.x=1.32;
+    roda.castShadow=true;qRodinhas.add(roda);
+    esfera(0.09,0x12a5b4,pt[0],0.3,pt[1]+0.05,qRodinhas).scale.z=0.6;});
+  /* capacetezinho em cima do baú */
+  var qCapacete=grupoItem("capacetezinho",0.08,0.67,-1.4,0.4);
+  esfera(0.3,0xff7d9c,0,0.1,0,qCapacete).scale.y=0.75;
+  var faixaCap=new THREE.Mesh(new THREE.TorusGeometry(0.29,0.045,8,24),
+    mat(0xfff8ec));
+  faixaCap.rotation.x=Math.PI/2;faixaCap.position.y=0.06;
+  qCapacete.add(faixaCap);
+  caixa(0.34,0.05,0.2,0xe85a6b,0,0.08,0.3,qCapacete).rotation.x=0.25;
+  esfera(0.07,0xffd93d,0,0.34,0,qCapacete);
+  /* bracinhos: halteres de brinquedo no tapete */
+  var qBracinhos=grupoItem("bracinhos",0.95,0,-0.52,0.25);
+  [[-0.22,0],[0.24,0.14]].forEach(function(pt){
+    var barra=cilindro(0.035,0.035,0.44,0x2b3350,pt[0],0.13,pt[1],
+      qBracinhos,8);
+    barra.rotation.z=Math.PI/2;
+    [-0.19,0.19].forEach(function(lx){
+      var peso=cilindro(0.13,0.13,0.09,0x12a5b4,pt[0]+lx,0.13,pt[1],
+        qBracinhos,14);
+      peso.rotation.z=Math.PI/2;});});
+  /* corpinho: casquinha brilhante de reserva no baú */
+  var qCorpinho=grupoItem("corpinho",1.08,0.67,-1.46,-0.3);
+  var cascaReserva=new THREE.Mesh(new THREE.SphereGeometry(0.33,22,16),
+    new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.22,
+      metalness:0.05}));
+  cascaReserva.position.y=0.3;cascaReserva.scale.y=0.95;
+  cascaReserva.castShadow=true;qCorpinho.add(cascaReserva);
+  esfera(0.23,0x0d1226,0,0.36,0.15,qCorpinho).scale.set(1,0.72,0.55);
+  [-0.09,0.09].forEach(function(lx){
+    var olhinho=esfera(0.04,0x22d3ee,lx,0.38,0.3,qCorpinho);
+    olhinho.material=cantinhoOlhosMat;olhinho.scale.z=0.4;
+    olhinho.castShadow=false;});
+  cilindro(0.02,0.02,0.2,0x2b3350,0,0.72,0,qCorpinho,8);
+  esfera(0.055,0xffd93d,0,0.85,0,qCorpinho);
+})();
+/* item comprado aparece no cantinho; não comprado, não aparece.
+   A luzinha muda de cor com o traço mais forte dele. */
+function atualizarItensCantinho(){
+  if(!cantinhoItensVisuais)return; /* cantinho ainda construindo */
+  var itens=estado.loja.itens;
+  Object.keys(cantinhoItensVisuais).forEach(function(id){
+    cantinhoItensVisuais[id].visible=!!itens[id];});
+  var cor=corOlhosPorId(estado.loja.corOlhos);
+  if(cor&&cantinhoOlhosMat){
+    cantinhoOlhosMat.color.set(cor.cor);
+    cantinhoOlhosMat.emissive.set(cor.cor);}
+  var traco=tracoMaisForte(estado.cerebro).chave;
+  var corLuz=traco==="curiosidade"?0x7de8ff:
+    traco==="alegria"?0xffc37a:0xc9b8ff;
+  if(cantinhoLuzMat){cantinhoLuzMat.color.setHex(corLuz);
+    cantinhoLuzMat.emissive.setHex(corLuz);}
+  if(cantinhoHaloMat)cantinhoHaloMat.color.setHex(corLuz);}
+atualizarItensCantinho();
+
+/* --- rotina do cantinho --- */
+var cantinhoRT={fase:null,plano:[],passo:0,ate:0,alvo:null,vel:2,
+  cooldownAte:0,ociosoDesde:0,traco:"curiosidade",
+  explorarLista:[],explorarIdx:0,brincarEtapas:[],brincarIdx:0,
+  etapaAte:0,bolaEmpurroes:0,descansando:false,ultimaFala:0,
+  descansosSessao:0};
+var CANTINHO_SPOTS={
+  cama:{x:-0.75,z:-0.55},brincar:{x:0.12,z:0.42},
+  olhos:{x:-1.45,z:0.3},anteninha:{x:0.62,z:-0.72},
+  mochilinha:{x:1.3,z:-0.5},rodinhas:{x:1.32,z:-0.3},
+  capinha:{x:1.82,z:-0.55},capacetezinho:{x:0.12,z:-0.72},
+  bracinhos:{x:0.95,z:-0.08},corpinho:{x:1.08,z:-0.74},
+  cubinhos:{x:0.72,z:0.5},patinho:{x:-1.0,z:0.62},
+  bolinha:{x:0.3,z:0.55},caminhaOlhar:{x:-0.75,z:-0.72}};
+function cantinhoLivre(){
+  return estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.brincando&&!estado.buscaBola&&!estado.competicao&&
+    !estado.nadoComando&&!estado.bikeComando&&!bikeRuntime.montado&&
+    !bikeRuntime.roboNaCestinha&&!bikeRuntime.roboSubindo&&
+    !tarefaAtiva()&&!carregandoItem()&&!carregandoBola()&&
+    !estado.lojaAberta&&!estado.desafioAberto&&
+    agora()>=estado.caidoAte&&
+    !estaNaAgua(robo.position.x,robo.position.z);}
+function cancelarCantinho(motivo){
+  if(!cantinhoRT.fase)return;
+  if(cantinhoRT.descansando){estado.dormindoAte=0;
+    cantinhoRT.descansando=false;}
+  cantinhoRT.fase=null;cantinhoRT.plano=[];cantinhoRT.alvo=null;
+  cantinhoRT.ociosoDesde=0;
+  cantinhoRT.cooldownAte=agora()+(motivo==="fim"?
+    (cantinhoRT.traco==="calma"?48:cantinhoRT.traco==="alegria"?58:72)+
+      Math.random()*30:26);}
+function falarCantinho(texto,seg){
+  if(agora()-cantinhoRT.ultimaFala<9)return;
+  cantinhoRT.ultimaFala=agora();dizer(texto,seg||2.8);}
+function balaoCantinho(){
+  /* balãozinho dele: só palavra aprendida ou balbucio marcado */
+  var fav=palavraFavorita(estado.cerebro);
+  falarRobo(fav&&Math.random()<0.6?fav.forma+"!":"♪ bip bip!",2);}
+function bolaGuardavelCantinho(){
+  if(!bolaFisica.parada||bolaFisica.carregada||estado.bolaPendenteAte)
+    return false;
+  var distCantinho=Math.hypot(bolaFisica.x-CANTINHO_POS.x,
+    bolaFisica.z-CANTINHO_POS.z);
+  var distGuardada=Math.hypot(bolaFisica.x-CANTINHO_BOLA.x,
+    bolaFisica.z-CANTINHO_BOLA.z);
+  var distRobo=Math.hypot(bolaFisica.x-robo.position.x,
+    bolaFisica.z-robo.position.z);
+  return distCantinho<7.5&&distGuardada>1.45&&distRobo<11;}
+function iniciarCantinho(){
+  var traco=tracoMaisForte(estado.cerebro);
+  cantinhoRT.traco=traco.chave;
+  atualizarItensCantinho(); /* luzinha na cor do jeitinho dele */
+  var cansado=estado.cansaco>0.5||estado.precisaDescansar;
+  var plano=[];
+  if(bolaGuardavelCantinho()&&estado.cansaco<0.75)
+    plano.push("guardarBola");
+  if(cansado||traco.chave==="calma")plano.push("descansar","brincar");
+  else if(traco.chave==="alegria")plano.push("brincar","descansarCurto");
+  else plano.push("explorar","brincar","descansarCurto");
+  if(bolaGuardavelCantinho()&&estado.cansaco>=0.75)
+    plano.splice(1,0,"guardarBola");
+  cantinhoRT.plano=plano;cantinhoRT.passo=0;
+  cantinhoRT.bolaEmpurroes=0;
+  falarCantinho(cansado?
+    estado.nome+" está cansadinho e foi pro cantinho dele 🏡💤":
+    traco.chave==="curiosidade"?
+      estado.nome+" foi explorar o cantinho dele 🔎🏡":
+    traco.chave==="alegria"?
+      estado.nome+" foi brincar no cantinho dele 🎉🏡":
+      estado.nome+" foi se aconchegar no cantinho dele 🌙🏡",3);
+  definirPassoCantinho();}
+function alvoSpotCantinho(spot){
+  var p=pontoCantinho(spot.x,spot.z);
+  cantinhoRT.alvo=p;
+  cantinhoRT.vel=Math.max(1.55,parametrosMovimento(
+    estado.habilidade,estado.loja).velocidade*0.88);}
+function definirPassoCantinho(){
+  var passo=cantinhoRT.plano[cantinhoRT.passo];
+  if(!passo){cancelarCantinho("fim");return;}
+  cantinhoRT.fase="ir";cantinhoRT.ate=agora()+16;
+  if(passo==="descansar"||passo==="descansarCurto")
+    alvoSpotCantinho(CANTINHO_SPOTS.cama);
+  else if(passo==="brincar")alvoSpotCantinho(CANTINHO_SPOTS.brincar);
+  else if(passo==="explorar"){
+    var ids=itensDoCantinho(estado.loja).map(function(i){return i.id;});
+    var lista=ids.concat(["cubinhos","patinho","bolinha"]);
+    /* gira a ordem a cada visita pra não enjoar */
+    var giro=cantinhoRT.descansosSessao%lista.length;
+    cantinhoRT.explorarLista=lista.slice(giro).concat(
+      lista.slice(0,giro)).slice(0,5);
+    cantinhoRT.explorarIdx=0;
+    alvoSpotCantinho(CANTINHO_SPOTS[
+      cantinhoRT.explorarLista[0]]||CANTINHO_SPOTS.brincar);
+  }else if(passo==="guardarBola"){
+    cantinhoRT.alvo=alvoAtrasDaBola();cantinhoRT.vel=2.3;}}
+function alvoAtrasDaBola(){
+  var dx=CANTINHO_BOLA.x-bolaFisica.x,dz=CANTINHO_BOLA.z-bolaFisica.z;
+  var d=Math.hypot(dx,dz)||1;
+  return {x:bolaFisica.x-dx/d*0.78,z:bolaFisica.z-dz/d*0.78};}
+function proximoPassoCantinho(){
+  cantinhoRT.passo++;
+  if(cantinhoRT.passo>=cantinhoRT.plano.length){
+    balaoCantinho();cancelarCantinho("fim");return;}
+  definirPassoCantinho();}
+function iniciarAcaoCantinho(){
+  var passo=cantinhoRT.plano[cantinhoRT.passo],ag=agora();
+  if(passo==="descansar"||passo==="descansarCurto"){
+    cantinhoRT.fase="descansar";cantinhoRT.descansando=true;
+    var duracao=passo==="descansarCurto"?4.5:
+      cantinhoRT.traco==="calma"?11:7.5;
+    if(estado.cansaco>0.5)duracao+=3;
+    cantinhoRT.ate=ag+duracao;estado.dormindoAte=cantinhoRT.ate;
+    estado.apontarRot=-0.12;estado.apontandoAte=cantinhoRT.ate;
+    cantinhoRT.alvo=null;
+    falarCantinho(cantinhoRT.traco==="calma"?
+      "Ele se aconchegou na caminha, calminho 🌙💤":
+      "Ele descansou na caminha do cantinho 💤",2.8);
+  }else if(passo==="brincar"){
+    cantinhoRT.fase="brincar";cantinhoRT.brincarIdx=0;
+    cantinhoRT.brincarEtapas=cantinhoRT.traco==="alegria"?
+      ["pulo","bolinha","gira","pulo"]:
+      cantinhoRT.traco==="calma"?["bolinha","gira"]:
+      ["bolinha","pulo","gira"];
+    cantinhoRT.etapaAte=0;cantinhoRT.alvo=null;
+    falarCantinho(cantinhoRT.traco==="alegria"?
+      "Ele está pulando e brincando no cantinho 🎉":
+      "Ele está brincando com os brinquedinhos 🧸",2.8);
+    balaoCantinho();
+  }else if(passo==="explorar"){
+    cantinhoRT.fase="explorar";cantinhoRT.etapaAte=0;
+    cantinhoRT.alvo=null;
+  }else if(passo==="guardarBola"){
+    cantinhoRT.fase="guardarBola";cantinhoRT.ate=ag+20;
+    cantinhoRT.etapaAte=0;}}
+function atualizarCantinho(dt,t){
+  var ag=agora();
+  /* bolinha de brinquedo rola e para no tapete; pião gira brincando */
+  if(cantinhoBolinha){
+    var bp=cantinhoBolinha.position;
+    if(Math.abs(cantinhoBolinhaVel.x)>0.01||
+       Math.abs(cantinhoBolinhaVel.z)>0.01){
+      bp.x+=cantinhoBolinhaVel.x*dt;bp.z+=cantinhoBolinhaVel.z*dt;
+      var freio=Math.exp(-1.7*dt);
+      cantinhoBolinhaVel.x*=freio;cantinhoBolinhaVel.z*=freio;
+      cantinhoBolinha.rotation.x+=cantinhoBolinhaVel.z*dt*3.4;
+      cantinhoBolinha.rotation.z-=cantinhoBolinhaVel.x*dt*3.4;
+      var distCentro=Math.hypot(bp.x,bp.z);
+      if(distCentro>1.72){ /* não sai do tapete */
+        bp.x*=1.72/distCentro;bp.z*=1.72/distCentro;
+        cantinhoBolinhaVel.x*=-0.45;cantinhoBolinhaVel.z*=-0.45;}}}
+  if(cantinhoPiao&&cantinhoRT.fase==="brincar")
+    cantinhoPiao.rotation.y+=dt*7;
+  if(cantinhoHaloMat)
+    cantinhoHaloMat.opacity=0.17+Math.sin(t*2.2)*0.05;
+  var distMestreRobo=mestre.position.distanceTo(robo.position);
+  if(!cantinhoRT.fase){
+    /* começa só ocioso/cansado pertinho da oficina, com o mestre
+       por perto pra ver — e com cooldown pra não virar loop */
+    var distRoboCantinho=Math.hypot(robo.position.x-CANTINHO_POS.x,
+      robo.position.z-CANTINHO_POS.z);
+    var distMestreCantinho=Math.hypot(mestre.position.x-CANTINHO_POS.x,
+      mestre.position.z-CANTINHO_POS.z);
+    var cansado=estado.cansaco>0.5||estado.precisaDescansar;
+    var podeComecar=cantinhoLivre()&&
+      (estado.modo==="repouso"||estado.modo==="observar")&&
+      ag>=cantinhoRT.cooldownAte&&ag>estado.inicioJogo+10&&
+      ag>=estado.dormindoAte&&ag>=estado.esperandoAte&&
+      ag>=estado.girandoAte&&ag>=estado.olhandoAte&&
+      ag>=estado.passosAte&&ag>=estado.seguindoAte&&
+      ag>=estado.chamadoAte&&ag>=estado.comemorandoAte&&
+      !estado.puloAgendadoPara&&mestreAndando<0.3&&
+      distRoboCantinho<10&&distMestreCantinho<11&&distMestreRobo<8&&
+      !$("fundoPainel").classList.contains("mostrar")&&
+      !$("fundoDiario").classList.contains("mostrar");
+    if(podeComecar){
+      if(!cantinhoRT.ociosoDesde)cantinhoRT.ociosoDesde=ag;
+      if(ag-cantinhoRT.ociosoDesde>=(cansado?2.5:6)){
+        cantinhoRT.ociosoDesde=0;iniciarCantinho();}}
+    else cantinhoRT.ociosoDesde=0;
+    return;}
+  /* interrompível na hora: chamado, conversa, tarefa, competição,
+     bicicleta, nadar, busca, mestre correndo/pulando ou indo embora */
+  var distMestreCantinho2=Math.hypot(mestre.position.x-CANTINHO_POS.x,
+    mestre.position.z-CANTINHO_POS.z);
+  if(!cantinhoLivre()||ag<estado.chamadoAte||estado.puloAgendadoPara||
+     distMestreCantinho2>13.5||
+     (mestreCorrendo&&distMestreRobo<10)){
+    cancelarCantinho("interrompido");return;}
+  var passo=cantinhoRT.plano[cantinhoRT.passo];
+  if(cantinhoRT.fase==="ir"){
+    if(passo==="guardarBola"){
+      if(!bolaFisica.parada||bolaFisica.carregada||
+         estado.bolaPendenteAte){proximoPassoCantinho();return;}
+      cantinhoRT.alvo=alvoAtrasDaBola();}
+    var alvo=cantinhoRT.alvo;
+    if(!alvo||ag>cantinhoRT.ate){proximoPassoCantinho();return;}
+    if(Math.hypot(alvo.x-robo.position.x,alvo.z-robo.position.z)<0.44)
+      iniciarAcaoCantinho();
+    return;}
+  if(cantinhoRT.fase==="descansar"){
+    estado.cansaco=atualizarCansaco(estado.cansaco,0,dt*2.4);
+    if(ag>=cantinhoRT.ate){
+      cantinhoRT.descansando=false;estado.dormindoAte=0;
+      estado.acordandoAte=ag+1.2;
+      estado.cantinho.descansos=Math.min(9999,
+        estado.cantinho.descansos+1);
+      cantinhoRT.descansosSessao++;
+      soltarBrilhos(6);bipRobo(true);salvar();
+      proximoPassoCantinho();}
+    return;}
+  if(cantinhoRT.fase==="explorar"){
+    if(ag<cantinhoRT.etapaAte)return;
+    var idAtual=cantinhoRT.explorarLista[cantinhoRT.explorarIdx];
+    if(cantinhoRT.explorarIdx>0&&idAtual===undefined){
+      proximoPassoCantinho();return;}
+    if(cantinhoRT.etapaAte&&
+       cantinhoRT.explorarIdx>=cantinhoRT.explorarLista.length){
+      proximoPassoCantinho();return;}
+    /* olha o item de pertinho, apontando, um por um */
+    var pontoItem=pontoCantinho(
+      idAtual==="cubinhos"?1.2:idAtual==="patinho"?-1.35:
+      idAtual==="bolinha"?CANTINHO_BOLINHA_CASA.x:
+      (CANTINHO_SPOTS[idAtual]?CANTINHO_SPOTS[idAtual].x:0),
+      idAtual==="cubinhos"?0.88:idAtual==="patinho"?0.55:
+      idAtual==="bolinha"?CANTINHO_BOLINHA_CASA.z:
+      (CANTINHO_SPOTS[idAtual]?CANTINHO_SPOTS[idAtual].z-0.7:0));
+    estado.apontarRot=Math.atan2(pontoItem.x-robo.position.x,
+      pontoItem.z-robo.position.z);
+    estado.apontandoAte=ag+1.7;reagir("curioso",1.8);bipRobo(true);
+    if(cantinhoRT.explorarIdx===0)
+      falarCantinho("Curioso, ele olha cada coisinha do cantinho 🔎",2.8);
+    cantinhoRT.etapaAte=ag+1.9;
+    cantinhoRT.explorarIdx++;
+    if(cantinhoRT.explorarIdx<cantinhoRT.explorarLista.length){
+      cantinhoRT.fase="ir";cantinhoRT.ate=ag+10;
+      cantinhoRT.plano[cantinhoRT.passo]="explorar";
+      alvoSpotCantinho(CANTINHO_SPOTS[
+        cantinhoRT.explorarLista[cantinhoRT.explorarIdx]]||
+        CANTINHO_SPOTS.brincar);
+      /* volta pra fase explorar ao chegar (ir trata pelo passo) */
+      cantinhoRT.voltandoExplorar=true;}
+    return;}
+  if(cantinhoRT.fase==="brincar"){
+    if(ag<cantinhoRT.etapaAte){
+      /* seguindo a bolinha de brinquedo que ele empurrou */
+      if(cantinhoRT.alvo&&cantinhoBolinha){
+        var pb=pontoCantinho(cantinhoBolinha.position.x,
+          cantinhoBolinha.position.z);
+        cantinhoRT.alvo={x:pb.x,z:pb.z};}
+      return;}
+    var etapa=cantinhoRT.brincarEtapas[cantinhoRT.brincarIdx];
+    if(etapa===undefined){
+      estado.cantinho.brincadeiras=Math.min(9999,
+        estado.cantinho.brincadeiras+1);
+      salvar();proximoPassoCantinho();return;}
+    cantinhoRT.brincarIdx++;cantinhoRT.alvo=null;
+    if(etapa==="pulo"){
+      iniciarPuloRobo("cantinho");bipRobo(true);
+      cantinhoRT.etapaAte=ag+1.1;
+    }else if(etapa==="gira"){
+      estado.girandoAte=ag+1.35;soltarBrilhos(6);bipRobo(true);
+      cantinhoRT.etapaAte=ag+1.6;
+    }else{ /* empurra a bolinha de brinquedo e vai atrás */
+      var angBolinha=Math.atan2(
+        cantinhoBolinha.position.x-(robo.position.x-CANTINHO_POS.x),
+        cantinhoBolinha.position.z-(robo.position.z-CANTINHO_POS.z));
+      var forcaBolinha=cantinhoRT.traco==="alegria"?2.6:1.8;
+      cantinhoBolinhaVel.x=Math.sin(angBolinha+0.5)*forcaBolinha;
+      cantinhoBolinhaVel.z=Math.cos(angBolinha+0.5)*forcaBolinha;
+      bipRobo(true);cantinhoRT.etapaAte=ag+2.1;
+      var pb2=pontoCantinho(cantinhoBolinha.position.x,
+        cantinhoBolinha.position.z);
+      cantinhoRT.alvo={x:pb2.x,z:pb2.z};cantinhoRT.vel=2.1;}
+    return;}
+  if(cantinhoRT.fase==="guardarBola"){
+    var distGuardada2=Math.hypot(bolaFisica.x-CANTINHO_BOLA.x,
+      bolaFisica.z-CANTINHO_BOLA.z);
+    if(bolaFisica.parada&&distGuardada2<1.35){
+      estado.cantinho.bolasGuardadas=Math.min(9999,
+        estado.cantinho.bolasGuardadas+1);
+      cantinhoRT.alvo=null;soltarCoracoes();soltarBrilhos(8);
+      bipRobo(true);salvar();
+      falarCantinho(estado.nome+" guardou a bola no cantinho ⚽🏡",2.8);
+      proximoPassoCantinho();return;}
+    if(ag>cantinhoRT.ate||cantinhoRT.bolaEmpurroes>6||
+       bolaFisica.carregada||estado.bolaPendenteAte){
+      cantinhoRT.alvo=null;proximoPassoCantinho();return;}
+    /* empurra rolando: fica atrás da bola e dá um empurrãozinho
+       na direção do tapetinho dela, sem carregar nem teleportar */
+    cantinhoRT.alvo=alvoAtrasDaBola();cantinhoRT.vel=2.2;
+    var distBola=Math.hypot(bolaFisica.x-robo.position.x,
+      bolaFisica.z-robo.position.z);
+    if(distBola<0.85&&bolaFisica.parada&&ag>=cantinhoRT.etapaAte){
+      var dxG=CANTINHO_BOLA.x-bolaFisica.x,
+          dzG=CANTINHO_BOLA.z-bolaFisica.z;
+      var dG=Math.hypot(dxG,dzG)||1;
+      var forcaG=Math.min(4.2,1.4+dG*0.65);
+      bolaFisica.vx=dxG/dG*forcaG;bolaFisica.vz=dzG/dG*forcaG;
+      bolaFisica.vy=0.25;bolaFisica.parada=false;
+      cantinhoRT.bolaEmpurroes++;cantinhoRT.etapaAte=ag+1.6;
+      bipRobo(true);
+      falarCantinho(estado.nome+" está guardando a bola no cantinho ⚽",2.6);}
+    return;}}
+/* explorar: ao chegar no próximo item, volta a olhar (não reinicia) */
+var _iniciarAcaoCantinho=iniciarAcaoCantinho;
+iniciarAcaoCantinho=function(){
+  if(cantinhoRT.plano[cantinhoRT.passo]==="explorar"&&
+     cantinhoRT.voltandoExplorar){
+    cantinhoRT.voltandoExplorar=false;
+    cantinhoRT.fase="explorar";cantinhoRT.etapaAte=0;
+    cantinhoRT.alvo=null;return;}
+  _iniciarAcaoCantinho();};
+
+/* --- diário do que aprendeu (lê o estado real, sem inventar) --- */
+function renderDiario(){
+  var d=montarDiario({nome:estado.nome,
+    habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
+    humor:HUMORES[estado.expressao],cerebro:estado.cerebro,
+    vizinhos:estado.vizinhos,loja:estado.loja,
+    movimento:estado.movimento,bola:estado.bola,nadar:estado.nadar,
+    bicicleta:estado.bicicleta,competicoes:estado.competicoes,
+    cantinho:estado.cantinho});
+  $("diarioTitulo").textContent="📖 Diário do "+d.nome;
+  $("diarioFrase").textContent=d.vazio?
+    "Quase em branco ainda — ele acabou de acordar. Ensine a primeira palavra e veja este caderninho encher 💛":
+    d.traco.emoji+" Jeitinho dele: "+d.traco.rotulo+". "+d.traco.frase;
+  var resumo=$("diarioResumo");resumo.innerHTML="";
+  ["💛 vínculo "+d.vinculo,"🪙 "+d.moedas+
+    (d.moedas===1?" moedinha":" moedinhas"),
+   "😊 "+(d.humor||"curioso 👀"),
+   "🧠 "+d.totalPalavras+(d.totalPalavras===1?" palavra":" palavras")]
+    .forEach(function(txt){
+      var s=document.createElement("span");s.textContent=txt;
+      resumo.appendChild(s);});
+  var conteudo=$("diarioConteudo");conteudo.innerHTML="";
+  function secao(titulo){
+    var h=document.createElement("h3");h.textContent=titulo;
+    conteudo.appendChild(h);return h;}
+  function pilhas(itens,vazioTexto){
+    if(!itens.length){
+      var p=document.createElement("div");
+      p.className="semNadaDiario";p.textContent=vazioTexto;
+      conteudo.appendChild(p);return;}
+    var caixa=document.createElement("div");
+    caixa.className="pilhasDiario";
+    itens.forEach(function(item){
+      var s=document.createElement("span");
+      s.className="pilhaDiario";
+      if(typeof item==="string")s.textContent=item;
+      else{s.textContent=item.texto;
+        if(item.detalhe){var sm=document.createElement("small");
+          sm.textContent=" "+item.detalhe;s.appendChild(sm);}}
+      caixa.appendChild(s);});
+    conteudo.appendChild(caixa);}
+  secao("💬 Palavras que ele aprendeu");
+  pilhas(d.palavras.slice(0,40).map(function(p){
+      return {texto:"“"+p.forma+"”",
+        detalhe:p.vezes>1?"×"+p.vezes:""};})
+    .concat(d.totalPalavras>40?
+      ["+"+(d.totalPalavras-40)+" palavras"] :[]),
+    "Nenhuma ainda. Abra CONVERSAR 💬 e fale com ele — ele aprende ouvindo você.");
+  if(d.palavraFavorita&&d.totalPalavras>1){
+    var fav=document.createElement("div");
+    fav.className="semNadaDiario";
+    fav.textContent="Palavra favorita dele: “"+d.palavraFavorita+"” 💛";
+    conteudo.appendChild(fav);}
+  secao("🎵 Comandos que ele obedece");
+  pilhas(d.comandos.map(function(c){
+      return "“"+c.forma+"” → "+c.rotulo;}),
+    "Nenhum ainda. Digite uma palavra, feche a conversa e mostre a ação (CHAMAR 🎵, CORRER 🏃…) — repita e elogie.");
+  secao("📍 Lugares que ele conhece");
+  pilhas(d.lugares.map(function(l){
+      return "“"+l.forma+"” → "+l.rotulo;}),
+    "Nenhum ainda. Converse com ele na praça, na lagoa, no mercado…");
+  secao("👋 Amigos no bairro");
+  pilhas(d.amigos.map(function(a){
+      return {texto:a.robo,
+        detalhe:"com "+a.vizinho+" · "+
+          (a.conhecido?a.rotulo+" · "+a.nivel+"%":a.rotulo)};}),
+    "");
+  secao("🛍️ Coisinhas dele da lojinha");
+  pilhas(d.itens.map(function(i){
+      return {texto:i.nome,detalhe:"· "+i.representacao};}),
+    "Nada ainda. Faça ajudinhas 🤲 e visite a banca do Seu Rafa — o que comprar aparece no cantinho dele 🏡");
+  if(d.cantinho.descansos||d.cantinho.brincadeiras||
+     d.cantinho.bolasGuardadas){
+    var cant=document.createElement("div");
+    cant.className="semNadaDiario";
+    function vz(n,um,muitos){return n+" "+(n===1?um:muitos);}
+    cant.textContent="🏡 No cantinho: "+
+      vz(d.cantinho.descansos,"descanso","descansos")+" na caminha · "+
+      vz(d.cantinho.brincadeiras,"brincadeira","brincadeiras")+" · "+
+      vz(d.cantinho.bolasGuardadas,"bola guardada","bolas guardadas");
+    conteudo.appendChild(cant);}
+  secao("⭐ Conquistas");
+  d.conquistas.forEach(function(c){
+    var linha=document.createElement("div");
+    linha.className="conquistaDiario"+(c.feito?" feita":"");
+    var marca=document.createElement("span");
+    marca.className="marca";marca.textContent=c.feito?"✓":"○";
+    var texto=document.createElement("span");
+    texto.textContent=c.emoji+" "+c.rotulo;
+    var detalhe=document.createElement("small");
+    detalhe.textContent=c.detalhe;
+    texto.appendChild(detalhe);
+    linha.appendChild(marca);linha.appendChild(texto);
+    conteudo.appendChild(linha);});
+  var rodape=document.createElement("p");
+  rodape.className="sub";
+  rodape.textContent="Tudo aqui ele aprendeu com você, um pouquinho por vez 💛";
+  conteudo.appendChild(rodape);}
+function abrirDiario(){
+  if(!estado.jogando||estado.encontro)return;
+  garantirAudio();renderDiario();
+  $("fundoDiario").classList.add("mostrar");bipRobo(true);}
+function fecharDiario(){$("fundoDiario").classList.remove("mostrar");}
+$("btnDiario").addEventListener("click",abrirDiario);
+$("btnFecharDiario").addEventListener("click",fecharDiario);
+$("btnFecharDiarioX").addEventListener("click",fecharDiario);
+$("fundoDiario").addEventListener("click",function(e){
+  if(e.target===$("fundoDiario"))fecharDiario();});
+
+/* dica do cantinho + diário (dispensável, persistida no save) */
+function atualizarObjetivoCantinho(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.lojaAberta||tarefaAtiva()||estado.buscaBola||
+     estado.nadoComando||estado.competicao)return;
+  objetivo("Conheça o cantinho dele 🏡",
+    "pertinho da oficina · abra o 📖 DIÁRIO pra ver o que ele aprendeu");}
+var dicaCantinhoTimer=null;
+function mostrarDicaCantinhoSePreciso(){
+  if(!estado.jogando||estado.cantinho.dicaVista||
+     estado.conversando||estado.encontro||estado.lojaAberta||
+     estado.competicao)return;
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaLoja").classList.contains("mostrar")||
+     $("dicaMovimento").classList.contains("mostrar")||
+     $("dicaBola").classList.contains("mostrar")||
+     $("dicaNadar").classList.contains("mostrar")||
+     $("dicaBicicleta").classList.contains("mostrar")||
+     $("dicaTrabalho").classList.contains("mostrar")||
+     $("dicaCompeticao").classList.contains("mostrar")){
+    dicaCantinhoTimer=setTimeout(mostrarDicaCantinhoSePreciso,8000);
+    return;}
+  $("dicaCantinho").classList.add("mostrar");
+  clearTimeout(dicaCantinhoTimer);
+  dicaCantinhoTimer=setTimeout(function(){
+    $("dicaCantinho").classList.remove("mostrar");},22000);}
+$("btnDicaCantinho").addEventListener("click",function(){
+  estado.cantinho.dicaVista=true;
+  $("dicaCantinho").classList.remove("mostrar");
+  clearTimeout(dicaCantinhoTimer);salvar();
+  atualizarObjetivoCantinho();});
+
 
 /* ---------- BOLA NA PRACA no bairro (fatia 7) ---------- */
 var bolaFisica=criarEstadoBola();
@@ -6523,6 +7503,7 @@ $("btnComecar").addEventListener("click",function(){
   setTimeout(mostrarDicaBicicletaSePreciso,23500);
   setTimeout(mostrarDicaTrabalhoSePreciso,28500);
   setTimeout(mostrarDicaCompeticaoSePreciso,33500);
+  setTimeout(mostrarDicaCantinhoSePreciso,38500);
   if(estado.bicicleta.habilidade<0.35)
     setTimeout(function(){
       if(!estado.objetivoBicicletaMostrado){
@@ -6680,8 +7661,12 @@ function animarRobo(dt,t){
 
   if(dormindo){ /* dormindo na basezinha, respirando devagar */
     var resp=Math.sin(t*1.25);
-    u.corpo.position.y=resp*0.012;escY=1+resp*0.014;escX=escZ=1-resp*0.007;
-    rumo(u.corpo.rotation,"x",0.05,fLento);rumo(u.corpo.rotation,"z",0.03,fLento);
+    var naCaminha=typeof cantinhoRT!=="undefined"&&
+      cantinhoRT.fase==="descansar";
+    u.corpo.position.y=(naCaminha?-0.14:0)+resp*0.012;
+    escY=1+resp*0.014;escX=escZ=1-resp*0.007;
+    rumo(u.corpo.rotation,"x",naCaminha?-0.16:0.05,fLento);
+    rumo(u.corpo.rotation,"z",naCaminha?0.1:0.03,fLento);
     rumo(u.cabeca.rotation,"x",0.34,fLento);
     rumo(u.cabeca.rotation,"z",0.16+Math.sin(t*0.6)*0.03,fLento);
     rumo(u.cabeca.rotation,"y",0.1,fLento);
@@ -7032,6 +8017,7 @@ function atualizarRobo(dt,t){
     vinculo:estado.vinculo,chamado:chamado,vendoMestre:vendo}):"repouso";
   if(chamado&&dist>2.4)modo="seguir"; /* chamado, ele vem de onde estiver */
   var agR=agora();
+  atualizarCantinho(dt,t); /* cantinho: comeca/interrompe na hora */
   if(agR<estado.dormindoAte||agR<estado.esperandoAte||agR<estado.girandoAte)
     modo="repouso";
   else if(agR<estado.olhandoAte)modo="procurar";
@@ -7182,6 +8168,13 @@ function atualizarRobo(dt,t){
         velMax*=Math.max(0.3,distAlvoBike/1.6);
       bikeAcompanhando=Math.abs(bikeRuntime.vel)>2.4||
         distAlvoBike>3.5;
+    }else if(cantinhoRT.fase&&cantinhoRT.alvo){
+      alvo=new THREE.Vector3(cantinhoRT.alvo.x,0,cantinhoRT.alvo.z);
+      velMax=cantinhoRT.vel;
+      var distAlvoCantinho=Math.hypot(alvo.x-robo.position.x,
+        alvo.z-robo.position.z);
+      if(distAlvoCantinho<1.1)
+        velMax*=Math.max(0.32,distAlvoCantinho/1.1);
     }else if(modo==="encontro"&&estado.encontro){
       alvo=new THREE.Vector3(estado.encontro.alvoJogador.x,0,
         estado.encontro.alvoJogador.z);
