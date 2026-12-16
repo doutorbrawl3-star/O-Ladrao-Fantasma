@@ -104,7 +104,7 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho,body:not(.jogando) #btnMoto,body:not(.jogando) #dicaMoto{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
@@ -336,6 +336,20 @@ background:
 #btnDicaCantinho{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ff9ec4,#e85a6b);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
 #btnDicaCantinho:active{transform:scale(.95)}
 body.conversando #dicaCantinho{display:none!important}
+
+/* ===== fatia 13: moto e grau ===== */
+#barraMotoHUD{background:linear-gradient(90deg,#ff8a1f,#e63950)}
+#barraMoto{background:linear-gradient(90deg,#ff8a1f,#e63950)}
+#btnMoto{position:fixed;z-index:6;left:14px;bottom:calc(376px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:98px;height:60px;border:0;border-radius:22px;color:#fff;font-weight:900;font-size:12.5px;line-height:1.25;letter-spacing:.02em;cursor:pointer;background:linear-gradient(160deg,#ff8a1f,#e63950);box-shadow:0 10px 24px rgba(220,80,50,.45),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;opacity:0;pointer-events:none;transform:translateY(12px) scale(.94);transition:opacity .22s ease,transform .22s ease;touch-action:none;-webkit-touch-callout:none;white-space:pre-line;text-align:center}
+#btnMoto.mostrar{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+#btnMoto:active{transform:scale(.93)}
+body.conversando #btnMoto,body.conversando #dicaMoto{display:none!important}
+#dicaMoto{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #ff8a1f;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaMoto.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaMoto b{color:#c24a1e}
+#btnDicaMoto{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ff8a1f,#e63950);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaMoto:active{transform:scale(.95)}
+@media(max-width:560px){.medidor.mini{width:13px}.linhaMedidor{gap:4px}}
 </style>
 </head>
 <body>
@@ -348,7 +362,7 @@ body.conversando #dicaCantinho{display:none!important}
     <div id="humor">sonolento…</div>
     <div class="linhaMedidor">💛 <div class="medidor"><i id="barraVinculo"></i></div><span id="txtVinculo">0</span></div>
     <div class="linhaMedidor">👣 <div class="medidor"><i id="barraAndar"></i></div><span id="txtAndar">aprendendo</span></div>
-    <div class="linhaMedidor">🏃 <div class="medidor mini"><i id="barraCorrerHUD"></i></div>⬆️ <div class="medidor mini"><i id="barraPularHUD"></i></div>⚽ <div class="medidor mini"><i id="barraBuscarHUD"></i></div>🌊 <div class="medidor mini"><i id="barraNadarHUD"></i></div>🚲 <div class="medidor mini"><i id="barraBicicletaHUD"></i></div></div>
+    <div class="linhaMedidor">🏃 <div class="medidor mini"><i id="barraCorrerHUD"></i></div>⬆️ <div class="medidor mini"><i id="barraPularHUD"></i></div>⚽ <div class="medidor mini"><i id="barraBuscarHUD"></i></div>🌊 <div class="medidor mini"><i id="barraNadarHUD"></i></div>🚲 <div class="medidor mini"><i id="barraBicicletaHUD"></i></div>🏍️ <div class="medidor mini"><i id="barraMotoHUD"></i></div></div>
     <div id="linhaBotoesHUD"><button id="btnCerebro" title="Ver o cérebro dele">🧠 0 palavras</button><button id="btnDiario" title="Diário do que ele aprendeu">📖 DIÁRIO</button></div>
     <div><span id="moedas" title="Moedinhas"><span class="moeda">★</span><span id="txtMoedas">0</span></span><span id="competicoesHUD" title="Competições disputadas">🏁 <span id="txtCompeticoes">0</span></span></div>
   </div>
@@ -372,6 +386,8 @@ body.conversando #dicaCantinho{display:none!important}
 <button id="btnBike">🚲
 SUBIR NA BIKE</button>
 <button id="btnGrau"><span>⬆️🚲</span>GRAU</button>
+<button id="btnMoto">🏍️
+SUBIR NA MOTO</button>
 <button id="btnCorrigir">↩ CORRIGIR</button>
 <button id="btnApresentar">👋 APRESENTAR</button>
 <div id="contexto">
@@ -398,10 +414,12 @@ SUBIR NA BIKE</button>
 <button id="btnDicaCompeticao">Entendi, bora desafiar! 🏁</button></div>
 <div id="dicaCantinho">🏡 <b>Novidade: o cantinho dele!</b> Pertinho da oficina tem uma <b>caminha com luzinha quente</b> e brinquedinhos — quando ele estiver ocioso ou cansado, vai descansar e brincar lá. O que você comprar na lojinha aparece no cantinho! E o botão <b>📖 DIÁRIO</b> mostra tudo que ele já aprendeu 💛
 <button id="btnDicaCantinho">Entendi, que fofo! 🏡</button></div>
+<div id="dicaMoto">🏍️ <b>Novidade: a moto do mestre!</b> Ela fica estacionada <b>na rua, pertinho do caminho da oficina</b> — chegue perto e aperte <b>SUBIR NA MOTO</b> (tecla <b>T</b>). Joystick <b>pra cima acelera</b>, pros lados vira. Ele vai de <b>capacetinho na garupa</b>, segurando em você 🪖 Segure <b>GRAU</b> (tecla <b>G</b>) quando ele já tiver prática 💛
+<button id="btnDicaMoto">Entendi, bora passear! 🏍️</button></div>
 <div id="contagemCompeticao"></div>
 
 <div id="conversa">
-  <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → feche e mostre a ação (CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, entrar na lagoa 🌊, subir na bicicleta 🚲 ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
+  <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → feche e mostre a ação (CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, entrar na lagoa 🌊, subir na bicicleta 🚲, subir na moto 🏍️ ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
   <div id="historico"></div>
   <div id="dicaRapida"></div>
   <form id="formConversa">
@@ -427,6 +445,8 @@ SUBIR NA BIKE</button>
     <div class="linhaPainel"><span>Mergulhos 🌊</span><b id="painelMergulhos">0</b></div>
     <div class="traco"><span>🚲 Bicicleta</span><div class="medidor"><i id="barraBicicleta"></i></div><b id="painelBicicleta">aprendendo</b></div>
     <div class="linhaPainel"><span>Passeios / graus 🚲</span><b id="painelPasseios">0 / 0</b></div>
+    <div class="traco"><span>🏍️ Moto</span><div class="medidor"><i id="barraMoto"></i></div><b id="painelMoto">aprendendo</b></div>
+    <div class="linhaPainel"><span>Passeios / graus 🏍️</span><b id="painelPasseiosMoto">0 / 0</b></div>
     <div class="linhaPainel"><span>Trabalhos concluídos 🧺</span><b id="painelTrabalhos">0</b></div>
     <div class="linhaPainel"><span>Competições 🏁</span><b id="painelCompeticoes">0 disputadas · 0 vitórias</b></div>
     <h3>Comandos que ele já obedece</h3>
@@ -494,7 +514,7 @@ SUBIR NA BIKE</button>
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🏍️ Na rua fica a moto do mestre: suba (T) e ele vai de capacetinho na garupa · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -540,7 +560,7 @@ function vinculoAposElogio(vinculo,intensidade){
    Vocabulário nasce VAZIO. Ele só responde com palavras que ouviu do mestre
    (balbucio "♪ bip" é som, marcado, nunca palavra). Nenhum comando vem pronto:
    a ligação palavra→ação só nasce quando a palavra é dita junto da ação. */
-var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar","correr","pular","buscarBola","nadar","bicicleta"];
+var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar","correr","pular","buscarBola","nadar","bicicleta","moto"];
 var LUGARES_APRENDIZ=["oficina","praca","lagoa","mercado","rua"];
 var LIMIAR_COMANDO=0.55,LIMIAR_LUGAR=0.5;
 var MAX_PALAVRAS=220,MAX_VIZINHAS=24,MAX_HISTORICO=16;
@@ -1621,6 +1641,104 @@ function passoBicicleta(estadoBike,entrada,dt){
     inclinacao:Math.round(inclinacao*10000)/10000,
     bateuLagoa:bateuLagoa};}
 
+/* ============ MOTO E GRAU (puro, testavel) ============
+   A moto do mestre fica estacionada na rua, pertinho do caminho
+   da oficina (posicao transitoria: onde parar fica, ao reabrir
+   volta pra casa). O aprendiz vai sempre na garupa, de
+   capacetinho, segurando no mestre: a pratica salva (habilidade
+   0 a 1, nasce baixinha) nasce dos passeios de verdade, com
+   retorno decrescente. No comeco ele se segura inseguro; com
+   pratica fica confiante e o grau curtinho libera. A moto nunca
+   entra na lagoa: para na beirinha, igual a bicicleta. */
+var MOTO_CASA={x:-1.0,z:3.4};   /* estacionada na rua, perto da oficina */
+var LIMIAR_GRAU_MOTO=0.5;
+var MOTO_LAGOA={x:24,z:20,r:8.0}; /* para na beira da areia */
+function criarEstadoMoto(){
+  return {habilidade:0.04,dicaVista:false,passeios:0,graus:0};}
+function validarMotoSave(bruto){
+  var m=criarEstadoMoto();
+  if(typeof bruto==="number"&&isFinite(bruto)){
+    m.habilidade=habilidadeValida(bruto,m.habilidade);return m;}
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return m;
+  m.habilidade=habilidadeValida(
+    bruto.habilidade!==undefined?bruto.habilidade:
+      bruto.habilidadeMoto,m.habilidade);
+  m.dicaVista=!!bruto.dicaVista;
+  var passeios=Math.floor(Number(bruto.passeios));
+  if(isFinite(passeios)&&passeios>0)m.passeios=Math.min(9999,passeios);
+  var graus=Math.floor(Number(bruto.graus));
+  if(isFinite(graus)&&graus>0)m.graus=Math.min(9999,graus);
+  return m;}
+function habilidadeAposMoto(habilidade,segundosJuntos){
+  var atual=habilidadeValida(habilidade,0.04);
+  var seg=Math.max(0,Number(segundosJuntos)||0);
+  return Math.round(limitar(
+    atual+(1-atual)*(1-Math.exp(-seg*0.03)),0,1)*10000)/10000;}
+function parametrosMoto(habilidade,estadoLoja){
+  var h=habilidadeValida(habilidade,0.04);
+  var loja=validarLojaSave(estadoLoja);
+  /* um pouco mais rapida que a bicicleta (7,6), sem virar
+     corrida; quem confia aperta menos, sente menos o vento e
+     empina o grau por mais tempo */
+  var velocidadeMaxima=8.6+h*0.8;
+  var aperto=1-h*0.82;
+  if(loja.itens.capacetezinho)aperto*=0.82; /* protegido, mais seguro */
+  return {
+    velocidadeMaxima:Math.round(velocidadeMaxima*10000)/10000,
+    podeGrau:h>=LIMIAR_GRAU_MOTO,
+    grauAngulo:Math.round((0.32+h*0.18)*10000)/10000,
+    tempoGrau:Math.round((1.6+h*1.2)*10000)/10000,
+    aperto:Math.round(aperto*10000)/10000,
+    confianca:Math.round(h*10000)/10000};}
+/* passo de pilotar: pra cima acelera suave ate um pouco mais
+   que a bicicleta, virar inclina, freio forte e reverso
+   curtinho, limites do bairro e beira da lagoa seguram */
+function passoMoto(estadoMoto,entrada,dt){
+  var b=(estadoMoto&&typeof estadoMoto==="object")?estadoMoto:{};
+  var e=(entrada&&typeof entrada==="object")?entrada:{};
+  var x=numeroSano(b.x,MOTO_CASA.x,-38,38);
+  var z=numeroSano(b.z,MOTO_CASA.z,-30,32);
+  var rot=Number(b.rot);if(!isFinite(rot))rot=0;
+  var vel=numeroSano(b.vel,0,-2,11);
+  var acelerar=numeroSano(e.acelerar,0,-1,1);
+  var virar=numeroSano(e.virar,0,-1,1);
+  var total=numeroSano(dt,0,0,0.25);
+  var bateuLagoa=false;
+  var passos=Math.max(1,Math.min(40,Math.ceil(total/0.016)));
+  var h=total/passos;
+  for(var i=0;i<passos&&total>0;i++){
+    if(acelerar>0.05){
+      vel+=(acelerar*9.0-vel)*Math.min(1,h*1.05);
+    }else if(acelerar<-0.05){
+      var alvoRe=acelerar*1.6;
+      vel+=(alvoRe-vel)*Math.min(1,h*(vel>0.3?3.0:1.2));
+    }else{
+      vel*=Math.exp(-0.7*h);
+      if(Math.abs(vel)<0.04)vel=0;}
+    vel=Math.max(-1.6,Math.min(9.0,vel));
+    var fatorVirar=Math.abs(vel)>0.25?1:0.3;
+    rot-=virar*h*(0.5+Math.min(1,Math.abs(vel)/9.0)*1.35)*
+      fatorVirar*(vel<-0.1?-1:1);
+    x+=Math.sin(rot)*vel*h;
+    z+=Math.cos(rot)*vel*h;
+    if(x<-38){x=-38;vel*=0.5;}
+    if(x>38){x=38;vel*=0.5;}
+    if(z<-30){z=-30;vel*=0.5;}
+    if(z>32){z=32;vel*=0.5;}
+    var dxL=x-MOTO_LAGOA.x,dzL=z-MOTO_LAGOA.z;
+    var distL=Math.hypot(dxL,dzL);
+    if(distL<MOTO_LAGOA.r){
+      if(distL<0.001){dxL=1;dzL=0;distL=1;}
+      x=MOTO_LAGOA.x+dxL/distL*MOTO_LAGOA.r;
+      z=MOTO_LAGOA.z+dzL/distL*MOTO_LAGOA.r;
+      vel*=0.35;bateuLagoa=true;}}
+  var inclinacao=virar*Math.min(1,Math.abs(vel)/8.5)*0.32;
+  return {x:Math.round(x*10000)/10000,z:Math.round(z*10000)/10000,
+    rot:Math.round(rot*10000)/10000,
+    vel:Math.round(vel*10000)/10000,
+    inclinacao:Math.round(inclinacao*10000)/10000,
+    bateuLagoa:bateuLagoa};}
+
 /* ============ COMPETICOES AMIGAVEIS (puro, testavel) ============
    Corrida ate a bandeirinha ou quem traz a bola primeiro, SEM
    luta: ninguem perde nada, os dois comemoram e a amizade sobe.
@@ -1733,7 +1851,7 @@ var ACOES_ROTULO={vir:"vir até você",seguir:"te seguir",esperar:"esperar",
   comemorar:"comemorar",girar:"girar",olhar:"olhar / procurar",
   dormir:"dormir",acordar:"acordar",correr:"correr",pular:"pular",
   buscarBola:"buscar a bola",nadar:"nadar na lagoa",
-  bicicleta:"passear de bicicleta"};
+  bicicleta:"passear de bicicleta",moto:"passear de moto"};
 var LUGARES_ROTULO={oficina:"a oficina",praca:"a praça",lagoa:"a lagoa",
   mercado:"o mercado",rua:"a rua"};
 var TRACOS_INFO={
@@ -1803,6 +1921,7 @@ function montarDiario(estadoPuro){
   var bola=validarBolaSave(e.bola);
   var nadar=validarNadarSave(e.nadar);
   var bicicleta=validarBicicletaSave(e.bicicleta);
+  var moto=validarMotoSave(e.moto);
   var competicoes=validarCompeticoesSave(e.competicoes);
   var cantinho=validarCantinhoSave(e.cantinho);
   var habilidadeAndar=habilidadeValida(e.habilidadeAndar,0.04);
@@ -1876,6 +1995,14 @@ function montarDiario(estadoPuro){
      feito:bicicleta.graus>0,
      detalhe:bicicleta.graus?
        vezes(bicicleta.graus,"grau","graus"):"ainda não"},
+    {id:"moto",emoji:"🏍️",rotulo:"Passear de moto na garupa",
+     feito:moto.passeios>0,
+     detalhe:moto.passeios?
+       vezes(moto.passeios,"passeio","passeios"):"ainda não"},
+    {id:"grauMoto",emoji:"⬆️🏍️",rotulo:"Dar grau na moto",
+     feito:moto.graus>0,
+     detalhe:moto.graus?
+       vezes(moto.graus,"grau","graus"):"ainda não"},
     {id:"trabalho",emoji:"🧺",rotulo:"Completar um trabalho da vizinhança",
      feito:trabalhosTotal>0,
      detalhe:trabalhosTotal?
@@ -1918,7 +2045,8 @@ function montarDiario(estadoPuro){
     cantinho:cantinho,
     habilidades:{andar:habilidadeAndar,correr:movimento.correr,
       pular:movimento.pular,buscar:bola.habilidade,
-      nadar:nadar.habilidade,bicicleta:bicicleta.habilidade},
+      nadar:nadar.habilidade,bicicleta:bicicleta.habilidade,
+      moto:moto.habilidade},
     conquistas:conquistas,
     vazio:palavras.length<=1&&!algumaConquista};}
 
@@ -1930,7 +2058,7 @@ function serializarSave(s){
   cerebro.historico=historico;
   var vizinhos=validarVizinhosSave(s.vizinhos);
   if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
-  return JSON.stringify({versao:11,nome:nome,
+  return JSON.stringify({versao:12,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
@@ -1941,6 +2069,7 @@ function serializarSave(s){
     bola:validarBolaSave(s.bola),
     nadar:validarNadarSave(s.nadar),
     bicicleta:validarBicicletaSave(s.bicicleta),
+    moto:validarMotoSave(s.moto),
     competicoes:validarCompeticoesSave(s.competicoes),
     cantinho:validarCantinhoSave(s.cantinho)});
 }
@@ -1964,10 +2093,11 @@ function validarSave(entrada){
     bola:validarBolaSave(o.bola),
     nadar:validarNadarSave(o.nadar),
     bicicleta:validarBicicletaSave(o.bicicleta),
+    moto:validarMotoSave(o.moto),
     competicoes:validarCompeticoesSave(o.competicoes),
     cantinho:validarCantinhoSave(o.cantinho)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:11,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:12,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -2033,6 +2163,14 @@ window.__MEU_APRENDIZ_TEST__={versao:11,habilidadeAposPratica:habilidadeAposPrat
   habilidadeAposBicicleta:habilidadeAposBicicleta,
   parametrosBicicleta:parametrosBicicleta,
   passoBicicleta:passoBicicleta,
+  MOTO_CASA:MOTO_CASA,
+  LIMIAR_GRAU_MOTO:LIMIAR_GRAU_MOTO,
+  MOTO_LAGOA:MOTO_LAGOA,
+  criarEstadoMoto:criarEstadoMoto,
+  validarMotoSave:validarMotoSave,
+  habilidadeAposMoto:habilidadeAposMoto,
+  parametrosMoto:parametrosMoto,
+  passoMoto:passoMoto,
   PERFIS_COMPETICAO:PERFIS_COMPETICAO,
   COOLDOWN_COMPETICAO:COOLDOWN_COMPETICAO,
   PAGAMENTO_COMPETICAO_VITORIA:PAGAMENTO_COMPETICAO_VITORIA,
@@ -2104,6 +2242,8 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   avisoNadoAjudinhaAte:0,
   bicicleta:save?save.bicicleta:validarBicicletaSave(null),
   bikeComando:null,objetivoBicicletaMostrado:false,
+  moto:save?save.moto:validarMotoSave(null),
+  motoComando:null,objetivoMotoMostrado:false,
   competicoes:save?save.competicoes:criarEstadoCompeticoes(),
   competicao:null,duplaPertoDesafio:null,desafioAberto:null,
   cantinho:save?save.cantinho:criarEstadoCantinho()};
@@ -2114,7 +2254,7 @@ function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
    dicaVizinhosVista:estado.dicaVizinhosVista,
    loja:estado.loja,movimento:estado.movimento,
    bola:estado.bola,nadar:estado.nadar,
-   bicicleta:estado.bicicleta,
+   bicicleta:estado.bicicleta,moto:estado.moto,
    competicoes:estado.competicoes,
    cantinho:estado.cantinho}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
@@ -3086,6 +3226,7 @@ addEventListener("keydown",function(e){
   if((e.key.toLowerCase()==="q"||e.key.toLowerCase()==="b")&&!e.repeat)
     chutarBola("tecla");
   if(e.key.toLowerCase()==="r"&&!e.repeat)alternarBike("tecla");
+  if(e.key.toLowerCase()==="t"&&!e.repeat)alternarMoto("tecla");
   if(e.key.toLowerCase()==="g"&&!e.repeat)apertarGrau();});
 addEventListener("keyup",function(e){teclas[e.key.toLowerCase()]=false;
   if(e.key.toLowerCase()==="g")soltarGrau();});
@@ -3117,6 +3258,8 @@ function rotuloNadar(h){return h<0.2?"na boiazinha":h<0.45?"aprendendo":
   h<0.6?"quase sem boia":h<0.92?"nadando bem":"craque! 🏆";}
 function rotuloBicicleta(h){return h<0.3?"correndo atrás":
   h<0.55?"na cestinha 🧺":h<0.92?"confiante":"craque! 🏆";}
+function rotuloMoto(h){return h<0.3?"segurando firme":
+  h<0.5?"pegando confiança":h<0.92?"confiante na garupa":"craque! 🏆";}
 function atualizarHUD(){
   $("nomeRobo").textContent=estado.nome||"Meu aprendiz";
   $("humor").textContent=HUMORES[estado.expressao]||"curioso 👀";
@@ -3130,6 +3273,8 @@ function atualizarHUD(){
   $("barraNadarHUD").style.width=Math.round(estado.nadar.habilidade*100)+"%";
   $("barraBicicletaHUD").style.width=
     Math.round(estado.bicicleta.habilidade*100)+"%";
+  $("barraMotoHUD").style.width=
+    Math.round(estado.moto.habilidade*100)+"%";
   var nPalavras=Object.keys(estado.cerebro.palavras).length;
   $("btnCerebro").textContent="🧠 "+nPalavras+(nPalavras===1?" palavra":" palavras");
   $("txtMoedas").textContent=estado.loja.moedas;
@@ -3150,6 +3295,8 @@ function chamar(){if(!estado.jogando)return;
   if(estado.nadoComando)cancelarNadoComando("chamado");
   if(estado.bikeComando&&!bikeRuntime.roboNaCestinha)
     cancelarBikeComando("chamado");
+  if(estado.motoComando&&!motoRuntime.roboNaGarupa)
+    cancelarMotoComando("chamado");
   estado.chamadoAte=agora()+6;estado.esperandoAte=0;estado.dormindoAte=0;
   estado.habilidade=habilidadeAposPratica(estado.habilidade,0,1);
   dizer(estado.nome+"! Vem cá! 🎵",2);
@@ -3164,7 +3311,7 @@ function elogiar(){if(!estado.jogando)return;garantirAudio();
     dizer("Vai, "+estado.nome+"! Você consegue! 🏁💛",2.2);
     return;}
   var d=mestre.position.distanceTo(robo.position);
-  if(d>(estado.roboNaAgua||estado.mestreNaAgua||bikeRuntime.montado?10.5:7)){
+  if(d>(estado.roboNaAgua||estado.mestreNaAgua||bikeRuntime.montado||motoRuntime.montado?10.5:7)){
     dizer("Chegue pertinho pra elogiar 💛",2.2);return;}
   if(agora()-estado.ultimoElogio<1.2)return;
   estado.ultimoElogio=agora();somElogio();
@@ -3193,6 +3340,8 @@ function pularMestre(){
   if(!estado.jogando||estado.conversando||mestrePulo.noAr)return;
   if(bikeRuntime.montado){
     dizer("De bicicleta não dá pra pular 🚲",2);return;}
+  if(motoRuntime.montado){
+    dizer("De moto não dá pra pular 🏍️",2);return;}
   garantirAudio();
   var naAgua=estaNaAgua(mestre.position.x,mestre.position.z);
   mestrePulo.noAr=true;
@@ -3230,7 +3379,8 @@ function iniciarPuloRobo(origem){
     btnCorrerSegurando=true;
     btnCorrer.classList.add("apertado");
     try{btnCorrer.setPointerCapture(e.pointerId);}catch(err){}
-    if(!bikeRuntime.montado)ensinarPalavraRecente(
+    if(motoRuntime.montado)ensinarPalavraRecente("moto");
+    else if(!bikeRuntime.montado)ensinarPalavraRecente(
       estaNaAgua(mestre.position.x,mestre.position.z)?"nadar":"correr");}
   function soltarCorrer(){
     btnCorrerSegurando=false;
@@ -3310,7 +3460,7 @@ function carregandoItemGrande(){
     ondeCarregaItem(estado.loja)!=="mochilinha";}
 function podeNadarComando(){
   return estado.jogando&&!estado.encontro&&!estado.brincando&&
-    !bikeRuntime.montado&&!carregandoItem();}
+    !bikeRuntime.montado&&!motoRuntime.montado&&!carregandoItem();}
 function iniciarNadoComando(origem){
   if(estado.nadoComando)return true;
   if(!estado.jogando||estado.encontro||estado.brincando||
@@ -3557,6 +3707,8 @@ function acaoAtual(){
     return "buscarBola";
   if(estado.nadoComando)return "nadar";
   if(estaNaAgua(robo.position.x,robo.position.z))return "nadar";
+  if(motoRuntime.montado||estado.motoComando||
+     motoRuntime.roboNaGarupa)return "moto";
   if(bikeRuntime.montado||estado.bikeComando||
      bikeRuntime.roboNaCestinha)return "bicicleta";
   if(roboPulo.noAr)return "pular";
@@ -3640,10 +3792,11 @@ function executarAcao(acao){
   else if(acao==="buscarBola"){iniciarBuscaBola("comando");}
   else if(acao==="nadar"){iniciarNadoComando("comando");}
   else if(acao==="bicicleta"){iniciarBikeComando("comando");}
+  else if(acao==="moto"){iniciarMotoComando("comando");}
   bipRobo(acao!=="dormir");
   reagir(acao==="dormir"?"sonolento":acao==="olhar"||acao==="esperar"?"curioso":
     acao==="correr"||acao==="buscarBola"||acao==="nadar"||
-    acao==="bicicleta"?"determinado":"feliz",2);
+    acao==="bicicleta"||acao==="moto"?"determinado":"feliz",2);
   atualizarHUD();}
 function apontarParaLugar(lugar,forca){
   var coord=LUGARES_COORD[lugar];if(!coord)return;
@@ -3699,6 +3852,8 @@ function corrigirEvento(){
     cancelarNadoComando("corrigido");
   if(ev.acao==="bicicleta"&&estado.bikeComando)
     cancelarBikeComando("corrigido");
+  if(ev.acao==="moto"&&estado.motoComando)
+    cancelarMotoComando("corrigido");
   corrigir(estado.cerebro,{palavras:ev.palavras,acao:ev.acao});
   estado.ultimoEvento=null;
   reagir("triste",1.8);bipRobo(false);
@@ -3795,11 +3950,12 @@ function enviarConversa(texto){
            lig.acao==="buscarBola"?"chutando a bola ⚽ na praça e vendo ele buscar":
            lig.acao==="nadar"?"entrando na lagoa 🌊 e nadando com ele":
            lig.acao==="bicicleta"?"subindo na bicicleta 🚲 e pedalando com ele":
+           lig.acao==="moto"?"subindo na moto 🏍️ e passeando com ele na garupa":
            "a ação de "+ACOES_ROTULO[lig.acao])+" 💛");
       }else if(r.confuso){
         reagir("confuso",2.2);
         dicaRapida("Palavra nova pra ele! Mostre o que significa: "+
-          "CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, entrar na lagoa 🌊, subir na bicicleta 🚲, ELOGIAR 💛 ou perto de um lugar.");
+          "CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, CHUTAR ⚽ na praça, entrar na lagoa 🌊, subir na bicicleta 🚲, subir na moto 🏍️, ELOGIAR 💛 ou perto de um lugar.");
       }else if(r.aprendeu.length){
         dicaRapida("Ele ouviu “"+r.aprendeu[0]+"” pela primeira vez 👂 "+
           "Repita e elogie pra ele guardar.");
@@ -3852,6 +4008,11 @@ function renderPainel(){
     rotuloBicicleta(estado.bicicleta.habilidade);
   $("painelPasseios").textContent=estado.bicicleta.passeios+
     " / "+estado.bicicleta.graus;
+  $("barraMoto").style.width=
+    Math.round(estado.moto.habilidade*100)+"%";
+  $("painelMoto").textContent=rotuloMoto(estado.moto.habilidade);
+  $("painelPasseiosMoto").textContent=estado.moto.passeios+
+    " / "+estado.moto.graus;
   $("painelTrabalhos").textContent=
     totalTrabalhosConcluidos(estado.loja);
   $("painelCompeticoes").textContent=estado.competicoes.disputadas+
@@ -4517,7 +4678,8 @@ function atualizarEncontro(dt,t){
 function atualizarBotaoApresentar(){
   var btn=$("btnApresentar");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
-    !bikeRuntime.montado&&!estado.competicao&&!estado.desafioAberto&&
+    !bikeRuntime.montado&&!motoRuntime.montado&&
+    !estado.competicao&&!estado.desafioAberto&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar");
   var melhor=null,melhorDist=7;
@@ -5082,7 +5244,7 @@ function atualizarBotoesLoja(){
     !estado.lojaAberta&&!estado.competicao&&!estado.desafioAberto&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar");
-  var montado=bikeRuntime.montado;
+  var montado=bikeRuntime.montado||motoRuntime.montado;
   estado.podeEntregar=false;estado.duplaPertoLoja=null;
   estado.podeEntregarTrabalho=false;estado.duplaPertoTrabalho=null;
   var mostrarAjudar=false,mostrarLojinha=false,mostrarTrabalho=false;
@@ -5542,7 +5704,9 @@ function cantinhoLivre(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
     !estado.brincando&&!estado.buscaBola&&!estado.competicao&&
     !estado.nadoComando&&!estado.bikeComando&&!bikeRuntime.montado&&
+    !estado.motoComando&&!motoRuntime.montado&&
     !bikeRuntime.roboNaCestinha&&!bikeRuntime.roboSubindo&&
+    !motoRuntime.roboNaGarupa&&!motoRuntime.roboSubindo&&
     !tarefaAtiva()&&!carregandoItem()&&!carregandoBola()&&
     !estado.lojaAberta&&!estado.desafioAberto&&
     agora()>=estado.caidoAte&&
@@ -5845,7 +6009,8 @@ function renderDiario(){
     humor:HUMORES[estado.expressao],cerebro:estado.cerebro,
     vizinhos:estado.vizinhos,loja:estado.loja,
     movimento:estado.movimento,bola:estado.bola,nadar:estado.nadar,
-    bicicleta:estado.bicicleta,competicoes:estado.competicoes,
+    bicicleta:estado.bicicleta,moto:estado.moto,
+    competicoes:estado.competicoes,
     cantinho:estado.cantinho});
   $("diarioTitulo").textContent="📖 Diário do "+d.nome;
   $("diarioFrase").textContent=d.vazio?
@@ -6021,7 +6186,8 @@ function distanciaDaBola(obj){
     bolaFisica.z-obj.position.z);}
 function podeBuscarBola(){
   if(!estado.jogando||estado.encontro||estado.brincando||
-     bikeRuntime.montado||estado.competicao)return false;
+     bikeRuntime.montado||motoRuntime.montado||
+     estado.competicao)return false;
   /* carregando item de entrega, ele nao abandona a entrega */
   if(carregandoItem())return false;
   return true;}
@@ -6119,13 +6285,15 @@ $("btnDicaBola").addEventListener("click",function(){
 function podeChutarBola(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
     !estado.lojaAberta&&!carregandoBola()&&!bikeRuntime.montado&&
+    !motoRuntime.montado&&
     !estado.competicao&&!estado.desafioAberto&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar")&&
     distanciaDaBola(mestre)<=2.45;}
 function chutarBola(origem){
   if(!estado.jogando||estado.conversando||estado.encontro||
-     estado.lojaAberta||carregandoBola()||estado.competicao)
+     estado.lojaAberta||carregandoBola()||estado.competicao||
+     bikeRuntime.montado||motoRuntime.montado)
     return false;
   garantirAudio();
   if(distanciaDaBola(mestre)>2.45){
@@ -6506,6 +6674,7 @@ function pontoAoLadoBike(){
 function podeMontarBike(){
   return estado.jogando&&!estado.conversando&&!estado.encontro&&
     !estado.lojaAberta&&!bikeRuntime.montado&&!bikeRuntime.transicao&&
+    !motoRuntime.montado&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar")&&
     distanciaDaBike(mestre)<=3.1;}
@@ -6573,6 +6742,8 @@ function alternarBike(origem){
   if(!estado.jogando||estado.conversando||estado.encontro)return false;
   if(estado.competicao){
     dizer("Depois da competição vocês pedalam 🚲🏁",2.4);return false;}
+  if(motoRuntime.montado){
+    dizer("Desce da moto primeiro 🏍️",2.4);return false;}
   garantirAudio();
   if(bikeRuntime.montado)return descerBike();
   if(distanciaDaBike(mestre)>3.1){
@@ -6583,6 +6754,8 @@ function iniciarBikeComando(origem){
   if(estado.bikeComando)return true;
   if(!estado.jogando||estado.encontro||estado.brincando||
      estado.competicao)return false;
+  if(motoRuntime.montado){
+    dizer("Desce da moto primeiro 🏍️",2.4);return false;}
   if(carregandoItem()){
     dizer("Ele está carregando uma entrega — termina ela primeiro 💛",2.8);
     return false;}
@@ -6623,14 +6796,15 @@ function comemorarMarcoBicicleta(antes,depois){
 function atualizarObjetivoBicicleta(){
   if(!estado.jogando||estado.encontro||estado.conversando||
      estado.lojaAberta||tarefaAtiva()||estado.buscaBola||
-     estado.nadoComando||bikeRuntime.montado||estado.competicao)return;
+     estado.nadoComando||bikeRuntime.montado||motoRuntime.montado||
+     estado.competicao)return;
   objetivo("Passeiem de bicicleta 🚲",
     "ela fica encostada pertinho da oficina — SUBIR NA BIKE (R)");}
 var dicaBicicletaTimer=null;
 function mostrarDicaBicicletaSePreciso(){
   if(!estado.jogando||estado.bicicleta.dicaVista)return;
   if(estado.conversando||estado.encontro||estado.lojaAberta||
-     bikeRuntime.montado){
+     bikeRuntime.montado||motoRuntime.montado){
     dicaBicicletaTimer=setTimeout(mostrarDicaBicicletaSePreciso,8000);
     return;}
   if($("dicaVizinhos").classList.contains("mostrar")||
@@ -6650,6 +6824,7 @@ $("btnDicaBicicleta").addEventListener("click",function(){
   clearTimeout(dicaBicicletaTimer);salvar();
   atualizarObjetivoBicicleta();});
 function apertarGrau(){
+  if(motoRuntime.montado){apertarGrauMoto();return;}
   if(!bikeRuntime.montado||bikeRuntime.transicao)return;
   garantirAudio();
   bikeRuntime.grauSegurando=true;
@@ -6666,7 +6841,9 @@ function apertarGrau(){
     dizer("Pedale um pouquinho primeiro, depois segure o GRAU 🚲",2.6);}}
 function soltarGrau(){
   bikeRuntime.grauSegurando=false;
-  bikeRuntime.grauBloqueado=false;}
+  bikeRuntime.grauBloqueado=false;
+  motoRuntime.grauSegurando=false;
+  motoRuntime.grauBloqueado=false;}
 (function(){
   var btnBike=$("btnBike"),btnGrau=$("btnGrau");
   btnBike.addEventListener("pointerdown",function(e){
@@ -6699,7 +6876,7 @@ function atualizarBicicleta(dt,t){
   /* botoes contextuais, sem tapar os outros */
   var btnBike=$("btnBike"),btnGrau=$("btnGrau");
   var mostrarBike=estado.jogando&&!estado.conversando&&!estado.encontro&&
-    !estado.lojaAberta&&
+    !estado.lojaAberta&&!motoRuntime.montado&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar")&&
     (bikeRuntime.montado||distanciaDaBike(mestre)<=3.1);
@@ -6707,8 +6884,11 @@ function atualizarBicicleta(dt,t){
   var textoBike=bikeRuntime.montado?"⬇️\nDESCER":"🚲\nSUBIR NA BIKE";
   if(btnBike.textContent!==textoBike)btnBike.textContent=textoBike;
   btnGrau.classList.toggle("mostrar",
-    bikeRuntime.montado&&estado.jogando&&!estado.conversando);
-  btnGrau.classList.toggle("travado",!params.podeGrau);
+    (bikeRuntime.montado||motoRuntime.montado)&&
+    estado.jogando&&!estado.conversando);
+  btnGrau.classList.toggle("travado",motoRuntime.montado?
+    !parametrosMoto(estado.moto.habilidade,estado.loja).podeGrau:
+    !params.podeGrau);
   /* marcador legivel da bicicleta encostada */
   anelBike.visible=estado.jogando&&!bikeRuntime.montado;
   anelBike.position.x=bikeGrupo.position.x;
@@ -6874,6 +7054,619 @@ function atualizarBicicleta(dt,t){
         soltarCoracoes(d.robozinho.position.x,
           d.robozinho.position.z);}});}}
 
+/* ---------- MOTO E GRAU no bairro (fatia 13) ----------
+   A moto do mestre fica estacionada na rua, pertinho do caminho
+   da oficina, bem diferente da bicicleta encostada: rodas grossas,
+   tanque vermelho, banco longo e farol grande. O aprendiz vai
+   sempre na garupa, de capacetinho, segurando no mestre; a
+   pratica salva nasce dos passeios de verdade. */
+var motoRuntime={montado:false,transicao:null,vel:0,rot:Math.PI/2,
+  inclinacao:0.1,entradaVirar:0,grau:0,grauSegurando:false,
+  grauTempo:0,grauCooldownAte:0,grauBloqueado:false,grauContado:false,
+  grauReagiu:false,tempoPasseando:0,passeioContado:false,
+  roboNaGarupa:false,roboSubindo:null,roboDescendo:null,
+  avisoLagoaAte:0,avisoGrauAte:0,praticaAcumulada:0,
+  passeandoAntes:false,reacaoAte:0,ventoTimer:0};
+var motoGrupo=new THREE.Group();cena.add(motoGrupo);
+motoGrupo.position.set(MOTO_CASA.x,0,MOTO_CASA.z);
+motoGrupo.rotation.y=motoRuntime.rot;
+var motoGrauPivo=new THREE.Group();
+motoGrauPivo.position.set(0,0.46,-0.78);motoGrupo.add(motoGrauPivo);
+var motoLean=new THREE.Group();
+motoLean.position.set(0,-0.46,0.78);motoGrauPivo.add(motoLean);
+var motoRodaF,motoRodaT,motoGarfo,peMoto;
+(function criarMoto(){
+  function std(cor,asp,metal){return new THREE.MeshStandardMaterial(
+    {color:cor,roughness:asp===undefined?0.4:asp,
+     metalness:metal||0.05});}
+  var matTanque=std(0xe63950,0.26,0.22);
+  var matLaranja=std(0xff8a1f,0.34,0.15);
+  var matCreme=std(0xfff3d6,0.45);
+  var matEscuro=std(0x23232b,0.72);
+  var matBanco=std(0x33333f,0.6);
+  var matMetal=std(0xc9d2dc,0.28,0.7);
+  var matMotor=std(0x8a93a3,0.42,0.55);
+  function peca(geoM,material,x,y,z,pai){
+    var m=new THREE.Mesh(geoM,material);
+    m.position.set(x||0,y||0,z||0);m.castShadow=true;
+    (pai||motoLean).add(m);return m;}
+  function tubo(ax,ay,az,bx,by,bz,r,material,pai){
+    var a=new THREE.Vector3(ax,ay,az),b=new THREE.Vector3(bx,by,bz);
+    var dir=new THREE.Vector3(bx-ax,by-ay,bz-az);
+    var comp=Math.hypot(bx-ax,by-ay,bz-az)||0.001;
+    var m=peca(geo("tuboMoto"+r+","+comp.toFixed(3),function(){
+      return new THREE.CylinderGeometry(r,r,comp,10);}),
+      material,0,0,0,pai);
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    dir.x/=comp;dir.y/=comp;dir.z/=comp;
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
+    return m;}
+  function roda(z){
+    var g=new THREE.Group();g.position.set(0,0.46,z);motoLean.add(g);
+    var pneu=peca(geo("pneuMoto",function(){
+      return new THREE.TorusGeometry(0.46,0.115,12,32);}),
+      matEscuro,0,0,0,g);
+    pneu.rotation.y=Math.PI/2;
+    var aro=peca(geo("aroMoto",function(){
+      return new THREE.TorusGeometry(0.345,0.035,8,30);}),
+      matMetal,0,0,0,g);
+    aro.rotation.y=Math.PI/2;
+    for(var i=0;i<6;i++){
+      var raio=peca(geo("raioMoto",function(){
+        return new THREE.CylinderGeometry(0.02,0.02,0.68,6);}),
+        matMetal,0,0,0,g);
+      raio.rotation.x=i/6*Math.PI;}
+    var cubo=peca(geo("cuboMoto",function(){
+      return new THREE.CylinderGeometry(0.085,0.085,0.17,14);}),
+      matLaranja,0,0,0,g);
+    cubo.rotation.z=Math.PI/2;
+    return g;}
+  motoRodaT=roda(-0.78);motoRodaF=roda(0.78);
+  /* para-lamas laranja sobre as rodas grossas */
+  [[-0.78,0.32],[0.78,-0.22]].forEach(function(cfg){
+    var lama=peca(geo("lamaMoto",function(){
+      return new THREE.TorusGeometry(0.59,0.055,8,24,Math.PI*0.8);}),
+      matLaranja,0,0.46,cfg[0]);
+    lama.rotation.y=Math.PI/2;lama.rotation.x=cfg[1];
+    lama.scale.x=1.7;});
+  /* quadro e motor */
+  tubo(0,0.52,0.42,0,0.46,-0.78,0.055,matTanque);
+  tubo(0,0.86,0.3,0,0.52,-0.1,0.06,matTanque);
+  [-0.09,0.09].forEach(function(x){
+    tubo(x,0.44,-0.05,x,0.46,-0.78,0.04,matMotor);
+    tubo(x,0.94,-0.62,x,0.46,-0.78,0.032,matMetal);});
+  var motor=peca(geo("motorMoto",function(){
+    return new THREE.BoxGeometry(0.44,0.4,0.62);}),
+    matMotor,0,0.44,0.02);
+  motor.rotation.x=0.06;
+  [-0.24,0.24].forEach(function(x){
+    var tampa=peca(geo("tampaMotor",function(){
+      return new THREE.CylinderGeometry(0.16,0.16,0.05,18);}),
+      matLaranja,x,0.44,0.05);
+    tampa.rotation.z=Math.PI/2;});
+  /* escapamento cromado do lado direito */
+  tubo(0.2,0.34,0.34,0.3,0.4,-0.55,0.055,matMetal);
+  var ponteira=peca(geo("ponteiraMoto",function(){
+    return new THREE.CylinderGeometry(0.085,0.07,0.42,14);}),
+    matMetal,0.31,0.43,-0.72);
+  ponteira.rotation.x=Math.PI/2-0.1;
+  var bocaEsc=peca(geo("bocaEscMoto",function(){
+    return new THREE.CylinderGeometry(0.055,0.055,0.03,14);}),
+    matEscuro,0.31,0.45,-0.94);
+  bocaEsc.rotation.x=Math.PI/2-0.1;
+  /* tanque vermelho com faixa creme e tampinha */
+  var tanque=peca(geo("tanqueMoto",function(){
+    return new THREE.SphereGeometry(0.34,22,16);}),
+    matTanque,0,0.9,0.2);
+  tanque.scale.set(0.88,0.72,1.5);
+  var faixaTanque=peca(geo("faixaTanque",function(){
+    return new THREE.SphereGeometry(0.345,22,16);}),
+    matCreme,0,0.9,0.2);
+  faixaTanque.scale.set(0.9,0.3,1.52);
+  var tampaTanque=peca(geo("tampaTanque",function(){
+    return new THREE.CylinderGeometry(0.07,0.07,0.045,14);}),
+    matMetal,0,1.15,0.26);
+  /* banco longo em dois niveis: mestre na frente, garupa atras */
+  var bancoMestre=peca(geo("bancoMotoM",function(){
+    return new THREE.SphereGeometry(0.3,18,12);}),
+    matBanco,0,0.96,-0.28);
+  bancoMestre.scale.set(0.92,0.42,1.5);
+  var bancoGarupa=peca(geo("bancoMotoG",function(){
+    return new THREE.SphereGeometry(0.3,18,12);}),
+    matBanco,0,1.05,-0.82);
+  bancoGarupa.scale.set(0.88,0.4,1.05);
+  var costura=peca(geo("costuraBanco",function(){
+    return new THREE.TorusGeometry(0.27,0.018,8,26);}),
+    matLaranja,0,1.0,-0.56);
+  costura.rotation.x=Math.PI/2;costura.scale.set(1,1.6,1);
+  /* rabeta com lanterna e placa */
+  var rabeta=peca(geo("rabetaMoto",function(){
+    return new THREE.SphereGeometry(0.26,16,12);}),
+    matTanque,0,1.02,-1.08);
+  rabeta.scale.set(0.78,0.5,1.1);
+  var lanterna=peca(geo("lanternaMoto",function(){
+    return new THREE.SphereGeometry(0.075,12,10);}),
+    new THREE.MeshStandardMaterial({color:0xff3b30,
+      emissive:0xd92020,emissiveIntensity:1.2,roughness:0.3}),
+    0,1.04,-1.32);
+  lanterna.scale.set(1.3,0.8,0.5);
+  var placa=peca(geo("placaMoto",function(){
+    return new THREE.BoxGeometry(0.34,0.2,0.03);}),
+    matCreme,0,0.8,-1.24);
+  placa.rotation.x=0.22;
+  /* pedaleiras */
+  [-1,1].forEach(function(lado){
+    var pedaleira=peca(geo("pedaleiraMoto",function(){
+      return new THREE.BoxGeometry(0.24,0.045,0.16);}),
+      matEscuro,0.34*lado,0.36,-0.08);});
+  /* garfo inclinado, guidão alto, espelhos e farol grande */
+  motoGarfo=new THREE.Group();motoGarfo.position.set(0,1.08,0.52);
+  motoLean.add(motoGarfo);
+  [-0.09,0.09].forEach(function(x){
+    tubo(x,0.05,0,x,-0.62,0.26,0.042,matMetal,motoGarfo);
+    tubo(x,-0.18,0.1,x,-0.62,0.26,0.055,matTanque,motoGarfo);});
+  tubo(0,0,0,0,0.22,-0.08,0.045,matMetal,motoGarfo);
+  var guidon=peca(geo("guidonMoto",function(){
+    return new THREE.CylinderGeometry(0.035,0.035,0.86,10);}),
+    matMetal,0,0.24,-0.1,motoGarfo);
+  guidon.rotation.z=Math.PI/2;
+  [-1,1].forEach(function(lado){
+    var manopla=peca(geo("manoplaMoto",function(){
+      return new THREE.CylinderGeometry(0.055,0.055,0.2,10);}),
+      matEscuro,0.37*lado,0.24,-0.1,motoGarfo);
+    manopla.rotation.z=Math.PI/2;
+    tubo(0.3*lado,0.26,-0.1,0.42*lado,0.48,-0.14,0.02,matMetal,
+      motoGarfo);
+    var espelho=peca(geo("espelhoMoto",function(){
+      return new THREE.SphereGeometry(0.09,14,10);}),
+      matMetal,0.44*lado,0.52,-0.15,motoGarfo);
+    espelho.scale.set(1.25,0.85,0.35);});
+  var farol=peca(geo("farolMoto",function(){
+    return new THREE.CylinderGeometry(0.17,0.14,0.16,20);}),
+    matMetal,0,0.02,0.22,motoGarfo);
+  farol.rotation.x=Math.PI/2-0.18;
+  var lente=peca(geo("lenteMoto",function(){
+    return new THREE.SphereGeometry(0.145,18,12);}),
+    new THREE.MeshStandardMaterial({color:0xfff2c4,
+      emissive:0xffc36b,emissiveIntensity:1.5,roughness:0.25}),
+    0,0.04,0.3,motoGarfo);
+  lente.scale.set(1,1,0.55);
+  [-1,1].forEach(function(lado){
+    var pisca=peca(geo("piscaMoto",function(){
+      return new THREE.SphereGeometry(0.05,10,8);}),
+      new THREE.MeshStandardMaterial({color:0xffb35c,
+        emissive:0xff8a1f,emissiveIntensity:0.9,roughness:0.4}),
+      0.24*lado,-0.02,0.2,motoGarfo);});
+  /* pezinho pra estacionar */
+  peMoto=tubo(-0.12,0.42,-0.35,-0.42,0.02,-0.48,0.032,matMetal);
+})();
+var sombraMoto=criarSombraVizinho(2.3);
+sombraMoto.scale.set(1,1.6,1);
+var anelMoto=new THREE.Mesh(new THREE.TorusGeometry(1.3,0.045,8,44),
+  new THREE.MeshBasicMaterial({color:0xff8a1f,transparent:true,opacity:0.55}));
+anelMoto.rotation.x=Math.PI/2;anelMoto.position.y=0.06;cena.add(anelMoto);
+var spriteMoto=(function(){
+  var c=document.createElement("canvas");c.width=c.height=128;
+  var x=c.getContext("2d");x.font="88px sans-serif";
+  x.textAlign="center";x.textBaseline="middle";x.fillText("🏍️",64,70);
+  var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial(
+    {map:tex,transparent:true,depthWrite:false}));
+  sp.scale.set(0.95,0.95,1);cena.add(sp);return sp;})();
+/* capacetinho amarelo da garupa (o da lojinha, se comprado, vale) */
+var capaceteGarupa=(function(){
+  var g=new THREE.Group();
+  var matAmarelo=new THREE.MeshStandardMaterial({color:0xffc93d,
+    roughness:0.28,metalness:0.05});
+  var cupula=new THREE.Mesh(new THREE.SphereGeometry(0.685,30,16,0,
+    Math.PI*2,0,Math.PI*0.56),matAmarelo);
+  cupula.position.y=0.1;cupula.scale.set(1.1,0.97,1.0);
+  cupula.castShadow=true;g.add(cupula);
+  var faixa=new THREE.Mesh(new THREE.TorusGeometry(0.685,0.05,10,44,
+    Math.PI),new THREE.MeshStandardMaterial({color:0xe63950,
+    roughness:0.35}));
+  faixa.position.y=0.1;faixa.rotation.y=Math.PI/2;
+  faixa.scale.set(1,0.97,1.0);g.add(faixa);
+  var tira=new THREE.Mesh(new THREE.TorusGeometry(0.66,0.034,10,44),
+    new THREE.MeshStandardMaterial({color:0x2b3350,roughness:0.45}));
+  tira.rotation.x=Math.PI/2;tira.scale.set(1.1,1.0,1);g.add(tira);
+  g.visible=false;
+  robo.userData.cabeca.add(g);
+  return g;})();
+function somMotorMoto(){
+  tom(110,0.5,"sawtooth",0.05,0,220);
+  tom(220,0.4,"triangle",0.06,0.18,330);}
+function distanciaDaMoto(obj){
+  return Math.hypot(motoGrupo.position.x-obj.position.x,
+    motoGrupo.position.z-obj.position.z);}
+function pontoAoLadoMoto(){
+  var fx=Math.sin(motoRuntime.rot),fz=Math.cos(motoRuntime.rot);
+  var melhor=null,melhorNota=-Infinity;
+  [-1,1].forEach(function(lado){
+    var px=motoGrupo.position.x+fz*1.4*lado-fx*0.3;
+    var pz=motoGrupo.position.z-fx*1.4*lado-fz*0.3;
+    var nota=0;
+    if(px>-37&&px<37&&pz>-29&&pz<31)nota+=2;
+    if(!estaNaAgua(px,pz))nota+=3;
+    var livre=true;
+    colisores.forEach(function(c){
+      if(Math.hypot(px-c.x,pz-c.z)<c.r+0.5)livre=false;});
+    if(livre)nota+=3;
+    if(nota>melhorNota){melhorNota=nota;melhor={x:px,z:pz};}});
+  return melhor;}
+function podeMontarMoto(){
+  return estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.lojaAberta&&!motoRuntime.montado&&!motoRuntime.transicao&&
+    !bikeRuntime.montado&&
+    !$("fundoPainel").classList.contains("mostrar")&&
+    !$("fundoComparar").classList.contains("mostrar")&&
+    distanciaDaMoto(mestre)<=3.2;}
+function subirRoboGarupa(){
+  if(motoRuntime.roboNaGarupa||motoRuntime.roboSubindo)return false;
+  if(estado.encontro)return false; /* com item ele vai junto, sem largar */
+  motoRuntime.roboSubindo={inicio:agora(),dur:0.7,
+    de:robo.position.clone()};
+  roboVel.set(0,0,0);estado.roboCorrendo=false;
+  reagir("feliz",2.4);bipRobo(true);
+  soltarCoracoes();soltarBrilhos(10);
+  mostrarSelinho("🪖 "+estado.nome+" de capacetinho na garupa!");
+  if(!tarefaAtiva())
+    objetivo("Ele vai na garupa! 🏍️🪖",
+      "acelere devagarinho — segure GRAU quando tiver prática");
+  return true;}
+function descerRoboGarupa(){
+  if(!motoRuntime.roboNaGarupa&&!motoRuntime.roboSubindo)return;
+  var alvo=pontoAoLadoMoto();
+  motoRuntime.roboDescendo={inicio:agora(),dur:0.65,
+    de:robo.position.clone(),para:alvo};
+  motoRuntime.roboNaGarupa=false;motoRuntime.roboSubindo=null;}
+function montarMoto(){
+  if(!podeMontarMoto())return false;
+  garantirAudio();
+  if(estado.buscaBola)cancelarBuscaBola("moto");
+  if(estado.nadoComando)cancelarNadoComando("moto");
+  if(estado.bikeComando)cancelarBikeComando("moto");
+  estado.esperandoAte=0;estado.dormindoAte=0;estado.girandoAte=0;
+  estado.chamadoAte=0;estado.passosAte=0;estado.corridinhaAte=0;
+  motoRuntime.transicao={tipo:"subir",inicio:agora(),dur:0.55,
+    de:mestre.position.clone()};
+  motoRuntime.montado=true;motoRuntime.vel=0;motoRuntime.grau=0;
+  motoRuntime.tempoPasseando=0;motoRuntime.passeioContado=false;
+  motoRuntime.passeandoAntes=false;
+  ensinarPalavraRecente("moto");
+  somMotorMoto();
+  dizer("Bora passear de moto! 🏍️",2.2);
+  if(carregandoItem())
+    objetivo("Entrega de moto! 🏍️",
+      estado.nome+" leva o item na garupa, segurando firme 💛");
+  else if(distanciaDaMoto(robo)<7.5)
+    objetivo("Passeiem de moto 🏍️",
+      estado.nome+" sobe na garupa de capacetinho 🪖");
+  else
+    objetivo("Passeiem de moto 🏍️",
+      "diminua pertinho dele pra ele subir na garupa");
+  return true;}
+function descerMoto(){
+  if(!motoRuntime.montado||motoRuntime.transicao)return false;
+  garantirAudio();
+  descerRoboGarupa();
+  var alvo=pontoAoLadoMoto();
+  motoRuntime.transicao={tipo:"descer",inicio:agora(),dur:0.55,
+    de:mestre.position.clone(),para:alvo};
+  motoRuntime.grauSegurando=false;
+  somMotorMoto();
+  dizer("Passeio guardado 🏍️💛",2.2);
+  if(!tarefaAtiva())
+    objetivo("Que passeio bonito! 🏍️",
+      "elogie "+estado.nome+" 💛 — a moto fica estacionada aqui");
+  salvar();
+  return true;}
+function alternarMoto(origem){
+  if(!estado.jogando||estado.conversando||estado.encontro)return false;
+  if(estado.competicao){
+    dizer("Depois da competição vocês passeiam 🏍️🏁",2.4);return false;}
+  if(bikeRuntime.montado){
+    dizer("Desce da bicicleta primeiro 🚲",2.4);return false;}
+  garantirAudio();
+  if(motoRuntime.montado)return descerMoto();
+  if(distanciaDaMoto(mestre)>3.2){
+    dizer("A moto fica estacionada na rua, pertinho da oficina 🏍️",2.6);
+    return false;}
+  return montarMoto();}
+function iniciarMotoComando(origem){
+  if(estado.motoComando)return true;
+  if(!estado.jogando||estado.encontro||estado.brincando||
+     estado.competicao)return false;
+  if(bikeRuntime.montado){
+    dizer("Desce da bicicleta primeiro 🚲",2.4);return false;}
+  if(carregandoItem()){
+    dizer("Ele está carregando uma entrega — termina ela primeiro 💛",2.8);
+    return false;}
+  if(estado.buscaBola)cancelarBuscaBola("moto");
+  if(estado.nadoComando)cancelarNadoComando("moto");
+  if(estado.bikeComando)cancelarBikeComando("moto");
+  estado.motoComando={fase:"ir",inicio:agora(),ate:agora()+20};
+  estado.esperandoAte=0;estado.dormindoAte=0;estado.girandoAte=0;
+  estado.chamadoAte=0;estado.seguindoAte=0;estado.passosAte=0;
+  robo.userData.antVZ=5;robo.userData.antVX=-3.5;
+  reagir("determinado",2);
+  if(motoRuntime.montado){
+    if(!motoRuntime.roboNaGarupa)
+      objetivo("Ele vem pra garupa! 🪖","diminua um pouquinho pra ele subir");
+    else objetivo("Ele adora passear de moto! 🏍️","continue passeando com ele");
+  }else
+    objetivo("Ele quer passear de moto! 🏍️",
+      "ele vai até a moto — aperte SUBIR NA MOTO");
+  return true;}
+function cancelarMotoComando(motivo){estado.motoComando=null;}
+function comemorarMarcoMoto(antes,depois){
+  var marcos=[0.25,LIMIAR_GRAU_MOTO,0.75,0.95];
+  for(var i=0;i<marcos.length;i++){
+    if(antes<marcos[i]&&depois>=marcos[i]){
+      var texto=marcos[i]===LIMIAR_GRAU_MOTO?
+        "⬆️🏍️ prática suficiente pro grau curtinho na moto!":
+        marcos[i]>=0.95?"🏆 ele é craque de garupa!":
+        marcos[i]>=0.75?"🏍️ ele já passeia confiante na garupa!":
+        "🏍️ ele está segurando com mais confiança!";
+      mostrarSelinho(texto);
+      soltarCoracoes();soltarBrilhos(14);somElogio();
+      falarRobo("♪ bip bip!",2.2);
+      estado.comemorandoAte=Math.max(estado.comemorandoAte,agora()+0.9);
+      salvar();
+      return true;}}
+  return false;}
+function atualizarObjetivoMoto(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.lojaAberta||tarefaAtiva()||estado.buscaBola||
+     estado.nadoComando||motoRuntime.montado||bikeRuntime.montado||
+     estado.competicao)return;
+  objetivo("Passeiem de moto 🏍️",
+    "ela fica estacionada na rua — SUBIR NA MOTO (T)");}
+var dicaMotoTimer=null;
+function mostrarDicaMotoSePreciso(){
+  if(!estado.jogando||estado.moto.dicaVista)return;
+  if(estado.conversando||estado.encontro||estado.lojaAberta||
+     motoRuntime.montado||bikeRuntime.montado){
+    dicaMotoTimer=setTimeout(mostrarDicaMotoSePreciso,8000);
+    return;}
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaLoja").classList.contains("mostrar")||
+     $("dicaMovimento").classList.contains("mostrar")||
+     $("dicaBola").classList.contains("mostrar")||
+     $("dicaNadar").classList.contains("mostrar")||
+     $("dicaBicicleta").classList.contains("mostrar")||
+     $("dicaTrabalho").classList.contains("mostrar")||
+     $("dicaCompeticao").classList.contains("mostrar")||
+     $("dicaCantinho").classList.contains("mostrar")){
+    dicaMotoTimer=setTimeout(mostrarDicaMotoSePreciso,8000);
+    return;}
+  $("dicaMoto").classList.add("mostrar");
+  clearTimeout(dicaMotoTimer);
+  dicaMotoTimer=setTimeout(function(){
+    $("dicaMoto").classList.remove("mostrar");},22000);}
+$("btnDicaMoto").addEventListener("click",function(){
+  estado.moto.dicaVista=true;
+  $("dicaMoto").classList.remove("mostrar");
+  clearTimeout(dicaMotoTimer);salvar();
+  atualizarObjetivoMoto();});
+function apertarGrauMoto(){
+  if(!motoRuntime.montado||motoRuntime.transicao)return;
+  garantirAudio();
+  motoRuntime.grauSegurando=true;
+  motoRuntime.grauContado=false;motoRuntime.grauReagiu=false;
+  motoRuntime.grauTempo=0;
+  var params=parametrosMoto(estado.moto.habilidade,estado.loja);
+  if(agora()<motoRuntime.avisoGrauAte)return;
+  if(!params.podeGrau){
+    motoRuntime.avisoGrauAte=agora()+5;
+    dizer("Ainda falta prática pro grau na moto 💛 Passeiem mais um pouquinho",3);
+    reagir("confuso",1.8);bipRobo(false);
+  }else if(Math.abs(motoRuntime.vel)<=2.4){
+    motoRuntime.avisoGrauAte=agora()+4;
+    dizer("Acelere um pouquinho primeiro, depois segure o GRAU 🏍️",2.6);}}
+(function(){
+  var btnMoto=$("btnMoto");
+  btnMoto.addEventListener("pointerdown",function(e){
+    e.preventDefault();garantirAudio();alternarMoto("botao");});
+  btnMoto.addEventListener("contextmenu",function(e){e.preventDefault();});
+})();
+var vetorMotoTmp=new THREE.Vector3();
+function posicaoBancoMoto(){
+  motoGrupo.updateMatrixWorld(true);
+  vetorMotoTmp.set(0,0.04,-0.14);
+  return motoLean.localToWorld(vetorMotoTmp);}
+function posicaoGarupaMoto(){
+  motoGrupo.updateMatrixWorld(true);
+  var v=new THREE.Vector3(0,0.5,-0.88);
+  return motoLean.localToWorld(v);}
+function atualizarMoto(dt,t){
+  var ag=agora();
+  var params=parametrosMoto(estado.moto.habilidade,estado.loja);
+  /* botao contextual, sem tapar os outros */
+  var btnMoto=$("btnMoto");
+  var mostrarMoto=estado.jogando&&!estado.conversando&&!estado.encontro&&
+    !estado.lojaAberta&&!bikeRuntime.montado&&
+    !$("fundoPainel").classList.contains("mostrar")&&
+    !$("fundoComparar").classList.contains("mostrar")&&
+    (motoRuntime.montado||distanciaDaMoto(mestre)<=3.2);
+  btnMoto.classList.toggle("mostrar",!!mostrarMoto);
+  var textoMoto=motoRuntime.montado?"⬇️\nDESCER":"🏍️\nSUBIR NA MOTO";
+  if(btnMoto.textContent!==textoMoto)btnMoto.textContent=textoMoto;
+  /* marcador legivel da moto estacionada */
+  anelMoto.visible=estado.jogando&&!motoRuntime.montado;
+  anelMoto.position.x=motoGrupo.position.x;
+  anelMoto.position.z=motoGrupo.position.z;
+  var pulsoAnelMoto=1+Math.sin(t*3.6)*0.1;
+  anelMoto.scale.set(pulsoAnelMoto,pulsoAnelMoto,1);
+  anelMoto.material.opacity=0.4+Math.sin(t*3.6)*0.16;
+  spriteMoto.visible=estado.jogando&&!motoRuntime.montado&&
+    estado.moto.passeios===0;
+  spriteMoto.position.set(motoGrupo.position.x,
+    2.35+Math.sin(t*2.8)*0.16,motoGrupo.position.z);
+  sombraMoto.position.x=motoGrupo.position.x;
+  sombraMoto.position.z=motoGrupo.position.z;
+  sombraMoto.rotation.z=-motoRuntime.rot;
+  peMoto.visible=!motoRuntime.montado;
+  /* capacetinho so na garupa (ou subindo); o comprado ja vale */
+  capaceteGarupa.visible=!!(motoRuntime.roboNaGarupa||
+    motoRuntime.roboSubindo)&&!estado.loja.itens.capacetezinho;
+  /* grau curtinho: segurar empina, soltar/parar baixa suave */
+  var querGrau=motoRuntime.grauSegurando&&motoRuntime.montado&&
+    !motoRuntime.transicao&&params.podeGrau&&
+    !motoRuntime.grauBloqueado&&ag>=motoRuntime.grauCooldownAte&&
+    motoRuntime.vel>2.4;
+  if(querGrau){
+    motoRuntime.grauTempo+=dt;
+    if(motoRuntime.grauTempo>params.tempoGrau){
+      motoRuntime.grauBloqueado=true;
+      motoRuntime.grauCooldownAte=ag+1.1;
+      dizer("Grau curtinho e seguro! ⬆️🏍️",2.2);}}
+  var grauAlvo=querGrau?1:0;
+  motoRuntime.grau+=(grauAlvo-motoRuntime.grau)*
+    Math.min(1,dt*(grauAlvo>motoRuntime.grau?3.2:4.2));
+  if(motoRuntime.grau<0.01&&grauAlvo===0)motoRuntime.grau=0;
+  if(motoRuntime.grau>0.45&&!motoRuntime.grauContado){
+    motoRuntime.grauContado=true;
+    estado.moto.graus=Math.min(9999,estado.moto.graus+1);
+    somGrau();somMotorMoto();salvar();}
+  if(motoRuntime.grau>0.3&&!motoRuntime.grauReagiu){
+    motoRuntime.grauReagiu=true;
+    reagir("feliz",2);
+    falarRobo(estado.moto.habilidade<0.75?
+      "opa… uau! 🎉":"grau! 🎉",1.8);
+    soltarCoracoes();soltarBrilhos(9);}
+  if(motoRuntime.grau>0.5)
+    motoRuntime.vel*=Math.exp(-0.2*dt);
+  /* pose da moto: rumo, inclinacao, grau e rodas */
+  motoGrupo.rotation.y=motoRuntime.rot;
+  var inclinacaoAlvo=motoRuntime.montado?motoRuntime.inclinacao:0.1;
+  motoLean.rotation.z+=(inclinacaoAlvo-motoLean.rotation.z)*
+    Math.min(1,dt*7);
+  motoGrauPivo.rotation.x=-params.grauAngulo*motoRuntime.grau;
+  motoGarfo.rotation.y+=((-motoRuntime.entradaVirar*0.3)-
+    motoGarfo.rotation.y)*Math.min(1,dt*8);
+  var giroRoda=motoRuntime.vel*dt/0.46;
+  motoRodaF.rotation.x+=giroRoda;
+  motoRodaT.rotation.x+=giroRoda;
+  /* transicao de subir/descer, sem travar */
+  var tr=motoRuntime.transicao;
+  if(tr){
+    var pTr=Math.min(1,(ag-tr.inicio)/tr.dur);
+    var suave=pTr*pTr*(3-2*pTr);
+    var destino=tr.tipo==="subir"?posicaoBancoMoto().clone():
+      new THREE.Vector3(tr.para.x,0,tr.para.z);
+    mestre.position.lerpVectors(tr.de,destino,suave);
+    mestre.position.y+=Math.sin(suave*Math.PI)*0.34;
+    var diffRot=((motoRuntime.rot-mestre.rotation.y+
+      Math.PI*3)%(Math.PI*2))-Math.PI;
+    mestre.rotation.y+=diffRot*Math.min(1,dt*7);
+    if(pTr>=1){
+      motoRuntime.transicao=null;
+      if(tr.tipo==="descer"){
+        motoRuntime.montado=false;motoRuntime.vel=0;
+        motoRuntime.grau=0;mestre.rotation.x=0;
+        resolverColisao(mestre.position,0.45);
+        salvar();
+      }else if(distanciaDaMoto(robo)<7.5){
+        subirRoboGarupa();}}}
+  if(motoRuntime.montado&&!motoRuntime.transicao){
+    var banco=posicaoBancoMoto();
+    mestre.position.copy(banco);
+    mestre.rotation.y=motoRuntime.rot;
+    mestre.rotation.x=-motoRuntime.grau*0.3;
+  }
+  /* aprendiz subindo, na garupa ou descendo */
+  if(motoRuntime.roboSubindo){
+    var sub=motoRuntime.roboSubindo;
+    var pSub=Math.min(1,(ag-sub.inicio)/sub.dur);
+    var suaveSub=pSub*pSub*(3-2*pSub);
+    robo.position.lerpVectors(sub.de,posicaoGarupaMoto(),suaveSub);
+    robo.position.y+=Math.sin(suaveSub*Math.PI)*0.8;
+    robo.rotation.y=motoRuntime.rot;
+    robo.scale.setScalar(0.94-0.06*suaveSub);
+    roboVel.set(0,0,0);
+    if(pSub>=1){motoRuntime.roboSubindo=null;
+      motoRuntime.roboNaGarupa=true;
+      if(estado.motoComando)cancelarMotoComando("garupa");}}
+  else if(motoRuntime.roboNaGarupa){
+    robo.position.copy(posicaoGarupaMoto());
+    robo.rotation.y=motoRuntime.rot;
+    robo.rotation.x=-motoRuntime.grau*0.32;
+    robo.scale.setScalar(0.88);
+    roboVel.set(0,0,0);
+    /* vento na anteninha, conforme a velocidade */
+    robo.userData.antVX-=dt*Math.abs(motoRuntime.vel)*0.32;
+    if(Math.abs(motoRuntime.vel)>6){
+      motoRuntime.ventoTimer-=dt;
+      if(motoRuntime.ventoTimer<=0){motoRuntime.ventoTimer=0.16;
+        soltarPoeira(robo.position.x,0.5,robo.position.z,1,0.6);}}
+    /* reacao a velocidade: inseguro aperta, confiante comemora */
+    if(ag>motoRuntime.reacaoAte&&!estado.conversando){
+      if(estado.moto.habilidade<0.35&&motoRuntime.vel>4.6){
+        motoRuntime.reacaoAte=ag+11;
+        reagir("assustado",1.8);
+        falarRobo("segura firme! 😳",2);
+      }else if(estado.moto.habilidade>=0.6&&motoRuntime.vel>5.2){
+        motoRuntime.reacaoAte=ag+13;
+        reagir("feliz",2.2);
+        falarRobo("uau! 🏍️💨",2);
+        soltarCoracoes();}}}
+  else if(motoRuntime.roboDescendo){
+    var desc=motoRuntime.roboDescendo;
+    var pDesc=Math.min(1,(ag-desc.inicio)/desc.dur);
+    var suaveDesc=pDesc*pDesc*(3-2*pDesc);
+    robo.position.lerpVectors(desc.de,
+      new THREE.Vector3(desc.para.x,0,desc.para.z),suaveDesc);
+    robo.position.y+=Math.sin(suaveDesc*Math.PI)*0.6;
+    robo.scale.setScalar(0.88+0.06*suaveDesc);
+    roboVel.set(0,0,0);
+    if(pDesc>=1){motoRuntime.roboDescendo=null;
+      robo.rotation.x=0;robo.scale.setScalar(0.94);
+      resolverColisao(robo.position,0.42);}}
+  /* pratica de verdade passeando na garupa */
+  var passeando=motoRuntime.montado&&!motoRuntime.transicao&&
+    motoRuntime.vel>1.6;
+  if(passeando&&!motoRuntime.passeandoAntes)
+    ensinarPalavraRecente("moto");
+  motoRuntime.passeandoAntes=passeando;
+  if(passeando&&!estado.encontro&&motoRuntime.roboNaGarupa){
+    motoRuntime.tempoPasseando+=dt;
+    motoRuntime.praticaAcumulada+=dt;
+    if(!motoRuntime.passeioContado&&motoRuntime.tempoPasseando>2){
+      motoRuntime.passeioContado=true;
+      estado.moto.passeios=
+        Math.min(9999,estado.moto.passeios+1);
+      salvar();}
+    if(motoRuntime.praticaAcumulada>=0.5){
+      var antesMoto=estado.moto.habilidade;
+      estado.moto.habilidade=habilidadeAposMoto(
+        antesMoto,motoRuntime.praticaAcumulada);
+      motoRuntime.praticaAcumulada=0;
+      comemorarMarcoMoto(antesMoto,estado.moto.habilidade);
+      atualizarHUD();}
+  }else motoRuntime.praticaAcumulada=0;
+  /* ele alcancou a moto devagarinho: sobe na garupa */
+  if(motoRuntime.montado&&!motoRuntime.transicao&&
+     !motoRuntime.roboNaGarupa&&!motoRuntime.roboSubindo&&
+     !motoRuntime.roboDescendo&&
+     distanciaDaMoto(robo)<4.4&&motoRuntime.vel<5.2&&
+     !estaNaAgua(robo.position.x,robo.position.z))
+    subirRoboGarupa();
+  /* vizinhos reagem ao passeio, sem quebrar encontro nenhum */
+  if(motoRuntime.montado&&motoRuntime.vel>2.6&&!estado.encontro){
+    DUPLAS.forEach(function(d){
+      if(ag<(d.motoReacaoAte||0))return;
+      if(mestre.position.distanceTo(d.dono.position)<7.5){
+        d.motoReacaoAte=ag+45;
+        falarVizinho(d,"dono",
+          {lina:"Que passeio bonito de moto! 🏍️🌸",
+           rafa:"Aí sim, de moto pelo bairro! 🏍️🎉",
+           marina:"Olha vocês de moto! 🏍️👀"}[d.perfil.id],3);
+        d.acaoRobo="comemorar";d.acaoAte=ag+1.4;
+        d.expressaoAte=ag+2.4;d.elogioAte=ag+1.6;
+        soltarCoracoes(d.robozinho.position.x,
+          d.robozinho.position.z);}});}}
+
 /* ---------- COMPETICOES AMIGAVEIS no bairro (fatia 11) ----------
    DESAFIAR perto de uma dupla: corrida ate a bandeirinha ou quem
    traz a bola primeiro. Sem luta, sem punicao: os dois comemoram,
@@ -6914,6 +7707,7 @@ function atualizarBotaoDesafiar(){
   var btn=$("btnDesafiar");
   var pode=estado.jogando&&!estado.conversando&&!estado.encontro&&
     !estado.competicao&&!estado.desafioAberto&&!estado.lojaAberta&&
+    !bikeRuntime.montado&&!motoRuntime.montado&&
     !$("fundoPainel").classList.contains("mostrar")&&
     !$("fundoComparar").classList.contains("mostrar");
   var melhor=null,melhorDist=7;
@@ -6933,10 +7727,12 @@ function motivoNaoDesafiar(){
      estado.brincando)return "ocupado";
   if(tarefaAtiva())return "tarefa";
   if(bikeRuntime.montado)return "bike";
+  if(motoRuntime.montado)return "moto";
   if(estaNaAgua(mestre.position.x,mestre.position.z)||
      estaNaAgua(robo.position.x,robo.position.z))return "agua";
   if(estado.buscaBola)return "bola";
-  if(estado.nadoComando||estado.bikeComando)return "ocupado";
+  if(estado.nadoComando||estado.bikeComando||
+     estado.motoComando)return "ocupado";
   if(mestre.position.distanceTo(robo.position)>12)return "longe";
   return null;}
 function feedbackNaoDesafiar(motivo,d){
@@ -6946,6 +7742,8 @@ function feedbackNaoDesafiar(motivo,d){
       "Sem pressa! Termina a entrega e volta pra desafiar 🏁",3.2);
   }else if(motivo==="bike")
     dizer("Desce da bicicleta pra desafiar 🚲🏁",2.6);
+  else if(motivo==="moto")
+    dizer("Desce da moto pra desafiar 🏍️🏁",2.6);
   else if(motivo==="agua")
     dizer("Sai da lagoa pra competir na grama 🌊🏁",2.6);
   else if(motivo==="bola")
@@ -7504,6 +8302,12 @@ $("btnComecar").addEventListener("click",function(){
   setTimeout(mostrarDicaTrabalhoSePreciso,28500);
   setTimeout(mostrarDicaCompeticaoSePreciso,33500);
   setTimeout(mostrarDicaCantinhoSePreciso,38500);
+  setTimeout(mostrarDicaMotoSePreciso,43500);
+  if(estado.moto.habilidade<0.35)
+    setTimeout(function(){
+      if(!estado.objetivoMotoMostrado){
+        estado.objetivoMotoMostrado=true;
+        atualizarObjetivoMoto();}},47000);
   if(estado.bicicleta.habilidade<0.35)
     setTimeout(function(){
       if(!estado.objetivoBicicletaMostrado){
@@ -7568,6 +8372,17 @@ function animarMestre(dt,t){
     u.pernaD.rotation.x+=(0.4-u.pernaD.rotation.x)*Math.min(1,dt*10);
     u.quadril.rotation.x+=(-0.07-u.quadril.rotation.x)*Math.min(1,dt*8);
     u.quadril.position.y=0.98;
+  }else if(motoRuntime.montado){ /* pilotando: pernas dobradas
+      nas pedaleiras, bracos no guidao, vibracao do motor */
+    var ritmoMoto=Math.min(1,Math.abs(motoRuntime.vel)/7);
+    u.pernaE.rotation.x=-0.88;u.pernaD.rotation.x=-0.88;
+    u.bracoE.rotation.x=-0.86;u.bracoD.rotation.x=-0.86;
+    u.bracoE.rotation.z+=(-0.44-u.bracoE.rotation.z)*Math.min(1,dt*8);
+    u.bracoD.rotation.z+=(0.44-u.bracoD.rotation.z)*Math.min(1,dt*8);
+    u.quadril.rotation.x+=((0.16-motoRuntime.grau*0.34)-
+      u.quadril.rotation.x)*Math.min(1,dt*7);
+    u.quadril.position.y=1.0+Math.sin(t*31)*0.008*(0.4+ritmoMoto);
+    u.cabeca.rotation.x=-0.1+motoRuntime.grau*0.12;
   }else if(bikeRuntime.montado){ /* pedalando: pernas no pedal,
       bracos no guidão, tronco inclinadinho pra frente */
     var pedal=bikeRuntime.pedalFase;
@@ -7621,7 +8436,8 @@ function animarMestre(dt,t){
     Math.sin(Math.min(1,(mestrePulo.squashAte-agora())/0.22)*Math.PI):0;
   u.quadril.scale.set(1+squash*0.1,1-squash*0.16,1+squash*0.1);
   u.cabeca.rotation.z+=(0-u.cabeca.rotation.z)*Math.min(1,dt*6);
-  u.quadril.rotation.z=bikeRuntime.montado?bikeLean.rotation.z*0.55:
+  u.quadril.rotation.z=motoRuntime.montado?motoLean.rotation.z*0.55:
+    bikeRuntime.montado?bikeLean.rotation.z*0.55:
     Math.sin(u.fase)*(correndo?0.06:0.04)*mestreAndando;
   if(!naAguaMestre&&agora()<estado.mestreSacudindoAte){
     u.quadril.rotation.z+=Math.sin(t*27)*0.085;
@@ -7757,6 +8573,46 @@ function animarRobo(dt,t){
     rumo(u.pernaE.rotation,"x",0.06);rumo(u.pernaD.rotation,"x",-0.06);
     rumo(u.joelhoE.rotation,"x",0.16);rumo(u.joelhoD.rotation,"x",0.16);
     u.peE.rotation.x=u.peD.rotation.x=0.1;
+  }else if(motoRuntime.roboNaGarupa||motoRuntime.roboSubindo){
+    /* na garupa: sentadinho segurando no mestre; inseguro se
+       aperta todo, confiante solta os bracinhos no grau */
+    var confianteMoto=estado.moto.habilidade>=0.6;
+    var inseguroMoto=estado.moto.habilidade<0.35;
+    var grauMoto=motoRuntime.grau>0.25;
+    var ventoMoto=Math.min(1,Math.abs(motoRuntime.vel)/8);
+    var bracosCimaMoto=confianteMoto&&grauMoto;
+    u.corpo.position.y=Math.sin(t*29)*0.012*(0.4+ventoMoto);
+    escY=0.98;escX=escZ=1.02;
+    rumo(u.corpo.rotation,"x",inseguroMoto?0.34:0.2);
+    u.corpo.rotation.z=Math.sin(t*2.4)*0.04+motoLean.rotation.z*0.5+
+      (inseguroMoto?Math.sin(t*17)*0.03*ventoMoto:0);
+    rumo(u.cabeca.rotation,"x",inseguroMoto&&ventoMoto>0.5?0.26:-0.06);
+    u.cabeca.rotation.z=Math.sin(t*1.8)*0.07;
+    rumo(u.cabeca.rotation,"y",
+      confianteMoto?Math.sin(t*0.55)*0.45:0,fLento);
+    if(bracosCimaMoto){
+      u.bracoE.rotation.z=-2.55+Math.sin(t*9)*0.24;
+      u.bracoD.rotation.z=2.55-Math.sin(t*9)*0.24;
+      u.bracoE.rotation.x=u.bracoD.rotation.x=-0.2;
+      u.cotoveloE.rotation.x=u.cotoveloD.rotation.x=-0.3;
+    }else if(carregandoItem()){ /* segurando o item da entrega */
+      rumo(u.bracoE.rotation,"x",-0.72);
+      rumo(u.bracoD.rotation,"x",-0.72);
+      rumo(u.bracoE.rotation,"z",-0.34);
+      rumo(u.bracoD.rotation,"z",0.34);
+      rumo(u.cotoveloE.rotation,"x",-0.55);
+      rumo(u.cotoveloD.rotation,"x",-0.55);
+    }else{ /* maozinhas segurando no mestre */
+      rumo(u.bracoE.rotation,"x",-1.0);
+      rumo(u.bracoD.rotation,"x",-1.0);
+      rumo(u.bracoE.rotation,"z",-0.3);
+      rumo(u.bracoD.rotation,"z",0.3);
+      rumo(u.cotoveloE.rotation,"x",-0.32);
+      rumo(u.cotoveloD.rotation,"x",-0.32);}
+    /* perninhas dobradas dos lados da moto */
+    u.pernaE.rotation.x=-1.05;u.pernaD.rotation.x=-1.05;
+    u.joelhoE.rotation.x=1.25;u.joelhoD.rotation.x=1.25;
+    u.peE.rotation.x=u.peD.rotation.x=0.3;
   }else if(bikeRuntime.roboNaCestinha||bikeRuntime.roboSubindo){
     /* na cestinha: sentadinho, segurando a borda e olhando o
        bairro; confiante, bracinhos pra cima no passeio e no grau */
@@ -8026,6 +8882,8 @@ function atualizarRobo(dt,t){
   if(estado.competicao)modo="competicao";
   else if(estado.encontro)modo="encontro";
   else if(estado.nadoComando)modo="nadar";
+  else if(motoRuntime.roboNaGarupa||motoRuntime.roboSubindo||
+          estado.motoComando||motoRuntime.montado)modo="moto";
   else if(bikeRuntime.roboNaCestinha||bikeRuntime.roboSubindo||
           estado.bikeComando||bikeRuntime.montado)modo="bicicleta";
   estado.modo=modo;
@@ -8045,6 +8903,8 @@ function atualizarRobo(dt,t){
     cancelarNadoComando("encontro");
   if(estado.bikeComando&&estado.encontro)
     cancelarBikeComando("encontro");
+  if(estado.motoComando&&estado.encontro)
+    cancelarMotoComando("encontro");
   var paramsBikeRobo=parametrosBicicleta(
     estado.bicicleta.habilidade,estado.loja);
   var bikeAcompanhando=false;
@@ -8125,6 +8985,47 @@ function atualizarRobo(dt,t){
             objetivo("Ele nadou e voltou! 🌊","elogie ele 💛");
           if(estado.ultimoEvento&&estado.ultimoEvento.acao==="nadar")
             estado.ultimoEvento.quando=agR;}}
+    }else if(motoRuntime.roboNaGarupa||motoRuntime.roboSubindo||
+             motoRuntime.roboDescendo){
+      alvo=null; /* posicao cuidada em atualizarMoto */
+    }else if(estado.motoComando&&!motoRuntime.montado){
+      var motoCmd=estado.motoComando;
+      if(motoCmd.fase==="ir"){
+        var ladoMoto=pontoAoLadoMoto();
+        alvo=new THREE.Vector3(ladoMoto.x,0,ladoMoto.z);
+        velMax=5.4;
+        if(Math.hypot(alvo.x-robo.position.x,
+             alvo.z-robo.position.z)<1.2){
+          motoCmd.fase="esperar";motoCmd.ate=agR+14;alvo=null;
+          estado.comemorandoAte=agR+1.2;
+          reagir("feliz",2.2);soltarCoracoes();bipRobo(true);
+          falarRobo("♪ bip bip!",1.8);
+          objetivo("Ele quer passear de moto! 🏍️",
+            "aperte SUBIR NA MOTO (T) pra passear com ele");}
+        else if(agR>motoCmd.ate){
+          cancelarMotoComando("timeout");alvo=null;
+          reagir("confuso",2);}}
+      else{ /* esperando pertinho da moto, olhando pro mestre */
+        alvo=null;
+        if(agR>motoCmd.ate)cancelarMotoComando("esperou");}
+    }else if(motoRuntime.montado){
+      /* correndo atras da moto ate alcancar a garupa */
+      var fxMoto=Math.sin(motoRuntime.rot),fzMoto=Math.cos(motoRuntime.rot);
+      var alvoMotoX=motoGrupo.position.x-fxMoto*2.6+fzMoto*1.3;
+      var alvoMotoZ=motoGrupo.position.z-fzMoto*2.6-fxMoto*1.3;
+      if(estaNaAgua(alvoMotoX,alvoMotoZ)){
+        var angForaMoto=Math.atan2(alvoMotoX-LAGOA_NADO.x,
+          alvoMotoZ-LAGOA_NADO.z);
+        alvoMotoX=LAGOA_NADO.x+Math.sin(angForaMoto)*
+          (LAGOA_NADO.raioAreia-0.1);
+        alvoMotoZ=LAGOA_NADO.z+Math.cos(angForaMoto)*
+          (LAGOA_NADO.raioAreia-0.1);}
+      alvo=new THREE.Vector3(alvoMotoX,0,alvoMotoZ);
+      velMax=6.4;
+      var distAlvoMoto=Math.hypot(alvo.x-robo.position.x,
+        alvo.z-robo.position.z);
+      if(distAlvoMoto<1.6)
+        velMax*=Math.max(0.3,distAlvoMoto/1.6);
     }else if(bikeRuntime.roboNaCestinha||bikeRuntime.roboSubindo||
              bikeRuntime.roboDescendo){
       alvo=null; /* posicao cuidada em atualizarBicicleta */
@@ -8198,7 +9099,8 @@ function atualizarRobo(dt,t){
   /* lagoa: conforto de profundidade, espera na beirinha com item
      e sai atras do mestre (nunca fica preso nem sozinho boiando) */
   if(alvo&&!estado.nadoComando&&!busca&&!bikeRuntime.montado&&
-     !estado.bikeComando&&!estado.competicao){
+     !estado.bikeComando&&!motoRuntime.montado&&
+     !estado.motoComando&&!estado.competicao){
     if((carregandoItem()||carregandoBola())&&
        estaNaAgua(alvo.x,alvo.z)&&!roboNaAguaAgora){
       var angBeira=Math.atan2(alvo.x-LAGOA_NADO.x,
@@ -8218,6 +9120,7 @@ function atualizarRobo(dt,t){
       alvo.x=alvoLimitado.x;alvo.z=alvoLimitado.z;}}
   if(roboNaAguaAgora&&!mestreNaAguaAgora&&!estado.nadoComando&&
      !busca&&!estado.encontro&&!bikeRuntime.montado&&
+     !motoRuntime.montado&&
      !estado.competicao&&
      agR>=estado.dormindoAte&&!caido){
     alvo=mestre.position.clone();
@@ -8241,13 +9144,17 @@ function atualizarRobo(dt,t){
     (!comemorando||competicaoCorrendo)&&
     !roboNaAguaAgora&&!estado.nadoComando&&
     !bikeRuntime.roboNaCestinha&&!bikeRuntime.roboSubindo&&
+    !motoRuntime.roboNaGarupa&&!motoRuntime.roboSubindo&&
     agR>=estado.girandoAte&&
     (!compRobo||compRobo.fase==="disputa")&&
     (corridinha||mestreCorrendoPerto||buscaCorrendo||
      competicaoCorrendo||
-     bikeAcompanhando||!!estado.bikeComando)&&
+     bikeAcompanhando||!!estado.bikeComando||
+     (motoRuntime.montado&&!motoRuntime.roboNaGarupa)||
+     !!estado.motoComando)&&
     (!estado.precisaDescansar||corridinha||buscaCorrendo||
-     competicaoCorrendo||bikeAcompanhando);
+     competicaoCorrendo||bikeAcompanhando||
+     (motoRuntime.montado&&!motoRuntime.roboNaGarupa));
   if(querCorrer&&!caido){
     if(competicaoCorrendo){ /* mantem alvo/velocidade da competicao */
       velMax*=(1-estado.cansaco*0.2);
@@ -8273,7 +9180,8 @@ function atualizarRobo(dt,t){
         if(distAlvoCorrida<1.6)
           velMax*=Math.max(0.3,distAlvoCorrida/1.6);}
     }else alvo=mestre.position.clone();
-    if(!bikeAcompanhando&&!estado.bikeComando){
+    if(!bikeAcompanhando&&!estado.bikeComando&&
+       !motoRuntime.montado&&!estado.motoComando){
       velMax=paramsCorrida.velocidade*(1-estado.cansaco*0.4);
       if(carregandoItem())
         velMax*=fatorCarregando(estado.loja,!!estado.loja.trabalhoAtivo);
@@ -8383,6 +9291,11 @@ function atualizarRobo(dt,t){
   /* virar suave pro rumo (ou pro mestre quando pertinho) */
   var duplaEncontro=estado.encontro?duplaPorId(estado.encontro.id):null;
   var rotAlvo=!estado.jogando?0.12:
+    motoRuntime.roboNaGarupa||motoRuntime.roboSubindo?
+      motoRuntime.rot:
+    estado.motoComando&&estado.motoComando.fase==="esperar"?
+      Math.atan2(motoGrupo.position.x-robo.position.x,
+        motoGrupo.position.z-robo.position.z):
     bikeRuntime.roboNaCestinha||bikeRuntime.roboSubindo?
       bikeRuntime.rot:
     estado.bikeComando&&estado.bikeComando.fase==="esperar"?
@@ -8446,6 +9359,12 @@ function atualizarRobo(dt,t){
     compRobo.fase==="resultado"?"feliz":"determinado";
   else if(busca)estado.expressao=
     busca.fase==="voltar"?"feliz":"determinado";
+  else if(motoRuntime.roboNaGarupa)
+    estado.expressao=motoRuntime.vel>4.6&&
+      estado.moto.habilidade<0.35?"assustado":"feliz";
+  else if(estado.motoComando)
+    estado.expressao=estado.motoComando.fase==="esperar"?
+      "feliz":"determinado";
   else if(bikeRuntime.roboNaCestinha)
     estado.expressao=bikeRuntime.grau>0.25&&
       estado.bicicleta.habilidade<0.75&&
@@ -8463,7 +9382,7 @@ function atualizarRobo(dt,t){
   }
   /* falinhas de reação (sem spam) */
   if(estado.jogando&&agora()-ultimaFala>7&&agora()>estado.falandoAte&&!estado.conversando){
-    if(modo==="assustado"&&!roboNaAguaAgora&&!bikeRuntime.montado){ultimaFala=agora();
+    if(modo==="assustado"&&!roboNaAguaAgora&&!bikeRuntime.montado&&!motoRuntime.montado){ultimaFala=agora();
       dizer(estado.nome+" ficou pra trás! 😳 Chame ele 🎵",2.8);}
     else if(modo==="procurar"&&!roboNaAguaAgora){ultimaFala=agora();
       dizer(estado.nome+" está te procurando… 👀",2.6);}
@@ -8473,7 +9392,7 @@ function atualizarRobo(dt,t){
   /* prática sozinho + imitação do mestre (sutil, sem spam) */
   if(estado.jogando){
     var imitou=false;
-    if(!estado.encontro&&!estado.buscaBola&&!estado.competicao&&!bikeRuntime.montado&&!estado.bikeComando&&estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
+    if(!estado.encontro&&!estado.buscaBola&&!estado.competicao&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&estado.mestreAndava>0.6&&mestreAndando<0.08&&dist<6.5&&
        agR>estado.proximaPratica-6&&!caido&&!comemorando&&
        agR>estado.dormindoAte&&Math.random()<0.3+estado.cerebro.tracos.curiosidade*0.4){
       imitou=true;
@@ -8484,7 +9403,7 @@ function atualizarRobo(dt,t){
     if(!imitou&&agR>estado.proximaPratica){
       var tr=estado.cerebro.tracos;
       estado.proximaPratica=agR+Math.max(9,25-tr.curiosidade*11-tr.alegria*5)+Math.random()*7;
-      var livre=!estado.encontro&&!estado.buscaBola&&!estado.competicao&&!estado.nadoComando&&!bikeRuntime.montado&&!estado.bikeComando&&!roboNaAguaAgora&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
+      var livre=!estado.encontro&&!estado.buscaBola&&!estado.competicao&&!estado.nadoComando&&!bikeRuntime.montado&&!estado.bikeComando&&!motoRuntime.montado&&!estado.motoComando&&!roboNaAguaAgora&&(modo==="repouso"||modo==="observar")&&dist<8.5&&!caido&&
         !comemorando&&agR>estado.dormindoAte&&agR>estado.esperandoAte&&
         agR>estado.girandoAte&&agR>estado.falandoAte;
       if(livre){
@@ -8535,13 +9454,47 @@ function quadro(){
     /* correr de verdade: botao segurado, Shift ou joystick no talo */
     var correndoAntes=mestreCorrendo;
     mestreCorrendo=querendo&&!bikeRuntime.montado&&
+      !motoRuntime.montado&&
       (btnCorrerSegurando||teclas["shift"]||
       Math.hypot(joy.x,joy.y)>0.92);
     var mestreNaAguaQuadro=estaNaAgua(mestre.position.x,
       mestre.position.z);
     if(mestreCorrendo&&!correndoAntes)
       ensinarPalavraRecente(mestreNaAguaQuadro?"nadar":"correr");
-    if(bikeRuntime.montado){
+    if(motoRuntime.montado){
+      /* pilotar: pra cima acelera, pros lados vira e inclina,
+         pra baixo freia; CORRER/Shift segurado acelera forte */
+      var acelerarMoto=0,virarMoto=0;
+      if(estado.jogando&&!estado.conversando&&!estado.encontro&&
+         !estado.lojaAberta&&!motoRuntime.transicao){
+        acelerarMoto=Math.max(-1,Math.min(1,-mz));
+        virarMoto=Math.max(-1,Math.min(1,mx));
+        if(btnCorrerSegurando||teclas["shift"])
+          acelerarMoto=Math.max(acelerarMoto,1);}
+      motoRuntime.entradaVirar=virarMoto;
+      var velAntesMoto=motoRuntime.vel;
+      var passoDaMoto=passoMoto(
+        {x:motoGrupo.position.x,z:motoGrupo.position.z,
+         rot:motoRuntime.rot,vel:motoRuntime.vel},
+        {acelerar:acelerarMoto,virar:virarMoto},dt);
+      motoGrupo.position.x=passoDaMoto.x;
+      motoGrupo.position.z=passoDaMoto.z;
+      motoRuntime.rot=passoDaMoto.rot;
+      motoRuntime.vel=passoDaMoto.vel;
+      motoRuntime.inclinacao=passoDaMoto.inclinacao;
+      var antesColisaoMoto=motoGrupo.position.clone();
+      resolverColisao(motoGrupo.position,0.62);
+      if(motoGrupo.position.distanceTo(antesColisaoMoto)>0.02)
+        motoRuntime.vel*=0.5;
+      if(passoDaMoto.bateuLagoa&&velAntesMoto>1.5&&
+         agora()>motoRuntime.avisoLagoaAte){
+        motoRuntime.avisoLagoaAte=agora()+6;
+        dizer("A moto não entra na lagoa 🌊 Ela para na beirinha",2.8);
+        somAgua(0.5);}
+      mestreVel.set(Math.sin(motoRuntime.rot)*motoRuntime.vel,0,
+        Math.cos(motoRuntime.rot)*motoRuntime.vel);
+      mestreAndando=Math.min(1,Math.abs(motoRuntime.vel)/4.5);
+    }else if(bikeRuntime.montado){
       /* pedalar: pra cima acelera, pros lados vira e inclina,
          pra baixo freia; CORRER/Shift segurado pedala forte */
       var acelerarBike=0,virarBike=0;
@@ -8589,7 +9542,7 @@ function quadro(){
       var diff=((rotAlvo-mestre.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
       mestre.rotation.y+=diff*Math.min(1,dt*10);
     }else mestreVel.lerp(new THREE.Vector3(),Math.min(1,dt*8));
-    if(!bikeRuntime.montado){
+    if(!bikeRuntime.montado&&!motoRuntime.montado){
       mestre.position.addScaledVector(mestreVel,dt);
       resolverColisao(mestre.position,0.45);
       mestreAndando=Math.min(1,mestreVel.length()/4);}
@@ -8605,7 +9558,7 @@ function quadro(){
         }else{
           soltarPoeira(mestre.position.x,0.12,mestre.position.z,6,0.9);
           somPouso();}}}
-    if(!bikeRuntime.montado)
+    if(!bikeRuntime.montado&&!motoRuntime.montado)
       mestre.position.y=mestrePulo.y-0.52*profundidadeLagoa(
         mestre.position.x,mestre.position.z);
     if(mestreCorrendo&&!mestrePulo.noAr&&
@@ -8621,12 +9574,14 @@ function quadro(){
     atualizarLoja(dt,t);
     atualizarBola(dt,t);
     atualizarBicicleta(dt,t);
+    atualizarMoto(dt,t);
     /* câmera suave atrás do mestre; antes de começar, enquadra os dois */
     if(estado.jogando&&mestreAndando>0.25&&!arrastando){
       var atras=mestre.rotation.y+Math.PI;
       var dYaw=((atras-camAlvoYaw+Math.PI*3)%(Math.PI*2))-Math.PI;
       camAlvoYaw+=dYaw*Math.min(1,
-        dt*(bikeRuntime.montado?0.85:0.55));}
+        dt*(motoRuntime.montado?0.8:
+          bikeRuntime.montado?0.85:0.55));}
     camYaw+=(((camAlvoYaw-camYaw+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*4);
     var naIntro=!estado.jogando||agora()<estado.introAte;
     var retrato=innerWidth<innerHeight;
@@ -8634,8 +9589,10 @@ function quadro(){
       new THREE.Vector3((mestre.position.x+robo.position.x)/2-(retrato?0.15:0.35),0,
         (mestre.position.z+robo.position.z)/2):
       mestre.position;
-    var distCam=naIntro?(retrato?8.4:5.7):bikeRuntime.montado?9.8:8.7;
-    var alturaCam=naIntro?(retrato?2.7:2.05):bikeRuntime.montado?5.1:4.7;
+    var distCam=naIntro?(retrato?8.4:5.7):
+      motoRuntime.montado?10.4:bikeRuntime.montado?9.8:8.7;
+    var alturaCam=naIntro?(retrato?2.7:2.05):
+      motoRuntime.montado?5.4:bikeRuntime.montado?5.1:4.7;
     var camAlvo=new THREE.Vector3(
       foco.x+Math.sin(camYaw)*distCam,alturaCam,foco.z+Math.cos(camYaw)*distCam);
     camera.position.lerp(camAlvo,Math.min(1,dt*(naIntro?2.2:3.2)));
