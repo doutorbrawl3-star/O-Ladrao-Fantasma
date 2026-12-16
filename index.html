@@ -36,7 +36,7 @@ button,input{font:inherit;min-height:44px}
 #objetivo small{display:block;font-weight:600;opacity:.85;margin-top:2px}
 #bolha{top:118px;left:50%;transform:translateX(-50%) translateY(-6px);background:#fff8ec;color:#33305e;font-weight:800;font-size:15px;padding:8px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
 #bolha.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
-#acoes{right:14px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:12px;pointer-events:auto}
+#acoes{right:14px;bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:12px;pointer-events:auto}
 .acao{width:88px;height:60px;border:0;border-radius:20px;color:#fff;font-weight:900;font-size:14px;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .acao span{font-size:21px;line-height:1}
 .acao:active{transform:scale(.94)}
@@ -55,7 +55,7 @@ body.conversando #acoes{top:calc(196px + env(safe-area-inset-top,0px));bottom:au
 #balaoRobo.balbucio{font-style:italic;color:#7a4fb8}
 #selinho{position:fixed;z-index:8;left:50%;top:calc(166px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-8px) scale(.9);background:linear-gradient(160deg,#123a5c,#0d6d7d);border:1px solid rgba(125,232,255,.8);color:#eafcff;font-weight:900;font-size:14px;padding:8px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,40,60,.45);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;white-space:nowrap;max-width:94vw}
 #selinho.mostrar{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
-#btnCorrigir{position:fixed;z-index:8;right:14px;bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:1px solid rgba(255,255,255,.5);background:rgba(38,44,80,.72);backdrop-filter:blur(8px);color:#ffe9f2;border-radius:99px;padding:9px 16px;min-height:42px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
+#btnCorrigir{position:fixed;z-index:8;right:14px;bottom:calc(312px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:1px solid rgba(255,255,255,.5);background:rgba(38,44,80,.72);backdrop-filter:blur(8px);color:#ffe9f2;border-radius:99px;padding:9px 16px;min-height:42px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
 #btnCorrigir.mostrar{opacity:1;pointer-events:auto;transform:translateY(0)}
 #btnCorrigir:active{transform:scale(.94)}
 body.conversando #btnCorrigir{top:calc(382px + env(safe-area-inset-top,0px));bottom:auto}
@@ -104,16 +104,16 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
 #btnComecar{width:100%;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,#ffb35c,#ff6d4d);color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(255,109,77,.4)}
 #btnComecar:active{transform:scale(.98)}
-#btnApresentar{position:fixed;z-index:6;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(14px) scale(.94);border:0;border-radius:24px;padding:11px 16px;background:linear-gradient(160deg,#c95cff,#ff7d9c);color:#fff;font-weight:900;font-size:15px;line-height:1.3;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 30px rgba(160,60,180,.45),inset 0 -4px 0 rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;width:196px;max-width:44vw;white-space:pre-line;text-align:center}
+#btnApresentar{position:fixed;z-index:6;left:50%;bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(14px) scale(.94);border:0;border-radius:24px;padding:11px 16px;background:linear-gradient(160deg,#c95cff,#ff7d9c);color:#fff;font-weight:900;font-size:15px;line-height:1.3;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 30px rgba(160,60,180,.45),inset 0 -4px 0 rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;width:196px;max-width:44vw;white-space:pre-line;text-align:center}
 #btnApresentar.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
 #btnApresentar:active{transform:translateX(-50%) scale(.95)}
-body.conversando #btnApresentar,body.conversando #contexto{display:none!important}
+body.conversando #btnApresentar,body.conversando #contexto,body.conversando #movimento{display:none!important}
 #dicaVizinhos{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.96);color:#33305e;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
 #dicaVizinhos.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 #dicaVizinhos b{color:#b84a8b}
@@ -155,7 +155,7 @@ body.conversando #btnApresentar,body.conversando #contexto{display:none!importan
 #moedas .moeda{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#ffd93d 55%,#e8a00c);color:#8a5a00;font-size:12px;box-shadow:inset 0 0 0 2px rgba(138,90,0,.35)}
 #moedas.pulso{animation:pulsoMoeda .55s ease}
 @keyframes pulsoMoeda{0%{transform:scale(1)}35%{transform:scale(1.22) rotate(-2deg)}100%{transform:scale(1)}}
-#contexto{position:fixed;z-index:6;left:50%;bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+#contexto{position:fixed;z-index:6;left:50%;bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
 .btnContexto{border:0;border-radius:24px;padding:10px 14px;color:#fff;font-weight:900;font-size:15px;line-height:1.3;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.16);opacity:0;pointer-events:none;transform:translateY(12px) scale(.94);transition:opacity .22s ease,transform .22s ease;width:196px;max-width:44vw;white-space:pre-line;text-align:center}
 .btnContexto.mostrar{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 .btnContexto:active{transform:scale(.95)}
@@ -188,9 +188,30 @@ body.conversando #btnApresentar,body.conversando #contexto{display:none!importan
 .corOlho:disabled{opacity:.45;cursor:default}
 #lojaFeedback{min-height:22px;text-align:center;font-size:14px;font-weight:800;color:#ffe9a8;margin:10px 2px 2px;line-height:1.4}
 #btnFecharLoja{width:100%;margin-top:9px;border:1px solid rgba(255,255,255,.4);border-radius:17px;padding:11px;background:rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:14.5px;cursor:pointer}
-@media(max-width:560px){#contexto{left:calc(50% + 26px);bottom:calc(102px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.btnContexto{width:150px;max-width:40vw;font-size:14px;padding:9px 8px}#moedas{font-size:14px;padding:3px 11px 3px 8px}}
+@media(max-width:560px){#contexto{left:calc(50% + 26px);bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.btnContexto{width:150px;max-width:40vw;font-size:14px;padding:9px 8px}#moedas{font-size:14px;padding:3px 11px 3px 8px}}
 @media(prefers-reduced-motion:reduce){#moedas.pulso{animation:none}}
-@media(max-width:560px){#btnApresentar{left:calc(50% + 26px);width:150px;max-width:40vw;font-size:14px;padding:10px 8px}#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:132px}.acao{width:78px;height:56px;font-size:12.5px}.acao span{font-size:18px}#historico{max-height:104px}body.conversando #acoes{top:calc(188px + env(safe-area-inset-top,0px))}body.conversando #btnCorrigir{top:calc(362px + env(safe-area-inset-top,0px))}#btnCorrigir{bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(max-width:560px){#btnApresentar{left:calc(50% + 26px);width:150px;max-width:40vw;font-size:14px;padding:10px 8px}#objetivo{max-width:40vw;font-size:12px}.medidor{width:86px}#nomeRobo{font-size:16px}#inicio h1{font-size:32px}#bolha{top:132px}.acao{width:78px;height:56px;font-size:12.5px}.acao span{font-size:18px}#historico{max-height:104px}body.conversando #acoes{top:calc(188px + env(safe-area-inset-top,0px))}body.conversando #btnCorrigir{top:calc(362px + env(safe-area-inset-top,0px))}#btnCorrigir{bottom:calc(298px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+
+/* ===== fatia 6: correr e pular ===== */
+#movimento{position:fixed;z-index:6;right:14px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:10px;pointer-events:auto}
+.btnMovimento{width:84px;height:64px;border:0;border-radius:22px;color:#fff;font-weight:900;font-size:13.5px;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:none;-webkit-touch-callout:none;transition:transform .08s ease,filter .08s ease}
+.btnMovimento span{font-size:22px;line-height:1}
+#btnCorrer{background:linear-gradient(160deg,#2ec4a6,#1d8fbf)}
+#btnPular{background:linear-gradient(160deg,#ffb35c,#ff6d8a)}
+.btnMovimento.apertado{transform:scale(.9);filter:brightness(1.22);box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 3px 0 rgba(0,0,0,.22)}
+.btnMovimento:active{transform:scale(.92)}
+.medidor.mini{width:52px}
+#barraCorrerHUD{background:linear-gradient(90deg,#2ec4a6,#7dffb0)}
+#barraPularHUD{background:linear-gradient(90deg,#ffb35c,#ff7d9c)}
+#barraCorrer{background:linear-gradient(90deg,#2ec4a6,#7dffb0)}
+#barraPular{background:linear-gradient(90deg,#ffb35c,#ff7d9c)}
+.traco b{color:#ffd166;font-size:12.5px;white-space:nowrap}
+#dicaMovimento{position:fixed;z-index:8;left:50%;top:calc(126px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #2ec4a6;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaMovimento.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaMovimento b{color:#0d7d68}
+#btnDicaMovimento{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#2ec4a6,#1d8fbf);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaMovimento:active{transform:scale(.95)}
+@media(max-width:560px){.btnMovimento{width:76px;height:64px;font-size:12.5px}.btnMovimento span{font-size:20px}.medidor.mini{width:44px}}
 </style>
 </head>
 <body>
@@ -203,6 +224,7 @@ body.conversando #btnApresentar,body.conversando #contexto{display:none!importan
     <div id="humor">sonolento…</div>
     <div class="linhaMedidor">💛 <div class="medidor"><i id="barraVinculo"></i></div><span id="txtVinculo">0</span></div>
     <div class="linhaMedidor">👣 <div class="medidor"><i id="barraAndar"></i></div><span id="txtAndar">aprendendo</span></div>
+    <div class="linhaMedidor">🏃 <div class="medidor mini"><i id="barraCorrerHUD"></i></div>⬆️ <div class="medidor mini"><i id="barraPularHUD"></i></div></div>
     <button id="btnCerebro" title="Ver o cérebro dele">🧠 0 palavras</button>
     <div><span id="moedas" title="Moedinhas"><span class="moeda">★</span><span id="txtMoedas">0</span></span></div>
   </div>
@@ -218,6 +240,10 @@ body.conversando #btnApresentar,body.conversando #contexto{display:none!importan
 </div>
 <div id="balaoRobo"></div>
 <div id="selinho"></div>
+<div id="movimento">
+  <button class="btnMovimento" id="btnCorrer"><span>🏃</span>CORRER</button>
+  <button class="btnMovimento" id="btnPular"><span>⬆️</span>PULAR</button>
+</div>
 <button id="btnCorrigir">↩ CORRIGIR</button>
 <button id="btnApresentar">👋 APRESENTAR</button>
 <div id="contexto">
@@ -226,11 +252,13 @@ body.conversando #btnApresentar,body.conversando #contexto{display:none!importan
 </div>
 <div id="dicaVizinhos">👋 Tem <b>vizinhos novos</b> no bairro, cada um com seu aprendiz: <b>Dona Lina e Mimo</b> na praça 🌸, <b>Seu Rafa e Pingo</b> no mercado 🎉 e <b>Marina e Bolha</b> na lagoa 👀. Chegue pertinho de uma dupla e aperte <b>APRESENTAR</b>!
 <button id="btnDicaVizinhos">Entendi, vou conhecer! 💛</button></div>
+<div id="dicaMovimento">🏃 <b>Novidade: correr e pular!</b> Segure <b>CORRER</b> empurrando o joystick e toque <b>PULAR</b> ⬆️ — ele <b>imita você</b> e aprende praticando. Pra ensinar uma palavra: digite, feche a conversa e mostre a ação 💛
+<button id="btnDicaMovimento">Entendi, bora correr! 🏃</button></div>
 <div id="dicaLoja">🪙 <b>Novidade: ajudinhas!</b> Perto de um vizinho, aperte <b>AJUDAR</b> e leve o item com seu aprendiz. Você ganha <b>moedinhas</b> pra gastar na <b>banca do Seu Rafa</b>, no mercado 🛍️
 <button id="btnDicaLoja">Entendi, vou ajudar! 🤲</button></div>
 
 <div id="conversa">
-  <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → mostre a ação (CHAMAR 🎵 ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
+  <div id="dicaConversa"><div>Ensine assim: <b>digite uma palavra</b> → feche e mostre a ação (CHAMAR 🎵, CORRER 🏃, PULAR ⬆️ ou ELOGIAR 💛) → repita e elogie. Perto de um lugar, ele aprende o lugar também.</div><button id="btnDica">Entendi</button></div>
   <div id="historico"></div>
   <div id="dicaRapida"></div>
   <form id="formConversa">
@@ -248,6 +276,8 @@ body.conversando #btnApresentar,body.conversando #contexto{display:none!importan
     <div class="linhaPainel"><span>Palavra favorita</span><b id="painelFavorita">—</b></div>
     <div class="linhaPainel"><span>Vínculo 💛</span><b id="painelVinculo">0</b></div>
     <div class="linhaPainel"><span>Andar 👣</span><b id="painelAndar">aprendendo</b></div>
+    <div class="traco"><span>🏃 Correr</span><div class="medidor"><i id="barraCorrer"></i></div><b id="painelCorrer">aprendendo</b></div>
+    <div class="traco"><span>⬆️ Pular</span><div class="medidor"><i id="barraPular"></i></div><b id="painelPular">aprendendo</b></div>
     <h3>Comandos que ele já obedece</h3>
     <div class="pilhas" id="painelComandos"></div>
     <h3>Lugares que ele conhece</h3>
@@ -291,7 +321,7 @@ body.conversando #btnApresentar,body.conversando #contexto{display:none!importan
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -337,7 +367,7 @@ function vinculoAposElogio(vinculo,intensidade){
    Vocabulário nasce VAZIO. Ele só responde com palavras que ouviu do mestre
    (balbucio "♪ bip" é som, marcado, nunca palavra). Nenhum comando vem pronto:
    a ligação palavra→ação só nasce quando a palavra é dita junto da ação. */
-var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar"];
+var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar","correr","pular"];
 var LUGARES_APRENDIZ=["oficina","praca","lagoa","mercado","rua"];
 var LIMIAR_COMANDO=0.55,LIMIAR_LUGAR=0.5;
 var MAX_PALAVRAS=220,MAX_VIZINHAS=24,MAX_HISTORICO=16;
@@ -912,6 +942,60 @@ function anteninhaDeveBrilhar(estadoLoja,aprendeuPalavraNova){
   return !!(validarLojaSave(estadoLoja).itens.anteninha&&
     aprendeuPalavraNova);}
 
+/* ============ CORRER E PULAR (puro, testavel) ============
+   Habilidades proprias (0 a 1, nascem baixinhas): ele aprende
+   imitando o mestre e praticando de verdade, com retorno
+   decrescente. Cansaco e transitorio, nunca punicao dura. */
+function habilidadeValida(v,padrao){
+  v=Number(v);if(!isFinite(v))return padrao;
+  return Math.round(limitar(v,0,1)*10000)/10000;}
+function criarEstadoMovimento(){
+  return {correr:0.04,pular:0.04,dicaVista:false};}
+function validarMovimentoSave(bruto){
+  var m=criarEstadoMovimento();
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return m;
+  m.correr=habilidadeValida(bruto.correr,m.correr);
+  m.pular=habilidadeValida(bruto.pular,m.pular);
+  m.dicaVista=!!bruto.dicaVista;
+  return m;}
+function habilidadeAposCorrer(h,segundos){
+  var atual=habilidadeValida(h,0.04);
+  var seg=Math.max(0,Number(segundos)||0);
+  return Math.round(limitar(
+    atual+(1-atual)*(1-Math.exp(-seg*0.03)),0,1)*10000)/10000;}
+function habilidadeAposPular(h,tentativas){
+  var atual=habilidadeValida(h,0.04);
+  var tent=Math.max(0,Math.floor(Number(tentativas)||0));
+  return Math.round(limitar(
+    atual+(1-atual)*(1-Math.exp(-tent*0.09)),0,1)*10000)/10000;}
+function parametrosCorrida(hCorrer,hAndar,estadoLoja){
+  var hc=habilidadeValida(hCorrer,0.04);
+  var ha=habilidadeValida(hAndar,0.04);
+  var loja=validarLojaSave(estadoLoja);
+  /* comeca mal alcancando o mestre correndo; craque acompanha */
+  var velocidade=3.6+hc*2.6+ha*0.35;
+  var chanceTropeco=Math.max(0.03,0.45-hc*0.42);
+  var cansacoPorSegundo=0.17-hc*0.09; /* quem sabe, cansa menos */
+  if(loja.itens.rodinhas){            /* rodinhas ajudam aqui tambem */
+    velocidade*=1.08;
+    chanceTropeco*=0.45;}
+  return {velocidade:Math.round(velocidade*10000)/10000,
+    chanceTropeco:Math.round(chanceTropeco*10000)/10000,
+    cansacoPorSegundo:Math.round(cansacoPorSegundo*10000)/10000};}
+function parametrosPulo(hPular){
+  var h=habilidadeValida(hPular,0.04);
+  return {altura:Math.round((0.22+h*0.85)*10000)/10000,
+    duracao:Math.round((0.42+h*0.38)*10000)/10000,
+    chanceCair:Math.round(Math.max(0.02,0.42-h*0.4)*10000)/10000};}
+function atualizarCansaco(cansaco,segundosCorrendo,segundosDescansando){
+  var c=habilidadeValida(cansaco,0);
+  var correndo=Math.max(0,Number(segundosCorrendo)||0);
+  var descansando=Math.max(0,Number(segundosDescansando)||0);
+  /* segundosCorrendo ja vem pesado pelo cansacoPorSegundo da
+     habilidade (ver atualizarRobo): base 0.12/s, descanso 0.16/s */
+  return Math.round(limitar(
+    c+correndo*0.12-descansando*0.16,0,1)*10000)/10000;}
+
 function serializarSave(s){
   s=s||{};
   var nome=String(s.nome||"").trim().slice(0,16)||"Aprendiz";
@@ -920,13 +1004,14 @@ function serializarSave(s){
   cerebro.historico=historico;
   var vizinhos=validarVizinhosSave(s.vizinhos);
   if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
-  return JSON.stringify({versao:4,nome:nome,
+  return JSON.stringify({versao:5,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
     dicaVista:!!(s.dicaVista||s.dicaDispensada),
     vizinhos:vizinhos,dicaVizinhosVista:vizinhos.dicaVista,
-    loja:validarLojaSave(s.loja)});
+    loja:validarLojaSave(s.loja),
+    movimento:validarMovimentoSave(s.movimento)});
 }
 function validarSave(entrada){
   var o=entrada;
@@ -943,9 +1028,10 @@ function validarSave(entrada){
     vinculo:limitar(o.vinculo,0,1),cerebro:cerebro,historico:historico,
     dicaVista:!!(o.dicaVista||o.dicaDispensada),
     vizinhos:vizinhos,dicaVizinhosVista:vizinhos.dicaVista,
-    loja:validarLojaSave(o.loja)};
+    loja:validarLojaSave(o.loja),
+    movimento:validarMovimentoSave(o.movimento)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:4,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:5,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -968,7 +1054,14 @@ window.__MEU_APRENDIZ_TEST__={versao:4,habilidadeAposPratica:habilidadeAposPrati
   escolherCorOlhos:escolherCorOlhos,
   parametrosMovimento:parametrosMovimento,
   ondeCarregaItem:ondeCarregaItem,
-  anteninhaDeveBrilhar:anteninhaDeveBrilhar};
+  anteninhaDeveBrilhar:anteninhaDeveBrilhar,
+  criarEstadoMovimento:criarEstadoMovimento,
+  validarMovimentoSave:validarMovimentoSave,
+  habilidadeAposCorrer:habilidadeAposCorrer,
+  habilidadeAposPular:habilidadeAposPular,
+  parametrosCorrida:parametrosCorrida,
+  parametrosPulo:parametrosPulo,
+  atualizarCansaco:atualizarCansaco};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -1004,13 +1097,18 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   duplaPertoLoja:null,podeEntregar:false,lojaAberta:false,
   dicaVizinhosVista:save?save.dicaVizinhosVista:false,
   encontro:null,apresentando:null,brincando:null,inicioJogo:0,
-  objetivoVizinhosMostrado:false};
+  objetivoVizinhosMostrado:false,
+  movimento:save?save.movimento:criarEstadoMovimento(),
+  cansaco:0,precisaDescansar:false,roboCorrendo:false,
+  corridinhaAte:0,puloAgendadoPara:0,puloOrigem:null,
+  objetivoMovimento:0,corridaJuntosSegundos:0,pulosJuntos:0,
+  proximoUfa:0};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
   {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
    cerebro:estado.cerebro,historico:estado.cerebro.historico,
    dicaVista:estado.dicaVista,vizinhos:estado.vizinhos,
    dicaVizinhosVista:estado.dicaVizinhosVista,
-   loja:estado.loja}));}catch(e){}}
+   loja:estado.loja,movimento:estado.movimento}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -1031,6 +1129,8 @@ function bipRobo(feliz){tom(feliz?880:660,0.12,"triangle",0.1,0,feliz?1320:520);
 function somElogio(){[784,988,1175].forEach(function(f,i){tom(f,0.22,"triangle",0.1,i*0.09);});}
 function somMoedas(){[1319,1568,2093].forEach(function(f,i){tom(f,0.16,"triangle",0.09,i*0.07);});}
 function somCompra(){[880,1175,1568,2093].forEach(function(f,i){tom(f,0.2,"triangle",0.1,i*0.08);});}
+function somPulo(base){tom(base||520,0.18,"sine",0.08,0,(base||520)*1.9);}
+function somPouso(){tom(250,0.12,"triangle",0.07,0,165);}
 
 /* ---------- cena ---------- */
 var renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
@@ -1692,7 +1792,7 @@ function atualizarParticulas(dt,t){
       q.m.material.opacity=Math.sin(ciclo*Math.PI)*0.95;
       q.m.material.rotation=Math.sin(t*1.6+i)*0.14;}});
   anelBaseMat.emissiveIntensity=1.15+Math.sin(t*2.4)*0.45;
-  var altura=robo.userData.corpo.position.y;
+  var altura=robo.userData.corpo.position.y+robo.position.y;
   sombraContato.position.x=robo.position.x;sombraContato.position.z=robo.position.z;
   var escS=1-Math.min(0.35,altura*0.55);
   sombraContato.scale.set(escS,escS,1);
@@ -1805,6 +1905,8 @@ function digitando(){var a=document.activeElement;
   return a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA");}
 addEventListener("keydown",function(e){
   if(digitando())return;
+  if(e.code==="Space"||e.key===" "){e.preventDefault();
+    if(!e.repeat)pularMestre();return;}
   teclas[e.key.toLowerCase()]=true;
   if(e.key.toLowerCase()==="f")chamar();if(e.key.toLowerCase()==="e")elogiar();});
 addEventListener("keyup",function(e){teclas[e.key.toLowerCase()]=false;});
@@ -1826,6 +1928,10 @@ var HUMORES={sonolento:"sonolento… 💤",curioso:"curioso 👀",feliz:"feliz! 
   confuso:"confuso? 🤔"};
 function rotuloAndar(h){return h<0.2?"primeiros passos":h<0.45?"aprendendo":
   h<0.7?"andando bem":h<0.92?"quase craque":"craque! 🏆";}
+function rotuloCorrer(h){return h<0.2?"primeiros trotes":h<0.45?"aprendendo":
+  h<0.7?"correndo bem":h<0.92?"quase craque":"craque! 🏆";}
+function rotuloPular(h){return h<0.2?"pulinhos baixinhos":h<0.45?"aprendendo":
+  h<0.7?"pulando bem":h<0.92?"quase craque":"craque! 🏆";}
 function atualizarHUD(){
   $("nomeRobo").textContent=estado.nome||"Meu aprendiz";
   $("humor").textContent=HUMORES[estado.expressao]||"curioso 👀";
@@ -1833,6 +1939,8 @@ function atualizarHUD(){
   $("txtVinculo").textContent=Math.round(estado.vinculo*100);
   $("barraAndar").style.width=Math.round(estado.habilidade*100)+"%";
   $("txtAndar").textContent=rotuloAndar(estado.habilidade);
+  $("barraCorrerHUD").style.width=Math.round(estado.movimento.correr*100)+"%";
+  $("barraPularHUD").style.width=Math.round(estado.movimento.pular*100)+"%";
   var nPalavras=Object.keys(estado.cerebro.palavras).length;
   $("btnCerebro").textContent="🧠 "+nPalavras+(nPalavras===1?" palavra":" palavras");
   $("txtMoedas").textContent=estado.loja.moedas;
@@ -1868,10 +1976,111 @@ function elogiar(){if(!estado.jogando)return;garantirAudio();
 $("btnChamar").addEventListener("click",chamar);
 $("btnElogiar").addEventListener("click",elogiar);
 
+/* ---------- correr e pular (fatia 6) ---------- */
+var mestreCorrendo=false,btnCorrerSegurando=false;
+var mestrePulo={y:0,vy:0,noAr:false,squashAte:0};
+var roboPulo={y:0,noAr:false,inicio:0,duracao:0.5,altura:0.3,
+  origem:null,pousoSquashAte:0};
+function podeImitarMovimento(){
+  return estado.jogando&&!estado.encontro&&!estado.brincando&&
+    agora()>=estado.dormindoAte&&agora()>=estado.esperandoAte&&
+    agora()>=estado.caidoAte;}
+function pularMestre(){
+  if(!estado.jogando||estado.conversando||mestrePulo.noAr)return;
+  garantirAudio();
+  mestrePulo.noAr=true;mestrePulo.vy=5.3;mestrePulo.y=0.001;
+  somPulo(440);
+  ensinarPalavraRecente("pular");
+  /* ele tenta imitar com um atrasinho fofo, se estiver pertinho */
+  var dist=mestre.position.distanceTo(robo.position);
+  if(podeImitarMovimento()&&dist<9.5&&!roboPulo.noAr){
+    estado.puloAgendadoPara=agora()+0.3;
+    estado.puloOrigem="imitacao";}}
+function iniciarPuloRobo(origem){
+  if(!estado.jogando||roboPulo.noAr||agora()<estado.caidoAte||
+     estado.encontro||agora()<estado.dormindoAte)return false;
+  var params=parametrosPulo(estado.movimento.pular);
+  roboPulo.noAr=true;roboPulo.inicio=agora();
+  roboPulo.duracao=params.duracao;roboPulo.altura=params.altura;
+  roboPulo.origem=origem||"comando";roboPulo.y=0;
+  somPulo(560);
+  return true;}
+/* botao CORRER de segurar + PULAR de tocar (polegar direito) */
+(function(){
+  var btnCorrer=$("btnCorrer"),btnPular=$("btnPular");
+  function apertarCorrer(e){
+    e.preventDefault();garantirAudio();
+    if(!estado.jogando||estado.conversando)return;
+    btnCorrerSegurando=true;
+    btnCorrer.classList.add("apertado");
+    try{btnCorrer.setPointerCapture(e.pointerId);}catch(err){}
+    ensinarPalavraRecente("correr");}
+  function soltarCorrer(){
+    btnCorrerSegurando=false;
+    btnCorrer.classList.remove("apertado");}
+  btnCorrer.addEventListener("pointerdown",apertarCorrer);
+  btnCorrer.addEventListener("pointerup",soltarCorrer);
+  btnCorrer.addEventListener("pointercancel",soltarCorrer);
+  btnCorrer.addEventListener("lostpointercapture",soltarCorrer);
+  addEventListener("blur",soltarCorrer);
+  btnCorrer.addEventListener("contextmenu",function(e){e.preventDefault();});
+  btnPular.addEventListener("pointerdown",function(e){
+    e.preventDefault();garantirAudio();
+    btnPular.classList.add("apertado");
+    setTimeout(function(){btnPular.classList.remove("apertado");},160);
+    pularMestre();});
+  btnPular.addEventListener("contextmenu",function(e){e.preventDefault();});
+})();
+/* marcos de habilidade: selinho, coracoes, brilhos e balaozinho */
+function comemorarMarcoMovimento(tipo,antes,depois){
+  var marcos=[0.25,0.5,0.75,0.95];
+  for(var i=0;i<marcos.length;i++){
+    if(antes<marcos[i]&&depois>=marcos[i]){
+      var craque=marcos[i]>=0.95;
+      mostrarSelinho(tipo==="correr"?
+        (craque?"🏆 ele corre que nem gente grande!":"🏃 ele está correndo melhor!"):
+        (craque?"🏆 ele pula altão, craque!":"⬆️ o pulinho dele está mais alto!"));
+      soltarCoracoes();soltarBrilhos(12);somElogio();
+      falarRobo("♪ bip bip!",2.2);
+      salvar();
+      return true;}}
+  return false;}
+/* objetivo gentil da fatia, sem atropelar ajudinha ativa */
+function atualizarObjetivoMovimento(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.lojaAberta||estado.loja.ajudinhaAtiva)return;
+  if(estado.objetivoMovimento===1)
+    objetivo("Corram um pouquinho juntos 🏃",
+      "segure CORRER e empurre o joystick — ele imita você");
+  else if(estado.objetivoMovimento===2)
+    objetivo("Agora pulem juntos ⬆️",
+      "toque PULAR pertinho dele — ele tenta imitar");
+  else if(estado.objetivoMovimento===3)
+    objetivo("Vocês conseguiram! 🎉",
+      "elogie ele 💛 e continue praticando no bairro");}
+/* dica dispensavel da fatia, no padrao das outras */
+var dicaMovimentoTimer=null;
+function mostrarDicaMovimentoSePreciso(){
+  if(!estado.jogando||estado.movimento.dicaVista||estado.conversando||
+     estado.encontro||estado.lojaAberta)return;
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaLoja").classList.contains("mostrar")){
+    dicaMovimentoTimer=setTimeout(mostrarDicaMovimentoSePreciso,8000);
+    return;}
+  $("dicaMovimento").classList.add("mostrar");
+  clearTimeout(dicaMovimentoTimer);
+  dicaMovimentoTimer=setTimeout(function(){
+    $("dicaMovimento").classList.remove("mostrar");},20000);}
+$("btnDicaMovimento").addEventListener("click",function(){
+  estado.movimento.dicaVista=true;
+  $("dicaMovimento").classList.remove("mostrar");
+  clearTimeout(dicaMovimentoTimer);salvar();
+  atualizarObjetivoMovimento();});
+
 /* ---------- conversa + cérebro no jogo ---------- */
 var ACOES_ROTULO={vir:"vir até você",seguir:"te seguir",esperar:"esperar",
   comemorar:"comemorar",girar:"girar",olhar:"olhar / procurar",
-  dormir:"dormir",acordar:"acordar"};
+  dormir:"dormir",acordar:"acordar",correr:"correr",pular:"pular"};
 var LUGARES_ROTULO={oficina:"a oficina",praca:"a praça",lagoa:"a lagoa",
   mercado:"o mercado",rua:"a rua"};
 var LUGARES_COORD={oficina:[-4,-8.5],praca:[13,-11],lagoa:[21.5,16.5],
@@ -1886,6 +2095,8 @@ function lugarAtual(){
   return "rua";}
 function acaoAtual(){
   var ag=agora();
+  if(roboPulo.noAr)return "pular";
+  if(estado.roboCorrendo)return "correr";
   if(ag<estado.dormindoAte)return "dormir";
   if(ag<estado.acordandoAte)return "acordar";
   if(ag<estado.girandoAte)return "girar";
@@ -1958,8 +2169,12 @@ function executarAcao(acao){
   else if(acao==="acordar"){estado.dormindoAte=0;estado.acordandoAte=ag+1.6;
     estado.comemorandoAte=ag+2.7;soltarBrilhos(12);
     robo.userData.antVZ=5;robo.userData.antVX=-3.5;}
+  else if(acao==="correr"){ /* corridinha de verdade, com habilidade e cansaco reais */
+    estado.corridinhaAte=ag+3;estado.esperandoAte=0;estado.dormindoAte=0;}
+  else if(acao==="pular"){iniciarPuloRobo("comando");}
   bipRobo(acao!=="dormir");
-  reagir(acao==="dormir"?"sonolento":acao==="olhar"||acao==="esperar"?"curioso":"feliz",2);
+  reagir(acao==="dormir"?"sonolento":acao==="olhar"||acao==="esperar"?"curioso":
+    acao==="correr"?"determinado":"feliz",2);
   atualizarHUD();}
 function apontarParaLugar(lugar,forca){
   var coord=LUGARES_COORD[lugar];if(!coord)return;
@@ -2034,6 +2249,7 @@ function abrirConversa(){
   if(!estado.jogando)return;
   if(estado.encontro){dizer("Um instantinho, ele está fazendo um amigo 💛",2.2);return;}
   garantirAudio();estado.conversando=true;
+  btnCorrerSegurando=false;$("btnCorrer").classList.remove("apertado");
   document.body.classList.add("conversando");
   $("dicaConversa").classList.toggle("mostrar",!estado.dicaVista);
   renderHistorico();
@@ -2097,11 +2313,13 @@ function enviarConversa(texto){
         dicaRapida("Ele quase sabe “"+lig.forma+"”: digite de novo e mostre "+
           (lig.acao==="vir"?"apertando CHAMAR 🎵":
            lig.acao==="comemorar"?"apertando ELOGIAR 💛":
+           lig.acao==="correr"?"segurando CORRER 🏃 e correndo com ele":
+           lig.acao==="pular"?"apertando PULAR ⬆️ do ladinho dele":
            "a ação de "+ACOES_ROTULO[lig.acao])+" 💛");
       }else if(r.confuso){
         reagir("confuso",2.2);
         dicaRapida("Palavra nova pra ele! Mostre o que significa: "+
-          "CHAMAR 🎵, ELOGIAR 💛 ou perto de um lugar.");
+          "CHAMAR 🎵, CORRER 🏃, PULAR ⬆️, ELOGIAR 💛 ou perto de um lugar.");
       }else if(r.aprendeu.length){
         dicaRapida("Ele ouviu “"+r.aprendeu[0]+"” pela primeira vez 👂 "+
           "Repita e elogie pra ele guardar.");
@@ -2136,6 +2354,10 @@ function renderPainel(){
   $("painelFavorita").textContent=fav?"“"+fav.forma+"”":"—";
   $("painelVinculo").textContent=Math.round(estado.vinculo*100);
   $("painelAndar").textContent=rotuloAndar(estado.habilidade);
+  $("barraCorrer").style.width=Math.round(estado.movimento.correr*100)+"%";
+  $("painelCorrer").textContent=rotuloCorrer(estado.movimento.correr);
+  $("barraPular").style.width=Math.round(estado.movimento.pular*100)+"%";
+  $("painelPular").textContent=rotuloPular(estado.movimento.pular);
   var cmds=comandosAprendidos(c),caixaC=$("painelComandos");caixaC.innerHTML="";
   if(!cmds.length)caixaC.innerHTML='<span class="semNada">Nenhum ainda. Digite uma palavra e aperte CHAMAR 🎵 — repita pra ele aprender.</span>';
   cmds.forEach(function(cmd){
@@ -3088,7 +3310,8 @@ var dicaLojaTimer=null;
 function mostrarDicaLojaSePreciso(){
   if(!estado.jogando||estado.loja.dicaVista||estado.conversando||
      estado.encontro||estado.lojaAberta)return;
-  if($("dicaVizinhos").classList.contains("mostrar")){
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaMovimento").classList.contains("mostrar")){
     dicaLojaTimer=setTimeout(mostrarDicaLojaSePreciso,9000);return;}
   var feitas=(estado.loja.concluidas.lina||0)+
     (estado.loja.concluidas.rafa||0)+(estado.loja.concluidas.marina||0);
@@ -3227,6 +3450,10 @@ $("btnComecar").addEventListener("click",function(){
   estado.proximaPratica=agora()+16;
   setTimeout(mostrarDicaVizinhosSePreciso,2800);
   setTimeout(mostrarDicaLojaSePreciso,9500);
+  estado.objetivoMovimento=estado.movimento.correr<0.3?1:
+    estado.movimento.pular<0.3?2:0;
+  setTimeout(mostrarDicaMovimentoSePreciso,4600);
+  setTimeout(atualizarObjetivoMovimento,15000);
   var primeiroToken=tokenizar(nome)[0];
   if(primeiroToken&&!estado.cerebro.palavras[primeiroToken.chave]){
     ouvir(estado.cerebro,nome,{lugar:"oficina",emocao:"feliz"});
@@ -3267,16 +3494,37 @@ function animarMestre(dt,t){
     u.cabeca.rotation.z=0.09+Math.sin(t*1.4)*0.04;
     u.cabeca.rotation.y=-0.35+Math.sin(t*0.8)*0.1;
     return;}
-  u.fase+=dt*(2+mestreAndando*7);
-  var s=Math.sin(u.fase)*Math.min(1,mestreAndando)*0.75;
-  u.pernaE.rotation.x=s;u.pernaD.rotation.x=-s;
-  u.bracoE.rotation.x=-s*0.85;u.bracoD.rotation.x=s*0.85;
-  u.bracoE.rotation.z+=(-0.08-u.bracoE.rotation.z)*Math.min(1,dt*6);
-  u.bracoD.rotation.z+=(0.08-u.bracoD.rotation.z)*Math.min(1,dt*6);
+  var correndo=mestreCorrendo&&mestreVel.length()>2.6;
+  u.fase+=dt*(2+mestreAndando*(correndo?11.5:7));
+  var amp=Math.min(1,mestreAndando)*(correndo?1.32:1);
+  var s=Math.sin(u.fase)*amp*0.75;
+  if(mestrePulo.noAr){ /* no ar: bracos pra cima, perninhas dobradas */
+    u.bracoE.rotation.z+=(-2.45-u.bracoE.rotation.z)*Math.min(1,dt*10);
+    u.bracoD.rotation.z+=(2.45-u.bracoD.rotation.z)*Math.min(1,dt*10);
+    u.bracoE.rotation.x+=(-0.3-u.bracoE.rotation.x)*Math.min(1,dt*10);
+    u.bracoD.rotation.x+=(-0.3-u.bracoD.rotation.x)*Math.min(1,dt*10);
+    u.pernaE.rotation.x+=(-0.55-u.pernaE.rotation.x)*Math.min(1,dt*10);
+    u.pernaD.rotation.x+=(0.4-u.pernaD.rotation.x)*Math.min(1,dt*10);
+    u.quadril.rotation.x+=(-0.07-u.quadril.rotation.x)*Math.min(1,dt*8);
+    u.quadril.position.y=0.98;
+  }else{
+    u.pernaE.rotation.x=s;u.pernaD.rotation.x=-s;
+    u.bracoE.rotation.x=-s*(correndo?1.05:0.85);
+    u.bracoD.rotation.x=s*(correndo?1.05:0.85);
+    u.bracoE.rotation.z+=(-0.08-u.bracoE.rotation.z)*Math.min(1,dt*6);
+    u.bracoD.rotation.z+=(0.08-u.bracoD.rotation.z)*Math.min(1,dt*6);
+    /* inclinacao pra frente correndo */
+    u.quadril.rotation.x+=((correndo?0.24:0.03*mestreAndando)-
+      u.quadril.rotation.x)*Math.min(1,dt*7);
+    u.quadril.position.y=0.98+Math.abs(Math.sin(u.fase))*
+      (correndo?0.11:0.06)*mestreAndando+Math.sin(t*1.8)*0.012;
+  }
+  /* squash do pouso */
+  var squash=agora()<mestrePulo.squashAte?
+    Math.sin(Math.min(1,(mestrePulo.squashAte-agora())/0.22)*Math.PI):0;
+  u.quadril.scale.set(1+squash*0.1,1-squash*0.16,1+squash*0.1);
   u.cabeca.rotation.z+=(0-u.cabeca.rotation.z)*Math.min(1,dt*6);
-  u.quadril.position.y=0.98+Math.abs(Math.sin(u.fase))*0.06*mestreAndando
-    +Math.sin(t*1.8)*0.012;
-  u.quadril.rotation.z=Math.sin(u.fase)*0.04*mestreAndando;
+  u.quadril.rotation.z=Math.sin(u.fase)*(correndo?0.06:0.04)*mestreAndando;
   u.cabeca.rotation.y=Math.sin(t*0.5)*0.08*(1-mestreAndando);}
 function animarRobo(dt,t){
   var u=robo.userData,ag=agora();
@@ -3291,7 +3539,8 @@ function animarRobo(dt,t){
   var desajeitado=1-estado.habilidade;
   var f=Math.min(1,dt*11),fLento=Math.min(1,dt*5);
   function rumo(obj,prop,alvo,k){obj[prop]+=(alvo-obj[prop])*(k||f);}
-  u.fase+=dt*(2.2+roboAndando*(6.5+estado.habilidade*4));
+  u.fase+=dt*(2.2+roboAndando*(6.5+estado.habilidade*4)+
+    (estado.roboCorrendo?5.5:0));
   var balanco=Math.sin(u.fase),balanco2=Math.cos(u.fase);
   var amp=Math.min(1,roboAndando)*(0.5+estado.habilidade*0.38);
   /* olhar: as pupilas acompanham o mestre */
@@ -3358,6 +3607,53 @@ function animarRobo(dt,t){
     rumo(u.pernaE.rotation,"x",-0.35*(1-pLev));rumo(u.pernaD.rotation,"x",-0.2*(1-pLev));
     rumo(u.joelhoE.rotation,"x",0.7*(1-pLev));rumo(u.joelhoD.rotation,"x",0.55*(1-pLev));
     rumo(u.peE.rotation,"x",0);rumo(u.peD.rotation,"x",0);
+  }else if(roboPulo.noAr){ /* pulinho: squash & stretch, bracinhos pra cima */
+    var pPulo=Math.max(0,Math.min(1,
+      (ag-roboPulo.inicio)/Math.max(0.01,roboPulo.duracao)));
+    var agachaPulo=pPulo<0.16?Math.sin(pPulo/0.16*Math.PI):0;
+    var esticaPulo=Math.sin(Math.min(1,pPulo*1.15)*Math.PI);
+    u.corpo.position.y=0;
+    escY=1-agachaPulo*0.18+esticaPulo*0.13;
+    escX=escZ=1+agachaPulo*0.1-esticaPulo*0.06;
+    rumo(u.corpo.rotation,"x",-0.06+agachaPulo*0.22);
+    rumo(u.corpo.rotation,"z",Math.sin(t*9)*0.03);
+    rumo(u.cabeca.rotation,"x",-0.18+agachaPulo*0.3);
+    u.cabeca.rotation.z=Math.sin(t*7)*0.06;
+    rumo(u.cabeca.rotation,"y",0);
+    var levantaPulo=2.45-agachaPulo*1.7;
+    u.bracoE.rotation.z=-levantaPulo;u.bracoD.rotation.z=levantaPulo;
+    u.bracoE.rotation.x=u.bracoD.rotation.x=-0.25;
+    u.cotoveloE.rotation.x=u.cotoveloD.rotation.x=-0.3;
+    /* perninhas encolhidas no ar */
+    rumo(u.pernaE.rotation,"x",-0.75+agachaPulo*0.4);
+    rumo(u.pernaD.rotation,"x",-0.55+agachaPulo*0.35);
+    rumo(u.joelhoE.rotation,"x",1.25);
+    rumo(u.joelhoD.rotation,"x",1.05);
+    u.peE.rotation.x=u.peD.rotation.x=0.45;
+  }else if(estado.roboCorrendo&&roboAndando>0.12){
+    /* correndo atras do mestre: inclinado, bracinhos e perninhas rapidas */
+    var passoCorrida=Math.abs(balanco2);
+    var cansadoCorrida=estado.cansaco>0.65;
+    u.corpo.position.y=passoCorrida*0.13*roboAndando;
+    escY=1+Math.sin(u.fase*2)*0.035*roboAndando;
+    escX=escZ=1-Math.sin(u.fase*2)*0.018*roboAndando;
+    u.corpo.rotation.x=0.3+estado.movimento.correr*0.1+
+      (cansadoCorrida?0.12:0);
+    u.corpo.rotation.z=balanco*0.07*roboAndando;
+    var ampCorrida=1.02;
+    u.pernaE.rotation.x=balanco*ampCorrida;
+    u.pernaD.rotation.x=-balanco*ampCorrida;
+    u.joelhoE.rotation.x=Math.max(0,balanco2)*1.25+0.15;
+    u.joelhoD.rotation.x=Math.max(0,-balanco2)*1.25+0.15;
+    u.peE.rotation.x=-balanco*0.55;u.peD.rotation.x=balanco*0.55;
+    u.bracoE.rotation.z=-(0.32+Math.sin(t*13)*0.05);
+    u.bracoD.rotation.z=(0.32-Math.sin(t*13)*0.05);
+    u.bracoE.rotation.x=-balanco*1.05;u.bracoD.rotation.x=balanco*1.05;
+    u.cotoveloE.rotation.x=-1.05-Math.max(0,balanco)*0.4;
+    u.cotoveloD.rotation.x=-1.05-Math.max(0,-balanco)*0.4;
+    u.cabeca.rotation.z=-balanco*0.05;
+    u.cabeca.rotation.x=cansadoCorrida?0.22:-0.12;
+    rumo(u.cabeca.rotation,"y",0,fLento);
   }else if(girando){ /* girando de alegria, bracinhos abertos */
     var velGiro=7+estado.cerebro.tracos.alegria*5;
     u.corpo.rotation.y+=dt*velGiro;
@@ -3437,8 +3733,11 @@ function animarRobo(dt,t){
     if(estado.expressao==="assustado"){escY*=0.95;escX*=1.03;escZ*=1.03;
       u.cabeca.rotation.x+=0.14;}
   }else{ /* parado: respirando, olhando ao redor, peso de um pe pro outro */
-    var resp2=Math.sin(t*2.1);
-    u.corpo.position.y=resp2*0.016;escY=1+resp2*0.016;escX=escZ=1-resp2*0.008;
+    var ofegante=estado.cansaco>0.55;
+    var resp2=Math.sin(t*(ofegante?7.5:2.1));
+    u.corpo.position.y=resp2*(ofegante?0.03:0.016);
+    escY=1+resp2*(ofegante?0.03:0.016);
+    escX=escZ=1-resp2*(ofegante?0.015:0.008);
     rumo(u.corpo.rotation,"x",estado.expressao==="assustado"?0.13:0.015,fLento);
     u.corpo.rotation.z=Math.sin(t*0.85)*0.035;
     if(estado.expressao==="assustado"){escY*=0.92;escX*=1.05;escZ*=1.05;
@@ -3476,9 +3775,14 @@ function animarRobo(dt,t){
   if(!comemorando&&!girando){
     var alvoGiro=Math.round(u.corpo.rotation.y/(Math.PI*2))*Math.PI*2;
     u.corpo.rotation.y+=(alvoGiro-u.corpo.rotation.y)*Math.min(1,dt*7);}
+  if(ag<roboPulo.pousoSquashAte&&!caido){ /* amassadinha do pouso */
+    var sqPouso=Math.sin(Math.min(1,
+      (roboPulo.pousoSquashAte-ag)/0.24)*Math.PI);
+    escY*=1-sqPouso*0.15;escX*=1+sqPouso*0.09;escZ*=1+sqPouso*0.09;}
   u.corpo.scale.set(escX,escY,escZ);
   /* anteninha com fisica de mola: balanca, abaixa triste, levanta curiosa */
-  var antAlvoX=-roboAndando*0.38+balanco*0.1*roboAndando;
+  var antAlvoX=-roboAndando*0.38+balanco*0.1*roboAndando-
+    (estado.roboCorrendo?0.4:0)-(roboPulo.noAr?0.35:0);
   var antAlvoZ=balanco*0.16*roboAndando;
   if(dormindo){antAlvoX=0.62;antAlvoZ=0.3;}
   else if(estado.expressao==="triste"||estado.expressao==="assustado")antAlvoX=0.55;
@@ -3502,6 +3806,7 @@ function animarRobo(dt,t){
 
 /* ---------- cérebro do aprendiz ---------- */
 var tropecoTimer=4,praticaAcumulada=0,ultimaFala=0;
+var corridaAcumulada=0,tropecoCorridaTimer=2.6,poeiraCorridaTimer=0;
 function atualizarRobo(dt,t){
   var paraMestre=new THREE.Vector3().subVectors(mestre.position,robo.position);
   paraMestre.y=0;var dist=paraMestre.length();
@@ -3540,6 +3845,33 @@ function atualizarRobo(dt,t){
       if(dist<3.2)velMax*=Math.max(0.25,(dist-1.6)/1.6);
     }
   }
+  /* correr: imita o mestre correndo perto, ou corridinha comandada.
+     Pausa em encontro/brincadeira; ajudinha carregada nao quebra. */
+  var paramsCorrida=parametrosCorrida(estado.movimento.correr,
+    estado.habilidade,estado.loja);
+  var corridinha=agR<estado.corridinhaAte;
+  var mestreCorrendoPerto=mestreCorrendo&&mestreVel.length()>3&&dist<13;
+  if(estado.cansaco>0.92)estado.precisaDescansar=true;
+  if(estado.cansaco<0.55)estado.precisaDescansar=false;
+  var querCorrer=podeImitarMovimento()&&!comemorando&&
+    agR>=estado.girandoAte&&(corridinha||mestreCorrendoPerto)&&
+    (!estado.precisaDescansar||corridinha);
+  if(querCorrer&&!caido){
+    if(corridinha&&dist<=5){ /* corridinha ao redor do mestre */
+      var angOrbita=t*1.7;
+      alvo=new THREE.Vector3(
+        mestre.position.x+Math.sin(angOrbita)*2.7,0,
+        mestre.position.z+Math.cos(angOrbita)*2.7);
+    }else alvo=mestre.position.clone();
+    velMax=paramsCorrida.velocidade*(1-estado.cansaco*0.4);
+    if(!corridinha&&dist<2.6)
+      velMax*=Math.max(0.35,(dist-1.4)/1.2);}
+  if(roboPulo.noAr&&roboPulo.origem==="comando")alvo=null;
+  /* pulo da imitacao, com atrasinho fofo */
+  if(estado.puloAgendadoPara&&agR>=estado.puloAgendadoPara){
+    var origemAgendada=estado.puloOrigem;
+    estado.puloAgendadoPara=0;estado.puloOrigem=null;
+    if(podeImitarMovimento()&&dist<11)iniciarPuloRobo(origemAgendada);}
   if(alvo){
     var dir=new THREE.Vector3().subVectors(alvo,robo.position);dir.y=0;
     if(dir.length()>0.05){dir.normalize();
@@ -3549,6 +3881,80 @@ function atualizarRobo(dt,t){
   robo.position.addScaledVector(roboVel,dt);
   resolverColisao(robo.position,0.42);
   roboAndando=Math.min(1,roboVel.length()/2.2);
+  estado.roboCorrendo=querCorrer&&roboVel.length()>2.3&&!caido;
+  /* fisica do pulinho: parabola com altura/duracao da habilidade */
+  if(roboPulo.noAr){
+    var pPuloFis=(agR-roboPulo.inicio)/Math.max(0.01,roboPulo.duracao);
+    if(pPuloFis>=1){ /* pousou */
+      var origemPouso=roboPulo.origem;
+      roboPulo.noAr=false;roboPulo.y=0;roboPulo.origem=null;
+      roboPulo.pousoSquashAte=agR+0.24;
+      soltarPoeira(robo.position.x,0.12,robo.position.z,5,0.8);
+      somPouso();
+      var antesPular=estado.movimento.pular;
+      estado.movimento.pular=habilidadeAposPular(antesPular,1);
+      comemorarMarcoMovimento("pular",antesPular,estado.movimento.pular);
+      atualizarHUD();salvar();
+      if(origemPouso==="imitacao"){
+        estado.pulosJuntos++;
+        if(estado.objetivoMovimento===2&&estado.pulosJuntos>=2){
+          estado.objetivoMovimento=3;atualizarObjetivoMovimento();
+          setTimeout(function(){
+            if(estado.objetivoMovimento===3)estado.objetivoMovimento=0;},
+            12000);}}
+      /* no comeco pode cair sentado ao pousar; com pratica, nao */
+      if(Math.random()<parametrosPulo(antesPular).chanceCair&&
+         !estado.encontro){
+        estado.caidoAte=agR+1.4;estado.levantandoAte=agR+1.95;
+        estado.expressao="assustado";roboVel.set(0,0,0);
+        estado.roboCorrendo=false;bipRobo(false);
+        dizer("Ops! "+estado.nome+" caiu sentado no pouso 🌀",2.2);
+        setTimeout(function(){if(estado.jogando)
+          dizer("Levanta, "+estado.nome+"! Você consegue 💪",2);},1500);}
+    }else roboPulo.y=4*roboPulo.altura*pPuloFis*(1-pPuloFis);
+  }else roboPulo.y=0;
+  robo.position.y=roboPulo.y;
+  /* cansaco gentil, pratica de corrida e tropeco correndo */
+  if(estado.roboCorrendo){
+    estado.cansaco=atualizarCansaco(estado.cansaco,
+      dt*paramsCorrida.cansacoPorSegundo/0.12,0);
+    poeiraCorridaTimer-=dt;
+    if(poeiraCorridaTimer<=0){poeiraCorridaTimer=0.17;
+      soltarPoeira(robo.position.x,0.1,robo.position.z,2,0.75);}
+    if(dist<10.5||corridinha){ /* so aprende correndo de verdade ao lado */
+      corridaAcumulada+=dt;estado.corridaJuntosSegundos+=dt;
+      if(corridaAcumulada>=0.5){
+        var antesCorrer=estado.movimento.correr;
+        estado.movimento.correr=habilidadeAposCorrer(
+          antesCorrer,corridaAcumulada);
+        corridaAcumulada=0;
+        comemorarMarcoMovimento("correr",antesCorrer,
+          estado.movimento.correr);
+        atualizarHUD();}
+      if(estado.objetivoMovimento===1&&
+         estado.corridaJuntosSegundos>=4){
+        estado.objetivoMovimento=2;atualizarObjetivoMovimento();}}
+    tropecoCorridaTimer-=dt;
+    if(tropecoCorridaTimer<=0){tropecoCorridaTimer=3.2;
+      if(Math.random()<Math.min(0.85,paramsCorrida.chanceTropeco*
+          (estado.cansaco>0.7?1.4:1))){
+        estado.caidoAte=agR+1.5;estado.levantandoAte=agR+2.05;
+        estado.expressao="assustado";roboVel.set(0,0,0);
+        estado.roboCorrendo=false;bipRobo(false);
+        soltarPoeira(robo.position.x,0.16,robo.position.z,9,1.15);
+        dizer("Ops! "+estado.nome+" tropeçou correndo 🌀",2.2);
+        setTimeout(function(){if(estado.jogando)
+          dizer("Levanta, "+estado.nome+"! Você consegue 💪",2);},1600);}}
+  }else{
+    estado.cansaco=atualizarCansaco(estado.cansaco,0,
+      dt*(roboAndando>0.15?0.65:1));
+    corridaAcumulada=0;
+    tropecoCorridaTimer=Math.max(tropecoCorridaTimer,1.6);}
+  if(estado.jogando&&estado.cansaco>0.72&&agR>estado.proximoUfa&&
+     !estado.conversando&&!estado.encontro){
+    estado.proximoUfa=agR+16;
+    falarRobo("ufa… 💨",2.2);
+    estado.expressao="determinado";estado.reacaoExpressao="determinado";}
   /* virar suave pro rumo (ou pro mestre quando pertinho) */
   var duplaEncontro=estado.encontro?duplaPorId(estado.encontro.id):null;
   var rotAlvo=!estado.jogando?0.12:roboAndando>0.12?roboAlvoRot:
@@ -3561,7 +3967,7 @@ function atualizarRobo(dt,t){
   robo.rotation.y+=diff*Math.min(1,dt*5);
 
   /* aprender andando acompanhado */
-  if(estado.jogando&&roboAndando>0.25&&dist<7){
+  if(estado.jogando&&roboAndando>0.25&&dist<7&&!estado.roboCorrendo){
     praticaAcumulada+=dt;
     if(praticaAcumulada>=1){var antes=estado.habilidade;
       estado.habilidade=habilidadeAposPratica(estado.habilidade,praticaAcumulada,0);
@@ -3576,7 +3982,7 @@ function atualizarRobo(dt,t){
             marco>=0.75?"praça, mercado e lagoa — ele te segue":"elogie ele quando conseguir 💛");
           salvar();}});}}
   /* tropeçar enquanto é desajeitado */
-  if(estado.jogando&&roboAndando>0.4&&!caido){
+  if(estado.jogando&&roboAndando>0.4&&!caido&&!estado.roboCorrendo&&!roboPulo.noAr){
     tropecoTimer-=dt*(1.6-estado.habilidade*1.45);
     if(tropecoTimer<=0){tropecoTimer=3.5+Math.random()*5;
       if(estado.habilidade<0.8&&Math.random()<
@@ -3591,11 +3997,14 @@ function atualizarRobo(dt,t){
   if(!estado.jogando||agR<estado.dormindoAte)estado.expressao="sonolento";
   else if(agR<estado.reacaoAte)estado.expressao=estado.reacaoExpressao;
   else if(comemorando)estado.expressao="feliz";
+  else if(roboPulo.noAr)estado.expressao="feliz";
   else if(!caido){
     if(modo==="assustado")estado.expressao="assustado";
     else if(modo==="procurar")estado.expressao="triste";
-    else if(modo==="seguir")estado.expressao=estado.habilidade<0.4?"determinado":"curioso";
-    else estado.expressao=estado.vinculo>0.45?"feliz":"curioso";
+    else if(modo==="seguir")estado.expressao=
+      estado.roboCorrendo||estado.habilidade<0.4?"determinado":"curioso";
+    else estado.expressao=estado.cansaco>0.65?"determinado":
+      estado.vinculo>0.45?"feliz":"curioso";
   }
   /* falinhas de reação (sem spam) */
   if(estado.jogando&&agora()-ultimaFala>7&&agora()>estado.falandoAte&&!estado.conversando){
@@ -3651,6 +4060,7 @@ function atualizarRobo(dt,t){
 
 /* ---------- laço principal ---------- */
 var relogio=new THREE.Clock(),tempoSave=0,contaQuadros=0,ultimoQuadroMs=0;
+var poeiraMestreTimer=0;
 renderer.shadowMap.autoUpdate=false;
 function quadro(){
   requestAnimationFrame(quadro);
@@ -3667,9 +4077,13 @@ function quadro(){
     if(teclas["d"]||teclas["arrowright"])mx+=1;
     var len=Math.hypot(mx,mz);
     var querendo=estado.jogando&&!estado.conversando&&len>0.12;
+    /* correr de verdade: botao segurado, Shift ou joystick no talo */
+    var correndoAntes=mestreCorrendo;
+    mestreCorrendo=querendo&&(btnCorrerSegurando||teclas["shift"]||
+      Math.hypot(joy.x,joy.y)>0.92);
+    if(mestreCorrendo&&!correndoAntes)ensinarPalavraRecente("correr");
     if(querendo){mx/=Math.max(1,len);mz/=Math.max(1,len);
-      var correndo=teclas["shift"]||len>0.92;
-      var vel=correndo?6.2:4.1;
+      var vel=mestreCorrendo?6.2:4.1;
       var sen=Math.sin(camYaw),cos=Math.cos(camYaw);
       var dx=(mx*cos+mz*sen)*vel,dz=(-mx*sen+mz*cos)*vel;
       mestreVel.lerp(new THREE.Vector3(dx,0,dz),Math.min(1,dt*8));
@@ -3680,6 +4094,18 @@ function quadro(){
     mestre.position.addScaledVector(mestreVel,dt);
     resolverColisao(mestre.position,0.45);
     mestreAndando=Math.min(1,mestreVel.length()/4);
+    /* pulo do mestre: sobe, gravidade, pousa com squash e poeirinha */
+    if(mestrePulo.noAr){
+      mestrePulo.vy-=13.5*dt;mestrePulo.y+=mestrePulo.vy*dt;
+      if(mestrePulo.y<=0){mestrePulo.y=0;mestrePulo.noAr=false;
+        mestrePulo.squashAte=agora()+0.22;
+        soltarPoeira(mestre.position.x,0.12,mestre.position.z,6,0.9);
+        somPouso();}}
+    mestre.position.y=mestrePulo.y;
+    if(mestreCorrendo&&!mestrePulo.noAr){
+      poeiraMestreTimer-=dt;
+      if(poeiraMestreTimer<=0){poeiraMestreTimer=0.2;
+        soltarPoeira(mestre.position.x,0.1,mestre.position.z,2,0.8);}}
     animarMestre(dt,t);
     atualizarRobo(dt,t);
     atualizarVizinhos(dt,t);
