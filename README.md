@@ -15,6 +15,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 - **Correr e pular**: segure **CORRER** (ou Shift) e toque **PULAR** (ou Espaço) — o aprendiz imita você, tropeça e cai sentado no começo, melhora com a prática, cansa um pouquinho ("ufa…") e comemora cada marco. Dá pra ensinar uma palavra sua pra ele correr/pular, igual aos outros comandos.
 - **Bola na praça**: uma bola colorida mora na praça — chegue perto e aperte **CHUTAR** (ou tecla Q). Ela rola e quica de verdade, o aprendiz corre atrás, busca e traz de volta: no começo erra o caminho e passa do ponto, e vai melhorando a cada busca. Os robozinhos vizinhos devolvem a bola de leve, e dá pra ensinar uma palavra sua pra ele buscar a bola. Sem placar: é brincadeira livre.
 - **Nadar na lagoa**: a lagoa virou área nadável — entre andando por qualquer ponto da beira. O mestre nada com braçadas e respingos (PULAR vira mergulhinho) e sai pingando; o aprendiz começa inseguro de boiazinha de patinho pertinho da beira, pratica junto, vai mais fundo e larga a boia quando aprende. A Bolha entra pra nadar junto e a Marina incentiva da beirinha. Dá pra ensinar uma palavra sua pra ele ir nadar.
+- **Bicicleta e grau**: uma bicicleta coral mora encostada perto da oficina, com cestinha de florzinhas e campainha. Aperte **SUBIR NA BIKE** (ou tecla R) e pedale pelo bairro com o joystick — um pouco mais rápido que correr, virando inclinando, sem entrar na lagoa. No começo o aprendiz corre atrás; com a prática ele passa a ir na cestinha, e com mais prática dá pra segurar **GRAU** (tecla G) e empinar a roda da frente curtinho, com ele comemorando ou se assustando de leve. Dá pra ensinar uma palavra sua pra ele passear de bicicleta.
 - Botões **CHAMAR**, **ELOGIAR** e **CONVERSAR**, medidor de vínculo/humor e save persistente no aparelho.
 - Joystick virtual no celular e WASD no teclado.
 
@@ -30,5 +31,6 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 8. Segure **CORRER** e toque **PULAR** perto dele: ele imita, aprende praticando e cansa um pouquinho — descanse junto e elogie os marcos.
 9. Na praça, chegue perto da bola e aperte **CHUTAR**: ele corre, busca e traz de volta, melhorando a cada vez. Ensine uma palavra pra ele buscar a bola só ouvindo você.
 10. Vá até a lagoa e entre na água: ele entra de boiazinha, aprende nadando junto e um dia larga a boia. Ensine uma palavra pra ele ir nadar só ouvindo você.
+11. Perto da oficina, aperte **SUBIR NA BIKE** e pedale pelo bairro: ele corre atrás no começo, depois vai na cestinha — e segure **GRAU** pra empinar curtinho quando ele já tiver prática.
 
 O progresso fica salvo neste aparelho. Uma fatia grande e polida de cada vez.
