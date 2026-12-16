@@ -21,6 +21,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 - **Itens novos na lojinha**: capacetezinho (18 — ele comemora no grau e tropeça menos), bracinhos fortes (30 — carrega item sem desacelerar e busca a bola mais rápido) e corpinho novo brilhante (42 — vínculo e humor sobem mais rápido e os vizinhos elogiam). Comprar nunca apaga o que ele aprendeu.
 - **Cantinho dele + diário**: pertinho da oficina tem o cantinho do aprendiz — caminha com luzinha quente, tapete, brinquedinhos e cada item comprado na lojinha aparecendo ali de verdade. Ocioso ou cansado, ele descansa na caminha, brinca e guarda a bola; o jeitinho dele (curioso/alegre/calmo) aparece na rotina. O botão **📖 DIÁRIO** abre um caderninho com tudo que ele aprendeu de verdade: palavras, comandos, lugares, amigos, itens e conquistas — o que ainda não fez aparece como "ainda não".
 - **Moto e grau**: a moto do mestre (tanque vermelho, farol grande) fica estacionada na rua perto do caminho da oficina, com marcador 🏍️. Aperte **SUBIR NA MOTO** (ou tecla T) e acelere com o joystick pra cima, virando pros lados (WASD também) — um pouco mais rápida que a bicicleta, sem entrar na lagoa. O aprendiz vai de capacetinho amarelo na garupa segurando em você, reage à velocidade e aprende com a prática salva; com prática suficiente, segure **GRAU** (tecla G) pra empinar a roda da frente curtinho com ele comemorando. Dá pra ensinar uma palavra sua pra ele passear de moto.
+- **Feirinha do bairro**: andando pela travessa depois do mercado você chega numa rua nova com 4 barraquinhas (Frutas da Marta, Flores, Brinquedos, Pastel e suco), toldos listrados, plaquinhas e bandeirinhas. A Dona Marta pede uma ajudinha (cestinha de frutas até a praça, paga 7 moedinhas), o aprendiz reage em cada barraca, os vizinhos passeiam até a feira com os aprendizes deles e dá pra ensinar uma palavra sua pra ele conhecer a feira.
 - Botões **CHAMAR**, **ELOGIAR** e **CONVERSAR**, medidor de vínculo/humor e save persistente no aparelho.
 - Joystick virtual no celular e WASD no teclado.
 
@@ -41,5 +42,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 13. Perto de uma dupla, aperte **DESAFIAR**: corrida até a bandeirinha ou quem traz a bola primeiro, sem luta — ensine seu aprendiz e veja ele competir melhor.
 14. Perto da oficina fica o **cantinho dele**: veja ele descansar e brincar lá, e aperte **📖 DIÁRIO** pra ver tudo que ele já aprendeu.
 15. Na rua, aperte **SUBIR NA MOTO** e acelere com o joystick: ele vai de capacetinho na garupa — e segure **GRAU** pra empinar curtinho quando ele já tiver prática.
+
+16. Passe do mercado pela travessa até a **feirinha**: conheça as barracas, ajude a Dona Marta e ensine uma palavra pra ele conhecer a feira.
 
 O progresso fica salvo neste aparelho. Uma fatia grande e polida de cada vez.
