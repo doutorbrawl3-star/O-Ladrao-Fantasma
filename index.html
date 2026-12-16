@@ -104,7 +104,7 @@ body.conversando #conversa{opacity:1;pointer-events:auto;transform:translateX(-5
 #inicioCartao{width:min(440px,100%);background:rgba(255,248,236,.94);backdrop-filter:blur(10px);color:#33305e;border-radius:24px;padding:16px 20px 14px;box-shadow:0 22px 60px rgba(20,16,50,.45);text-align:center}
 #inicio h1{margin:0;font-size:31px;letter-spacing:.01em;color:#e85d3d}
 #inicio p{margin:5px 0 2px;font-size:15px;line-height:1.4}
-body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho,body:not(.jogando) #btnMoto,body:not(.jogando) #dicaMoto{display:none!important}
+body:not(.jogando) #topo,body:not(.jogando) #acoes,body:not(.jogando) #joyBase,body:not(.jogando) #conversa,body:not(.jogando) #balaoRobo,body:not(.jogando) #btnCorrigir,body:not(.jogando) #selinho,body:not(.jogando) #btnApresentar,body:not(.jogando) #dicaVizinhos,body:not(.jogando) #contexto,body:not(.jogando) #dicaLoja,body:not(.jogando) #movimento,body:not(.jogando) #dicaMovimento,body:not(.jogando) #btnChutar,body:not(.jogando) #dicaBola,body:not(.jogando) #dicaNadar,body:not(.jogando) #btnBike,body:not(.jogando) #btnGrau,body:not(.jogando) #dicaBicicleta,body:not(.jogando) #dicaTrabalho,body:not(.jogando) #dicaCompeticao,body:not(.jogando) #contagemCompeticao,body:not(.jogando) #dicaCantinho,body:not(.jogando) #btnMoto,body:not(.jogando) #dicaMoto,body:not(.jogando) #dicaFeira{display:none!important}
 #inicio .como{font-size:13.5px;color:#6a6690;line-height:1.55}
 #campoNome{width:100%;margin:14px 0 10px;padding:12px 16px;border:2px solid #ffc9a3;border-radius:16px;font-size:18px;font-weight:800;text-align:center;color:#33305e;background:#fff;outline:none}
 #campoNome:focus{border-color:#ff8a5c}
@@ -350,6 +350,14 @@ body.conversando #btnMoto,body.conversando #dicaMoto{display:none!important}
 #btnDicaMoto{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#ff8a1f,#e63950);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
 #btnDicaMoto:active{transform:scale(.95)}
 @media(max-width:560px){.medidor.mini{width:13px}.linhaMedidor{gap:4px}}
+
+/* ===== fatia 14: feirinha do bairro ===== */
+#dicaFeira{position:fixed;z-index:8;left:50%;top:calc(262px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-10px);width:min(372px,calc(100vw - 24px));background:rgba(255,248,236,.97);color:#33305e;border:2px solid #e63950;border-radius:20px;padding:12px 15px 11px;box-shadow:0 16px 42px rgba(20,16,50,.42);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-size:14px;line-height:1.45;font-weight:700}
+#dicaFeira.mostrar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#dicaFeira b{color:#b81e4a}
+#btnDicaFeira{display:block;margin:9px auto 0;border:0;border-radius:99px;background:linear-gradient(160deg,#e63950,#ff8a1f);color:#fff;font-weight:900;font-size:14px;padding:9px 20px;min-height:40px;cursor:pointer}
+#btnDicaFeira:active{transform:scale(.95)}
+body.conversando #dicaFeira{display:none!important}
 </style>
 </head>
 <body>
@@ -416,6 +424,8 @@ SUBIR NA MOTO</button>
 <button id="btnDicaCantinho">Entendi, que fofo! 🏡</button></div>
 <div id="dicaMoto">🏍️ <b>Novidade: a moto do mestre!</b> Ela fica estacionada <b>na rua, pertinho do caminho da oficina</b> — chegue perto e aperte <b>SUBIR NA MOTO</b> (tecla <b>T</b>). Joystick <b>pra cima acelera</b>, pros lados vira. Ele vai de <b>capacetinho na garupa</b>, segurando em você 🪖 Segure <b>GRAU</b> (tecla <b>G</b>) quando ele já tiver prática 💛
 <button id="btnDicaMoto">Entendi, bora passear! 🏍️</button></div>
+<div id="dicaFeira">🎪 <b>Novidade: a feirinha do bairro!</b> Desça a <b>travessa depois do mercado</b>: tem barraca de <b>frutas, flores, brinquedos e pastel</b> 🍎🌸🧸🥟 A <b>Dona Marta</b> às vezes pede uma ajudinha com a cestinha de frutas 🧺 E os vizinhos passeiam por lá com seus aprendizes!
+<button id="btnDicaFeira">Entendi, bora pra feirinha! 🎪</button></div>
 <div id="contagemCompeticao"></div>
 
 <div id="conversa">
@@ -449,6 +459,7 @@ SUBIR NA MOTO</button>
     <div class="linhaPainel"><span>Passeios / graus 🏍️</span><b id="painelPasseiosMoto">0 / 0</b></div>
     <div class="linhaPainel"><span>Trabalhos concluídos 🧺</span><b id="painelTrabalhos">0</b></div>
     <div class="linhaPainel"><span>Competições 🏁</span><b id="painelCompeticoes">0 disputadas · 0 vitórias</b></div>
+    <div class="linhaPainel"><span>Visitas à feirinha 🎪</span><b id="painelFeira">0</b></div>
     <h3>Comandos que ele já obedece</h3>
     <div class="pilhas" id="painelComandos"></div>
     <h3>Lugares que ele conhece</h3>
@@ -514,7 +525,7 @@ SUBIR NA MOTO</button>
   <div id="inicioCartao">
     <h1>Meu Aprendiz</h1>
     <p>Um robozinho acabou de acordar na sua oficina.<br>Ele não sabe nada — <b>você é o mestre dele.</b></p>
-    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🏍️ Na rua fica a moto do mestre: suba (T) e ele vai de capacetinho na garupa · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
+    <p class="como">🕹️ Joystick ou WASD · 🎵 Chame ele pra perto · 🏃 Segure CORRER e toque PULAR ⬆️ que ele imita você · ⚽ Na praça tem uma bola: chute e veja ele buscar · 🌊 Na lagoa dá pra nadar juntinhos · 🚲 Perto da oficina tem uma bicicleta: suba (R), pedale e ele acompanha · 🏍️ Na rua fica a moto do mestre: suba (T) e ele vai de capacetinho na garupa · 🧺 Perto de um vizinho, TRABALHO é entrega maior e paga 14 moedinhas · 🏁 DESAFIAR é corrida ou bola com o aprendiz vizinho, só diversão · 💬 Converse e ensine suas palavras · 💛 Elogie quando ele conseguir<br>🏡 Pertinho da oficina fica o <b>cantinho dele</b>, com caminha e brinquedinhos · 🎪 Descendo a travessa fica a <b>feirinha do bairro</b> — frutas, flores, brinquedos e pastel · 📖 <b>DIÁRIO</b> mostra tudo que ele aprendeu</p>
     <input id="campoNome" maxlength="16" placeholder="Que nome você dá pra ele?" autocomplete="off">
     <button id="btnComecar">Acordar meu aprendiz ☀️</button>
   </div>
@@ -561,7 +572,7 @@ function vinculoAposElogio(vinculo,intensidade){
    (balbucio "♪ bip" é som, marcado, nunca palavra). Nenhum comando vem pronto:
    a ligação palavra→ação só nasce quando a palavra é dita junto da ação. */
 var ACOES_APRENDIZ=["vir","seguir","esperar","comemorar","girar","olhar","dormir","acordar","correr","pular","buscarBola","nadar","bicicleta","moto"];
-var LUGARES_APRENDIZ=["oficina","praca","lagoa","mercado","rua"];
+var LUGARES_APRENDIZ=["oficina","praca","lagoa","mercado","rua","feira"];
 var LIMIAR_COMANDO=0.55,LIMIAR_LUGAR=0.5;
 var MAX_PALAVRAS=220,MAX_VIZINHAS=24,MAX_HISTORICO=16;
 function chaveValida(k){return typeof k==="string"&&/^[a-z0-9]{1,24}$/.test(k);}
@@ -1033,7 +1044,10 @@ var AJUDINHAS=[
   {id:"rafa",vizinho:"Seu Rafa",item:"caixinha",origem:"mercado",
    destino:"praca",pagamento:6,cooldownSegundos:100},
   {id:"marina",vizinho:"Marina",item:"conchinhas",origem:"lagoa",
-   destino:"lagoa",pagamento:6,cooldownSegundos:110}];
+   destino:"lagoa",pagamento:6,cooldownSegundos:110},
+  /* feirinha (fatia 14): a Dona Marta pede a cestinha até a praça */
+  {id:"feira",vizinho:"Dona Marta",item:"cestinha de frutas",
+   origem:"feira",destino:"praca",pagamento:7,cooldownSegundos:240}];
 /* Trabalho da vizinhanca (nivel 2): entrega maior entre lugares
    diferentes, paga mais que a ajudinha e descansa bem mais tempo.
    So uma tarefa ativa por vez no total: ajudinha OU trabalho. */
@@ -1839,6 +1853,71 @@ function recompensaCompeticao(competicoes,loja,id,venceu,agoraSeg){
   return {ok:true,competicoes:c,loja:s,pagamento:pagamento,
     pagou:podePagar};}
 
+/* ============ FEIRINHA DO BAIRRO (puro, testável) ============
+   Rua nova ao sul, descendo a travessa depois do mercado:
+   quatro barracas com reação própria, a Dona Marta feirante e
+   uma ajudinha de cestinha de frutas até a praça. O lugar
+   "feira" entra no cérebro como qualquer outro lugar: a
+   palavra nasce vazia e só liga conversando lá. A ajudinha
+   reusa o sistema da lojinha (uma tarefa ativa por vez,
+   cooldown e pagamento único moram no estado da loja); o
+   estado da feira guarda dica, visitas e barracas conhecidas. */
+var BARRACAS_FEIRA=[
+  {id:"frutas",tema:"frutas",nome:"Frutas da Marta",emoji:"🍎",
+   x:-30.5,z:21.6,rot:0,frente:[0,1]},
+  {id:"flores",tema:"flores",nome:"Flores",emoji:"🌸",
+   x:-23,z:21.6,rot:0,frente:[0,1]},
+  {id:"brinquedos",tema:"brinquedos",nome:"Brinquedos",emoji:"🧸",
+   x:-26.8,z:29.4,rot:Math.PI,frente:[0,-1]},
+  {id:"pastel",tema:"pastel",nome:"Pastel e suco",emoji:"🥟",
+   x:-19.5,z:29.4,rot:Math.PI,frente:[0,-1]}];
+var FEIRA_CENTRO={x:-25.5,z:25.5};
+var FEIRA_ENTRADA={x:-12.5,z:25.5};
+var FEIRANTE_POS={x:-30.5,z:20.1};
+var LUGARES_COORD={oficina:[-4,-8.5],praca:[13,-11],lagoa:[21.5,16.5],
+  mercado:[16,12.8],rua:[0,6],feira:[-25.5,25.5]};
+function barracaFeiraPorId(id){
+  for(var i=0;i<BARRACAS_FEIRA.length;i++)
+    if(BARRACAS_FEIRA[i].id===id)return BARRACAS_FEIRA[i];
+  return null;}
+function criarEstadoFeira(){
+  return {dicaVista:false,visitas:0,visitasVizinhos:0,
+    barracasVisitadas:{},ajudinhaConcluidas:0};}
+function validarFeiraSave(bruto){
+  var f=criarEstadoFeira();
+  if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))return f;
+  f.dicaVista=!!bruto.dicaVista;
+  ["visitas","visitasVizinhos","ajudinhaConcluidas"].forEach(function(k){
+    var n=Math.floor(Number(bruto[k]));
+    if(isFinite(n)&&n>0)f[k]=Math.min(9999,n);});
+  if(bruto.barracasVisitadas&&typeof bruto.barracasVisitadas==="object"&&
+     !Array.isArray(bruto.barracasVisitadas))
+    BARRACAS_FEIRA.forEach(function(b){
+      if(bruto.barracasVisitadas[b.id])f.barracasVisitadas[b.id]=true;});
+  return f;}
+function registrarVisitaFeira(feira){
+  var f=validarFeiraSave(feira);
+  f.visitas=Math.min(9999,f.visitas+1);
+  return f;}
+function registrarBarracaFeira(feira,id){
+  var f=validarFeiraSave(feira);
+  if(barracaFeiraPorId(id))f.barracasVisitadas[id]=true;
+  return f;}
+function ajudinhaFeiraDisponivel(loja,agoraSegundos){
+  return ajudinhaDisponivel(loja,"feira",agoraSegundos);}
+function aceitarAjudinhaFeira(loja,agoraSegundos){
+  return aceitarAjudinha(loja,"feira",agoraSegundos);}
+/* entrega só a cestinha da feira: paga uma vez, descansa no
+   cooldown da loja e conta a ajudinha no estado da feira */
+function entregarAjudinhaFeira(loja,feira,agoraSegundos){
+  var f=validarFeiraSave(feira);
+  if(validarLojaSave(loja).ajudinhaAtiva!=="feira")
+    return {ok:false,loja:validarLojaSave(loja),feira:f,pagamento:0};
+  var r=entregarAjudinha(loja,agoraSegundos);
+  if(r.ok)f.ajudinhaConcluidas=Math.min(9999,Math.max(
+    f.ajudinhaConcluidas+1,r.estado.concluidas.feira||0));
+  return {ok:r.ok,loja:r.estado,feira:f,pagamento:r.pagamento};}
+
 /* ============ CANTINHO + DIÁRIO (puro, testável) ============
    O cantinho fica pertinho da oficina: caminha, brinquedinhos e
    uma representação visível de cada item comprado na lojinha
@@ -1853,7 +1932,7 @@ var ACOES_ROTULO={vir:"vir até você",seguir:"te seguir",esperar:"esperar",
   buscarBola:"buscar a bola",nadar:"nadar na lagoa",
   bicicleta:"passear de bicicleta",moto:"passear de moto"};
 var LUGARES_ROTULO={oficina:"a oficina",praca:"a praça",lagoa:"a lagoa",
-  mercado:"o mercado",rua:"a rua"};
+  mercado:"o mercado",rua:"a rua",feira:"a feira"};
 var TRACOS_INFO={
   curiosidade:{rotulo:"curioso",emoji:"🔎",
     frase:"Ele quer ver tudo de pertinho: no cantinho, olha cada coisinha uma por uma 👀"},
@@ -1924,6 +2003,7 @@ function montarDiario(estadoPuro){
   var moto=validarMotoSave(e.moto);
   var competicoes=validarCompeticoesSave(e.competicoes);
   var cantinho=validarCantinhoSave(e.cantinho);
+  var feira=validarFeiraSave(e.feira);
   var habilidadeAndar=habilidadeValida(e.habilidadeAndar,0.04);
   var vinculo=limitar(e.vinculo,0,1);
   var palavras=Object.keys(cerebro.palavras).map(function(k){
@@ -2021,7 +2101,19 @@ function montarDiario(estadoPuro){
      feito:cantinho.descansos>0,
      detalhe:cantinho.descansos?
        vezes(cantinho.descansos,"descanso na caminha",
-         "descansos na caminha"):"ainda não"}];
+         "descansos na caminha"):"ainda não"},
+    {id:"feira",emoji:"🎪",rotulo:"Passear na feirinha do bairro",
+     feito:feira.visitas>0,
+     detalhe:feira.visitas?
+       vezes(feira.visitas,"visita à feirinha","visitas à feirinha")+
+       " · "+Object.keys(feira.barracasVisitadas).length+
+       " de 4 barracas conhecidas":"ainda não"},
+    {id:"ajudinhaFeira",emoji:"🧺",
+     rotulo:"Ajudar a Dona Marta na feirinha",
+     feito:(loja.concluidas.feira||0)>0,
+     detalhe:(loja.concluidas.feira||0)?
+       vezes(loja.concluidas.feira,"cestinha entregue",
+         "cestinhas entregues"):"ainda não"}];
   var algumaConquista=conquistas.some(function(c){return c.feito;});
   return {
     nome:(typeof e.nome==="string"&&e.nome.trim())?
@@ -2042,7 +2134,8 @@ function montarDiario(estadoPuro){
     ajudinhasTotal:ajudinhasTotal,trabalhosTotal:trabalhosTotal,
     competicoes:{disputadas:competicoes.disputadas,
       vitorias:competicoes.vitorias},
-    cantinho:cantinho,
+    cantinho:cantinho,feira:feira,
+    ajudinhaFeiraTotal:loja.concluidas.feira||0,
     habilidades:{andar:habilidadeAndar,correr:movimento.correr,
       pular:movimento.pular,buscar:bola.habilidade,
       nadar:nadar.habilidade,bicicleta:bicicleta.habilidade,
@@ -2058,7 +2151,7 @@ function serializarSave(s){
   cerebro.historico=historico;
   var vizinhos=validarVizinhosSave(s.vizinhos);
   if(s.dicaVizinhosVista)vizinhos.dicaVista=true;
-  return JSON.stringify({versao:12,nome:nome,
+  return JSON.stringify({versao:13,nome:nome,
     habilidadeAndar:limitar(s.habilidadeAndar,0,1),
     vinculo:limitar(s.vinculo,0,1),
     cerebro:cerebro,historico:historico,
@@ -2071,7 +2164,8 @@ function serializarSave(s){
     bicicleta:validarBicicletaSave(s.bicicleta),
     moto:validarMotoSave(s.moto),
     competicoes:validarCompeticoesSave(s.competicoes),
-    cantinho:validarCantinhoSave(s.cantinho)});
+    cantinho:validarCantinhoSave(s.cantinho),
+    feira:validarFeiraSave(s.feira)});
 }
 function validarSave(entrada){
   var o=entrada;
@@ -2095,9 +2189,10 @@ function validarSave(entrada){
     bicicleta:validarBicicletaSave(o.bicicleta),
     moto:validarMotoSave(o.moto),
     competicoes:validarCompeticoesSave(o.competicoes),
-    cantinho:validarCantinhoSave(o.cantinho)};
+    cantinho:validarCantinhoSave(o.cantinho),
+    feira:validarFeiraSave(o.feira)};
 }
-window.__MEU_APRENDIZ_TEST__={versao:12,habilidadeAposPratica:habilidadeAposPratica,
+window.__MEU_APRENDIZ_TEST__={versao:13,habilidadeAposPratica:habilidadeAposPratica,
   estadoSeguir:estadoSeguir,vinculoAposElogio:vinculoAposElogio,
   serializarSave:serializarSave,validarSave:validarSave,
   tokenizar:tokenizar,criarCerebro:criarCerebro,validarCerebro:validarCerebro,
@@ -2186,7 +2281,18 @@ window.__MEU_APRENDIZ_TEST__={versao:12,habilidadeAposPratica:habilidadeAposPrat
   tracoMaisForte:tracoMaisForte,itensDoCantinho:itensDoCantinho,
   criarEstadoCantinho:criarEstadoCantinho,
   validarCantinhoSave:validarCantinhoSave,
-  montarDiario:montarDiario};
+  montarDiario:montarDiario,
+  BARRACAS_FEIRA:BARRACAS_FEIRA,barracaFeiraPorId:barracaFeiraPorId,
+  FEIRA_CENTRO:FEIRA_CENTRO,FEIRA_ENTRADA:FEIRA_ENTRADA,
+  FEIRANTE_POS:FEIRANTE_POS,LUGARES_COORD:LUGARES_COORD,
+  LUGARES_ROTULO:LUGARES_ROTULO,
+  criarEstadoFeira:criarEstadoFeira,
+  validarFeiraSave:validarFeiraSave,
+  registrarVisitaFeira:registrarVisitaFeira,
+  registrarBarracaFeira:registrarBarracaFeira,
+  ajudinhaFeiraDisponivel:ajudinhaFeiraDisponivel,
+  aceitarAjudinhaFeira:aceitarAjudinhaFeira,
+  entregarAjudinhaFeira:entregarAjudinhaFeira};
 
 /* PWA: só registra se o sw.js existir de verdade (não quebra a hospedada) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
@@ -2246,7 +2352,8 @@ var estado={nome:save?save.nome:"",habilidade:save?save.habilidadeAndar:0.04,
   motoComando:null,objetivoMotoMostrado:false,
   competicoes:save?save.competicoes:criarEstadoCompeticoes(),
   competicao:null,duplaPertoDesafio:null,desafioAberto:null,
-  cantinho:save?save.cantinho:criarEstadoCantinho()};
+  cantinho:save?save.cantinho:criarEstadoCantinho(),
+  feira:save?save.feira:criarEstadoFeira(),pertoFeirante:false};
 function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
   {nome:estado.nome,habilidadeAndar:estado.habilidade,vinculo:estado.vinculo,
    cerebro:estado.cerebro,historico:estado.cerebro.historico,
@@ -2256,7 +2363,7 @@ function salvar(){try{localStorage.setItem(CHAVE,serializarSave(
    bola:estado.bola,nadar:estado.nadar,
    bicicleta:estado.bicicleta,moto:estado.moto,
    competicoes:estado.competicoes,
-   cantinho:estado.cantinho}));}catch(e){}}
+   cantinho:estado.cantinho,feira:estado.feira}));}catch(e){}}
 if(save){$("campoNome").value=save.nome;$("btnComecar").textContent="Continuar com "+save.nome+" ☀️";}
 
 /* ---------- áudio (sintetizado, nasce no primeiro toque) ---------- */
@@ -3689,12 +3796,11 @@ function atualizarNadar(dt,t){
     atualizarObjetivoNadar();}}
 
 /* ---------- conversa + cérebro no jogo ---------- */
-/* ACOES_ROTULO e LUGARES_ROTULO moram na lógica pura (diário) */
-var LUGARES_COORD={oficina:[-4,-8.5],praca:[13,-11],lagoa:[21.5,16.5],
-  mercado:[16,12.8],rua:[0,6]};
+/* ACOES_ROTULO, LUGARES_ROTULO e LUGARES_COORD moram na lógica pura */
 function lugarAtual(){
   var x=robo.position.x,z=robo.position.z;
   function d(px,pz){return Math.hypot(x-px,z-pz);}
+  if(x<-10.5&&z>19.5)return "feira"; /* rua da feirinha, ao sul */
   if(d(-4,-10)<8.5)return "oficina";
   if(d(13,-11)<10.5)return "praca";
   if(d(24,20)<11)return "lagoa";
@@ -4019,6 +4125,11 @@ function renderPainel(){
     (estado.competicoes.disputadas===1?" disputada":" disputadas")+
     " · "+estado.competicoes.vitorias+
     (estado.competicoes.vitorias===1?" vitória":" vitórias");
+  $("painelFeira").textContent=estado.feira.visitas+
+    ((estado.loja.concluidas.feira||0)?
+      " · "+estado.loja.concluidas.feira+
+      (estado.loja.concluidas.feira===1?
+        " cestinha pra Marta":" cestinhas pra Marta"):"");
   var cmds=comandosAprendidos(c),caixaC=$("painelComandos");caixaC.innerHTML="";
   if(!cmds.length)caixaC.innerHTML='<span class="semNada">Nenhum ainda. Digite uma palavra e aperte CHAMAR 🎵 — repita pra ele aprender.</span>';
   cmds.forEach(function(cmd){
@@ -4026,7 +4137,7 @@ function renderPainel(){
     d.textContent="“"+cmd.forma+"” → "+ACOES_ROTULO[cmd.acao];
     caixaC.appendChild(d);});
   var lugares=lugaresAprendidos(c),caixaL=$("painelLugares");caixaL.innerHTML="";
-  if(!lugares.length)caixaL.innerHTML='<span class="semNada">Nenhum ainda. Converse com ele na praça, na lagoa, no mercado…</span>';
+  if(!lugares.length)caixaL.innerHTML='<span class="semNada">Nenhum ainda. Converse com ele na praça, na lagoa, no mercado, na feirinha…</span>';
   lugares.slice(0,8).forEach(function(l){
     var d=document.createElement("span");d.className="pilha";
     d.textContent="“"+l.forma+"” → "+LUGARES_ROTULO[l.lugar];
@@ -4369,7 +4480,7 @@ function atualizarDupla(d,dt,t){
     }else{
       d.andandoRobo=0;
       if(ag>=d.acaoAte)virarPara(d.robozinho,robo.position.x,robo.position.z,dt,4.5);}
-  }else if(d.perfil.id==="marina"&&estado.jogando&&
+  }else if(d.perfil.id==="marina"&&!d.passeioFeira&&estado.jogando&&
       !estado.conversando&&(estado.mestreNaAgua||estado.roboNaAgua||
       estado.nadoComando)){
     /* Bolha entra com a boiazinha dela e nada pertinho, sem competir;
@@ -4423,6 +4534,25 @@ function atualizarDupla(d,dt,t){
       else virarPara(d.dono,d.robozinho.position.x,d.robozinho.position.z,dt,4);
     }else if(ag<d.esperaAte){
       d.andandoDono=0;
+    }else if(d.passeioFeira){
+      /* passeio até a feirinha: segue a rota andando, para numa
+         barraca e volta pra casa; apresentar/brincar/desafiar
+         mudam o modo e a rota retoma depois, sem teleporte */
+      var passo=d.passeioFeira.rota[d.passeioFeira.idx];
+      var movPasseio=moverPara(d.dono,passo.x,passo.z,
+        d.cfg.velDono*1.55,dt,0.42);
+      d.andandoDono=movPasseio.andando;
+      if(movPasseio.dist<0.5){
+        if(passo.barraca)reagirPasseioFeira(d,passo.barraca);
+        d.passeioFeira.idx++;
+        d.esperaAte=ag+(passo.pausa||0.6);
+        if(d.passeioFeira.idx>=d.passeioFeira.rota.length){
+          d.passeioFeira=null;d.pontoIdx=0;
+          feiraRuntime.proximoPasseio=ag+170+Math.random()*70;
+          estado.feira=validarFeiraSave(estado.feira);
+          estado.feira.visitasVizinhos=Math.min(9999,
+            estado.feira.visitasVizinhos+1);
+          salvar();}}
     }else{
       var ponto=d.cfg.pontos[d.pontoIdx];
       var movDono=moverPara(d.dono,ponto[0],ponto[1],d.cfg.velDono,dt,0.42);
@@ -4744,7 +4874,13 @@ var AJUDINHA_MUNDO={
     pedido:"Pode recolher conchinhas pra mim na beira da lagoa? 🐚",
     aceite:"As conchinhas ficam na beirinha da água 🐚",
     descanso:"Obrigada! Descansando um pouquinho 🐚",
-    agradecimento:"Obrigada pelas conchinhas! 🐚💛"}};
+    agradecimento:"Obrigada pelas conchinhas! 🐚💛"},
+  feira:{emoji:"🧺",destino:[13,-9.6],destinoRotulo:"a praça 🌸",
+    entregarRotulo:"na praça",
+    pedido:"Pode levar esta cestinha de frutas até a praça? 🍎🧺",
+    aceite:"Obrigada! Entrega lá na praça, pra Dona Lina 🍎🧺",
+    descanso:"Obrigada de novo! A feirinha descansa um pouquinho 🎪",
+    agradecimento:"A Dona Marta agradece: a cestinha chegou! 🍎🧺"}};
 var PONTO_COLETAR_CONCHINHAS=[16.3,20];
 var BANCA_RAFA=[16,11.2];
 var CAPINHA_ELOGIOS={
@@ -4846,7 +4982,7 @@ function atualizarObjetivoLoja(){
       "visite a banca do Seu Rafa no mercado 🛍️");
   else
     objetivo("🤲 Ajudinhas e trabalhos",
-      "ajudinha paga 6 · TRABALHO paga 14 moedinhas 🧺");}
+      "ajudinhas pagam 6–7 · TRABALHO paga 14 moedinhas 🧺");}
 
 /* itens visiveis sendo carregados pelo aprendiz */
 function criarItemFlorzinha(){
@@ -4873,8 +5009,25 @@ function criarItemConchinhas(){
   esfera(0.075,0xfff3d6,0.07,0.07,-0.03,g).scale.set(1,0.6,1);
   esfera(0.07,0xc9a0ff,0,0.1,0.07,g).scale.set(1,0.6,1);
   g.visible=false;return g;}
+function criarItemCestinhaFrutas(){
+  var g=new THREE.Group();cena.add(g);
+  cilindro(0.24,0.18,0.26,0xb07a45,0,-0.05,0,g,16);
+  cilindro(0.26,0.26,0.06,0x8a5a30,0,0.09,0,g,16);
+  var alca=new THREE.Mesh(
+    new THREE.TorusGeometry(0.21,0.028,8,24,Math.PI),mat(0x8a5a30));
+  alca.position.y=0.1;alca.rotation.y=Math.PI/2;alca.castShadow=true;
+  g.add(alca);
+  var coresCestinha=[0xff8a1f,0xe63950,0x9be15d,0xffd93d,0xe63950];
+  [[-0.11,-0.08],[0.1,-0.09],[0,0.1],[-0.12,0.09],[0.12,0.08]]
+    .forEach(function(p,i){
+      esfera(0.095,coresCestinha[i],p[0],0.16,p[1],g);
+      esfera(0.04,0x3f9e57,p[0]+0.04,0.24,p[1],g)
+        .scale.set(1.3,0.45,0.7);});
+  esfera(0.1,0xff8a1f,0,0.24,0,g);
+  g.visible=false;return g;}
 var itensCarregados={lina:criarItemFlorzinha(),
-  rafa:criarItemCaixinha(),marina:criarItemConchinhas()};
+  rafa:criarItemCaixinha(),marina:criarItemConchinhas(),
+  feira:criarItemCestinhaFrutas()};
 function criarAlca(raio,cor,pai,y){
   var alca=new THREE.Mesh(
     new THREE.TorusGeometry(raio,0.035,8,26,Math.PI),mat(cor));
@@ -4990,10 +5143,16 @@ function entregarAjudinhaNoJogo(){
   garantirAudio();
   if(!aprendizPerto()){
     dizer("Chame "+estado.nome+" pra pertinho pra entregar 🎵",2.6);return;}
-  var r=entregarAjudinha(estado.loja,Date.now()/1000);
-  if(!r.ok)return;
-  estado.loja=r.estado;
-  subirAmizade(id);
+  var r,pagamento;
+  if(id==="feira"){
+    r=entregarAjudinhaFeira(estado.loja,estado.feira,Date.now()/1000);
+    if(!r.ok)return;
+    estado.loja=r.loja;estado.feira=r.feira;pagamento=r.pagamento;
+  }else{
+    r=entregarAjudinha(estado.loja,Date.now()/1000);
+    if(!r.ok)return;
+    estado.loja=r.estado;pagamento=r.pagamento;}
+  if(id!=="feira")subirAmizade(id);
   estado.vinculo=vinculoAposElogio(estado.vinculo,
     0.35*multiplicadorVinculo(estado.loja));
   estado.cerebro.tracos.alegria=Math.min(1,
@@ -5005,15 +5164,17 @@ function entregarAjudinhaNoJogo(){
   soltarCoracoes();soltarBrilhos(14);
   somMoedas();setTimeout(somElogio,280);
   pulsarMoedas();
-  mostrarSelinho("+"+r.pagamento+" moedinhas! 🪙");
+  mostrarSelinho("+"+pagamento+" moedinhas! 🪙");
   dizer(AJUDINHA_MUNDO[id].agradecimento,3);
   if(id==="marina")
     falarVizinho(duplaPorId("marina"),"dono",
       AJUDINHA_MUNDO.marina.agradecimento,3.4);
-  if(id==="rafa"){
+  if(id==="rafa"||id==="feira"){
     var lina=duplaPorId("lina");
     if(mestre.position.distanceTo(lina.dono.position)<9)
-      falarVizinho(lina,"dono","Chegou a caixinha! Obrigada 📦💛",3.2);}
+      falarVizinho(lina,"dono",id==="feira"?
+        "Chegou a cestinha da Marta! Obrigada 🍎💛":
+        "Chegou a caixinha! Obrigada 📦💛",3.2);}
   atualizarHUD();salvar();
   setTimeout(atualizarObjetivoLoja,3000);}
 function aceitarTrabalhoNoJogo(id){
@@ -5146,7 +5307,7 @@ function comprarNaLoja(itemId){
     if(r.motivo==="sem-moedas")
       feedbackLoja("Faltam "+(item.preco-estado.loja.moedas)+
         " moedinhas pra "+item.nome.toLowerCase()+
-        " — ajudinha paga 6, TRABALHO paga 14 🧺");
+        " — ajudinhas pagam 6–7, TRABALHO paga 14 🧺");
     else if(r.motivo==="ja-tem")
       feedbackLoja("Ele já tem isso 💛 Sem cobrar de novo!");
     return;}
@@ -5186,6 +5347,7 @@ $("fundoLoja").addEventListener("click",function(e){
 $("btnLojinha").addEventListener("click",abrirLoja);
 $("btnAjudar").addEventListener("click",function(){
   if(estado.podeEntregar)entregarAjudinhaNoJogo();
+  else if(estado.pertoFeirante)aceitarAjudinhaFeiraNoJogo();
   else if(estado.duplaPertoLoja)aceitarAjudinhaNoJogo(estado.duplaPertoLoja);});
 $("btnTrabalho").addEventListener("click",function(){
   if(estado.podeEntregarTrabalho)entregarTrabalhoNoJogo();
@@ -5246,6 +5408,7 @@ function atualizarBotoesLoja(){
     !$("fundoComparar").classList.contains("mostrar");
   var montado=bikeRuntime.montado||motoRuntime.montado;
   estado.podeEntregar=false;estado.duplaPertoLoja=null;
+  estado.pertoFeirante=false;
   estado.podeEntregarTrabalho=false;estado.duplaPertoTrabalho=null;
   var mostrarAjudar=false,mostrarLojinha=false,mostrarTrabalho=false;
   if(pode){
@@ -5283,7 +5446,17 @@ function atualizarBotoesLoja(){
           if(d.perfil.id===ativa)return;
           var dist=mestre.position.distanceTo(d.dono.position);
           if(dist<melhorDist){melhorDist=dist;melhor=d;}});
-        if(melhor){
+        /* feirinha: a Dona Marta também pede ajudinha, se estiver
+           mais perto que qualquer vizinho */
+        var distFeirante=Math.hypot(FEIRANTE_POS.x-mestre.position.x,
+          FEIRANTE_POS.z-mestre.position.z);
+        if(ativa!=="feira"&&distFeirante<5.6&&
+           (!melhor||distFeirante<melhorDist)){
+          estado.pertoFeirante=true;mostrarAjudar=true;
+          var textoFeirante="🤲 AJUDAR\nDona Marta · feirinha 🍎";
+          if(btnAjudar.textContent!==textoFeirante)
+            btnAjudar.textContent=textoFeirante;
+        }else if(melhor){
           estado.duplaPertoLoja=melhor.perfil.id;mostrarAjudar=true;
           var textoAjudar="🤲 AJUDAR\n"+melhor.perfil.vizinho;
           if(btnAjudar.textContent!==textoAjudar)
@@ -5424,6 +5597,470 @@ function atualizarLoja(dt,t){
       falarVizinho(d,"dono",AJUDINHA_MUNDO[id].descanso,3);
       estado.balaoPedidoAte[id]=ag+30;}});}
 aplicarItensComprados();
+
+/* ---------- FEIRINHA DO BAIRRO (fatia 14) ----------
+   Rua nova ao sul, descendo a travessa depois do mercado:
+   quatro barracas (frutas, flores, brinquedos, pastel e suco)
+   com toldo listrado, plaquinha e produtos legíveis, corredor
+   livre entre elas, bandeirinhas atravessando a rua e a Dona
+   Marta atrás da barraca de frutas. Cada barraca reage com o
+   aprendiz, a Marta pede a cestinha até a praça e os vizinhos
+   passeiam por lá com seus aprendizes. Sem sombra dinâmica
+   nova: sombra de contato, geometria low-poly e materiais
+   reaproveitados dos ajudantes de construção. */
+var feiraGrupo=new THREE.Group();cena.add(feiraGrupo);
+var feiraRuntime={dentro:false,reacaoAte:0,reacaoBarraca:{},
+  feiranteCumprimentoAte:0,feiranteAcenandoAte:0,feiranteBalaoAte:0,
+  feirantePedidoAte:0,feiranteFalaIdx:0,proximoPasseio:0,rodizio:0,
+  amizadePasseioAte:{}};
+/* chão: extensão da travessa + rua da feirinha com calçadas */
+(function(){
+  function chaoFeira(w,d,cor,x,y,z){
+    var m=caixa(w,0.06,d,cor,x,y,z,feiraGrupo);
+    m.castShadow=false;m.receiveShadow=true;return m;}
+  chaoFeira(7,8,0x5a5f73,-14,0.025,23.5);       /* travessa desce */
+  chaoFeira(27.5,6.6,0x7a6270,-23,0.03,25.5);   /* rua da feirinha */
+  chaoFeira(27.5,1.1,0xd9c9ae,-23,0.045,21.95); /* calçada norte */
+  chaoFeira(27.5,1.1,0xd9c9ae,-23,0.045,29.05); /* calçada sul */
+  for(var i=0;i<6;i++)
+    chaoFeira(1.7,0.26,0xf5e9c8,-34+i*4.2,0.065,25.5).scale.y=0.5;
+  /* placa de entrada, de frente pra quem desce a travessa */
+  cilindro(0.09,0.11,3.7,0x2e8b8b,-11.7,1.85,22.2,feiraGrupo);
+  cilindro(0.09,0.11,3.7,0x2e8b8b,-11.7,1.85,28.8,feiraGrupo);
+  colisor(-11.7,22.2,0.34);colisor(-11.7,28.8,0.34);
+  var c=document.createElement("canvas");c.width=1024;c.height=160;
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#e63950";ctx.fillRect(0,0,1024,160);
+  ctx.strokeStyle="#fff8ec";ctx.lineWidth=10;
+  ctx.strokeRect(10,10,1004,140);
+  ctx.fillStyle="#fff8ec";
+  ctx.font="900 88px Trebuchet MS, sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("🎪 FEIRINHA",512,86);
+  var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  [Math.PI/2,-Math.PI/2].forEach(function(rotY){
+    var placa=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1),
+      new THREE.MeshStandardMaterial({map:tex,roughness:0.7}));
+    placa.position.set(-11.7,3.35,25.5);placa.rotation.y=rotY;
+    feiraGrupo.add(placa);});
+  arvore(-35.6,20.4,1.05);arvore(-35.6,30.6,0.95);})();
+function texturaListrasFeira(cor1,cor2){
+  var c=document.createElement("canvas");c.width=128;c.height=32;
+  var ctx=c.getContext("2d");
+  for(var i=0;i<8;i++){ctx.fillStyle=i%2?cor1:cor2;
+    ctx.fillRect(i*16,0,16,32);}
+  var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  return tex;}
+var CORES_BARRACA_FEIRA={
+  frutas:{listra:"#e63950",frente:0xe63950},
+  flores:{listra:"#ff7d9c",frente:0xff7d9c},
+  brinquedos:{listra:"#2e7fd9",frente:0x2e7fd9},
+  pastel:{listra:"#ff8a1f",frente:0xff8a1f}};
+function plaquinhaFeira(b){
+  var c=document.createElement("canvas");c.width=512;c.height=160;
+  var x=c.getContext("2d");
+  x.fillStyle="#fff8ec";x.fillRect(0,0,512,160);
+  x.strokeStyle=CORES_BARRACA_FEIRA[b.id].listra;x.lineWidth=14;
+  x.strokeRect(8,8,496,144);
+  x.fillStyle="#33305e";x.textAlign="center";x.textBaseline="middle";
+  var texto=b.emoji+" "+b.nome.toUpperCase(),tamanho=64;
+  x.font="900 "+tamanho+"px Trebuchet MS, sans-serif";
+  while(x.measureText(texto).width>460&&tamanho>34){
+    tamanho-=4;x.font="900 "+tamanho+"px Trebuchet MS, sans-serif";}
+  x.fillText(texto,256,84);
+  var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  var placa=new THREE.Mesh(new THREE.PlaneGeometry(2.15,0.67),
+    new THREE.MeshStandardMaterial({map:tex,roughness:0.7}));
+  placa.position.set(0,2.02,0.99);return placa;}
+function produtosBarracaFeira(b,g){
+  if(b.tema==="frutas"){
+    var coresFrutas=[0xff8a1f,0xe63950,0x9be15d];
+    [-1.05,0,1.05].forEach(function(cx,i){
+      caixa(0.92,0.3,0.78,0xb07a45,cx,1.27,0.18,g);
+      [[-0.26,-0.18],[0,-0.2],[0.26,-0.18],[-0.14,0.12],[0.14,0.12]]
+        .forEach(function(p){
+          esfera(0.145,coresFrutas[i],cx+p[0],1.5,0.18+p[1],g);});
+      esfera(0.145,coresFrutas[i],cx,1.68,0.12,g);
+      esfera(0.06,0x3f9e57,cx+0.07,1.8,0.12,g).scale.set(1.4,0.45,0.7);});
+    esfera(0.34,0x2f8a4c,-1.38,1.42,-0.48,g).scale.set(1.25,0.85,0.9);
+    esfera(0.3,0xffd93d,1.38,1.38,-0.48,g).scale.set(1,0.9,1);
+  }else if(b.tema==="flores"){
+    var coresFlores=[0xff7d9c,0xc9a0ff,0xff8a5c];
+    [-1.05,0,1.05].forEach(function(cx,i){
+      cilindro(0.27,0.2,0.52,[0x2e8b8b,0xe85a6b,0x7a4fb8][i],
+        cx,1.38,0.15,g,14);
+      esfera(0.24,0x3f9e57,cx,1.68,0.15,g).scale.y=0.55;
+      for(var j=0;j<5;j++){var ang=j/5*Math.PI*2+i;
+        esfera(0.115,coresFlores[(i+j)%3],
+          cx+Math.cos(ang)*0.17,1.86,0.15+Math.sin(ang)*0.17,g);}
+      esfera(0.12,coresFlores[i],cx,1.98,0.15,g);
+      esfera(0.05,0xffd93d,cx,2.08,0.15,g);});
+  }else if(b.tema==="brinquedos"){
+    [0xe63950,0xffd93d,0x2ec4a6,0xff7d9c].forEach(function(cor,i){
+      esfera(0.17,cor,-1.25+i*0.42,1.3,0.42,g);});
+    var piao=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.42,14),
+      mat(0xc95cff));
+    piao.position.set(0.55,1.34,0.05);piao.rotation.x=Math.PI;g.add(piao);
+    esfera(0.07,0xffd93d,0.55,1.6,0.05,g);
+    caixa(0.64,0.22,0.36,0xe63950,1.15,1.28,-0.32,g);
+    caixa(0.34,0.2,0.32,0x2e7fd9,1.1,1.48,-0.32,g);
+    [[0.92,-0.52],[1.38,-0.52],[0.92,-0.12],[1.38,-0.12]]
+      .forEach(function(p){
+        var roda=cilindro(0.09,0.09,0.06,0x2c2c34,p[0],1.18,p[1],g,10);
+        roda.rotation.x=Math.PI/2;});
+    esfera(0.25,0xb07a45,-1.15,1.38,-0.42,g);          /* ursinho */
+    esfera(0.18,0xb07a45,-1.15,1.76,-0.42,g);
+    esfera(0.075,0xb07a45,-1.3,1.92,-0.42,g);
+    esfera(0.075,0xb07a45,-1.0,1.92,-0.42,g);
+    esfera(0.09,0xe8c9a0,-1.15,1.7,-0.25,g).scale.z=0.6;
+  }else{ /* pastel e suco */
+    var vitrine=caixa(1.55,0.58,0.82,0xbfe8f2,-0.55,1.42,0.12,g);
+    vitrine.material=new THREE.MeshStandardMaterial({color:0xbfe8f2,
+      roughness:0.15,transparent:true,opacity:0.38});
+    [-1.05,-0.55,-0.05].forEach(function(cx,i){
+      var pastel=caixa(0.52,0.08,0.37,0xf2c063,cx,1.28,0.12,g);
+      pastel.rotation.y=(i-1)*0.35;});
+    caixa(1.6,0.07,0.88,0x8a5a30,-0.55,1.75,0.12,g);
+    [0xff8a1f,0xff7d9c,0x9be15d].forEach(function(cor,i){
+      cilindro(0.115,0.09,0.36,cor,0.75+i*0.42,1.31,0.3,g,12);
+      var canudo=cilindro(0.018,0.018,0.3,0xffffff,
+        0.8+i*0.42,1.56,0.3,g,6);
+      canudo.rotation.z=0.35;});
+    cilindro(0.3,0.24,0.42,0x5a5f73,1.25,1.34,-0.45,g,14);}}
+function construirBarracaFeira(b){
+  var g=new THREE.Group();
+  g.position.set(b.x,0,b.z);g.rotation.y=b.rot;feiraGrupo.add(g);
+  var cores=CORES_BARRACA_FEIRA[b.id];
+  caixa(3.3,1.0,1.7,0x9a6a42,0,0.5,0,g);              /* balcão */
+  caixa(3.5,0.12,1.9,0xc98d54,0,1.06,0,g);            /* tampo */
+  caixa(3.3,0.52,0.08,cores.frente,0,0.6,0.89,g);     /* frente */
+  [[-1.6,-0.85],[1.6,-0.85],[-1.6,0.85],[1.6,0.85]].forEach(function(p){
+    cilindro(0.06,0.06,2.7,0x7a5230,p[0],1.35,p[1],g);});
+  var matToldo=new THREE.MeshStandardMaterial({
+    map:texturaListrasFeira(cores.listra,"#fff8ec"),roughness:0.9});
+  var toldo=new THREE.Mesh(new THREE.BoxGeometry(4.0,0.1,2.6),matToldo);
+  toldo.position.y=2.74;toldo.rotation.x=0.14;g.add(toldo);
+  var saia=new THREE.Mesh(new THREE.BoxGeometry(4.0,0.36,0.06),matToldo);
+  saia.position.set(0,2.5,1.3);g.add(saia);
+  g.add(plaquinhaFeira(b));
+  produtosBarracaFeira(b,g);
+  /* caixote no chão, do ladinho, com produto dentro */
+  caixa(0.82,0.55,0.82,0xb07a45,2.1,0.28,0.5,g);
+  esfera(0.17,cores.frente,1.95,0.62,0.38,g);
+  esfera(0.17,0xffd93d,2.28,0.62,0.6,g);
+  esfera(0.15,0x57b368,2.1,0.78,0.5,g);
+  var sinal=b.rot===0?1:-1;
+  colisor(b.x+2.1*sinal,b.z+0.5*sinal,0.62);
+  colisor(b.x,b.z,1.9);
+  /* sombra de contato embaixo da barraca */
+  var sombra=new THREE.Mesh(new THREE.PlaneGeometry(4.6,3.2),
+    new THREE.MeshBasicMaterial({map:texSombraVizinho,
+      transparent:true,depthWrite:false}));
+  sombra.rotation.x=-Math.PI/2;sombra.position.set(b.x,0.08,b.z);
+  sombra.renderOrder=2;feiraGrupo.add(sombra);
+  return g;}
+BARRACAS_FEIRA.forEach(construirBarracaFeira);
+/* bandeirinhas de festa junina atravessando a rua (instanciadas) */
+function alturaCordaFeira(z){
+  var u=(z-25.5)/5.3;
+  return 4.68-0.92*Math.max(0,1-u*u);}
+(function(){
+  var cores=[0xe63950,0xffd93d,0x2ec4a6,0xff7d9c,0x2e7fd9,0xff8a1f];
+  var forma=new THREE.Shape();
+  forma.moveTo(-0.27,0);forma.lineTo(0.27,0);forma.lineTo(0,-0.64);
+  forma.closePath();
+  var xs=[-34.2,-27,-20,-13.5],porCorda=13;
+  var inst=new THREE.InstancedMesh(new THREE.ShapeGeometry(forma),
+    new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),
+    xs.length*porCorda);
+  var dummy=new THREE.Object3D(),cor=new THREE.Color(),idx=0;
+  xs.forEach(function(x,ci){
+    [20.2,30.8].forEach(function(z){
+      cilindro(0.05,0.07,4.7,0x7a5230,x,2.35,z,feiraGrupo);
+      esfera(0.11,0xffd93d,x,4.8,z,feiraGrupo);
+      colisor(x,z,0.32);});
+    var pontos=[];
+    for(var i=0;i<=20;i++){var z=20.2+10.6*i/20;
+      pontos.push(new THREE.Vector3(x,alturaCordaFeira(z),z));}
+    feiraGrupo.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pontos),
+      new THREE.LineBasicMaterial({color:0xfff3d6})));
+    for(var j=0;j<porCorda;j++){
+      var fz=21.2+j*(29.8-21.2)/(porCorda-1);
+      dummy.position.set(x,alturaCordaFeira(fz)-0.02,fz);
+      dummy.rotation.set(0,Math.PI/2,0);
+      dummy.updateMatrix();
+      inst.setMatrixAt(idx,dummy.matrix);
+      inst.setColorAt(idx,cor.setHex(cores[(j+ci)%cores.length]));
+      idx++;}});
+  inst.castShadow=false;feiraGrupo.add(inst);})();
+/* nada da feirinha projeta sombra dinâmica */
+feiraGrupo.traverse(function(m){
+  if(m.isMesh){m.castShadow=false;m.receiveShadow=true;}});
+
+/* Dona Marta, a feirante da barraca de frutas */
+var feirante=criarMestre({pele:0x8a5a3c,vestido:0xe85a6b,
+  vestidoDetalhe:0xfff3d6,cabelo:0x2c2118,chapeu:0xf2d492,
+  chapeuFita:0xe63950,sapato:0xffd93d,semSombra:true});
+feirante.position.set(FEIRANTE_POS.x,0,FEIRANTE_POS.z);
+cena.add(feirante);
+var etiquetaFeirante=criarEtiqueta("Dona Marta · feirante","#e63950",2.3);
+etiquetaFeirante.position.set(0,2.62,0);feirante.add(etiquetaFeirante);
+var sombraFeirante=criarSombraVizinho(1.5);
+sombraFeirante.position.x=FEIRANTE_POS.x;
+sombraFeirante.position.z=FEIRANTE_POS.z;
+var balaoFeirante=document.createElement("div");
+balaoFeirante.className="balaoVizinho";
+document.body.appendChild(balaoFeirante);
+function falarFeirante(texto,seg){
+  balaoFeirante.textContent=texto;
+  balaoFeirante.classList.add("mostrar");
+  feiraRuntime.feiranteBalaoAte=agora()+(seg||3);
+  feiraRuntime.feiranteAcenandoAte=agora()+2.2;}
+function aceitarAjudinhaFeiraNoJogo(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.competicao)return;
+  garantirAudio();
+  if(!aprendizPerto()){
+    dizer("Chame "+estado.nome+" pra pertinho primeiro 🎵",2.6);return;}
+  var agoraSeg=Date.now()/1000;
+  var r=aceitarAjudinhaFeira(estado.loja,agoraSeg);
+  if(!r.ok){
+    if(tarefaAtiva()&&estado.loja.ajudinhaAtiva!=="feira"){
+      dizer("Primeiro termine a entrega atual 💛",2.6);
+      falarFeirante("Sem pressa: termina a outra entrega primeiro 💛",3);
+    }else{
+      var restante=Math.max(1,Math.ceil(
+        (estado.loja.cooldowns.feira||0)-agoraSeg));
+      var espera=restante>90?Math.ceil(restante/60)+" min":restante+"s";
+      dizer("A feirinha está descansando um pouquinho ("+espera+") 💛",2.8);
+      falarFeirante(AJUDINHA_MUNDO.feira.descanso,3);}
+    bipRobo(false);return;}
+  estado.loja=r.estado;
+  if(estado.buscaBola)cancelarBuscaBola("ajudinha");
+  if(estado.nadoComando)cancelarNadoComando("ajudinha");
+  if(estado.bikeComando)cancelarBikeComando("ajudinha");
+  estado.ajudinhaFase="entregar";
+  falarFeirante(AJUDINHA_MUNDO.feira.aceite,3.4);
+  bipRobo(true);soltarBrilhos(7,
+    FEIRANTE_POS.x,FEIRANTE_POS.z+1.6);
+  atualizarObjetivoLoja();atualizarHUD();salvar();}
+/* reação do aprendiz em cada barraca, com cooldown anti-spam */
+var REACOES_BARRACA_FEIRA={
+  frutas:{expressao:"curioso",texto:function(){
+    return estado.nome+" farejou as frutinhas 🍎👀 Que cheirinho bom!";}},
+  flores:{expressao:"feliz",texto:function(){
+    return estado.nome+" cheirou as flores 🌸💛 Que perfume!";}},
+  brinquedos:{expressao:"feliz",texto:function(){
+    return estado.nome+" viu os brinquedinhos 🧸🎉 Quer brincar!";}},
+  pastel:{expressao:"curioso",texto:function(){
+    return estado.nome+" farejou o pastel quentinho 🥟👀";}}};
+function reagirBarracaFeira(b){
+  var ag=agora(),reacao=REACOES_BARRACA_FEIRA[b.id];
+  feiraRuntime.reacaoAte=ag+16;
+  feiraRuntime.reacaoBarraca[b.id]=ag+50;
+  estado.apontarRot=Math.atan2(b.x-robo.position.x,b.z-robo.position.z);
+  estado.apontandoAte=ag+2.4;
+  reagir(reacao.expressao,2.2);
+  dizer(reacao.texto(),2.9);
+  bipRobo(true);
+  if(b.id==="flores")soltarCoracoes(robo.position.x,robo.position.z);
+  else if(b.id==="brinquedos"){
+    estado.comemorandoAte=ag+1.7;
+    soltarBrilhos(10,robo.position.x,robo.position.z);}
+  else soltarBrilhos(6,robo.position.x,robo.position.z);
+  if(b.id==="frutas")
+    falarFeirante("Quer uma frutinha, "+estado.nome+"? 🍎",2.8);
+  if(!estado.feira.barracasVisitadas[b.id]){
+    estado.feira=registrarBarracaFeira(estado.feira,b.id);
+    salvar();}}
+/* passeio dos vizinhos: rota andando de casa até uma barraca */
+function rotaPasseioFeira(id){
+  var barracaId=id==="lina"?"flores":id==="rafa"?"pastel":"brinquedos";
+  var b=barracaFeiraPorId(barracaId);
+  var frente={x:b.x+b.frente[0]*2.7,z:b.z+b.frente[1]*2.7,
+    pausa:7,barraca:barracaId};
+  var idaCasa={lina:[{x:10,z:-3},{x:6,z:4},{x:-6,z:6}],
+    rafa:[{x:12,z:6},{x:-6,z:6}],
+    marina:[{x:9,z:9},{x:2,z:6.5},{x:-6,z:6}]}[id];
+  var voltaCasa=idaCasa.slice().reverse().map(function(p){
+    return {x:p.x,z:p.z};});
+  var home=duplaPorId(id).cfg.pontos[0];
+  return idaCasa.concat(
+    [{x:-14,z:6},{x:-14,z:18},{x:-14,z:25.5},{x:-19,z:25.5},frente,
+     {x:-19,z:25.5},{x:-14,z:25.5},{x:-14,z:18},{x:-14,z:6}],
+    voltaCasa,[{x:home[0],z:home[1]}]);}
+function reagirPasseioFeira(d,barracaId){
+  var b=barracaFeiraPorId(barracaId),ag=agora();
+  d.dono.rotation.y=Math.atan2(b.x-d.dono.position.x,
+    b.z-d.dono.position.z);
+  d.robozinho.rotation.y=d.dono.rotation.y;
+  d.acaoRobo=d.perfil.id==="rafa"?"comemorar":"olhar";
+  d.acaoAte=ag+3.2;d.expressaoAte=ag+3.8;d.elogioEm=ag+3.5;
+  falarVizinho(d,"dono",d.perfil.id==="lina"?
+    "Olha as flores, Mimo 🌸":d.perfil.id==="rafa"?
+    "Pastel! O Pingo adora a feirinha 🎉":
+    "Olha os brinquedinhos, Bolha 🧸",3.2);
+  soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);}
+function tentarPasseioFeira(){
+  var ag=agora();
+  if(!estado.jogando||estado.encontro||estado.competicao||
+     estado.conversando)return;
+  var id=["lina","rafa","marina"][feiraRuntime.rodizio%3];
+  var d=duplaPorId(id);
+  var tarefaEnvolve=estado.loja.ajudinhaAtiva===id||
+    estado.loja.trabalhoAtivo===id||
+    (estado.loja.trabalhoAtivo&&
+     trabalhoPorId(estado.loja.trabalhoAtivo).destinatario===id);
+  if(!d||d.modo!=="rotina"||d.passeioFeira||tarefaEnvolve||
+     mestre.position.distanceTo(d.dono.position)<10||
+     (id==="marina"&&(estado.mestreNaAgua||estado.roboNaAgua))){
+    feiraRuntime.proximoPasseio=ag+25;return;}
+  d.passeioFeira={rota:rotaPasseioFeira(id),idx:0};
+  d.esperaAte=0;d.elogioEm=0;
+  feiraRuntime.rodizio++;
+  feiraRuntime.proximoPasseio=0;
+  if(mestre.position.distanceTo(d.dono.position)<24)
+    falarVizinho(d,"dono",
+      "Vamos passear na feirinha, "+d.perfil.robo+"? 🎪",3);}
+function atualizarObjetivoFeira(){
+  if(!estado.jogando||estado.encontro||estado.conversando||
+     estado.lojaAberta||tarefaAtiva()||estado.buscaBola||
+     estado.nadoComando||estado.competicao)return;
+  objetivo("Conheça a feirinha do bairro 🎪",
+    "desça a travessa depois do mercado: frutas, flores, brinquedos e pastel");}
+var dicaFeiraTimer=null;
+function mostrarDicaFeiraSePreciso(){
+  if(!estado.jogando||estado.feira.dicaVista||estado.conversando||
+     estado.encontro||estado.lojaAberta||estado.competicao)return;
+  if($("dicaVizinhos").classList.contains("mostrar")||
+     $("dicaLoja").classList.contains("mostrar")||
+     $("dicaMovimento").classList.contains("mostrar")||
+     $("dicaBola").classList.contains("mostrar")||
+     $("dicaNadar").classList.contains("mostrar")||
+     $("dicaBicicleta").classList.contains("mostrar")||
+     $("dicaTrabalho").classList.contains("mostrar")||
+     $("dicaCompeticao").classList.contains("mostrar")||
+     $("dicaCantinho").classList.contains("mostrar")||
+     $("dicaMoto").classList.contains("mostrar")){
+    dicaFeiraTimer=setTimeout(mostrarDicaFeiraSePreciso,8000);
+    return;}
+  $("dicaFeira").classList.add("mostrar");
+  clearTimeout(dicaFeiraTimer);
+  dicaFeiraTimer=setTimeout(function(){
+    $("dicaFeira").classList.remove("mostrar");},22000);}
+$("btnDicaFeira").addEventListener("click",function(){
+  estado.feira=validarFeiraSave(estado.feira);
+  estado.feira.dicaVista=true;
+  $("dicaFeira").classList.remove("mostrar");
+  clearTimeout(dicaFeiraTimer);salvar();
+  atualizarObjetivoFeira();});
+function atualizarFeira(dt,t){
+  var ag=agora();
+  var distMestreFeirante=mestre.position.distanceTo(feirante.position);
+  etiquetaFeirante.visible=estado.jogando&&distMestreFeirante<26&&
+    camera.position.distanceTo(feirante.position)>4.4;
+  /* animação da Marta: arruma as frutas, acena pra quem chega */
+  var u=feirante.userData;
+  u.fase+=dt*2.2;
+  u.quadril.position.y=0.98+Math.sin(t*1.9)*0.014;
+  u.quadril.rotation.z=Math.sin(t*1.3)*0.03;
+  var k=Math.min(1,dt*7);
+  if(ag<feiraRuntime.feiranteAcenandoAte){
+    u.bracoD.rotation.z+=(2.45+Math.sin(t*6.2)*0.34-
+      u.bracoD.rotation.z)*k;
+    u.bracoD.rotation.x+=(Math.sin(t*6.2)*0.16-u.bracoD.rotation.x)*k;
+    u.bracoE.rotation.z+=(-0.2-u.bracoE.rotation.z)*k;
+    u.bracoE.rotation.x+=(-0.4-u.bracoE.rotation.x)*k;
+  }else{
+    u.bracoE.rotation.x=-0.72+Math.sin(t*2.3)*0.26;
+    u.bracoD.rotation.x=-0.72+Math.cos(t*2.3)*0.26;
+    u.bracoE.rotation.z+=(-0.28-u.bracoE.rotation.z)*k;
+    u.bracoD.rotation.z+=(0.28-u.bracoD.rotation.z)*k;}
+  u.cabeca.rotation.y=distMestreFeirante<9?
+    Math.sin(t*0.7)*0.14:Math.sin(t*0.5)*0.34;
+  u.cabeca.rotation.z=Math.sin(t*0.9)*0.04;
+  if(estado.jogando&&distMestreFeirante<8.5)
+    virarPara(feirante,mestre.position.x,mestre.position.z,dt,3.2);
+  else virarPara(feirante,FEIRANTE_POS.x,FEIRANTE_POS.z+4,dt,2);
+  posicionarBalaoVizinho(balaoFeirante,feirante,1.05,
+    estado.jogando&&ag<feiraRuntime.feiranteBalaoAte&&
+    distMestreFeirante<16);
+  if(!estado.jogando)return;
+  /* visita: entrou na rua da feirinha andando */
+  var dentro=mestre.position.x<-10.5&&mestre.position.z>19.5;
+  if(dentro&&!feiraRuntime.dentro){
+    estado.feira=registrarVisitaFeira(estado.feira);
+    if(estado.feira.visitas===1){
+      objetivo("Você chegou na feirinha! 🎪",
+        "passeie entre as barracas com "+estado.nome);
+      setTimeout(mostrarDicaFeiraSePreciso,1400);}
+    salvar();}
+  feiraRuntime.dentro=dentro;
+  /* cumprimento e pedido da Marta, sem spamar */
+  if(distMestreFeirante<7.5&&!estado.conversando&&!estado.encontro){
+    if(ag>=feiraRuntime.feirantePedidoAte){
+      var agoraSeg=Date.now()/1000;
+      if(!tarefaAtiva()&&ajudinhaFeiraDisponivel(estado.loja,agoraSeg)){
+        falarFeirante(AJUDINHA_MUNDO.feira.pedido,3.8);
+        feiraRuntime.feirantePedidoAte=ag+26;
+      }else if(tarefaAtiva()&&
+          estado.loja.ajudinhaAtiva!=="feira"&&distMestreFeirante<5.5){
+        falarFeirante(
+          "Termina a outra entrega primeiro, depois volta aqui 💛",3);
+        feiraRuntime.feirantePedidoAte=ag+26;
+      }else if((estado.loja.concluidas.feira||0)>0&&
+          (estado.loja.cooldowns.feira||0)>agoraSeg){
+        falarFeirante(AJUDINHA_MUNDO.feira.descanso,3);
+        feiraRuntime.feirantePedidoAte=ag+32;}}
+    if(ag>feiraRuntime.feiranteCumprimentoAte&&
+       ag>=feiraRuntime.feiranteBalaoAte){
+      feiraRuntime.feiranteCumprimentoAte=ag+55;
+      var falas=["Oi! Bem-vindo à feirinha! 🎪",
+        "Fruta fresquinha hoje! 🍎",
+        "Que robozinho fofo! 💛"];
+      falarFeirante(falas[feiraRuntime.feiranteFalaIdx%falas.length],3);
+      feiraRuntime.feiranteFalaIdx++;}}
+  /* reação do aprendiz pertinho de uma barraca */
+  if(!estado.conversando&&!estado.encontro&&!estado.competicao&&
+     !bikeRuntime.montado&&!motoRuntime.montado&&
+     ag>=feiraRuntime.reacaoAte&&
+     mestre.position.distanceTo(robo.position)<9){
+    for(var i=0;i<BARRACAS_FEIRA.length;i++){
+      var b=BARRACAS_FEIRA[i];
+      if(ag<(feiraRuntime.reacaoBarraca[b.id]||0))continue;
+      var frenteX=b.x+b.frente[0]*2.4,frenteZ=b.z+b.frente[1]*2.4;
+      if(Math.hypot(frenteX-robo.position.x,
+           frenteZ-robo.position.z)<2.6||
+         Math.hypot(frenteX-mestre.position.x,
+           frenteZ-mestre.position.z)<2.2){
+        reagirBarracaFeira(b);break;}}}
+  /* passeio dos vizinhos + encontro dos robozinhos na feira */
+  if(feiraRuntime.proximoPasseio&&ag>=feiraRuntime.proximoPasseio)
+    tentarPasseioFeira();
+  DUPLAS.forEach(function(d){
+    if(!d.passeioFeira)return;
+    var id=d.perfil.id;
+    if(estado.vizinhos.conhecidos[id]&&
+       ag>=(feiraRuntime.amizadePasseioAte[id]||0)&&
+       robo.position.distanceTo(d.robozinho.position)<4.2&&
+       !estado.encontro&&!estado.competicao){
+      feiraRuntime.amizadePasseioAte[id]=ag+150;
+      var vizinhos=validarVizinhosSave(estado.vizinhos);
+      var amizade=vizinhos.amizades[id]||
+        {nivel:0,brincadeiras:0,ultimaBrincadeira:0};
+      amizade.nivel=Math.round(
+        (amizade.nivel+(1-amizade.nivel)*0.04)*10000)/10000;
+      vizinhos.amizades[id]=amizade;
+      estado.vizinhos=vizinhos;
+      d.acaoRobo="acenar";d.acaoAte=ag+2;d.expressaoAte=ag+2.6;
+      estado.comemorandoAte=Math.max(estado.comemorandoAte,ag+1.2);
+      reagir("feliz",1.8);bipRobo(true);
+      soltarCoracoes(robo.position.x,robo.position.z);
+      soltarCoracoes(d.robozinho.position.x,d.robozinho.position.z);
+      dizer(estado.nome+" e "+d.perfil.robo+
+        " se encontraram na feirinha! 🎪💛",2.8);
+      salvar();}});}
 
 /* ---------- CANTINHO DO APRENDIZ + DIÁRIO (fatia 12) ----------
    Pertinho da oficina: caminha com luzinha quente, brinquedinhos
@@ -6011,7 +6648,7 @@ function renderDiario(){
     movimento:estado.movimento,bola:estado.bola,nadar:estado.nadar,
     bicicleta:estado.bicicleta,moto:estado.moto,
     competicoes:estado.competicoes,
-    cantinho:estado.cantinho});
+    cantinho:estado.cantinho,feira:estado.feira});
   $("diarioTitulo").textContent="📖 Diário do "+d.nome;
   $("diarioFrase").textContent=d.vazio?
     "Quase em branco ainda — ele acabou de acordar. Ensine a primeira palavra e veja este caderninho encher 💛":
@@ -6084,6 +6721,17 @@ function renderDiario(){
       vz(d.cantinho.brincadeiras,"brincadeira","brincadeiras")+" · "+
       vz(d.cantinho.bolasGuardadas,"bola guardada","bolas guardadas");
     conteudo.appendChild(cant);}
+  if(d.feira.visitas>0){
+    var feiraLinha=document.createElement("div");
+    feiraLinha.className="semNadaDiario";
+    feiraLinha.textContent="🎪 Na feirinha: "+
+      d.feira.visitas+(d.feira.visitas===1?" visita":" visitas")+" · "+
+      Object.keys(d.feira.barracasVisitadas).length+
+      " de 4 barracas conhecidas"+
+      (d.ajudinhaFeiraTotal?" · "+d.ajudinhaFeiraTotal+
+        (d.ajudinhaFeiraTotal===1?" cestinha entregue pra Marta":
+         " cestinhas entregues pra Marta"):"");
+    conteudo.appendChild(feiraLinha);}
   secao("⭐ Conquistas");
   d.conquistas.forEach(function(c){
     var linha=document.createElement("div");
@@ -8303,6 +8951,11 @@ $("btnComecar").addEventListener("click",function(){
   setTimeout(mostrarDicaCompeticaoSePreciso,33500);
   setTimeout(mostrarDicaCantinhoSePreciso,38500);
   setTimeout(mostrarDicaMotoSePreciso,43500);
+  setTimeout(mostrarDicaFeiraSePreciso,48500);
+  feiraRuntime.proximoPasseio=agora()+80;
+  if(estado.feira.visitas===0)
+    setTimeout(function(){
+      if(estado.feira.visitas===0)atualizarObjetivoFeira();},54000);
   if(estado.moto.habilidade<0.35)
     setTimeout(function(){
       if(!estado.objetivoMotoMostrado){
@@ -9572,6 +10225,7 @@ function quadro(){
     atualizarVizinhos(dt,t);
     atualizarNadar(dt,t);
     atualizarLoja(dt,t);
+    atualizarFeira(dt,t);
     atualizarBola(dt,t);
     atualizarBicicleta(dt,t);
     atualizarMoto(dt,t);
