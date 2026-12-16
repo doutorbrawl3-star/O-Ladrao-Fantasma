@@ -23,6 +23,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 - **Moto e grau**: a moto do mestre (tanque vermelho, farol grande) fica estacionada na rua perto do caminho da oficina, com marcador 🏍️. Aperte **SUBIR NA MOTO** (ou tecla T) e acelere com o joystick pra cima, virando pros lados (WASD também) — um pouco mais rápida que a bicicleta, sem entrar na lagoa. O aprendiz vai de capacetinho amarelo na garupa segurando em você, reage à velocidade e aprende com a prática salva; com prática suficiente, segure **GRAU** (tecla G) pra empinar a roda da frente curtinho com ele comemorando. Dá pra ensinar uma palavra sua pra ele passear de moto.
 - **Feirinha do bairro**: andando pela travessa depois do mercado você chega numa rua nova com 4 barraquinhas (Frutas da Marta, Flores, Brinquedos, Pastel e suco), toldos listrados, plaquinhas e bandeirinhas. A Dona Marta pede uma ajudinha (cestinha de frutas até a praça, paga 7 moedinhas), o aprendiz reage em cada barraca, os vizinhos passeiam até a feira com os aprendizes deles e dá pra ensinar uma palavra sua pra ele conhecer a feira.
 - **Festa do aprendiz**: perto da praça aparece **🎉 FESTA** — festinha com mesinha e bolo, bandeirinhas, balões e confete, os três vizinhos vindo andando com Mimo, Pingo e Bolha e os aprendizes dançando/brincando com o seu no centro. Ao completar, o 📖 DIÁRIO ganha a foto de lembrança com amigos, palavras e comandos reais que ele aprendeu, e vínculo/amizade sobem um pouquinho (descanso de 30 min contra farm).
+- **Batalha de robozinhos**: na areninha da praça, aperte **⚔️ BATALHAR** perto de um vizinho e escolha o rival — Mimo (calma e defensiva), Pingo (rápido, mas cansa) ou Bolha (imprevisível, gira e pula). Na luta, use **SOCO**, **CHUTE**, **DEFESA** (segurar) e **ESPECIAL** quando a barrinha acender (no computador: teclas **J/K/L/U**), movendo seu aprendiz com o joystick dentro da arena. Ele luta conforme o que você ensinou (andar/correr/pular, comandos, itens da lojinha, vínculo e amizade) — e os comandos que ele já obedece valem na luta pela conversa. Vencer paga 5 moedinhas, participar paga 2, a amizade sempre sobe e ninguém quebra de verdade: derrota consola, vitória comemora.
 - Botões **CHAMAR**, **ELOGIAR** e **CONVERSAR**, medidor de vínculo/humor e save persistente no aparelho.
 - Joystick virtual no celular e WASD no teclado.
 
@@ -46,5 +47,7 @@ Um robozinho acorda na oficina do mestre sem saber nada — nem andar direito, n
 
 16. Passe do mercado pela travessa até a **feirinha**: conheça as barracas, ajude a Dona Marta e ensine uma palavra pra ele conhecer a feira.
 
-O progresso fica salvo neste aparelho. Uma fatia grande e polida de cada vez.
 17. Perto da praça, aperte **🎉 FESTA** pra comemorar com os vizinhos e os robozinhos — depois veja a foto da festa no 📖 DIÁRIO.
+18. Na areninha da praça, aperte **⚔️ BATALHAR**, escolha Mimo, Pingo ou Bolha e lute com **SOCO/CHUTE/DEFESA/ESPECIAL** (teclas J/K/L/U) — quanto mais você ensinou seu aprendiz, melhor ele luta.
+
+O progresso fica salvo neste aparelho. Uma fatia grande e polida de cada vez.
